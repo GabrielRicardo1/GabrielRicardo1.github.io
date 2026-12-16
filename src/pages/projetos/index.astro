@@ -441,23 +441,37 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
     box-shadow: var(--sombra);
   }
 
+  /* a captura aparece inteira, como uma janela sobre o papel, sem corte */
   .card-p__img {
     position: relative;
-    display: block;
+    display: grid;
+    align-content: center;
+    padding: clamp(20px, 3.2vw, 44px);
     overflow: hidden;
-    background: var(--noite);
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(176 132 51 / 0.1), transparent 60%),
+      var(--papel-2);
+    border-right: 1px solid var(--linha);
   }
 
   .card-p__img img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-    transition: transform 1s var(--curva);
+    height: auto;
+    border: 1px solid var(--linha-forte);
+    border-radius: 6px;
+    box-shadow:
+      0 1px 0 rgb(18 22 30 / 0.04),
+      0 22px 44px -24px rgb(18 22 30 / 0.45);
+    transition:
+      transform 0.8s var(--curva),
+      box-shadow 0.8s var(--curva);
   }
 
   .card-p:hover .card-p__img img {
-    transform: scale(1.03);
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgb(18 22 30 / 0.04),
+      0 30px 56px -26px rgb(18 22 30 / 0.5);
   }
 
   .card-p__texto {
@@ -539,7 +553,8 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
     }
 
     .card-p__img {
-      aspect-ratio: 16 / 10;
+      border-right: 0;
+      border-bottom: 1px solid var(--linha);
     }
   }
 

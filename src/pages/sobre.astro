@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
-import { EXPERIENCIAS, FORMACAO, CURSOS, PERFIL } from '../data/perfil';
+import { EXPERIENCIAS, FORMACAO, CERTIFICACOES, CURSOS, PERFIL } from '../data/perfil';
 import { AREAS, FONTES } from '../data/competencias';
 ---
 
@@ -22,13 +22,13 @@ import { AREAS, FONTES } from '../data/competencias';
           A base veio do técnico em informática no Instituto Federal Catarinense, de 2022 a 2024. Nesse período montei um carrinho de LEGO programado em Python para oficinas com crianças e escrevi tutoriais para alunos do técnico colocarem a primeira aplicação web no ar.
         </p>
         <p>
-          Em 2025 comecei Sistemas de Informação na Uniavan e fui trabalhar como assistente operacional na Navcom Logistics, acompanhando importação e exportação. Foi ali que começou o interesse por automação e dados.
+          Em 2025 fui trabalhar como assistente operacional na Navcom Logistics, acompanhando importação e exportação. Foi ali que começou o interesse por automação e dados, e em agosto comecei Sistemas de Informação na Uniavan.
         </p>
         <p>
-          Na BRF, como estagiário de automação RPA, automatizei processos financeiros com C#, SQL Server e SAP. Desde abril de 2026 estou na EQI Investimentos, em Data Analytics e Automação.
+          Na BRF, como estagiário de desenvolvimento RPA, automatizei processos financeiros com C#, SQL Server e SAP, tirando mais de 55 horas de trabalho manual por mês. Em maio de 2026 entrei na EQI Investimentos como estagiário de dados e automação e, em agosto, fui efetivado como analista de Customer Experience. Hoje desenvolvo a plataforma interna que reúne os indicadores da área.
         </p>
         <p>
-          Nos projetos pessoais levo isso para o mercado financeiro, com dados públicos e o mesmo cuidado que um profissional de investimentos exigiria. Hoje estudo mais a fundo machine learning e mercado financeiro.
+          Nos projetos pessoais levo isso para o mercado financeiro, com dados públicos e o mesmo cuidado que um profissional de investimentos exigiria. Em dezembro de 2026 tirei a certificação CPA da ANBIMA, e sigo estudando machine learning aplicado ao mercado.
         </p>
       </div>
     </div>
@@ -56,6 +56,17 @@ import { AREAS, FONTES } from '../data/competencias';
                 <h3>{e.empresa}</h3>
                 <p class="exp__cargo">{e.cargo}</p>
                 <p>{e.texto}</p>
+                {e.etapas && (
+                  <ol class="etapas" aria-label={`Cargos na ${e.empresa}`}>
+                    {e.etapas.map((t, j) => (
+                      <li class:list={{ 'etapa--atual': j === 0 && !t.fim }}>
+                        <span class="mono">{t.periodo}</span>
+                        <strong>{t.cargo}</strong>
+                        <span>{t.texto}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 {e.resultado && (
                   <p class="exp__resultado">
                     <span class="mono">Resultado</span>
@@ -84,13 +95,13 @@ import { AREAS, FONTES } from '../data/competencias';
     <div class="largura formacao">
       <header class="cabeca">
         <p class="rotulo">Formação</p>
-        <h2 id="form-titulo">Faculdade, técnico e cursos</h2>
+        <h2 id="form-titulo">Faculdade, certificações e cursos</h2>
       </header>
       <div class="formacao__listas">
         <ul class="form">
           {
             FORMACAO.map((f) => (
-              <li class="revelar">
+              <li class="revelar form--larga">
                 <span class="form__periodo mono">{f.periodo}</span>
                 <strong>{f.titulo}</strong>
                 <span>
@@ -101,11 +112,34 @@ import { AREAS, FONTES } from '../data/competencias';
             ))
           }
           {
+            CERTIFICACOES.map((c) => (
+              <li class="revelar">
+                <span class="form__periodo mono">Certificação · {c.periodo}</span>
+                <strong>{c.titulo}</strong>
+                <span class="form__lugar">{c.lugar}</span>
+                <p class="form__detalhe">{c.detalhe}</p>
+              </li>
+            ))
+          }
+          {
             CURSOS.map((c) => (
               <li class="revelar">
-                <span class="form__periodo mono">Curso</span>
+                <span class="form__periodo mono">Curso{c.periodo && ` · ${c.periodo}`}</span>
                 <strong>{c.titulo}</strong>
-                <span>{c.lugar}</span>
+                <span class="form__lugar">{c.lugar}</span>
+                {c.detalhe && (
+                  <p class="form__detalhe">
+                    {c.detalhe}
+                    {c.verificar && (
+                      <>
+                        {' '}
+                        <a href={c.verificar} target="_blank" rel="noopener">
+                          Verificar certificado
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
               </li>
             ))
           }
@@ -312,6 +346,56 @@ import { AREAS, FONTES } from '../data/competencias';
     margin-top: 16px;
   }
 
+  /* cargos dentro da mesma empresa, como uma pequena linha vertical */
+  .etapas {
+    display: grid;
+    gap: 14px;
+    margin: 18px 0 0;
+    padding: 0 0 0 20px;
+    list-style: none;
+    border-left: 1px solid var(--linha-forte);
+  }
+
+  .etapas li {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .etapas li::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--tinta-3);
+    border-radius: 50%;
+    background: var(--branco);
+  }
+
+  .etapas .etapa--atual::before {
+    border-color: var(--latao);
+    background: var(--latao);
+  }
+
+  .etapas .mono {
+    font-size: var(--t-micro);
+    letter-spacing: 0.04em;
+    color: var(--tinta-3);
+  }
+
+  .etapas strong {
+    font-weight: 550;
+    color: var(--tinta);
+  }
+
+  .etapas span:last-child {
+    font-size: var(--t-peq);
+    color: var(--tinta-2);
+  }
+
   @media (max-width: 760px) {
     .exp {
       grid-template-columns: minmax(0, 1fr);
@@ -322,7 +406,7 @@ import { AREAS, FONTES } from '../data/competencias';
   /* formação */
   .form {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1px;
     margin: 0;
     padding: 0;
@@ -334,6 +418,7 @@ import { AREAS, FONTES } from '../data/competencias';
   }
 
   .form li {
+    grid-column: span 3;
     display: grid;
     align-content: start;
     gap: 6px;
@@ -368,9 +453,29 @@ import { AREAS, FONTES } from '../data/competencias';
     font-style: normal;
   }
 
+  .form .form--larga {
+    grid-column: span 3;
+  }
+
+  .form__lugar {
+    color: var(--tinta-3);
+  }
+
+  .form__detalhe {
+    margin: 6px 0 0;
+    font-size: var(--t-peq);
+    line-height: 1.55;
+    color: var(--tinta-2);
+  }
+
   @media (max-width: 700px) {
     .form {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form li,
+    .form .form--larga {
+      grid-column: auto;
     }
   }
 

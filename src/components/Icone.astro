@@ -1,7 +1,7 @@
 ---
 // Ícones de traço simples, só onde ajudam a entender a ação.
 interface Props {
-  nome: 'seta' | 'diagonal' | 'github' | 'linkedin' | 'email' | 'copiar' | 'ok' | 'menu' | 'fechar' | 'ampliar' | 'play' | 'baixo' | 'esquerda' | 'direita';
+  nome: 'seta' | 'diagonal' | 'github' | 'linkedin' | 'email' | 'copiar' | 'ok' | 'menu' | 'fechar' | 'ampliar' | 'play' | 'baixo' | 'esquerda' | 'direita' | 'baixar';
   class?: string;
   titulo?: string;
 }
@@ -28,6 +28,7 @@ const classes = [nome === 'seta' ? 'seta' : nome === 'diagonal' ? 'diagonal' : '
   {nome === 'esquerda' && <path d="M15 5l-7 7 7 7" />}
   {nome === 'direita' && <path d="M9 5l7 7-7 7" />}
   {nome === 'baixo' && <path d="M6 9l6 6 6-6" />}
+  {nome === 'baixar' && <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />}
   {
     nome === 'github' && (
       <path

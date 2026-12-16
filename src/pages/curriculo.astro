@@ -1,0 +1,455 @@
+---
+// Currículo de uma página, montado com os mesmos dados do resto do site.
+// Na tela aparece como uma folha; na impressão (e no PDF gerado por
+// `npm run curriculo`) sai só a folha, em A4.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { PERFIL, EXPERIENCIAS, FORMACAO, CERTIFICACOES, CURSOS } from '../data/perfil';
+
+const PDF = '/curriculo-gabriel-couto-ricardo.pdf';
+
+const principais = (await getCollection('projetos'))
+  .filter((p) => p.data.nivel === 'estrategico')
+  .sort((a, b) => a.data.ordem - b.data.ordem);
+
+const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+const COMPETENCIAS = [
+  { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, ETL, modelagem de dados' },
+  { area: 'BI e análise', itens: 'Power BI, KPIs executivos, análise exploratória, visualização de dados' },
+  { area: 'Automação', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
+  { area: 'Desenvolvimento', itens: 'Django, FastAPI, React, TypeScript, APIs REST, Docker, GitHub Actions' },
+  { area: 'ML e finanças', itens: 'scikit-learn, XGBoost, SHAP, backtest, VaR, renda fixa e variável' },
+];
+---
+
+<Base titulo="Currículo" descricao={`Currículo de ${PERFIL.nome}: dados, automação e mercado financeiro. Experiência, projetos, formação e certificações.`}>
+  <div class="cv-pagina">
+    <div class="cv-acoes largura">
+      <p class="rotulo">Currículo</p>
+      <div class="botoes">
+        <a class="botao" href={PDF} download>
+          Baixar PDF <Icone nome="baixar" />
+        </a>
+        <button class="botao botao--linha" type="button" data-imprimir>Imprimir</button>
+      </div>
+    </div>
+
+    <article class="folha" aria-label={`Currículo de ${PERFIL.nome}`}>
+      <header class="cv-topo">
+        <div>
+          <h1>{PERFIL.nome}</h1>
+          <p class="cv-cargo">Dados, automação e mercado financeiro</p>
+        </div>
+        <ul class="cv-contato">
+          <li>{PERFIL.local}</li>
+          <li><a href={`mailto:${PERFIL.email}`}>{PERFIL.email}</a></li>
+          <li><a href={PERFIL.linkedin}>linkedin.com/in/gabrielcoutoricardo</a></li>
+          <li><a href={PERFIL.github}>github.com/GabrielRicardo1</a></li>
+          <li><a href={PERFIL.site}>{semProtocolo(PERFIL.site)}</a></li>
+        </ul>
+      </header>
+
+      <p class="cv-resumo">
+        Trabalho na interseção entre dados, tecnologia e negócio, da integração e transformação dos dados até dashboards, APIs e aplicações web. Hoje sou analista de Customer Experience na EQI Investimentos; antes, automatizei processos financeiros na BRF com RPA. Estudo data science e machine learning aplicados ao mercado financeiro e tenho a certificação CPA da ANBIMA.
+      </p>
+
+      <section class="cv-secao">
+        <h2>Experiência</h2>
+        {
+          EXPERIENCIAS.map((e) => (
+            <div class="cv-item">
+              <div class="cv-item__linha">
+                <h3>
+                  {e.empresa} <span>· {e.cargo}</span>
+                </h3>
+                <p class="cv-data">{e.periodo}</p>
+              </div>
+              <p>{e.texto}</p>
+              {e.etapas && (
+                <p class="cv-etapas">
+                  {e.etapas.map((t, j) => (
+                    <>
+                      {j > 0 && ', após '}
+                      <strong>{t.cargo}</strong> ({t.periodo})
+                    </>
+                  ))}
+                </p>
+              )}
+              {e.resultado && <p class="cv-resultado">{e.resultado}</p>}
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="cv-secao">
+        <h2>Projetos</h2>
+        {
+          principais.map((p) => (
+            <div class="cv-item">
+              <div class="cv-item__linha">
+                <h3>
+                  {p.data.titulo} <span>· {p.data.contexto_tipo}, {p.data.ano}</span>
+                </h3>
+                {p.data.demo && (
+                  <p class="cv-data">
+                    <a href={p.data.demo}>{semProtocolo(p.data.demo)}</a>
+                  </p>
+                )}
+              </div>
+              <p>{p.data.resumo}</p>
+              <p class="cv-stack">{p.data.stack.slice(0, 6).map((s) => s.nome).join(' · ')}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <div class="cv-duas">
+        <section class="cv-secao">
+          <h2>Formação</h2>
+          {
+            FORMACAO.map((f) => (
+              <div class="cv-mini">
+                <strong>{f.titulo}</strong>
+                <span>
+                  {f.lugar} · {f.periodo}
+                  {f.andamento && ' (em andamento)'}
+                </span>
+              </div>
+            ))
+          }
+          {
+            CERTIFICACOES.map((c) => (
+              <div class="cv-mini">
+                <strong>Certificação {c.titulo}</strong>
+                <span>
+                  {c.lugar} · {c.periodo}
+                </span>
+              </div>
+            ))
+          }
+          {
+            CURSOS.map((c) => (
+              <div class="cv-mini">
+                <strong>{c.titulo}</strong>
+                <span>
+                  {c.lugar}
+                  {c.periodo && ` · ${c.periodo}`}
+                  {c.detalhe && ` · ${c.detalhe.replace(/\.$/, '')}`}
+                </span>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-secao">
+          <h2>Competências</h2>
+          {
+            COMPETENCIAS.map((c) => (
+              <div class="cv-mini">
+                <strong>{c.area}</strong>
+                <span>{c.itens}</span>
+              </div>
+            ))
+          }
+        </section>
+      </div>
+
+      <p class="cv-rodape">
+        Projetos contados em detalhe, com demonstrações ao vivo, em <a href={PERFIL.site}>{semProtocolo(PERFIL.site)}</a>
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .cv-pagina {
+    padding: clamp(36px, 6vw, 72px) 0 clamp(64px, 8vw, 112px);
+    background: var(--papel-2);
+  }
+
+  .cv-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: calc(820px + 2 * var(--margem));
+    margin-bottom: 24px;
+  }
+
+  .cv-acoes .rotulo {
+    margin: 0;
+  }
+
+  .folha {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 64px) clamp(22px, 6vw, 68px);
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    box-shadow: 0 24px 60px -32px rgb(18 22 30 / 0.25);
+    color: var(--tinta-2);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .folha a {
+    color: inherit;
+    text-decoration-color: var(--linha-forte);
+    text-underline-offset: 2px;
+  }
+
+  .cv-topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid var(--tinta);
+  }
+
+  .cv-topo h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    line-height: 1.05;
+  }
+
+  .cv-cargo {
+    margin: 6px 0 0;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--latao-texto);
+  }
+
+  .cv-contato {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    text-align: right;
+  }
+
+  .cv-resumo {
+    margin: 18px 0 0;
+    color: var(--tinta);
+  }
+
+  .cv-secao {
+    margin-top: 24px;
+  }
+
+  .cv-secao h2 {
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--linha);
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--latao-texto);
+  }
+
+  .cv-item + .cv-item {
+    margin-top: 14px;
+  }
+
+  .cv-item p {
+    margin: 2px 0 0;
+  }
+
+  .cv-item__linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+  }
+
+  .cv-item h3 {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--tinta);
+  }
+
+  .cv-item h3 span {
+    font-weight: 450;
+    color: var(--tinta-2);
+  }
+
+  .cv-item .cv-data {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--tinta-3);
+  }
+
+  .cv-item .cv-etapas {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--tinta-3);
+  }
+
+  .cv-etapas strong {
+    font-weight: 550;
+    color: var(--tinta);
+  }
+
+  .cv-item .cv-resultado {
+    margin-top: 4px;
+    padding-left: 10px;
+    border-left: 2px solid var(--latao);
+    color: var(--tinta);
+  }
+
+  .cv-item .cv-stack {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    color: var(--tinta-3);
+  }
+
+  .cv-duas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 0 36px;
+  }
+
+  .cv-mini {
+    display: grid;
+    margin-top: 8px;
+  }
+
+  .cv-mini strong {
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  .cv-mini span {
+    font-size: 0.875rem;
+  }
+
+  .cv-rodape {
+    margin: 28px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--linha);
+    font-size: 0.8125rem;
+    color: var(--tinta-3);
+  }
+
+  @media (max-width: 640px) {
+    .cv-contato {
+      text-align: left;
+    }
+
+    .cv-duas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* impressão e PDF: só a folha, em A4, sem cabeçalho e rodapé do site */
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+
+  @media print {
+    :global(body > header),
+    :global(body > footer),
+    :global(.pular),
+    .cv-acoes {
+      display: none !important;
+    }
+
+    :global(html),
+    :global(body),
+    .cv-pagina {
+      background: #fff !important;
+      padding: 0;
+    }
+
+    .folha {
+      max-width: none;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: #fff;
+      font-size: 9.2pt;
+      line-height: 1.42;
+    }
+
+    .cv-topo {
+      padding-bottom: 12px;
+    }
+
+    .cv-topo h1 {
+      font-size: 22pt;
+    }
+
+    .cv-contato {
+      grid-template-columns: auto auto;
+      gap: 1px 14px;
+      font-size: 8.2pt;
+    }
+
+    .cv-resumo {
+      margin-top: 10px;
+    }
+
+    .cv-secao h2 {
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+    }
+
+    .cv-item + .cv-item {
+      margin-top: 8px;
+    }
+
+    .cv-item .cv-etapas,
+    .cv-mini span {
+      font-size: 8.4pt;
+    }
+
+    .cv-mini {
+      margin-top: 5px;
+    }
+
+    .cv-rodape {
+      margin-top: 14px;
+      padding-top: 8px;
+      font-size: 8pt;
+    }
+
+    .cv-item h3 {
+      font-size: 10pt;
+    }
+
+    .cv-secao {
+      margin-top: 12px;
+      break-inside: avoid-page;
+    }
+
+    .cv-item {
+      break-inside: avoid;
+    }
+
+    .folha a {
+      text-decoration: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-imprimir]')?.addEventListener('click', () => window.print());
+</script>

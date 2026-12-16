@@ -4,6 +4,8 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/geist/wght.css';
 import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/global.css';
+import fonteTitulo from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import { PERFIL } from '../data/perfil';
@@ -28,10 +30,13 @@ const pessoa = {
   name: PERFIL.nome,
   url: PERFIL.site,
   email: `mailto:${PERFIL.email}`,
-  jobTitle: 'Estagiário de Data Analytics e Automação',
+  jobTitle: 'Analista de Customer Experience',
+  worksFor: { '@type': 'Organization', name: 'EQI Investimentos' },
+  hasCredential: [{ '@type': 'EducationalOccupationalCredential', name: 'CPA', recognizedBy: { '@type': 'Organization', name: 'ANBIMA' } }],
   address: { '@type': 'PostalAddress', addressLocality: 'Balneário Camboriú', addressRegion: 'SC', addressCountry: 'BR' },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Instituto Federal Catarinense' },
+    { '@type': 'CollegeOrUniversity', name: 'Uniavan' },
   ],
   knowsAbout: ['Engenharia de dados', 'Análise de dados', 'Automação de processos', 'Mercado financeiro', 'Python', 'SQL', 'dbt', 'Power BI'],
   sameAs: [PERFIL.github, PERFIL.linkedin],
@@ -43,6 +48,8 @@ const pessoa = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     {!semIndice && <link rel="canonical" href={canonica} />}

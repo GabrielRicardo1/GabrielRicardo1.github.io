@@ -28,7 +28,7 @@ const pontos = [
       ...p.data.mapa!,
       tipo: p.data.nivel === 'estrategico' ? ('principal' as const) : ('projeto' as const),
     })),
-  { id: 'eqi', nome: 'EQI Investimentos', detalhe: 'data analytics e automação', href: '/sobre/#eqi', t: 0.38, d: 0.42, m: 0.2, tipo: 'experiencia' as const },
+  { id: 'eqi', nome: 'EQI Investimentos', detalhe: 'analista de customer experience', href: '/sobre/#eqi', t: 0.38, d: 0.42, m: 0.2, tipo: 'experiencia' as const },
   { id: 'brf', nome: 'BRF', detalhe: 'automação de processos financeiros', href: '/sobre/#brf', t: 0.62, d: 0.12, m: 0.26, tipo: 'experiencia' as const },
 ];
 
@@ -53,7 +53,7 @@ const passos = [
           Construo o caminho do dado bruto até a decisão, <em>e desconfio de todo número bonito no meio dele.</em>
         </h1>
         <p class="hero__lead">
-          Sou Gabriel Couto Ricardo. Trabalho com dados e automação, estudo Sistemas de Informação e aplico os dois onde um erro de conta custa caro: no mercado financeiro.
+          Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde construo a plataforma interna de indicadores da área. Estudo Sistemas de Informação, tenho a CPA da ANBIMA e levo dados e automação para onde um erro de conta custa caro: o mercado financeiro.
         </p>
         <div class="botoes">
           <a class="botao" href="/projetos/">Ver os projetos <Icone nome="seta" /></a>
@@ -62,6 +62,7 @@ const passos = [
         <p class="hero__redes">
           <a href={PERFIL.github} target="_blank" rel="noopener"><Icone nome="github" /> GitHub</a>
           <a href={PERFIL.linkedin} target="_blank" rel="noopener"><Icone nome="linkedin" /> LinkedIn</a>
+          <a href="/curriculo/"><Icone nome="baixar" /> Currículo</a>
           <span>{PERFIL.local}</span>
         </p>
       </div>
@@ -81,8 +82,8 @@ const passos = [
           <span>pedidos de e-commerce analisados para responder onde o negócio deve agir</span>
         </li>
         <li class="revelar" style="--atraso:160ms">
-          <strong class="numero">55 h</strong>
-          <span>por mês economizadas com automação RPA de processos financeiros na BRF</span>
+          <strong class="numero">+55 h</strong>
+          <span>de trabalho manual a menos por mês com automação RPA de processos financeiros na BRF</span>
         </li>
       </ul>
     </div>

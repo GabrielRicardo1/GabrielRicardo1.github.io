@@ -7,14 +7,16 @@ const itens = [
   { href: '/projetos/', rotulo: 'Projetos', ativo: caminho.startsWith('/projetos') },
   { href: '/sobre/', rotulo: 'Trajetória', ativo: caminho.startsWith('/sobre') },
   { href: '/sobre/#competencias', rotulo: 'Competências', ativo: false },
+  { href: '/curriculo/', rotulo: 'Currículo', ativo: caminho.startsWith('/curriculo') },
 ];
 ---
 
 <header class="topo" data-topo>
   <div class="largura topo__linha">
-    <a class="marca" href="/" aria-label="Gabriel Couto Ricardo, página inicial">
+    <a class="marca" href="/">
       <span class="marca__mono" aria-hidden="true">G<i>R</i></span>
       <span class="marca__nome">Gabriel Couto Ricardo</span>
+      <span class="sr-only">, página inicial</span>
     </a>
 
     <button class="topo__menu" type="button" aria-expanded="false" aria-controls="navegacao" data-menu>

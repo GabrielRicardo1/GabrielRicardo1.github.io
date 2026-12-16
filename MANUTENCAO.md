@@ -67,9 +67,18 @@ npm run imagens-site
 
 Gera `public/og.png`, uma imagem por projeto principal em `public/og/` e os ícones em PNG. Usa o Edge ou o Chrome instalado. Rode de novo quando mudar o título, o subtítulo ou a capa de um projeto principal.
 
+## Currículo em PDF
+
+```bash
+npm run build
+npm run curriculo
+```
+
+A página `/curriculo/` é montada com os mesmos dados de `src/data/perfil.ts` e dos projetos principais. O comando imprime essa página em A4 e grava `public/curriculo-gabriel-couto-ricardo.pdf`, que vai junto no próximo deploy. O PDF não é gerado no deploy: rode de novo e faça commit sempre que mudar experiência, formação, certificações ou os projetos principais. Se passar de uma página, o comando avisa.
+
 ## Perfil, experiência e competências
 
-- `src/data/perfil.ts`: contato, experiências, formação e cursos.
+- `src/data/perfil.ts`: contato, experiências (com os cargos dentro da mesma empresa em `etapas`), formação, certificações e cursos. É a fonte do site e do currículo.
 - `src/data/competencias.ts`: as áreas da página de trajetória, cada uma com as ferramentas, onde foram usadas e os links para conferir.
 - O texto corrido da trajetória está direto em `src/pages/sobre.astro`.
 

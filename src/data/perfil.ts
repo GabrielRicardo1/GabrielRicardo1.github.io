@@ -1,5 +1,5 @@
 // Fonte única dos dados pessoais e da trajetória.
-// Tudo aqui vem do README do perfil no GitHub e dos READMEs dos projetos.
+// Tudo aqui vem do LinkedIn, do README do perfil no GitHub e dos READMEs dos projetos.
 
 export const PERFIL = {
   nome: 'Gabriel Couto Ricardo',
@@ -12,40 +12,60 @@ export const PERFIL = {
   site: 'https://gabrielricardo1.github.io',
 };
 
+export type Etapa = { cargo: string; inicio: string; fim: string | null; periodo: string; texto: string };
+
 export type Experiencia = {
   id: string;
   empresa: string;
-  cargo: string;
+  cargo: string; // cargo atual ou último cargo
   inicio: string; // AAAA-MM
   fim: string | null;
   periodo: string;
   texto: string;
   ferramentas: string[];
   resultado?: string;
+  etapas?: Etapa[]; // cargos anteriores na mesma empresa, do mais recente ao mais antigo
 };
 
 export const EXPERIENCIAS: Experiencia[] = [
   {
     id: 'eqi',
     empresa: 'EQI Investimentos',
-    cargo: 'Estágio em Data Analytics e Automação',
-    inicio: '2026-04',
+    cargo: 'Analista de Customer Experience',
+    inicio: '2026-05',
     fim: null,
-    periodo: 'abr/2026 até hoje',
+    periodo: 'mai/2026 até hoje',
     texto:
-      'Automações em Python e Playwright, integrações via API com Jira, Salesforce e Marketing Cloud, modelagem de dados em PostgreSQL e dashboards de KPI em Power BI.',
-    ferramentas: ['Python', 'Playwright', 'APIs REST', 'PostgreSQL', 'Power BI'],
+      'Desenvolvo uma plataforma web interna que reúne os indicadores de Customer Experience numa única visão executiva. Construo as integrações e os pipelines em Python, Django, SQL e APIs REST, ligando Jira, Salesforce, Marketing Cloud e bancos de dados corporativos, e modelo os dados por trás dos KPIs para que cada número seja consistente e rastreável.',
+    ferramentas: ['Python', 'Django', 'SQL', 'APIs REST', 'Power BI', 'Playwright'],
+    etapas: [
+      {
+        cargo: 'Analista de Customer Experience',
+        inicio: '2026-08',
+        fim: null,
+        periodo: 'ago/2026 até hoje',
+        texto: 'Efetivado como analista, em tempo integral.',
+      },
+      {
+        cargo: 'Estágio em Data Analytics e Automação',
+        inicio: '2026-05',
+        fim: '2026-08',
+        periodo: 'mai a ago/2026',
+        texto: 'Automações em Python e Playwright, dashboards executivos em Power BI e padronização de indicadores entre as áreas de Customer Experience.',
+      },
+    ],
   },
   {
     id: 'brf',
     empresa: 'BRF',
-    cargo: 'Estágio em Automação RPA',
+    cargo: 'Estágio em Desenvolvimento RPA',
     inicio: '2025-08',
-    fim: '2026-04',
-    periodo: 'ago/2025 a abr/2026',
-    texto: 'Automação de processos financeiros com C#, SQL Server e SAP ECC/GRC.',
-    ferramentas: ['C#', 'SQL Server', 'SAP ECC/GRC', 'RPA'],
-    resultado: 'Cerca de 90% menos trabalho manual e 55 horas por mês economizadas.',
+    fim: '2026-05',
+    periodo: 'ago/2025 a mai/2026',
+    texto:
+      'Automações e integrações para o departamento de Finanças. Modelei processos de ETL e regras de negócio em C# e SQL Server, integrei aplicações corporativas como SAP ECC/GRC e escrevi automações em VBScript e SAP Script, junto com analistas de negócio e outros desenvolvedores.',
+    ferramentas: ['C#', 'SQL Server', 'SAP ECC/GRC', 'VBScript', 'ETL', 'BPMN'],
+    resultado: 'Mais de 55 horas de trabalho manual a menos por mês, com cerca de 90% das etapas dos processos automatizadas.',
   },
   {
     id: 'navcom',
@@ -55,17 +75,30 @@ export const EXPERIENCIAS: Experiencia[] = [
     fim: '2025-08',
     periodo: 'mar/2025 a ago/2025',
     texto:
-      'Acompanhamento de operações de importação e exportação. Foi onde começou o interesse por automação e dados.',
+      'Acompanhamento de importação e exportação, do embarque à atracação: conferência de documentos, atualização de sistemas e contato com clientes e agentes internacionais. Foi onde começou o interesse por automação e dados.',
     ferramentas: [],
   },
 ];
 
 export const FORMACAO = [
-  { titulo: 'Sistemas de Informação', lugar: 'Uniavan', periodo: '2025 a 2029', inicio: '2025-02', fim: '2029-12', andamento: true },
+  { titulo: 'Sistemas de Informação', lugar: 'Uniavan', periodo: '2025 a 2029', inicio: '2025-08', fim: '2029-08', andamento: true },
   { titulo: 'Técnico em Informática', lugar: 'Instituto Federal Catarinense', periodo: '2022 a 2024', inicio: '2022-02', fim: '2024-12', andamento: false },
 ];
 
-export const CURSOS = [
+export const CERTIFICACOES = [
+  { titulo: 'CPA', lugar: 'ANBIMA', periodo: 'dez/2026', detalhe: 'Mercado financeiro, produtos de investimento, perfil do investidor e suitability. Válida até dez/2028.' },
+  { titulo: 'Power Automate for Desktop', lugar: 'Microsoft', periodo: 'nov/2025', detalhe: 'Automação de sistema e serviços, banco de dados e fluxos desktop e na nuvem.' },
+];
+
+export type Curso = { titulo: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string };
+
+export const CURSOS: Curso[] = [
+  {
+    titulo: 'Storytelling, Dashboards e Técnicas de Apresentação para Cientistas de Dados',
+    lugar: 'Data Science Academy',
+    periodo: 'dez/2026',
+    detalhe: '72 horas, com 98% de aproveitamento.',
+    verificar: 'https://mycourse.app/1yQXWLuMUHNfLz6V7',
+  },
   { titulo: 'Fundamentos de Data Science e IA', lugar: 'Data Science Academy' },
-  { titulo: 'Power Automate for Desktop', lugar: 'Microsoft' },
 ];

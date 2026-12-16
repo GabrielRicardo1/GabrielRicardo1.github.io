@@ -10,7 +10,7 @@ export const FONTES = [
   { id: 'eqi', nome: 'EQI', href: '/sobre/#eqi' },
   { id: 'brf', nome: 'BRF', href: '/sobre/#brf' },
   { id: 'ensino', nome: 'Ensino', href: '/projetos/tutoriais-web/' },
-  { id: 'faculdade', nome: 'Faculdade e cursos', href: '/projetos/#arquivo' },
+  { id: 'faculdade', nome: 'Formação e certificações', href: '/sobre/#formacao' },
 ] as const;
 
 export type Area = {
@@ -29,8 +29,8 @@ export const AREAS: Area[] = [
     frase: 'Buscar o dado na fonte, organizar em camadas e travar o processo quando um número não fecha.',
     onde: ['lastro', 'eqi'],
     ferramentas: [
-      { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro, com cache e registro de cada execução' },
-      { nome: 'SQL e PostgreSQL', como: 'modelagem do warehouse e consultas para as telas; no estágio, modelagem em PostgreSQL' },
+      { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro no Lastro; na EQI, pipelines que juntam Jira, Salesforce e Marketing Cloud' },
+      { nome: 'SQL e modelagem', como: 'warehouse do Lastro em PostgreSQL; na EQI, a modelagem por trás dos KPIs executivos' },
       { nome: 'dbt', como: '60 modelos em staging, intermediate, core e consumo, com 99 testes de dados' },
       { nome: 'Docker e GitHub Actions', como: 'ambiente reproduzível e CI com lint, testes, dbt parse e deploy' },
     ],
@@ -47,8 +47,9 @@ export const AREAS: Area[] = [
     ferramentas: [
       { nome: 'pandas', como: 'tratamento de 116 mil linhas da Olist sem contar pedido ou pagamento duas vezes' },
       { nome: 'matplotlib e seaborn', como: 'gráficos com título que já diz a conclusão, uma cor de destaque e rótulo direto no dado' },
-      { nome: 'Power BI', como: 'dashboards de KPI no estágio de Data Analytics' },
+      { nome: 'Power BI', como: 'dashboards executivos e acompanhamento de KPIs na EQI' },
       { nome: 'python-pptx', como: 'apresentação de 24 slides gerada direto dos dados' },
+      { nome: 'Storytelling com dados', como: 'curso de 72 h da Data Science Academy, com 98% de aproveitamento, e a narrativa em cenas da Olist' },
     ],
     provas: [
       { rotulo: 'Olist: do pedido à bolsa', href: '/projetos/olist/' },
@@ -61,10 +62,10 @@ export const AREAS: Area[] = [
     frase: 'Tirar trabalho manual e repetitivo de processos, com integração entre sistemas.',
     onde: ['brf', 'eqi'],
     ferramentas: [
-      { nome: 'C#, SQL Server e SAP ECC/GRC', como: 'automação de processos financeiros no estágio de RPA' },
-      { nome: 'Python e Playwright', como: 'automações no estágio de Data Analytics e Automação' },
+      { nome: 'C#, SQL Server e SAP ECC/GRC', como: 'automação de processos financeiros na BRF, com ETL, VBScript e SAP Script' },
+      { nome: 'Python e Playwright', como: 'automação de processos internos na EQI' },
       { nome: 'APIs REST', como: 'integrações com Jira, Salesforce e Marketing Cloud' },
-      { nome: 'Power Automate', como: 'certificação Power Automate for Desktop, da Microsoft' },
+      { nome: 'BPMN e Power Automate', como: 'mapeamento de processos em BPMN na BRF; certificação Microsoft em Power Automate for Desktop' },
     ],
     provas: [
       { rotulo: 'BRF', href: '/sobre/#brf' },
@@ -75,8 +76,9 @@ export const AREAS: Area[] = [
     id: 'mercado',
     nome: 'Mercado financeiro',
     frase: 'Renda variável, risco e gestão de patrimônio, medidos com o cuidado que um gestor exigiria.',
-    onde: ['lastro', 'olist'],
+    onde: ['lastro', 'olist', 'faculdade'],
     ferramentas: [
+      { nome: 'Certificação CPA', como: 'ANBIMA, dez/2026: produtos de investimento, perfil do investidor e suitability' },
       { nome: 'Risco', como: 'VaR histórico, EWMA e FHS com backtest de Kupiec, drawdown, beta e correlação' },
       { nome: 'Carteiras e fatores', como: 'carteiras rebalanceadas fora da amostra e fatores no estilo do NEFIN' },
       { nome: 'Renda fixa e macro', como: 'curva de juros nominal e real, inflação implícita e expectativas do Focus' },
@@ -85,6 +87,7 @@ export const AREAS: Area[] = [
     provas: [
       { rotulo: 'Lastro', href: '/projetos/lastro/' },
       { rotulo: 'Olist, parte 2', href: '/projetos/olist/#solucao' },
+      { rotulo: 'Certificação CPA', href: '/sobre/#formacao' },
     ],
   },
   {
@@ -107,8 +110,9 @@ export const AREAS: Area[] = [
     id: 'software',
     nome: 'Desenvolvimento de software',
     frase: 'Entregar o resultado numa interface que alguém de fora da área consegue usar.',
-    onde: ['lastro', 'ensino', 'faculdade'],
+    onde: ['lastro', 'eqi', 'ensino', 'faculdade'],
     ferramentas: [
+      { nome: 'Django', como: 'plataforma web interna de indicadores de Customer Experience na EQI' },
       { nome: 'React e TypeScript', como: 'front do Lastro: 10 telas, gráficos em SVG próprio e carteira salva no navegador' },
       { nome: 'FastAPI', como: 'API que serve os mesmos pacotes de dados do site' },
       { nome: 'Express e Flask', como: 'APIs e CRUDs usados nos tutoriais para alunos e em exercícios' },
@@ -116,6 +120,7 @@ export const AREAS: Area[] = [
     ],
     provas: [
       { rotulo: 'Lastro', href: '/projetos/lastro/' },
+      { rotulo: 'EQI Investimentos', href: '/sobre/#eqi' },
       { rotulo: 'Tutoriais de aplicações web', href: '/projetos/tutoriais-web/' },
     ],
   },

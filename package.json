@@ -10,7 +10,8 @@
     "check": "astro check",
     "github": "node scripts/github.mjs",
     "links": "node scripts/checar-links.mjs",
-    "imagens-site": "node scripts/imagens-site.mjs"
+    "imagens-site": "node scripts/imagens-site.mjs",
+    "curriculo": "node scripts/curriculo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
