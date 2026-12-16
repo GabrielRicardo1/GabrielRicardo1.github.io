@@ -1,0 +1,401 @@
+---
+// Colunas mensais com alternância de medida, destaque anotado e comparação com o mesmo mês do ano anterior.
+import { marcas, formatar, MESES, type Formato } from '../../lib/escala';
+
+interface Modo {
+  id: string;
+  rotulo: string;
+  formato: Formato;
+  valores: number[];
+}
+interface Props {
+  id: string;
+  titulo: string;
+  subtitulo?: string;
+  meses: string[]; // AAAA-MM
+  modos: Modo[];
+  destaque?: { mes: string; texto: string };
+  fonte?: string;
+}
+const { id, titulo, subtitulo, meses, modos, destaque, fonte } = Astro.props;
+
+const TAMANHOS = [
+  { nome: 'largo', w: 880, h: 360, m: { t: 40, r: 12, b: 46, l: 70 }, fonte: 12.5, rotulos: (_m: number) => true },
+  { nome: 'estreito', w: 420, h: 320, m: { t: 40, r: 8, b: 46, l: 56 }, fonte: 11.5, rotulos: (m: number) => m === 1 || m === 7 },
+];
+
+const anos = [...new Set(meses.map((m) => m.slice(0, 4)))];
+
+const desenhos = TAMANHOS.map((T) => {
+  const iw = T.w - T.m.l - T.m.r;
+  const ih = T.h - T.m.t - T.m.b;
+  const passo = iw / meses.length;
+  const larg = passo * 0.68;
+  return {
+    ...T,
+    iw,
+    ih,
+    modos: modos.map((M) => {
+      const ticks = marcas(0, Math.max(...M.valores), 5);
+      const topo = ticks[ticks.length - 1];
+      const y = (v: number) => T.m.t + ih - (v / topo) * ih;
+      return {
+        ...M,
+        ticks: ticks.map((t) => ({ y: y(t), txt: formatar(t, M.formato, true) })),
+        barras: M.valores.map((v, i) => {
+          const [a, m] = meses[i].split('-').map(Number);
+          return {
+            x: T.m.l + i * passo + (passo - larg) / 2,
+            y: y(v),
+            h: T.m.t + ih - y(v),
+            w: larg,
+            ano: String(a),
+            mes: m,
+            rotulo: T.rotulos(m) ? MESES[m - 1] : '',
+            destaque: destaque?.mes === meses[i],
+          };
+        }),
+      };
+    }),
+    anos: anos.map((a) => {
+      const idx = meses.map((m, i) => (m.startsWith(a) ? i : -1)).filter((i) => i >= 0);
+      return { ano: a, x1: T.m.l + idx[0] * passo + 4, x2: T.m.l + (idx[idx.length - 1] + 1) * passo - 4 };
+    }),
+  };
+});
+
+const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato, valores: m.valores })) };
+---
+
+<figure class="colunas revelar" data-grafico-colunas id={`g-${id}`}>
+  <div class="colunas__topo">
+    <figcaption>
+      <p class="colunas__titulo">{titulo}</p>
+      {subtitulo && <p class="colunas__sub">{subtitulo}</p>}
+    </figcaption>
+    {
+      modos.length > 1 && (
+        <div class="alternar" role="group" aria-label="Escolher a medida">
+          {modos.map((m, i) => (
+            <button type="button" data-modo={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {m.rotulo}
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <div class="colunas__area">
+    {
+      desenhos.map((D) => (
+        <svg class={`colunas__svg colunas__svg--${D.nome}`} viewBox={`0 0 ${D.w} ${D.h}`} role="img" aria-label={titulo} style={`--fs:${D.fonte}px`}>
+          {D.modos.map((M, mi) => (
+            <g class="modo" data-modo={M.id} data-ativo={mi === 0 ? 'true' : 'false'}>
+              <g class="eixo">
+                {M.ticks.map((t) => (
+                  <g>
+                    <line x1={D.m.l} x2={D.m.l + D.iw} y1={t.y} y2={t.y} />
+                    <text x={D.m.l - 10} y={t.y + 4} text-anchor="end">
+                      {t.txt}
+                    </text>
+                  </g>
+                ))}
+              </g>
+              {M.barras.map((b, i) => (
+                <g class:list={['coluna', `coluna--${b.ano}`, { 'coluna--destaque': b.destaque }]} data-i={i} style={`--i:${i}`}>
+                  <rect class="coluna__alvo" x={b.x - 3} y={D.m.t} width={b.w + 6} height={D.ih} />
+                  <rect class="coluna__barra" x={b.x} y={b.y} width={b.w} height={b.h} rx="1.5" />
+                  {b.rotulo && (
+                    <text class="coluna__mes" x={b.x + b.w / 2} y={D.m.t + D.ih + 16} text-anchor="middle">
+                      {b.rotulo}
+                    </text>
+                  )}
+                  {b.destaque && destaque && (
+                    <g class="anotacao">
+                      <line x1={b.x + b.w / 2} x2={b.x + b.w / 2} y1={b.y - 6} y2={b.y - 18} />
+                      <text x={b.x + b.w / 2} y={b.y - 24} text-anchor="middle">
+                        {destaque.texto}
+                      </text>
+                    </g>
+                  )}
+                </g>
+              ))}
+            </g>
+          ))}
+          <g class="anos">
+            {D.anos.map((a) => (
+              <g>
+                <line x1={a.x1} x2={a.x2} y1={D.h - 18} y2={D.h - 18} />
+                <text x={(a.x1 + a.x2) / 2} y={D.h - 4} text-anchor="middle">
+                  {a.ano}
+                </text>
+              </g>
+            ))}
+          </g>
+        </svg>
+      ))
+    }
+    <div class="dica" aria-hidden="true"></div>
+  </div>
+  {fonte && <p class="colunas__fonte">{fonte}</p>}
+  <script type="application/json" set:html={JSON.stringify(leitura)} />
+</figure>
+
+<style>
+  .colunas {
+    margin: 0;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--branco);
+  }
+
+  .colunas__topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px 24px;
+    margin-bottom: 8px;
+  }
+
+  .colunas__titulo {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: var(--t-media);
+    line-height: 1.25;
+    color: var(--tinta);
+  }
+
+  .colunas__sub {
+    margin: 0;
+    font-size: var(--t-peq);
+    color: var(--tinta-3);
+  }
+
+  .alternar {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: var(--papel);
+  }
+
+  .alternar button {
+    min-height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--tinta-3);
+    font: 500 var(--t-peq) / 1 var(--sans);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .alternar button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .colunas__area {
+    position: relative;
+  }
+
+  .colunas__svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .colunas__svg--estreito {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .colunas__svg--largo {
+      display: none;
+    }
+
+    .colunas__svg--estreito {
+      display: block;
+    }
+  }
+
+  .modo[data-ativo='false'] {
+    display: none;
+  }
+
+  .eixo line {
+    stroke: var(--linha);
+  }
+
+  .eixo text,
+  .coluna__mes,
+  .anos text {
+    font-family: var(--mono);
+    font-size: var(--fs);
+    fill: var(--tinta-3);
+  }
+
+  .anos line {
+    stroke: var(--linha-forte);
+  }
+
+  .anos text {
+    fill: var(--tinta-2);
+    font-weight: 600;
+  }
+
+  .coluna__alvo {
+    fill: transparent;
+  }
+
+  .coluna__barra {
+    fill: var(--cinza-dado);
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition:
+      transform 0.9s var(--curva),
+      fill 0.2s;
+    transition-delay: calc(var(--i) * 35ms), 0s;
+  }
+
+  .coluna--2018 .coluna__barra {
+    fill: var(--tinta-2);
+  }
+
+  .coluna--destaque .coluna__barra {
+    fill: var(--latao);
+  }
+
+  .visivel .coluna__barra,
+  :global(.sem-js) .coluna__barra {
+    transform: none;
+  }
+
+  .coluna.ativa .coluna__barra {
+    fill: var(--petroleo);
+  }
+
+  .anotacao line {
+    stroke: var(--latao-texto);
+  }
+
+  .anotacao text {
+    font-family: var(--sans);
+    font-size: var(--fs);
+    font-weight: 600;
+    fill: var(--latao-texto);
+  }
+
+  .dica {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    min-width: 170px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .colunas__area.ativa .dica {
+    opacity: 1;
+  }
+
+  .dica :global(.dica__data) {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #aeb4be;
+  }
+
+  .dica :global(.dica__valor) {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+
+  .dica :global(.dica__comp) {
+    color: var(--latao-claro);
+  }
+
+  .colunas__fonte {
+    margin: 14px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--linha);
+    font-size: var(--t-micro);
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coluna__barra {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { formatar, rotuloData, type Formato } from '../../lib/escala';
+
+  type Leitura = { meses: string[]; modos: { id: string; formato: Formato; valores: number[] }[] };
+
+  document.querySelectorAll<HTMLElement>('[data-grafico-colunas]').forEach((fig) => {
+    const dados: Leitura = JSON.parse(fig.querySelector('script[type="application/json"]')!.textContent!);
+    const area = fig.querySelector<HTMLElement>('.colunas__area')!;
+    const dica = fig.querySelector<HTMLElement>('.dica')!;
+    const botoes = fig.querySelectorAll<HTMLButtonElement>('.alternar button');
+    let modo = 0;
+
+    botoes.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        modo = i;
+        botoes.forEach((o, k) => o.setAttribute('aria-pressed', String(k === i)));
+        fig.querySelectorAll<SVGGElement>('g.modo').forEach((g) => (g.dataset.ativo = String(g.dataset.modo === b.dataset.modo)));
+      }),
+    );
+
+    const mostrar = (g: SVGGElement) => {
+      fig.querySelectorAll('.coluna.ativa').forEach((c) => c.classList.remove('ativa'));
+      g.classList.add('ativa');
+      const i = Number(g.dataset.i);
+      const m = dados.modos[modo];
+      const mes = dados.meses[i];
+      const anterior = dados.meses.indexOf(`${Number(mes.slice(0, 4)) - 1}${mes.slice(4)}`);
+      const comp =
+        anterior >= 0
+          ? `<div class="dica__comp">${(m.valores[i] / m.valores[anterior]).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}x o mesmo mês de ${Number(mes.slice(0, 4)) - 1}</div>`
+          : '';
+      dica.innerHTML = `<div class="dica__data">${rotuloData(mes)}</div><div class="dica__valor">${formatar(m.valores[i], m.formato)}</div>${comp}`;
+      const barra = g.querySelector('.coluna__barra')!.getBoundingClientRect();
+      const areaR = area.getBoundingClientRect();
+      const cx = barra.left - areaR.left + barra.width / 2;
+      const largura = dica.offsetWidth;
+      const x = Math.min(Math.max(0, cx - largura / 2), areaR.width - largura);
+      dica.style.transform = `translate(${x}px, ${Math.max(0, barra.top - areaR.top - dica.offsetHeight - 10)}px)`;
+      area.classList.add('ativa');
+    };
+
+    fig.querySelectorAll<SVGGElement>('.coluna').forEach((g) => {
+      g.addEventListener('pointerenter', () => mostrar(g));
+      g.addEventListener('pointerdown', () => mostrar(g));
+    });
+    area.addEventListener('pointerleave', () => {
+      area.classList.remove('ativa');
+      fig.querySelectorAll('.coluna.ativa').forEach((c) => c.classList.remove('ativa'));
+    });
+  });
+</script>

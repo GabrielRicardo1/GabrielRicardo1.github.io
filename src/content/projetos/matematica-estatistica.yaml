@@ -1,0 +1,15 @@
+titulo: Matemática e estatística para dados
+subtitulo: Exercícios do curso da Data Science Academy, com fórmulas traduzidas para código.
+resumo: Fórmulas de matemática e estatística traduzidas para código, com gráficos de funções em NumPy e Matplotlib.
+categorias: [ml]
+nivel: arquivo
+ordem: 10
+ano: 2026
+contexto_tipo: Curso
+status: estudo
+repos: [Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI]
+mapa: { t: 0.22, d: 0.76, m: 0.02 }
+stack:
+  - { nome: Python, uso: exercícios }
+  - { nome: NumPy, uso: cálculo }
+  - { nome: Matplotlib, uso: gráficos de funções }

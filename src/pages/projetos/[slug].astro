@@ -1,0 +1,1487 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Grafico from '../../components/graficos/Grafico.astro';
+import Fluxo from '../../components/projeto/Fluxo.astro';
+import Galeria from '../../components/projeto/Galeria.astro';
+import DemoAoVivo from '../../components/projeto/DemoAoVivo.astro';
+import Linguagens from '../../components/projeto/Linguagens.astro';
+import { projetos, temPagina, imagem, repo, mesAno, type Projeto } from '../../lib/dados';
+import { md, inline } from '../../lib/texto';
+import { CATEGORIAS, STATUS } from '../../data/categorias';
+import { PERFIL } from '../../data/perfil';
+
+export async function getStaticPaths() {
+  const todos = (await projetos()).filter(temPagina);
+  return todos.map((p, i) => ({
+    params: { slug: p.id },
+    props: { projeto: p, proximo: todos[(i + 1) % todos.length] },
+  }));
+}
+
+interface Props {
+  projeto: Projeto;
+  proximo: Projeto;
+}
+const { projeto, proximo } = Astro.props;
+const d = projeto.data;
+const capa = d.capa ? imagem(d.capa) : null;
+const repoPrincipal = `https://github.com/GabrielRicardo1/${d.repos[0]}`;
+
+// índice: só as seções que existem neste projeto
+const secoes = [
+  { id: 'contexto', nome: 'Contexto', tem: !!d.contexto },
+  { id: 'problema', nome: 'Problema', tem: !!d.problema },
+  { id: 'objetivo', nome: 'Objetivo', tem: !!d.objetivo },
+  { id: 'solucao', nome: 'Solução', tem: !!d.solucao },
+  { id: 'visual', nome: 'Experiência visual', tem: !!d.visual },
+  { id: 'engenharia', nome: 'Engenharia', tem: !!d.engenharia },
+  { id: 'resultados', nome: 'Resultados', tem: !!d.resultados },
+  { id: 'aprendizados', nome: 'Aprendizados', tem: !!d.aprendizados },
+  { id: 'acesso', nome: 'Acesso ao projeto', tem: true },
+].filter((s) => s.tem);
+const num = (id: string) => String(secoes.findIndex((s) => s.id === id) + 1).padStart(2, '0');
+
+const temTecnico = [d.contexto, d.problema, d.objetivo, d.solucao, d.engenharia, d.resultados].some((b) => b?.tecnico) || !!d.engenharia;
+
+const descricao = `${d.subtitulo} ${d.resumo}`.slice(0, 300);
+const og = d.nivel === 'estrategico' ? `/og/${projeto.id}.png` : '/og.png';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.titulo,
+  headline: d.subtitulo,
+  description: d.resumo,
+  url: new URL(`/projetos/${projeto.id}/`, Astro.site).href,
+  author: { '@type': 'Person', name: PERFIL.nome, url: PERFIL.site },
+  dateCreated: String(d.ano),
+  keywords: d.stack.map((s) => s.nome).join(', '),
+  ...(d.demo ? { workExample: d.demo } : {}),
+  codeRepository: repoPrincipal,
+};
+---
+
+<Base titulo={d.titulo} descricao={descricao} imagem={og} tipo="article" jsonld={jsonld}>
+  <article class="projeto" data-projeto>
+    <!-- ABERTURA -->
+    <header class="abertura">
+      <div class="largura">
+        <nav class="trilha" aria-label="Você está em">
+          <a href="/projetos/">Projetos</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{d.titulo}</span>
+        </nav>
+
+        <div class="abertura__grade">
+          <div class="abertura__texto">
+            <ul class="etiquetas" aria-label="Sobre o projeto">
+              <li><span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}>{STATUS[d.status]}</span></li>
+              <li><span class="etiqueta">{d.contexto_tipo} · {d.ano}</span></li>
+            </ul>
+            <h1>{d.titulo}</h1>
+            <p class="abertura__sub">{d.subtitulo}</p>
+            <p class="abertura__cats">
+              {d.categorias.map((c) => <a href={`/projetos/?categoria=${c}`}>{CATEGORIAS[c as keyof typeof CATEGORIAS].nome}</a>)}
+            </p>
+            <div class="botoes">
+              {
+                d.demo && (
+                  <a class="botao" href={d.demo} target="_blank" rel="noopener">
+                    Abrir o projeto <Icone nome="diagonal" />
+                  </a>
+                )
+              }
+              <a class:list={['botao', { 'botao--linha': !!d.demo }]} href={repoPrincipal} target="_blank" rel="noopener">
+                <Icone nome="github" /> Código no GitHub
+              </a>
+              {
+                d.docs && (
+                  <a class="botao botao--linha" href={d.docs} target="_blank" rel="noopener">
+                    Documentação <Icone nome="diagonal" />
+                  </a>
+                )
+              }
+            </div>
+          </div>
+
+          {
+            capa && (
+              <figure class="abertura__capa revelar">
+                <div class="janela">
+                  <div class="janela__barra">
+                    <i />
+                    <i />
+                    <i />
+                    {d.demo && <span>{d.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
+                  </div>
+                  <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt={`Tela principal de ${d.titulo}`} fetchpriority="high" />
+                </div>
+              </figure>
+            )
+          }
+          {
+            !capa && d.engenharia?.codigo && (
+              <figure class="abertura__capa abertura__capa--codigo revelar">
+                <div class="janela">
+                  <div class="janela__barra">
+                    <i />
+                    <i />
+                    <i />
+                    <span>{d.engenharia!.codigo!.titulo}</span>
+                  </div>
+                  <pre class="mono"><code>{d.engenharia!.codigo!.conteudo.trimEnd().split('\n').map((linha) => { const m = linha.match(/^(GET|POST|PUT|PATCH|DELETE)(\s+\S+)(.*)$/); return m ? <span class="rota"><b>{m[1]}</b>{m[2]}<em>{m[3]}</em>{'\n'}</span> : <span>{linha + '\n'}</span>; })}</code></pre>
+                </div>
+              </figure>
+            )
+          }
+        </div>
+
+        {
+          d.destaques.length > 0 && (
+            <ul class="destaques">
+              {d.destaques.map((m, i) => (
+                <li class="revelar" style={`--atraso:${i * 70}ms`}>
+                  <strong class="numero">{m.valor}</strong>
+                  <span>{m.rotulo}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+
+    <!-- EM 30 SEGUNDOS -->
+    {
+      d.executivo && (
+        <section class="resumo" aria-labelledby="resumo-titulo">
+          <div class="largura">
+            <div class="resumo__caixa revelar">
+              <div class="resumo__cabeca">
+                <p class="rotulo">Em 30 segundos</p>
+                <h2 id="resumo-titulo">Para quem não tem tempo de ler o resto</h2>
+              </div>
+              <dl class="resumo__grade">
+                <div>
+                  <dt>O problema</dt>
+                  <dd>{d.executivo.problema}</dd>
+                </div>
+                <div>
+                  <dt>O que construí</dt>
+                  <dd>{d.executivo.solucao}</dd>
+                </div>
+                <div>
+                  <dt>O valor</dt>
+                  <dd>{d.executivo.valor}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- HISTÓRIA -->
+    <div class="largura historia">
+      <aside class="indice" aria-label="Seções do projeto">
+        <div class="indice__fixo">
+          {
+            temTecnico && (
+              <div class="camadas" role="group" aria-label="Nível de detalhe">
+                <p class="camadas__rotulo mono">Leitura</p>
+                <div class="camadas__botoes">
+                  <button type="button" data-camada="executiva" aria-pressed="true">
+                    Executiva
+                  </button>
+                  <button type="button" data-camada="tecnica" aria-pressed="false">
+                    Técnica
+                  </button>
+                </div>
+                <p class="camadas__ajuda">A técnica abre os detalhes de arquitetura, dados e implementação em cada seção.</p>
+              </div>
+            )
+          }
+          <ol class="indice__lista">
+            {
+              secoes.map((s, i) => (
+                <li>
+                  <a href={`#${s.id}`} data-indice={s.id}>
+                    <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                    {s.nome}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </aside>
+
+      <div class="corpo">
+        {
+          d.contexto && (
+            <section id="contexto" class="bloco revelar">
+              <p class="bloco__num mono">{num('contexto')} · Contexto</p>
+              <div class="prosa prosa--abre" set:html={md(d.contexto.texto)} />
+              {d.contexto.tecnico && (
+                <details class="tec">
+                  <summary>Fontes e detalhes</summary>
+                  <div class="prosa" set:html={md(d.contexto.tecnico)} />
+                </details>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.problema && (
+            <section id="problema" class="bloco revelar">
+              <p class="bloco__num mono">{num('problema')} · Problema</p>
+              <div class="prosa prosa--abre" set:html={md(d.problema.texto)} />
+              {d.problema.tecnico && (
+                <details class="tec">
+                  <summary>Como foi tratado</summary>
+                  <div class="prosa" set:html={md(d.problema.tecnico)} />
+                </details>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.objetivo && (
+            <section id="objetivo" class="bloco revelar">
+              <p class="bloco__num mono">{num('objetivo')} · Objetivo</p>
+              <div class="prosa prosa--abre" set:html={md(d.objetivo.texto)} />
+              {d.objetivo.tecnico && (
+                <details class="tec">
+                  <summary>Critérios técnicos</summary>
+                  <div class="prosa" set:html={md(d.objetivo.tecnico)} />
+                </details>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.solucao && (
+            <section id="solucao" class="bloco revelar">
+              <p class="bloco__num mono">{num('solucao')} · Solução</p>
+              <div class="prosa prosa--abre" set:html={md(d.solucao.texto)} />
+              {d.solucao.passos.length > 0 && (
+                <ol class="passos">
+                  {d.solucao.passos.map((p, i) => (
+                    <li>
+                      <span class="passos__n mono">{i + 1}</span>
+                      <div>
+                        <strong>{p.titulo}</strong>
+                        <p>{p.texto}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {d.solucao.tecnico && (
+                <details class="tec">
+                  <summary>Como rodar</summary>
+                  <div class="prosa" set:html={md(d.solucao.tecnico)} />
+                </details>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.visual && (
+            <section id="visual" class="bloco bloco--largo">
+              <p class="bloco__num mono revelar">{num('visual')} · Experiência visual</p>
+              {d.visual.texto && <div class="prosa prosa--abre revelar" set:html={md(d.visual.texto)} />}
+              {d.visual.demo_embutida && d.demo && d.capa && <DemoAoVivo url={d.demo} capa={d.capa} titulo={d.titulo} />}
+              {d.visual.graficos.map((g) => (
+                <div class="bloco__grafico">
+                  <Grafico id={g} />
+                </div>
+              ))}
+              {d.visual.galeria.length > 0 && (
+                <div class="bloco__galeria">
+                  <Galeria itens={d.visual.galeria} projeto={d.titulo} />
+                </div>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.engenharia && (
+            <section id="engenharia" class="bloco bloco--largo">
+              <p class="bloco__num mono revelar">{num('engenharia')} · Engenharia</p>
+              <div class="prosa prosa--abre revelar" set:html={md(d.engenharia.texto)} />
+              {d.engenharia.fluxo.length > 0 && (
+                <div class="painel-escuro revelar">
+                  <p class="painel-escuro__titulo mono">Caminho dos dados</p>
+                  <Fluxo etapas={d.engenharia.fluxo} />
+                </div>
+              )}
+              {d.engenharia.decisoes.length > 0 && (
+                <div class="decisoes">
+                  <p class="sub-titulo">Decisões que importam</p>
+                  <dl>
+                    {d.engenharia.decisoes.map((x, i) => (
+                      <div class="revelar" style={`--atraso:${(i % 2) * 80}ms`}>
+                        <dt>{x.titulo}</dt>
+                        <dd set:html={inline(x.texto)} />
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+              {(d.engenharia.tecnico || d.engenharia.codigo) && (
+                <details class="tec">
+                  <summary>Estrutura, código e qualidade</summary>
+                  {d.engenharia.tecnico && <div class="prosa" set:html={md(d.engenharia.tecnico)} />}
+                  {d.engenharia.codigo && (
+                    <figure class="trecho">
+                      <figcaption class="mono">{d.engenharia!.codigo!.titulo}</figcaption>
+                      <pre class="codigo"><code>{d.engenharia!.codigo!.conteudo.trimEnd()}</code></pre>
+                    </figure>
+                  )}
+                </details>
+              )}
+              <div class="stack">
+                <p class="sub-titulo">Tecnologias e para que serviram</p>
+                <dl>
+                  {d.stack.map((s) => (
+                    <div>
+                      <dt>{s.nome}</dt>
+                      <dd>{s.uso}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          !d.engenharia && (
+            <section class="bloco revelar" aria-label="Tecnologias">
+              <div class="stack">
+                <p class="sub-titulo">Tecnologias e para que serviram</p>
+                <dl>
+                  {d.stack.map((s) => (
+                    <div>
+                      <dt>{s.nome}</dt>
+                      <dd>{s.uso}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          d.resultados && (
+            <section id="resultados" class="bloco bloco--largo">
+              <p class="bloco__num mono revelar">{num('resultados')} · Resultados</p>
+              <div class="prosa prosa--abre revelar" set:html={md(d.resultados.texto)} />
+              {d.resultados.metricas.length > 0 && (
+                <ul class="metricas">
+                  {d.resultados.metricas.map((m, i) => (
+                    <li class="revelar" style={`--atraso:${i * 70}ms`}>
+                      <strong class="numero">{m.valor}</strong>
+                      <span>{m.rotulo}</span>
+                      {m.nota && <small>{m.nota}</small>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {d.resultados.graficos.map((g) => (
+                <div class="bloco__grafico">
+                  <Grafico id={g} />
+                </div>
+              ))}
+              {d.resultados.tecnico && (
+                <details class="tec">
+                  <summary>Os números completos</summary>
+                  <div class="prosa" set:html={md(d.resultados.tecnico)} />
+                </details>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.aprendizados && (
+            <section id="aprendizados" class="bloco revelar">
+              <p class="bloco__num mono">{num('aprendizados')} · Aprendizados e evolução</p>
+              <div class="prosa prosa--abre" set:html={md(d.aprendizados.texto)} />
+              {d.aprendizados.desafios.length > 0 && (
+                <div class="desafios">
+                  {d.aprendizados.desafios.map((x) => (
+                    <div>
+                      <h3>{x.titulo}</h3>
+                      <p set:html={inline(x.texto)} />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {d.aprendizados.proximos.length > 0 && (
+                <div class="proximos">
+                  <p class="sub-titulo">Próximos passos (ainda não implementados)</p>
+                  <ul>
+                    {d.aprendizados.proximos.map((p) => (
+                      <li>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )
+        }
+
+        <section id="acesso" class="bloco revelar">
+          <p class="bloco__num mono">{num('acesso')} · Acesso ao projeto</p>
+          <div class="acesso">
+            {
+              d.demo && (
+                <a class="acesso__item acesso__item--principal" href={d.demo} target="_blank" rel="noopener">
+                  <span class="acesso__tipo mono">Ao vivo</span>
+                  <span class="acesso__nome">Abrir {d.titulo}</span>
+                  <span class="acesso__url mono">{d.demo.replace(/^https?:\/\//, '')}</span>
+                  <Icone nome="diagonal" />
+                </a>
+              )
+            }
+            {
+              d.repos.map((r) => {
+                const info = repo(r);
+                return (
+                  <a class="acesso__item" href={`https://github.com/GabrielRicardo1/${r}`} target="_blank" rel="noopener">
+                    <span class="acesso__tipo mono">Repositório</span>
+                    <span class="acesso__nome">{r}</span>
+                    {info?.descricao && <span class="acesso__desc">{info.descricao}</span>}
+                    <Linguagens repos={[r]} />
+                    {info && (
+                      <span class="acesso__meta mono">
+                        criado em {mesAno(info.criado)} · última atualização em {mesAno(info.atualizado)}
+                        {info.licenca && info.licenca !== 'NOASSERTION' ? ` · licença ${info.licenca}` : ''}
+                      </span>
+                    )}
+                    <Icone nome="diagonal" />
+                  </a>
+                );
+              })
+            }
+            {
+              d.docs && (
+                <a class="acesso__item" href={d.docs} target="_blank" rel="noopener">
+                  <span class="acesso__tipo mono">Documentação</span>
+                  <span class="acesso__nome">{d.docs.includes('.pdf') ? 'Apresentação em PDF' : 'Documentos técnicos'}</span>
+                  <Icone nome="diagonal" />
+                </a>
+              )
+            }
+          </div>
+          {
+            d.avisos.length > 0 && (
+              <div class="avisos" role="note">
+                {d.avisos.map((a) => (
+                  <p>{a}</p>
+                ))}
+              </div>
+            )
+          }
+        </section>
+      </div>
+    </div>
+
+    <!-- PRÓXIMO -->
+    <nav class="proximo" aria-label="Próximo projeto">
+      <div class="largura">
+        <a href={`/projetos/${proximo.id}/`} class="proximo__link">
+          <span class="rotulo">Próximo projeto</span>
+          <span class="proximo__titulo">{proximo.data.titulo}</span>
+          <span class="proximo__sub">{proximo.data.subtitulo}</span>
+          <Icone nome="seta" />
+        </a>
+      </div>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  /* ---------- abertura ---------- */
+  .abertura {
+    padding: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 80px);
+  }
+
+  .trilha {
+    display: flex;
+    gap: 10px;
+    margin-bottom: clamp(32px, 5vw, 56px);
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.04em;
+    color: var(--tinta-3);
+  }
+
+  .trilha a {
+    color: var(--tinta-3);
+  }
+
+  .trilha a:hover {
+    color: var(--tinta);
+  }
+
+  .trilha [aria-current] {
+    color: var(--tinta);
+  }
+
+  .abertura__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .abertura__grade:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 900px;
+  }
+
+  .abertura h1 {
+    margin: 22px 0 18px;
+    font-size: var(--t-h1);
+    letter-spacing: -0.03em;
+  }
+
+  .abertura__sub {
+    max-width: 30ch;
+    margin-bottom: 22px;
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    line-height: 1.3;
+    color: var(--tinta-2);
+  }
+
+  .abertura__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 30px;
+    font-size: var(--t-peq);
+  }
+
+  .abertura__cats a {
+    color: var(--tinta-3);
+    text-decoration-color: var(--linha-forte);
+  }
+
+  .abertura__cats a:hover {
+    color: var(--tinta);
+    text-decoration-color: var(--latao);
+  }
+
+  .abertura__capa {
+    margin: 0;
+  }
+
+  .abertura__capa .janela {
+    transform: perspective(1400px) rotateY(-4deg) rotateX(1deg);
+    transition: transform 0.8s var(--curva);
+  }
+
+  .abertura__capa:hover .janela {
+    transform: none;
+  }
+
+  .abertura__capa--codigo {
+    align-self: center;
+  }
+
+  .abertura__capa--codigo pre {
+    margin: 0;
+    padding: clamp(22px, 3vw, 36px);
+    overflow-x: auto;
+    background: var(--noite);
+    color: var(--noite-texto);
+    font-size: 0.8125rem;
+    line-height: 2;
+    white-space: pre;
+  }
+
+  .abertura__capa--codigo code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .abertura__capa--codigo b {
+    font-weight: 500;
+    color: var(--latao-claro);
+  }
+
+  .abertura__capa--codigo em {
+    font-style: normal;
+    color: var(--noite-suave);
+  }
+
+  .destaques {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: clamp(48px, 7vw, 88px) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--tinta);
+  }
+
+  .destaques li {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    margin: 0;
+    padding: 22px 22px 0 0;
+  }
+
+  .destaques li + li {
+    padding-left: 22px;
+    border-left: 1px solid var(--linha);
+  }
+
+  .destaques span {
+    font-size: var(--t-peq);
+    line-height: 1.45;
+    color: var(--tinta-3);
+  }
+
+  @media (max-width: 960px) {
+    .abertura__grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .abertura__capa .janela {
+      transform: none;
+    }
+
+    .destaques {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .destaques li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .destaques li:nth-child(n + 3) {
+      border-top: 1px solid var(--linha);
+      margin-top: 22px;
+    }
+  }
+
+  /* ---------- em 30 segundos ---------- */
+  .resumo {
+    padding-bottom: clamp(56px, 8vw, 104px);
+  }
+
+  .resumo__caixa {
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: var(--raio-g);
+    background: var(--noite);
+    color: var(--noite-suave);
+  }
+
+  .resumo__cabeca {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--noite-linha);
+  }
+
+  .resumo__cabeca .rotulo {
+    margin: 0;
+    color: var(--latao-claro);
+  }
+
+  .resumo h2 {
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+    color: var(--noite-texto);
+    font-style: italic;
+  }
+
+  .resumo__grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 48px);
+    margin: 0;
+  }
+
+  .resumo__grade dt {
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--latao-claro);
+  }
+
+  .resumo__grade dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--noite-texto);
+  }
+
+  @media (max-width: 860px) {
+    .resumo__grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- história em duas colunas ---------- */
+  .historia {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+
+  .indice__fixo {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 28px;
+  }
+
+  .camadas__rotulo {
+    margin: 0 0 8px;
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+
+  .camadas__botoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 999px;
+    background: var(--branco);
+  }
+
+  .camadas__botoes button {
+    min-height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--tinta-3);
+    font: 500 var(--t-peq) / 1 var(--sans);
+    cursor: pointer;
+    transition:
+      background 0.25s var(--curva),
+      color 0.25s;
+  }
+
+  .camadas__botoes button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .camadas__ajuda {
+    margin: 10px 0 0;
+    font-size: var(--t-micro);
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  .indice__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--linha);
+  }
+
+  .indice__lista li {
+    margin: 0;
+  }
+
+  .indice__lista a {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    padding: 7px 0 7px 16px;
+    font-size: var(--t-peq);
+    color: var(--tinta-3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .indice__lista a .mono {
+    font-size: 0.6875rem;
+    padding-top: 2px;
+    color: var(--linha-forte);
+    transition: color 0.2s;
+  }
+
+  .indice__lista a::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--latao);
+    transform: scaleY(0);
+    transition: transform 0.3s var(--curva);
+  }
+
+  .indice__lista a:hover,
+  .indice__lista a.atual {
+    color: var(--tinta);
+  }
+
+  .indice__lista a.atual .mono {
+    color: var(--latao-texto);
+  }
+
+  .indice__lista a.atual::before {
+    transform: scaleY(1);
+  }
+
+  @media (max-width: 960px) {
+    .historia {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .indice__fixo {
+      position: static;
+    }
+
+    .indice__lista {
+      display: none;
+    }
+
+    .camadas {
+      position: sticky;
+      top: 72px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      margin: 0 calc(var(--margem) * -1);
+      padding: 10px var(--margem);
+      background: color-mix(in srgb, var(--papel) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .camadas__rotulo {
+      margin: 0;
+    }
+
+    .camadas__botoes {
+      min-width: 220px;
+    }
+
+    .camadas__ajuda {
+      display: none;
+    }
+
+    .indice {
+      position: sticky;
+      top: 72px;
+      z-index: 10;
+    }
+  }
+
+  /* ---------- blocos ---------- */
+  .corpo {
+    min-width: 0;
+  }
+
+  .bloco {
+    padding: clamp(40px, 5vw, 64px) 0;
+    border-top: 1px solid var(--linha);
+  }
+
+  .bloco:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .bloco__num {
+    margin: 0 0 22px;
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--latao-texto);
+  }
+
+  .prosa--abre :global(p:first-child) {
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+    line-height: 1.45;
+    color: var(--tinta);
+    letter-spacing: -0.008em;
+  }
+
+  .prosa--abre :global(p + p) {
+    font-size: 1.0625rem;
+  }
+
+  .bloco__grafico,
+  .bloco__galeria {
+    margin-top: 32px;
+  }
+
+  .bloco :global(.demo) {
+    margin-top: 32px;
+  }
+
+  .sub-titulo {
+    margin: 0 0 16px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+
+  /* camada técnica */
+  .tec {
+    margin-top: 28px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--branco);
+    overflow: hidden;
+  }
+
+  .tec summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    font-size: var(--t-peq);
+    font-weight: 500;
+    color: var(--tinta);
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.2s;
+  }
+
+  .tec summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tec summary::before {
+    content: 'Técnico';
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tec summary::after {
+    content: '+';
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--tinta-3);
+    transition: transform 0.3s var(--curva);
+  }
+
+  .tec[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .tec summary:hover {
+    background: var(--papel);
+  }
+
+  .tec > :global(div),
+  .tec > figure {
+    padding: 4px 18px 18px;
+  }
+
+  .tec :global(.prosa) {
+    max-width: none;
+    font-size: 0.9375rem;
+  }
+
+  .tec :global(.prosa li) {
+    margin-bottom: 0.45em;
+  }
+
+  .trecho {
+    margin: 0;
+  }
+
+  .trecho figcaption {
+    margin-bottom: 8px;
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+  }
+
+  /* passos da solução */
+  .passos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--linha);
+    overflow: hidden;
+  }
+
+  .passos li {
+    flex: 1 1 200px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 20px;
+    background: var(--papel);
+    transition: background 0.25s;
+  }
+
+  .passos li:hover {
+    background: var(--branco);
+  }
+
+  .passos__n {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--latao);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    color: var(--latao-texto);
+  }
+
+  .passos strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .passos p {
+    font-size: var(--t-peq);
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  /* engenharia */
+  .painel-escuro {
+    margin-top: 32px;
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: var(--raio-g);
+    background: var(--noite);
+  }
+
+  .painel-escuro__titulo {
+    margin: 0 0 20px;
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--noite-suave);
+  }
+
+  .decisoes {
+    margin-top: 44px;
+  }
+
+  .decisoes dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    border-top: 1px solid var(--tinta);
+  }
+
+  .decisoes dl > div {
+    padding: 20px 24px 22px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .decisoes dl > div:nth-child(even) {
+    padding-left: 24px;
+    padding-right: 0;
+    border-left: 1px solid var(--linha);
+  }
+
+  .decisoes dt {
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    color: var(--tinta);
+  }
+
+  .decisoes dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--tinta-3);
+  }
+
+  .stack {
+    margin-top: 44px;
+  }
+
+  .stack dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  .stack dl > div {
+    padding: 14px 16px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--branco);
+    transition: border-color 0.2s;
+  }
+
+  .stack dl > div:hover {
+    border-color: var(--latao);
+  }
+
+  .stack dt {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--tinta);
+  }
+
+  .stack dd {
+    margin: 2px 0 0;
+    font-size: var(--t-peq);
+    line-height: 1.45;
+    color: var(--tinta-3);
+  }
+
+  @media (max-width: 700px) {
+    .decisoes dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .decisoes dl > div:nth-child(even) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  /* resultados */
+  .metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .metricas li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    margin: 0;
+    padding: 22px;
+    border: 1px solid var(--linha);
+    border-top: 2px solid var(--tinta);
+    background: var(--branco);
+  }
+
+  .metricas li:first-child {
+    border-top-color: var(--latao);
+  }
+
+  .metricas span {
+    font-size: var(--t-peq);
+    line-height: 1.45;
+    color: var(--tinta-2);
+  }
+
+  .metricas small {
+    padding-top: 10px;
+    border-top: 1px dashed var(--linha);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  /* aprendizados */
+  .desafios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+    margin-top: 36px;
+  }
+
+  .desafios h3 {
+    margin-bottom: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--tinta);
+    font-size: 1.25rem;
+  }
+
+  .desafios p {
+    font-size: 0.9375rem;
+    color: var(--tinta-3);
+  }
+
+  .proximos {
+    margin-top: 36px;
+    padding: 22px 24px;
+    border: 1px dashed var(--linha-forte);
+    border-radius: var(--raio-g);
+  }
+
+  .proximos ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proximos li {
+    position: relative;
+    margin: 0;
+    padding: 6px 0 6px 28px;
+    font-size: 0.9375rem;
+  }
+
+  .proximos li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--linha-forte);
+    border-radius: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .desafios {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* acesso */
+  .acesso {
+    display: grid;
+    gap: 12px;
+  }
+
+  .acesso__item {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 22px 64px 22px 24px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--branco);
+    text-decoration: none;
+    transition:
+      border-color 0.25s,
+      transform 0.25s var(--curva);
+  }
+
+  .acesso__item:hover {
+    border-color: var(--tinta);
+  }
+
+  .acesso__item > :global(svg) {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 20px;
+    height: 20px;
+    color: var(--tinta-3);
+    transition: transform 0.3s var(--curva);
+  }
+
+  .acesso__item:hover > :global(svg) {
+    transform: translate(2px, -2px);
+    color: var(--tinta);
+  }
+
+  .acesso__item--principal {
+    border-color: var(--tinta);
+    background: var(--tinta);
+  }
+
+  .acesso__item--principal .acesso__nome,
+  .acesso__item--principal > :global(svg) {
+    color: var(--papel);
+  }
+
+  .acesso__item--principal .acesso__tipo,
+  .acesso__item--principal .acesso__url {
+    color: var(--latao-claro);
+  }
+
+  .acesso__item--principal:hover {
+    background: var(--noite-2);
+  }
+
+  .acesso__tipo {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--latao-texto);
+  }
+
+  .acesso__nome {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    line-height: 1.2;
+    color: var(--tinta);
+    word-break: break-word;
+  }
+
+  .acesso__desc {
+    font-size: var(--t-peq);
+    color: var(--tinta-3);
+  }
+
+  .acesso__url,
+  .acesso__meta {
+    font-size: 0.6875rem;
+    color: var(--tinta-3);
+  }
+
+  .avisos {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--latao);
+    background: color-mix(in srgb, var(--latao) 7%, transparent);
+    font-size: var(--t-peq);
+    color: var(--tinta-2);
+  }
+
+  .avisos p {
+    margin-bottom: 0.4em;
+  }
+
+  /* próximo projeto */
+  .proximo {
+    border-top: 1px solid var(--linha);
+  }
+
+  .proximo__link {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding: clamp(48px, 7vw, 88px) 80px clamp(48px, 7vw, 88px) 0;
+    text-decoration: none;
+  }
+
+  .proximo__link .rotulo {
+    margin-bottom: 8px;
+  }
+
+  .proximo__titulo {
+    font-family: var(--serif);
+    font-size: var(--t-h2);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--tinta);
+    transition: color 0.25s;
+  }
+
+  .proximo__sub {
+    max-width: 60ch;
+    color: var(--tinta-3);
+  }
+
+  .proximo__link > :global(svg) {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    color: var(--tinta);
+    transition: transform 0.4s var(--curva);
+  }
+
+  .proximo__link:hover .proximo__titulo {
+    color: var(--latao-texto);
+  }
+
+  .proximo__link:hover > :global(svg) {
+    transform: translateX(8px);
+  }
+</style>
+
+<script>
+  const pagina = document.querySelector<HTMLElement>('[data-projeto]');
+  if (pagina) {
+    // leitura executiva x técnica: abre ou fecha os detalhes técnicos e lembra a escolha
+    const botoes = pagina.querySelectorAll<HTMLButtonElement>('[data-camada]');
+    const detalhes = pagina.querySelectorAll<HTMLDetailsElement>('details.tec');
+    const aplicar = (camada: string, salvar = true) => {
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.camada === camada)));
+      detalhes.forEach((d) => (d.open = camada === 'tecnica'));
+      if (salvar) {
+        try {
+          localStorage.setItem('leitura', camada);
+        } catch {}
+        const url = new URL(location.href);
+        if (camada === 'tecnica') url.searchParams.set('leitura', 'tecnica');
+        else url.searchParams.delete('leitura');
+        history.replaceState(null, '', url);
+      }
+    };
+    const inicial =
+      new URLSearchParams(location.search).get('leitura') ??
+      (() => {
+        try {
+          return localStorage.getItem('leitura');
+        } catch {
+          return null;
+        }
+      })();
+    if (inicial === 'tecnica') aplicar('tecnica', false);
+    botoes.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.camada!)));
+
+    // índice acompanha a seção visível
+    const links = new Map([...pagina.querySelectorAll<HTMLAnchorElement>('[data-indice]')].map((a) => [a.dataset.indice!, a]));
+    const obs = new IntersectionObserver(
+      (es) => {
+        for (const e of es) {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.classList.remove('atual'));
+            links.get(e.target.id)?.classList.add('atual');
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    );
+    links.forEach((_, id) => {
+      const s = document.getElementById(id);
+      if (s) obs.observe(s);
+    });
+  }
+</script>

@@ -1,0 +1,179 @@
+titulo: 'Olist: do pedido à bolsa'
+subtitulo: 97 mil pedidos de um marketplace brasileiro contados para a área de negócio, e o mesmo setor visto pela bolsa.
+resumo: >-
+  Oito análises em sequência, como capítulos de uma história: cinco sobre a operação de um
+  e-commerce e três sobre o setor no mercado financeiro, com site, notebooks e uma apresentação
+  de 24 slides gerada direto dos dados.
+categorias: [analise, financeira, ml]
+nivel: estrategico
+ordem: 2
+ano: 2026
+contexto_tipo: Projeto de estudo
+status: no-ar
+repos: [olist-storytelling]
+demo: https://gabrielricardo1.github.io/olist-storytelling/
+docs: https://github.com/GabrielRicardo1/olist-storytelling/blob/main/apresentacao/olist-storytelling.pdf
+capa: olist/site
+mapa: { t: 0.14, d: 0.56, m: 0.3 }
+
+stack:
+  - { nome: pandas, uso: 'tratamento da base e tabelas sem repetição de pedido ou pagamento' }
+  - { nome: matplotlib e seaborn, uso: 'todos os gráficos, com dois temas próprios' }
+  - { nome: scikit-learn, uso: 'modelos de base, seleção de variáveis e redução de dimensionalidade' }
+  - { nome: XGBoost e CatBoost, uso: 'classificadores da estratégia de trading' }
+  - { nome: SHAP, uso: 'peso de cada indicador nas previsões' }
+  - { nome: scipy, uso: 'estatística da parte de mercado' }
+  - { nome: yfinance e API do Banco Central, uso: 'preços ajustados, CDI e dólar' }
+  - { nome: python-pptx, uso: 'apresentação montada a partir dos dados' }
+
+cartao:
+  problema: Um e-commerce mais que dobrou de tamanho em um ano, mas a área de negócio não sabia o que sustentava o crescimento nem onde agir.
+  objetivo: Responder, com dados, o que puxa as vendas, o que derruba a satisfação e o que a bolsa diz sobre o setor.
+  valor: Duas alavancas claras para o negócio, cumprir o prazo e trazer o cliente de volta, e um olhar crítico sobre modelos de mercado.
+
+destaques:
+  - { valor: '97 mil', rotulo: 'pedidos analisados, de janeiro de 2017 a agosto de 2018' }
+  - { valor: '2,4x', rotulo: 'mais pedidos em 2018 que no mesmo período de 2017' }
+  - { valor: '47%', rotulo: 'dos pedidos atrasados recebem nota 1, contra 8% dos entregues no prazo' }
+  - { valor: '24', rotulo: 'slides gerados direto dos dados, sem montar nada à mão' }
+
+executivo:
+  problema: >-
+    Um marketplace brasileiro mais que dobrou de tamanho em um ano. A pergunta da área de negócio era
+    simples: o que sustenta esse crescimento, o que deixa o cliente insatisfeito e onde agir primeiro.
+  solucao: >-
+    Oito análises em sequência, como capítulos. Cinco olham a operação (vendas, entregas, pagamentos,
+    satisfação e marketing) e três olham o mesmo setor na bolsa. Tudo vira um site com os gráficos e uma
+    apresentação de 24 slides.
+  valor: >-
+    O crescimento veio de clientes novos, e só 3% compram de novo. A maior alavanca de satisfação é
+    cumprir o prazo: com atraso, a nota mínima passa de 8% para 47% dos pedidos.
+
+contexto:
+  texto: |
+    A Olist publicou uma base com cerca de 97 mil pedidos reais do seu marketplace, de janeiro de 2017 a agosto de 2018: itens, pagamentos, prazos, avaliações e clientes, com os dados pessoais anonimizados.
+
+    O projeto nasceu de um exercício de curso. Refiz as contas desde o começo, e a análise cresceu para uma segunda parte: o mesmo setor visto pelo mercado financeiro, com ações de e-commerce na B3 e nos Estados Unidos.
+  tecnico: |
+    - `dataset1.csv`: versão unificada do *Brazilian E-Commerce Public Dataset by Olist* (licença CC BY-NC-SA 4.0), uma linha por combinação de pedido, item e pagamento
+    - `dataset2.csv`: só os pagamentos, uma linha por pagamento
+    - Mercado: arquivos COTAHIST da B3, preços ajustados do Yahoo Finance e CDI e dólar da API SGS do Banco Central, baixados na primeira execução e guardados em cache
+
+problema:
+  texto: |
+    A primeira armadilha estava na própria base. Cada linha é uma combinação de pedido, item e pagamento: são 116 mil linhas para 97 mil pedidos. Somar o valor pago direto dá **R$ 20,2 milhões**. A receita real é **R$ 15,6 milhões**. Quem fizesse o gráfico sem olhar isso apresentaria um faturamento 29% maior do que o verdadeiro.
+
+    Depois vinha a pergunta de negócio: a empresa cresceu muito, mas não estava claro se por ticket, por recompra ou por cliente novo, nem o que fazia um cliente dar nota baixa.
+  tecnico: |
+    Regras aplicadas em `notebooks/preparo.py`:
+
+    - pedidos contados por `order_id` único
+    - receita somada depois de tirar repetições de `order_id` + `payment_sequential`
+    - receita por categoria vinda dos itens (preço + frete), sem repetir `order_id` + `order_item_id`
+    - cada pedido conta uma vez nas avaliações
+    - série com meses completos, de jan/2017 a ago/2018, sem pedidos cancelados ou indisponíveis
+
+objetivo:
+  texto: |
+    Entregar respostas, não 50 gráficos. Cada capítulo termina com conclusões que alguém da área de negócio pode transformar em ação, e cada gráfico tem um título que já diz a conclusão.
+  tecnico: |
+    Padrão visual dos gráficos: título com a conclusão e subtítulo com o que é medido, uma cor de destaque e o resto em cinza, rótulo direto no dado, nada de eixo duplo. A parte de mercado usa um tema escuro próprio, com verde e vermelho reservados para alta e queda.
+
+solucao:
+  texto: |
+    O projeto é dividido em oito cenas. Cada uma é um notebook que termina com as conclusões, e todas alimentam o site e a apresentação.
+  passos:
+    - { titulo: Vendas no tempo, texto: 'Como a receita e os pedidos evoluíram, e qual foi o peso da Black Friday.' }
+    - { titulo: Categorias e entregas, texto: 'Onde as vendas se concentram e quanto o prazo prometido se distancia do real.' }
+    - { titulo: Pagamentos, texto: 'Cartão, boleto, parcelamento e o que o parcelamento faz com o ticket.' }
+    - { titulo: Satisfação, texto: 'O que leva um cliente a dar nota 1, por prazo, categoria e estado.' }
+    - { titulo: Marketing, texto: 'Recompra, categorias que crescem, horários e o funil do pedido à boa avaliação.' }
+    - { titulo: O setor na bolsa, texto: 'Ações de e-commerce na B3 e nos EUA, juros e dólar no período.' }
+    - { titulo: Trading com machine learning, texto: 'Um notebook famoso do Kaggle reproduzido com Magazine Luiza no lugar do bitcoin.' }
+    - { titulo: Renda variável na B3, texto: 'Risco, beta, correlação, fatores, carteiras fora da amostra e VaR em 64 ações.' }
+  tecnico: |
+    `reproduzir.py` roda as oito cenas em ordem e monta a apresentação. As cenas de mercado (6 a 8) rodam sozinhas, sem o dataset da Olist:
+
+    ```
+    python reproduzir.py          # tudo
+    python reproduzir.py 6 7 8    # só mercado
+    ```
+
+visual:
+  texto: >-
+    O site do projeto está no ar com todos os gráficos. O gráfico abaixo foi montado com os
+    números da própria base; passe o mouse para ver cada mês.
+  demo_embutida: true
+  graficos: [olist-mensal]
+  galeria:
+    - { src: olist/site, titulo: Site do projeto, legenda: 'A história completa, cena por cena, com os gráficos e as conclusões.' }
+    - { src: olist/slide-01, titulo: Apresentação, legenda: 'Abertura dos 24 slides gerados com python-pptx a partir dos dados.' }
+    - { src: olist/c1-5-linha-do-tempo, titulo: Vendas no tempo, legenda: 'Receita mensal com a Black Friday de 2017 como maior mês da série.' }
+    - { src: olist/c2-4-prazo-estimado, titulo: Prazo prometido, legenda: 'O prazo mostrado na compra é 2,3 vezes o tempo real de entrega.' }
+    - { src: olist/c4-1-atraso-nota, titulo: Atraso e nota, legenda: 'Com 4 dias ou mais de atraso, a nota média fica abaixo de 2,5.' }
+    - { src: olist/c3-2-parcelas, titulo: Parcelamento, legenda: 'Em 10 vezes, a compra média é 4,3 vezes a compra à vista.' }
+    - { src: olist/c6-1-desdobramento, titulo: Dado oficial não é dado pronto, legenda: 'O desdobramento da MGLU3 aparece no arquivo da B3 como uma queda de 87%.' }
+    - { src: olist/c7-1-alvo, titulo: O sinal de cruzamento, legenda: 'Na MGLU3, o sinal troca 9 vezes em dois anos, sempre depois que a tendência já mudou.' }
+    - { src: olist/c8-8-carteiras, titulo: Carteiras fora da amostra, legenda: 'Regras de montagem de carteira contra o BOVA11, com rebalanceamento mensal e custos.' }
+
+engenharia:
+  texto: |
+    Os notebooks não repetem código: a leitura dos dados, as regras de contagem e o estilo dos gráficos ficam em módulos Python compartilhados. Um script roda tudo em ordem, e a apresentação é montada por código a partir dos mesmos números.
+  fluxo:
+    - { etapa: Dados, itens: [base da Olist, B3 COTAHIST, Yahoo Finance, Banco Central] }
+    - { etapa: Preparo, itens: ['preparo.py', 'mercado.py com cache'] }
+    - { etapa: Análise, itens: [8 notebooks, conclusões por cena] }
+    - { etapa: Gráficos, itens: ['estilo.py', 'estilo_mercado.py'] }
+    - { etapa: Entrega, itens: [site estático, 24 slides em PPTX e PDF] }
+  decisoes:
+    - titulo: Contar certo antes de contar bonito
+      texto: 'Tabelas com uma linha por pedido e uma por item, montadas uma vez e usadas em todas as cenas. É o que separa R$ 15,6 milhões de R$ 20,2 milhões.'
+    - titulo: Trocar o gráfico, não a mensagem
+      texto: 'Pizza com 24 fatias, sunburst e funil de categorias do material do curso viraram barras, painéis pequenos e mapa de calor. A cena 5 mostra a comparação.'
+    - titulo: Desconfiar do dado oficial
+      texto: 'O COTAHIST não ajusta desdobramentos. Três retornos do Yahoo com erro de ajuste foram conferidos contra a B3 e retirados.'
+    - titulo: Dizer o viés em voz alta
+      texto: 'O universo de ações usa os códigos atuais. Empresas que saíram da bolsa ficaram de fora, e os notebooks avisam que isso gera viés de sobrevivência.'
+  tecnico: |
+    ```
+    notebooks/
+      cena-1 ... cena-5     parte 1: operação da Olist
+      cena-6 ... cena-8     parte 2: mercado financeiro
+      preparo.py            leitura e tabelas sem repetição
+      mercado.py            coleta da B3, Yahoo e Banco Central, métricas de carteira
+      estilo.py             cores e funções de gráfico da parte 1
+      estilo_mercado.py     tema escuro da parte 2
+    apresentacao/
+      gerar_slides.py       monta o .pptx a partir dos dados
+    reproduzir.py           roda tudo em ordem
+    ```
+
+resultados:
+  texto: |
+    Na operação, o crescimento veio de volume: o ticket médio ficou parado em R$ 161, e só 3% dos clientes compraram mais de uma vez em 20 meses. O prazo mostrado na compra é 2,3 vezes o tempo real de entrega. Mesmo assim, quando o pedido atrasa, a nota despenca.
+
+    No mercado, o mesmo cuidado com o dado mostrou que bons números podem enganar: o modelo de trading acerta 88% do sinal, como no notebook original, mas repetir o sinal de ontem, sem modelo nenhum, acerta 97%.
+  metricas:
+    - { valor: 'R$ 161', rotulo: 'de ticket médio, parado: o crescimento veio de clientes novos', nota: 'Só 3% compraram mais de uma vez' }
+    - { valor: '2,3x', rotulo: 'é a razão entre o prazo prometido na compra e o tempo real de entrega' }
+    - { valor: '77,5%', rotulo: 'de clientes satisfeitos, acima da meta de 70%', nota: 'Com algum atraso, só 34% ficam satisfeitos' }
+    - { valor: '-35%', rotulo: 'de pior queda da carteira de mínima variância, contra -47% do BOVA11', nota: 'Fora da amostra, rebalanceada todo mês, com custos' }
+  graficos: [olist-atraso]
+  tecnico: |
+    **Cena 7.** Com indicadores técnicos, o XGBoost chega a 88% de acerto e GBM, CatBoost e random forest ficam perto de 86%. Usar só as 12 variáveis mais importantes mantém o acerto; comprimir tudo em 5 componentes (PCA, ICA ou SVD) custa de 5 a 10 pontos. Para a direção do preço em 5 pregões, o melhor modelo acerta 56%, contra 54% de um chute fixo, dentro da margem de erro.
+
+    **Cena 8.** De 2014 a 2026, o BOVA11 rendeu 11,0% ao ano, menos de um ponto acima do CDI (10,1%), com 24% de volatilidade. O Ibovespa teve 16 dias além de 4 desvios padrão, quando uma normal preveria 0,2. O terço de ações com beta mais baixo teve Sharpe mediano de 0,20, contra 0,10 do terço mais alto. No backtest do VaR de 99%, só o método histórico passou no teste de Kupiec.
+
+aprendizados:
+  texto: |
+    Antes de qualquer gráfico, vale perguntar o que cada linha da base representa. Esse cuidado mudou vários resultados em relação ao material do curso de origem, e os notebooks explicam cada caso.
+  desafios:
+    - titulo: Granularidade da base
+      texto: 'Uma linha por pedido, item e pagamento ao mesmo tempo. Sem tratar, o faturamento sobe 29%.'
+    - titulo: Correlação que engana
+      texto: 'A receita da Olist tem correlação de até 0,89 com a ação da Magazine Luiza nos níveis, porque tudo subiu junto. Nas variações mensais a relação some.'
+    - titulo: Doze anos mudam a história
+      texto: 'No período da Olist, o e-commerce listado foi bem. De 2012 a 2026, Amazon subiu 8592% em reais e Casas Bahia e Americanas perderam 99%.'
+
+avisos:
+  - 'Base pública da Olist, licença CC BY-NC-SA 4.0. Nada aqui é recomendação de investimento.'

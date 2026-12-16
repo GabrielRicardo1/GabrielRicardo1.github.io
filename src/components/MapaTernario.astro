@@ -1,0 +1,331 @@
+---
+// Triângulo tecnologia / dados / mercado. Cada ponto é um trabalho posicionado
+// pelo peso de cada área nele (leitura editorial, não métrica).
+interface Ponto {
+  id: string;
+  nome: string;
+  detalhe: string;
+  href: string;
+  t: number;
+  d: number;
+  m: number;
+  tipo: 'principal' | 'projeto' | 'experiencia';
+}
+interface Props {
+  pontos: Ponto[];
+}
+const { pontos } = Astro.props;
+
+const A = { x: 70, y: 468 }; // tecnologia
+const B = { x: 300, y: 70 }; // dados
+const C = { x: 530, y: 468 }; // mercado
+const posicao = (p: Ponto) => {
+  const s = p.t + p.d + p.m || 1;
+  return { x: (A.x * p.t + B.x * p.d + C.x * p.m) / s, y: (A.y * p.t + B.y * p.d + C.y * p.m) / s };
+};
+const lerp = (p: { x: number; y: number }, q: { x: number; y: number }, k: number) => ({ x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k });
+
+// linhas de grade a 1/3 e 2/3, paralelas a cada lado
+const grade = [1 / 3, 2 / 3].flatMap((k) => [
+  [lerp(A, B, k), lerp(C, B, k)],
+  [lerp(B, C, k), lerp(A, C, k)],
+  [lerp(C, A, k), lerp(B, A, k)],
+]);
+
+const marcados = pontos.map((p, i) => {
+  const { x, y } = posicao(p);
+  const esquerda = x > 420;
+  return { ...p, x, y, i, esquerda };
+});
+---
+
+<figure class="mapa" aria-labelledby="mapa-legenda">
+  <svg viewBox="0 0 600 540" role="group" aria-label="Mapa dos trabalhos entre tecnologia, dados e mercado financeiro">
+    <defs>
+      <linearGradient id="mapa-fundo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.65"></stop>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+
+    <polygon class="mapa__area" points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="url(#mapa-fundo)"></polygon>
+    <g class="mapa__grade" aria-hidden="true">
+      {grade.map(([p, q]) => <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} />)}
+    </g>
+    <polygon class="mapa__borda" points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} pathLength="1"></polygon>
+
+    <g class="mapa__vertices" aria-hidden="true">
+      <g class="vertice" transform={`translate(${B.x} ${B.y - 34})`}>
+        <text class="vertice__nome" text-anchor="middle">Dados</text>
+        <text class="vertice__sub" text-anchor="middle" y="17">engenharia, análise, ML</text>
+      </g>
+      <g class="vertice" transform={`translate(${A.x - 6} ${A.y + 34})`}>
+        <text class="vertice__nome" text-anchor="start">Tecnologia</text>
+        <text class="vertice__sub" text-anchor="start" y="17">software, automação</text>
+      </g>
+      <g class="vertice" transform={`translate(${C.x + 6} ${C.y + 34})`}>
+        <text class="vertice__nome" text-anchor="end">Mercado</text>
+        <text class="vertice__sub" text-anchor="end" y="17">investimentos, risco</text>
+      </g>
+      <circle cx={A.x} cy={A.y} r="3.5" class="vertice__ponto"></circle>
+      <circle cx={B.x} cy={B.y} r="3.5" class="vertice__ponto"></circle>
+      <circle cx={C.x} cy={C.y} r="3.5" class="vertice__ponto"></circle>
+    </g>
+
+    {
+      marcados.map((p) => (
+        <a
+          href={p.href}
+          class={`ponto ponto--${p.tipo}`}
+          style={`--i:${p.i}`}
+          aria-label={`${p.nome}: ${p.detalhe}`}
+          data-nome={p.nome}
+          data-detalhe={p.detalhe}
+          data-x={p.x.toFixed(1)}
+          data-y={p.y.toFixed(1)}
+          target={p.href.startsWith('http') ? '_blank' : undefined}
+          rel={p.href.startsWith('http') ? 'noopener' : undefined}
+        >
+          <circle class="ponto__halo" cx={p.x} cy={p.y} r="22" />
+          <circle class="ponto__marca" cx={p.x} cy={p.y} r={p.tipo === 'principal' ? 8 : p.tipo === 'experiencia' ? 6.5 : 5} />
+          {p.tipo === 'principal' && (
+            <text class="ponto__fixo" x={p.x + (p.esquerda ? -16 : 16)} y={p.y + 5} text-anchor={p.esquerda ? 'end' : 'start'}>
+              {p.nome.split(':')[0]}
+            </text>
+          )}
+        </a>
+      ))
+    }
+    <g class="dica" aria-hidden="true">
+      <rect height="40" rx="5"></rect>
+      <text x="12" y="17" class="dica__nome"></text>
+      <text x="12" y="32" class="dica__detalhe"></text>
+    </g>
+  </svg>
+  <figcaption id="mapa-legenda">
+    <span class="leg"><i class="leg__ponto"></i>projeto</span>
+    <span class="leg"><i class="leg__anel"></i>experiência profissional</span>
+    <span class="leg__nota">Posição pelo peso de cada área no trabalho. Passe o mouse ou navegue com Tab.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .mapa {
+    margin: 0;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .mapa__grade line {
+    stroke: var(--linha);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+  }
+
+  .mapa__borda {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1.2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: desenhar 1.6s var(--curva) 0.15s forwards;
+  }
+
+  @keyframes desenhar {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .vertice__nome {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    fill: var(--tinta);
+  }
+
+  .vertice__sub {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    fill: var(--tinta-3);
+  }
+
+  .vertice__ponto {
+    fill: var(--tinta);
+  }
+
+  .ponto {
+    cursor: pointer;
+    opacity: 0;
+    animation: surgir 0.6s var(--curva) forwards;
+    animation-delay: calc(700ms + var(--i) * 90ms);
+    outline: none;
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .ponto__halo {
+    fill: var(--latao);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .ponto__marca {
+    transition:
+      r 0.25s var(--curva),
+      fill 0.25s;
+  }
+
+  .ponto--principal .ponto__marca {
+    fill: var(--tinta);
+    stroke: var(--latao-claro);
+    stroke-width: 3;
+    paint-order: stroke;
+  }
+
+  .ponto--projeto .ponto__marca {
+    fill: var(--tinta-3);
+  }
+
+  .ponto--experiencia .ponto__marca {
+    fill: var(--papel);
+    stroke: var(--latao);
+    stroke-width: 2;
+  }
+
+  .ponto__fixo {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--tinta);
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .dica {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s;
+  }
+
+  .dica.visivel {
+    opacity: 1;
+  }
+
+  .dica rect {
+    fill: var(--tinta);
+  }
+
+  .dica__nome {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--papel);
+  }
+
+  .dica__detalhe {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    fill: #b9bec8;
+  }
+
+  .ponto:hover .ponto__halo,
+  .ponto:focus-visible .ponto__halo {
+    opacity: 0.18;
+  }
+
+  .ponto:hover .ponto__fixo,
+  .ponto:focus-visible .ponto__fixo {
+    opacity: 0;
+  }
+
+  .ponto:focus-visible .ponto__marca {
+    stroke: var(--latao);
+    stroke-width: 3;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin-top: 18px;
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+  }
+
+  .leg {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+  }
+
+  .leg__ponto,
+  .leg__anel {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--tinta-3);
+  }
+
+  .leg__anel {
+    background: none;
+    border: 2px solid var(--latao);
+  }
+
+  .leg__nota {
+    flex-basis: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mapa__borda {
+      stroke-dashoffset: 0;
+    }
+
+    .ponto {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<SVGSVGElement>('.mapa svg').forEach((svg) => {
+    const dica = svg.querySelector<SVGGElement>('.dica')!;
+    const fundo = dica.querySelector('rect')!;
+    const [nome, detalhe] = dica.querySelectorAll<SVGTextElement>('text');
+
+    const mostrar = (p: SVGAElement) => {
+      nome.textContent = p.dataset.nome ?? '';
+      detalhe.textContent = p.dataset.detalhe ?? '';
+      const largura = Math.max(nome.getComputedTextLength(), detalhe.getComputedTextLength()) + 24;
+      const x = Number(p.dataset.x);
+      const y = Number(p.dataset.y);
+      const esquerda = x + largura + 20 > 600;
+      fundo.setAttribute('width', String(largura));
+      dica.setAttribute('transform', `translate(${esquerda ? x - largura - 16 : x + 16} ${y - 48})`);
+      dica.classList.add('visivel');
+    };
+    const esconder = () => dica.classList.remove('visivel');
+
+    svg.querySelectorAll<SVGAElement>('.ponto').forEach((p) => {
+      p.addEventListener('mouseenter', () => mostrar(p));
+      p.addEventListener('focus', () => mostrar(p));
+      p.addEventListener('mouseleave', esconder);
+      p.addEventListener('blur', esconder);
+    });
+  });
+</script>

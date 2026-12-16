@@ -1,0 +1,245 @@
+---
+// Barras horizontais com rótulo direto. Cresce quando entra na tela.
+interface Item {
+  rotulo: string;
+  valor: number; // usado para o comprimento
+  texto: string; // o número escrito
+  detalhe?: string;
+  tipo?: 'destaque' | 'neutro' | 'alerta' | 'bom';
+}
+interface Props {
+  titulo: string;
+  subtitulo?: string;
+  itens: Item[];
+  max: number;
+  referencia?: { valor: number; rotulo: string };
+  fonte?: string;
+  escuro?: boolean;
+}
+const { titulo, subtitulo, itens, max, referencia, fonte, escuro = false } = Astro.props;
+const pct = (v: number) => `${Math.max(0, Math.min(1, v / max)) * 100}%`;
+---
+
+<figure class:list={['barras', 'revelar', { 'barras--escuro': escuro }]}>
+  <figcaption>
+    <p class="barras__titulo">{titulo}</p>
+    {subtitulo && <p class="barras__sub">{subtitulo}</p>}
+  </figcaption>
+  <div class="barras__corpo" style={referencia ? `--ref:${pct(referencia.valor)}` : undefined}>
+    {
+      itens.map((it, i) => (
+        <div class={`barra barra--${it.tipo ?? 'neutro'}`} style={`--v:${pct(it.valor)};--i:${i}`}>
+          <span class="barra__rotulo">
+            {it.rotulo}
+            {it.detalhe && <small>{it.detalhe}</small>}
+          </span>
+          <span class="barra__trilho">
+            <span class="barra__valor" />
+          </span>
+          <span class="barra__num mono">{it.texto}</span>
+        </div>
+      ))
+    }
+  </div>
+  {
+    referencia && (
+      <p class="barras__leg">
+        <i aria-hidden="true" />
+        {referencia.rotulo}
+      </p>
+    )
+  }
+  {fonte && <p class="barras__fonte">{fonte}</p>}
+</figure>
+
+<style>
+  .barras {
+    margin: 0;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--branco);
+  }
+
+  .barras__titulo {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: var(--t-media);
+    line-height: 1.25;
+    color: var(--tinta);
+  }
+
+  .barras__sub {
+    margin: 0;
+    font-size: var(--t-peq);
+    color: var(--tinta-3);
+  }
+
+  .barras__corpo {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+  }
+
+  .barra {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1.6fr) 64px;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .barra__rotulo {
+    font-size: var(--t-peq);
+    line-height: 1.3;
+    color: var(--tinta-2);
+  }
+
+  .barra__rotulo small {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--tinta-3);
+  }
+
+  .barra__trilho {
+    position: relative;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--papel-2);
+    overflow: hidden;
+  }
+
+  .barra__valor {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--v);
+    border-radius: 2px;
+    background: var(--cinza-dado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.1s var(--curva);
+    transition-delay: calc(200ms + var(--i) * 120ms);
+  }
+
+  .visivel .barra__valor,
+  :global(.sem-js) .barra__valor {
+    transform: scaleX(1);
+  }
+
+  .barra--destaque .barra__valor {
+    background: var(--latao);
+  }
+
+  .barra--alerta .barra__valor {
+    background: var(--ferrugem);
+  }
+
+  .barra--bom .barra__valor {
+    background: var(--petroleo);
+  }
+
+  .barra__num {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--tinta);
+    text-align: right;
+  }
+
+  .barra--destaque .barra__num,
+  .barra--destaque .barra__rotulo {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  /* marca de referência em cada trilho */
+  .barras__corpo[style] .barra__trilho::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--ref);
+    border-left: 2px dotted var(--tinta);
+    z-index: 1;
+  }
+
+  .barras__leg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: var(--t-micro);
+    font-family: var(--mono);
+    color: var(--tinta-3);
+  }
+
+  .barras__leg i {
+    width: 0;
+    height: 14px;
+    border-left: 2px dotted var(--tinta);
+  }
+
+  .barras--escuro .barras__leg i,
+  .barras--escuro .barras__corpo[style] .barra__trilho::after {
+    border-color: var(--noite-texto);
+  }
+
+  .barras--escuro .barras__leg {
+    color: var(--noite-suave);
+  }
+
+  .barras__fonte {
+    margin: 22px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--linha);
+    font-size: var(--t-micro);
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  .barras--escuro {
+    border-color: var(--noite-linha);
+    background: var(--noite-2);
+  }
+
+  .barras--escuro .barras__titulo,
+  .barras--escuro .barra__num,
+  .barras--escuro .barra--destaque .barra__rotulo {
+    color: var(--noite-texto);
+  }
+
+  .barras--escuro .barras__sub,
+  .barras--escuro .barra__rotulo,
+  .barras--escuro .barra__rotulo small,
+  .barras--escuro .barras__fonte {
+    color: var(--noite-suave);
+  }
+
+  .barras--escuro .barra__trilho {
+    background: var(--noite-3);
+  }
+
+  .barras--escuro .barra__valor {
+    background: #5b6575;
+  }
+
+  .barras--escuro .barra--destaque .barra__valor {
+    background: var(--latao-claro);
+  }
+
+  .barras--escuro .barras__fonte {
+    border-top-color: var(--noite-linha);
+  }
+
+  @media (max-width: 560px) {
+    .barra {
+      grid-template-columns: minmax(0, 1fr) 56px;
+      gap: 6px 12px;
+    }
+
+    .barra__rotulo {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

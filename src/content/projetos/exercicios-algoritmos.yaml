@@ -1,0 +1,12 @@
+titulo: Exercícios de algoritmos
+subtitulo: Os exercícios de lógica da faculdade, organizados por assunto.
+resumo: Sequências, condições, vetores e laços em C, organizados por assunto.
+categorias: [software]
+nivel: arquivo
+ordem: 15
+ano: 2025
+contexto_tipo: Faculdade
+status: codigo
+repos: [ExerciciosAlgoritmos]
+stack:
+  - { nome: C, uso: 'lógica de programação' }

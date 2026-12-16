@@ -1,0 +1,347 @@
+---
+// Galeria com visualização ampliada (dialog nativo), navegação por teclado e por toque.
+import Icone from '../Icone.astro';
+import { imagem } from '../../lib/dados';
+
+interface Item {
+  src: string;
+  titulo: string;
+  legenda: string;
+  simulado?: boolean;
+}
+interface Props {
+  itens: Item[];
+  projeto: string;
+}
+const { itens, projeto } = Astro.props;
+const imgs = itens.map((it) => ({ ...it, img: imagem(it.src) }));
+const [primeira, ...resto] = imgs;
+---
+
+<div class="galeria" data-galeria>
+  <div class="galeria__grade" data-qtd={imgs.length}>
+    {
+      [primeira, ...resto].map((it, i) => (
+        <figure class:list={['galeria__item', 'revelar', { 'galeria__item--grande': i === 0 && imgs.length > 2 }]} style={`--atraso:${(i % 3) * 80}ms`}>
+          <button type="button" class:list={['galeria__botao', { 'galeria__botao--foto': it.img.height / it.img.width > 0.72 }]} data-abrir={i} aria-label={`Ampliar: ${it.titulo}`}>
+            <img
+              src={it.img.src}
+              srcset={it.img.srcset}
+              sizes={i === 0 && imgs.length > 2 ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'}
+              width={it.img.width}
+              height={it.img.height}
+              alt={`${projeto}, ${it.titulo}: ${it.legenda}`}
+              loading={i < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="galeria__ampliar" aria-hidden="true">
+              <Icone nome="ampliar" />
+            </span>
+          </button>
+          <figcaption>
+            <strong>{it.titulo}</strong>
+            {it.simulado && <span class="etiqueta etiqueta--simulado">Dados simulados</span>}
+            <span>{it.legenda}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  <dialog class="caixa" aria-label={`Imagens de ${projeto}`}>
+    <div class="caixa__topo">
+      <p class="caixa__contador mono" aria-live="polite"></p>
+      <button type="button" class="caixa__fechar" data-fechar aria-label="Fechar">
+        <Icone nome="fechar" />
+      </button>
+    </div>
+    <div class="caixa__palco">
+      <button type="button" class="caixa__nav caixa__nav--ant" data-anterior aria-label="Imagem anterior">
+        <Icone nome="esquerda" />
+      </button>
+      <img class="caixa__img" alt="" />
+      <button type="button" class="caixa__nav caixa__nav--prox" data-proxima aria-label="Próxima imagem">
+        <Icone nome="direita" />
+      </button>
+    </div>
+    <p class="caixa__legenda"></p>
+  </dialog>
+  <script type="application/json" set:html={JSON.stringify(imgs.map((i) => ({ src: i.img.src, titulo: i.titulo, legenda: i.legenda, simulado: i.simulado })))} />
+</div>
+
+<style>
+  .galeria__grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .galeria__grade[data-qtd='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .galeria__item {
+    margin: 0;
+  }
+
+  .galeria__item--grande {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .galeria__botao {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--noite);
+    cursor: zoom-in;
+  }
+
+  .galeria__botao img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    transition:
+      transform 0.7s var(--curva),
+      opacity 0.3s;
+  }
+
+  .galeria__botao--foto img {
+    object-position: center;
+  }
+
+  .galeria__botao:hover img {
+    transform: scale(1.025);
+  }
+
+  .galeria__ampliar {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(244, 241, 234, 0.92);
+    color: var(--tinta);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.25s,
+      transform 0.25s var(--curva);
+  }
+
+  .galeria__ampliar :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .galeria__botao:hover .galeria__ampliar,
+  .galeria__botao:focus-visible .galeria__ampliar {
+    opacity: 1;
+    transform: none;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-top: 12px;
+    font-size: var(--t-peq);
+    line-height: 1.45;
+    color: var(--tinta-3);
+  }
+
+  figcaption span:last-child {
+    flex-basis: 100%;
+  }
+
+  @media (max-width: 760px) {
+    .galeria__grade,
+    .galeria__grade[data-qtd='2'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .galeria__item--grande {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  /* caixa ampliada */
+  .caixa {
+    width: min(1280px, 96vw);
+    max-width: none;
+    max-height: 96vh;
+    padding: 0;
+    border: 0;
+    border-radius: var(--raio-g);
+    background: var(--noite);
+    color: var(--noite-texto);
+    overflow: hidden;
+  }
+
+  .caixa::backdrop {
+    background: rgba(10, 13, 18, 0.82);
+    backdrop-filter: blur(4px);
+  }
+
+  .caixa[open] {
+    animation: abrir 0.3s var(--curva);
+  }
+
+  @keyframes abrir {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  .caixa__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px 10px 20px;
+  }
+
+  .caixa__contador {
+    margin: 0;
+    font-size: var(--t-micro);
+    color: var(--noite-suave);
+  }
+
+  .caixa__fechar,
+  .caixa__nav {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--noite-linha);
+    border-radius: 50%;
+    background: var(--noite-2);
+    color: var(--noite-texto);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .caixa__fechar:hover,
+  .caixa__nav:hover {
+    border-color: var(--latao-claro);
+  }
+
+  .caixa__fechar :global(svg),
+  .caixa__nav :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .caixa__palco {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0 64px;
+  }
+
+  .caixa__img {
+    max-height: calc(96vh - 150px);
+    width: auto;
+    border-radius: 6px;
+  }
+
+  .caixa__nav {
+    position: absolute;
+    top: 50%;
+    margin-top: -21px;
+  }
+
+  .caixa__nav--ant {
+    left: 12px;
+  }
+
+  .caixa__nav--prox {
+    right: 12px;
+  }
+
+  .caixa__legenda {
+    margin: 0;
+    padding: 16px 24px 22px;
+    font-size: var(--t-peq);
+    color: var(--noite-suave);
+    text-align: center;
+  }
+
+  .caixa__legenda :global(strong) {
+    color: var(--noite-texto);
+  }
+
+  @media (max-width: 640px) {
+    .caixa__palco {
+      padding: 0 8px;
+    }
+
+    .caixa__nav {
+      top: auto;
+      bottom: -58px;
+    }
+
+    .caixa__legenda {
+      padding: 64px 20px 20px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((gal) => {
+    const itens: { src: string; titulo: string; legenda: string; simulado?: boolean }[] = JSON.parse(
+      gal.querySelector('script[type="application/json"]')!.textContent!,
+    );
+    const caixa = gal.querySelector<HTMLDialogElement>('dialog')!;
+    const img = caixa.querySelector<HTMLImageElement>('.caixa__img')!;
+    const legenda = caixa.querySelector<HTMLElement>('.caixa__legenda')!;
+    const contador = caixa.querySelector<HTMLElement>('.caixa__contador')!;
+    let atual = 0;
+    let origem: HTMLElement | null = null;
+
+    const mostrar = (i: number) => {
+      atual = (i + itens.length) % itens.length;
+      const it = itens[atual];
+      img.src = it.src;
+      img.alt = `${it.titulo}: ${it.legenda}`;
+      legenda.innerHTML = `<strong>${it.titulo}.</strong> ${it.legenda}${it.simulado ? ' (dados simulados)' : ''}`;
+      contador.textContent = `${atual + 1} / ${itens.length}`;
+    };
+
+    gal.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) =>
+      b.addEventListener('click', () => {
+        origem = b;
+        mostrar(Number(b.dataset.abrir));
+        caixa.showModal();
+      }),
+    );
+    caixa.querySelector('[data-fechar]')!.addEventListener('click', () => caixa.close());
+    caixa.querySelector('[data-anterior]')!.addEventListener('click', () => mostrar(atual - 1));
+    caixa.querySelector('[data-proxima]')!.addEventListener('click', () => mostrar(atual + 1));
+    caixa.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+      if (e.key === 'ArrowRight') mostrar(atual + 1);
+    });
+    caixa.addEventListener('click', (e) => {
+      if (e.target === caixa) caixa.close();
+    });
+    caixa.addEventListener('close', () => origem?.focus());
+
+    let x0 = 0;
+    img.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    img.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
+    });
+  });
+</script>

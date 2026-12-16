@@ -1,0 +1,55 @@
+titulo: sciencecar
+subtitulo: Um carrinho de LEGO controlado por Python, usado para ensinar programação e física para crianças.
+resumo: >-
+  Carro LEGO SPIKE Prime guiado por controle de PS4 ou pelo teclado, montado no ensino médio e usado
+  em oficinas presenciais para mostrar como código vira movimento.
+categorias: [ensino, software]
+nivel: secundario
+ordem: 3
+ano: 2024
+contexto_tipo: Ensino
+status: codigo
+repos: [sciencecar]
+capa: sciencecar/carrinho
+mapa: { t: 0.86, d: 0.08, m: 0.06 }
+
+stack:
+  - { nome: Python, uso: 'leitura dos controles e comando dos motores' }
+  - { nome: pygame, uso: 'controle de PS4 por Bluetooth: o analógico esquerdo define velocidade e direção' }
+  - { nome: pynput, uso: 'setas do teclado para frente, ré e giro; soltar a tecla para o carro' }
+  - { nome: LEGO SPIKE Prime, uso: 'hub com dois motores e um sensor magnético' }
+
+cartao:
+  problema: Programação e física são assuntos abstratos para crianças.
+  objetivo: Um objeto que elas controlam e que mostra, na hora, o efeito de cada linha de código.
+  valor: Oficinas presenciais com lógica de programação, velocidade, aceleração e eletromagnetismo.
+
+executivo:
+  problema: >-
+    Conceitos como laço, condição, velocidade e magnetismo são abstratos para crianças.
+  solucao: >-
+    Um carrinho de LEGO, apelidado de Wall-E Teacher, que responde ao controle de videogame e ao teclado.
+    Mudar a potência do motor e cronometrar o carro vira aula de física.
+  valor: >-
+    Oficinas presenciais com crianças e adolescentes. Para os mais novos, o mesmo carro era programado em blocos.
+
+contexto:
+  texto: |
+    Montei o carro no ensino médio como ferramenta de ensino e usei em oficinas presenciais com crianças e adolescentes.
+
+solucao:
+  texto: |
+    O script `controles.py` lê duas entradas ao mesmo tempo e manda os comandos para os dois motores, nas portas A e B do hub. Com o controle de PS4, o analógico esquerdo define velocidade e direção. No teclado, as setas andam para frente, para trás e giram no lugar; soltar a tecla para o carro.
+
+visual:
+  galeria:
+    - { src: sciencecar/carrinho, titulo: O carro, legenda: 'LEGO SPIKE Prime com dois motores, montado para as oficinas.' }
+    - { src: sciencecar/sensor, titulo: Sensor magnético, legenda: 'Usado na parte de eletromagnetismo.' }
+
+resultados:
+  texto: |
+    O que as oficinas cobriam:
+
+    - lógica de programação: eventos, condições e laços controlando motores de verdade
+    - velocidade e aceleração, mudando a potência do motor e cronometrando o carro
+    - eletromagnetismo, com o sensor magnético

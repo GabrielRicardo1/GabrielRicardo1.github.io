@@ -1,0 +1,199 @@
+titulo: Lastro
+subtitulo: Plataforma de análise de investimentos para quem trabalha com investimentos.
+resumo: >-
+  Junta dados públicos da B3, CVM, Banco Central e Tesouro numa base testada, com dez telas
+  para assessor, especialista de renda variável e gestor de patrimônio, uma operação de
+  assessoria simulada e um laboratório quantitativo.
+categorias: [financeira, investimentos, engenharia, ml, software]
+nivel: estrategico
+ordem: 1
+ano: 2026
+contexto_tipo: Projeto pessoal
+status: no-ar
+repos: [lastro]
+demo: https://gabrielricardo1.github.io/lastro/
+docs: https://github.com/GabrielRicardo1/lastro/tree/main/docs
+capa: lastro/visao
+mapa: { t: 0.34, d: 0.3, m: 0.36 }
+
+stack:
+  - { nome: Python, uso: 'ingestão das fontes, simulação da assessoria e laboratório quant' }
+  - { nome: PostgreSQL, uso: 'banco com os schemas raw, staging, intermediate, core, consumo, simulado e quant' }
+  - { nome: dbt, uso: '60 modelos em camadas e 99 testes de dados' }
+  - { nome: FastAPI, uso: 'API que serve os mesmos pacotes do site' }
+  - { nome: React e TypeScript, uso: 'front com 10 telas, Vite e React Router' }
+  - { nome: Lightweight Charts, uso: 'gráficos de candle; os demais são SVG próprio' }
+  - { nome: Docker Compose, uso: 'banco, pipeline, API e site sobem com um comando' }
+  - { nome: GitHub Actions, uso: 'lint, testes, dbt parse, build e deploy' }
+
+cartao:
+  problema: Os dados do mercado brasileiro são públicos, mas estão espalhados em formatos e sites diferentes.
+  objetivo: Reunir tudo numa base confiável e entregar as análises que profissionais de investimento usam no dia a dia.
+  valor: Dez telas no ar sobre 98 ativos, alimentadas por 60 modelos de dados e 99 testes automáticos.
+
+destaques:
+  - { valor: '98', rotulo: 'ativos acompanhados: 81 ações, 12 fundos imobiliários e 5 ETFs' }
+  - { valor: '60', rotulo: 'tabelas modeladas e documentadas no dbt' }
+  - { valor: '99', rotulo: 'testes automáticos conferindo os dados antes da tela' }
+  - { valor: '10', rotulo: 'telas no site, uma para cada pergunta' }
+
+executivo:
+  problema: >-
+    Quem trabalha com investimentos consulta vários sites para montar uma análise: cotações na B3,
+    balanços na CVM, juros no Banco Central. Cada fonte tem seu formato, e um ajuste esquecido vira
+    um número errado na frente do cliente.
+  solucao: >-
+    Um sistema que busca os dados direto das fontes oficiais, organiza num banco de dados, confere
+    cada número com testes automáticos e publica um site com dez telas, do monitor de mercado à
+    carteira do cliente.
+  valor: >-
+    Um lugar só para responder perguntas de mercado com números rastreáveis até a fonte. E um
+    laboratório que mostrou, com dados, que um modelo com 96% de acerto não servia para prever preço.
+
+contexto:
+  texto: |
+    Assessores, especialistas de renda variável, wealth managers e gestores comerciais decidem com dados de mercado o dia inteiro. No Brasil quase tudo é público: a B3 publica as cotações diárias, a CVM publica os balanços, o Banco Central publica juros, inflação e câmbio, e o Tesouro publica as taxas dos títulos públicos.
+
+    O acesso não é o problema. O trabalho está em juntar.
+  tecnico: |
+    - **B3, arquivos COTAHIST**: cotações diárias de ações, FIIs e ETFs desde 2014
+    - **B3, proventos e eventos**: dividendos, JCP, desdobramentos e grupamentos
+    - **CVM, DFP e ITR**: demonstrações trimestrais e composição do capital
+    - **Banco Central, SGS e Focus**: CDI, Selic, IPCA, dólar e expectativas
+    - **Tesouro Transparente**: taxas de LTN, NTN-F e NTN-B para montar a curva
+    - **Yahoo Finance**: nível do Ibovespa, índices globais e conciliação
+
+problema:
+  texto: |
+    Cada fonte tem formato, frequência e armadilhas próprias. O arquivo oficial da B3 traz o preço do dia sem ajuste: o desdobramento de 8 para 1 da Magazine Luiza em 2017 aparece nele como uma queda de 87%. Ticker muda de nome. Balanço de banco não segue o mesmo plano de contas de uma varejista.
+
+    Sem tratar isso, qualquer indicador calculado em cima sai errado, e ninguém percebe olhando a tela.
+  tecnico: |
+    As partes difíceis ficaram na camada `intermediate` do dbt:
+
+    - sucessão de códigos quando o ticker muda, para a série continuar
+    - eventos na data ex, com prioridade B3, depois Yahoo confirmado pelo salto de preço, depois ajuste manual documentado
+    - retorno total diário, com proventos reinvestidos
+    - escala do capital social por documento e trimestres desacumulados
+    - múltiplos diários calculados só com balanços já publicados naquela data, sem olhar o futuro
+
+objetivo:
+  texto: |
+    Montar uma base em que um profissional confie: cada número com origem conhecida e conferido antes de aparecer. Em cima dela, as telas que essas pessoas usam: mercado, ativo, comparador, carteira, juros, gestão de patrimônio e desempenho de assessores.
+  tecnico: |
+    Critérios definidos antes de começar:
+
+    - reproduzível com um comando, do download ao site
+    - site sem servidor, lendo arquivos estáticos
+    - testes de dados no build, incluindo conciliação com uma fonte externa
+    - dado simulado sempre marcado como simulado, linha a linha
+
+solucao:
+  texto: |
+    O Lastro roda em cinco etapas. Cada uma funciona sozinha ou todas em sequência, com um único comando.
+  passos:
+    - { titulo: Carregar, texto: 'Baixa cada fonte, guarda o arquivo original e registra início, fim e número de linhas de cada tarefa.' }
+    - { titulo: Transformar, texto: 'Organiza os dados em camadas e roda os testes. Se um número não fecha, o processo para.' }
+    - { titulo: Simular, texto: 'Gera uma operação de assessoria fictícia, com clientes, assessores e fluxos, rendendo o que o mercado rendeu de verdade em cada mês.' }
+    - { titulo: Testar estratégias, texto: 'Treina e avalia modelos de sinal, de risco e de fatores, sempre fora da amostra.' }
+    - { titulo: Exportar, texto: 'Grava um pacote de dados por tela e um por ativo. O site lê esses arquivos.' }
+  tecnico: |
+    ```
+    python -m lastro carregar | transformar | simular | quant | exportar | tudo
+    ```
+
+    A FastAPI chama a mesma função do exportador (`lastro.exportar.pacote`), então o site estático e a API nunca divergem. A simulação usa semente fixa, e cada linha simulada carrega `origem = 'SIMULADO'`.
+
+visual:
+  texto: >-
+    O site está no ar e pode ser usado agora, sem instalar nada. As telas Wealth e Assessores usam a
+    operação simulada e trazem esse aviso em cada página.
+  demo_embutida: true
+  galeria:
+    - { src: lastro/visao, titulo: Visão geral, legenda: 'Ibovespa, CDI, juros, dólar, classes de ativos em base 100, maiores altas e baixas e curva de juros.' }
+    - { src: lastro/mercado, titulo: Mercado, legenda: 'Monitor e screener com filtros prontos (valor, dividendos, qualidade, tendência) e campos livres.' }
+    - { src: lastro/ativo, titulo: Ativo, legenda: 'Candles, desempenho contra Ibovespa e CDI, fundamentos, múltiplos, proventos e risco de cada ação.' }
+    - { src: lastro/comparar, titulo: Comparador, legenda: 'Até cinco ativos lado a lado em datas alinhadas: retorno, risco, correlação e fundamentos.' }
+    - { src: lastro/carteira, titulo: Carteira, legenda: 'O usuário monta ou importa a própria carteira e vê risco, concentração e proventos. Fica só no navegador.' }
+    - { src: lastro/wealth, titulo: Wealth, legenda: 'Patrimônio sob custódia, captação líquida e efeito mercado por equipe.', simulado: true }
+    - { src: lastro/lab, titulo: Laboratório, legenda: 'O notebook do Kaggle reproduzido e criticado, backtest fora da amostra e teste de sorte.' }
+    - { src: lastro/macro, titulo: Macro e juros, legenda: 'Curva nominal e real, inflação implícita, Focus e juro real.' }
+    - { src: lastro/linhagem, titulo: Método, legenda: 'Linhagem interativa dos modelos do dbt, dicionário de métricas e limitações.' }
+
+engenharia:
+  texto: |
+    Os dados passam por camadas: da cópia fiel da fonte até as tabelas que cada tela lê. Entre uma camada e outra, testes automáticos conferem unicidade, valores nulos, relações entre tabelas, faixas plausíveis e contas que precisam fechar.
+  fluxo:
+    - { etapa: Fontes, itens: [B3, CVM, Banco Central, Tesouro, Yahoo Finance] }
+    - { etapa: Ingestão, itens: [Python com cache, registro de cada execução] }
+    - { etapa: Warehouse, itens: [raw, staging, intermediate, core, consumo] }
+    - { etapa: Análise, itens: [assessoria simulada, laboratório quant] }
+    - { etapa: Entrega, itens: [JSON estático, FastAPI, React e TypeScript] }
+  decisoes:
+    - titulo: Arquivos estáticos em vez de servidor
+      texto: 'O site não precisa de backend. O exportador grava um pacote por tela e um por ativo, publicados junto com o build. A API existe para quem quiser consultar os dados direto, chamando a mesma função.'
+    - titulo: Teste de dados como trava
+      texto: '99 testes no dbt, incluindo a identidade contábil da simulação, a ausência de look-ahead nos múltiplos e a conciliação com uma fonte externa.'
+    - titulo: Simulado identificado linha a linha
+      texto: 'Clientes, assessores e fluxos são gerados por regras explícitas com semente fixa. O que é real é o mercado: CDI, Tesouro, ações e fundos rendem o que renderam de fato.'
+    - titulo: Validação que não deixa o futuro vazar
+      texto: 'Os modelos são avaliados em walk-forward e em k-fold purgado com embargo, e comparados ao k-fold embaralhado para medir quanto ele infla o resultado.'
+  codigo:
+    linguagem: sql
+    titulo: Screener de dividendos com qualidade e liquidez, direto no schema de consumo
+    conteudo: |
+      select ticker, setor, p_l, dy_12m, roe, vol_12m
+      from consumo.equity_painel
+      where classe = 'acao'
+        and p_l between 0 and 10
+        and dy_12m >= 0.06
+        and roe >= 0.15
+        and volume_medio_21d >= 20e6   -- R$ 20 mi por dia
+      order by dy_12m desc;
+  tecnico: |
+    - **pipeline/**: ingestão (`lastro/fontes`), simulação (`lastro/simulacao`), laboratório (`lastro/quant`), consultas e export
+    - **warehouse/**: projeto dbt com staging, intermediate, core e consumo
+    - **api/**: FastAPI servindo os mesmos pacotes do export
+    - **web/**: Vite, React 19, TypeScript, React Router e Lightweight Charts
+    - **Qualidade**: pytest, Ruff, pre-commit e CI com lint e testes do pipeline, `dbt parse`, build do front e deploy no GitHub Pages
+
+resultados:
+  texto: |
+    O produto está no ar com dez telas sobre 98 ativos líquidos. O resultado mais revelador veio do laboratório.
+
+    O ponto de partida foi um notebook público do Kaggle que prevê se a média de preço de 10 dias vai ficar acima da de 60, com mais de 90% de acerto. Apliquei nas ações da B3. O modelo acerta **96,4%** do alvo, mas acerta a direção do preço nos 20 pregões seguintes só **50,0%** das vezes. Apostar sempre na alta acerta 54,1%. O alvo era quase uma cópia das informações que o modelo já recebia.
+  metricas:
+    - { valor: '50,0%', rotulo: 'de acerto na direção do preço do modelo que parecia acertar 96,4%', nota: 'Apostar sempre na alta: 54,1%' }
+    - { valor: '-10%', rotulo: 'de pior queda na melhor variante da estratégia, de 2018 em diante', nota: 'Ibovespa no mesmo período: -47%' }
+    - { valor: '60%', rotulo: 'de Deflated Sharpe na melhor variante: o resultado é compatível com sorte', nota: 'Para descartar sorte, precisaria passar de 95%' }
+    - { valor: '1%', rotulo: 'dos ativos rejeitam o VaR de 99% por simulação histórica filtrada no teste de Kupiec', nota: 'Histórico e EWMA: cerca de 70%' }
+  graficos: [lastro-acerto, lastro-backtest]
+  tecnico: |
+    **Meta-rotulagem.** A regra do notebook vira o modelo primário e um random forest decide se vale seguir cada sinal (eventos por CUSUM, rótulo por barreira tripla, pesos por unicidade). A AUC cai de 0,560 no k-fold embaralhado para 0,529 no purgado e 0,523 no walk-forward: sobra um sinal pequeno, de 2 a 3 pontos de precisão acima da taxa base.
+
+    **Backtest.** Retreino a cada janeiro desde 2018, só com rótulos já encerrados, até 20 posições, caixa a CDI e 0,10% de custo por lado. A configuração principal (horizonte 20, probabilidade mínima 0,50) foi fixada antes de ver o resultado. Nenhuma variante passa de 95% no Deflated Sharpe.
+
+    **Risco.** VaR de 1 dia com dados até a véspera, por simulação histórica, EWMA (λ = 0,94) e FHS. O histórico demora a mudar de regime e o EWMA subestima a cauda; a FHS resolve as duas coisas.
+
+    **Fatores.** MKT, SMB, HML, WML e IML mensais desde 2015, no estilo do NEFIN.
+
+aprendizados:
+  texto: |
+    A maior lição foi sobre medir. Um número alto não quer dizer nada sem a pergunta certa e uma referência simples ao lado. Desde então, todo resultado que mostro vem com a comparação contra o jeito mais ingênuo de resolver o mesmo problema.
+  desafios:
+    - titulo: Preço oficial não é preço pronto
+      texto: 'Eventos corporativos e troca de ticker quebram as séries. Resolvi com uma ordem de prioridade entre fontes e ajustes manuais documentados num seed versionado do dbt (`ajustes_eventos.csv`).'
+    - titulo: Bancos não cabem no mesmo molde
+      texto: 'Bancos e seguradoras não seguem o plano de contas das demais empresas. Margens e dívida sobre EBITDA não se aplicam a eles, e a documentação deixa isso explícito em vez de mostrar um número sem sentido.'
+    - titulo: Fatores que andam juntos
+      texto: 'Com cerca de 75 empresas, os fatores de tamanho (SMB) e de liquidez (IML) têm correlação de 0,74. Na mesma regressão, os betas explodem em sinais opostos. As exposições por ativo usam o modelo de Carhart, e o IML fica só como série.'
+    - titulo: Limites assumidos
+      texto: 'O universo é de 98 ativos líquidos, não a bolsa inteira. Valor de mercado antes de 2020 é estimado. O backtest não modela impacto de mercado nem restrição de aluguel.'
+  proximos:
+    - Atualização diária agendada, em vez de rodar o pipeline à mão
+    - Teste de integração do pipeline contra um Postgres de CI com uma amostra pequena de dados
+    - Ampliar o universo para todas as ações com liquidez mínima
+
+avisos:
+  - 'As telas Wealth e Assessores usam uma operação de assessoria inteiramente simulada. Nenhum dado vem de instituição ou cliente real.'
+  - 'Os dados de mercado vêm de fontes públicas. Nada aqui é recomendação de investimento.'

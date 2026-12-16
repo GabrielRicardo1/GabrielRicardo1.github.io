@@ -1,0 +1,99 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+import github from '../data/github.json';
+import imagens from '../data/imagens.json';
+
+export type Projeto = CollectionEntry<'projetos'>;
+
+export async function projetos(): Promise<Projeto[]> {
+  const todos = await getCollection('projetos');
+  return todos.sort((a, b) => a.data.ordem - b.data.ordem);
+}
+
+export const temPagina = (p: Projeto) => p.data.nivel !== 'arquivo';
+export const urlProjeto = (p: Projeto) =>
+  temPagina(p) ? `/projetos/${p.id}/` : `https://github.com/GabrielRicardo1/${p.data.repos[0]}`;
+
+// ---------- GitHub ----------
+
+export type Repo = {
+  url: string;
+  descricao: string;
+  homepage: string | null;
+  criado: string;
+  atualizado: string;
+  estrelas: number;
+  topicos: string[];
+  licenca: string | null;
+  linguagens: Record<string, number>;
+  commits: number;
+};
+
+const repos = github.repos as Record<string, Repo>;
+export const GITHUB = { gerado_em: github.gerado_em, usuario: github.usuario };
+
+export function repo(nome: string): Repo | undefined {
+  return repos[nome];
+}
+
+// cores próximas das usadas pelo GitHub, puxadas para a paleta do site
+const CORES_LINGUAGEM: Record<string, string> = {
+  TypeScript: '#3a6ea5',
+  JavaScript: '#c9a227',
+  Python: '#2f5d8a',
+  'Jupyter Notebook': '#d0743c',
+  HTML: '#c4553a',
+  CSS: '#6b5ba8',
+  C: '#6e7781',
+  'C#': '#3f8a4a',
+  Dockerfile: '#384d54',
+  PLpgSQL: '#336791',
+  Shell: '#5a8a3c',
+  PowerShell: '#3d5a80',
+};
+export const corLinguagem = (l: string) => CORES_LINGUAGEM[l] ?? '#9a9486';
+
+export function linguagens(nomes: string[], limite = 4) {
+  const soma: Record<string, number> = {};
+  for (const n of nomes) for (const [l, b] of Object.entries(repo(n)?.linguagens ?? {})) soma[l] = (soma[l] ?? 0) + b;
+  const total = Object.values(soma).reduce((a, b) => a + b, 0) || 1;
+  const lista = Object.entries(soma)
+    .map(([nome, bytes]) => ({ nome, pct: bytes / total, cor: corLinguagem(nome) }))
+    .sort((a, b) => b.pct - a.pct);
+  // linguagens abaixo de 1% só poluem a legenda: entram em "Outras" ou somem
+  const principais = lista.slice(0, limite).filter((l) => l.pct >= 0.01);
+  const resto = 1 - principais.reduce((a, l) => a + l.pct, 0);
+  if (resto >= 0.01) principais.push({ nome: 'Outras', pct: resto, cor: '#c9c3b5' });
+  return principais;
+}
+
+// ---------- imagens ----------
+
+const META = imagens as Record<string, { w: number; h: number }>;
+
+export function imagem(chave: string) {
+  const m = META[chave];
+  if (!m) throw new Error(`Imagem não encontrada em imagens.json: ${chave}`);
+  const base = `/img/projetos/${chave}`;
+  return {
+    src: `${base}-1600.webp`,
+    srcset: `${base}-800.webp 800w, ${base}-1600.webp ${m.w}w`,
+    width: m.w,
+    height: m.h,
+  };
+}
+
+// ---------- formatos ----------
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+export function mesAno(iso: string) {
+  const d = new Date(iso);
+  return `${MESES[d.getUTCMonth()]}/${d.getUTCFullYear()}`;
+}
+
+export function dataLonga(iso: string) {
+  return new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+}
+
+export const pct = (v: number, casas = 0) =>
+  `${(v * 100).toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })}%`;

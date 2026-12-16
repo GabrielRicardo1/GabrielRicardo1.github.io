@@ -1,0 +1,87 @@
+---
+// Barra de linguagens do repositório, lida da API do GitHub no build.
+import { linguagens, pct } from '../../lib/dados';
+
+interface Props {
+  repos: string[];
+  limite?: number;
+  legenda?: boolean;
+  escuro?: boolean;
+}
+const { repos, limite = 4, legenda = true, escuro = false } = Astro.props;
+const ls = linguagens(repos, limite);
+const soma = ls.reduce((a, l) => a + l.pct, 0) || 1;
+---
+
+{
+  ls.length > 0 && (
+    <div class:list={['lings', { 'lings--escuro': escuro }]}>
+      <div class="lings__barra" role="img" aria-label={`Linguagens no GitHub: ${ls.map((l) => `${l.nome} ${pct(l.pct)}`).join(', ')}`}>
+        {ls.map((l) => (
+          <span style={`width:${((l.pct / soma) * 100).toFixed(2)}%;background:${l.cor}`} />
+        ))}
+      </div>
+      {legenda && (
+        <ul class="lings__leg" aria-hidden="true">
+          {ls.map((l) => (
+            <li>
+              <i style={`background:${l.cor}`} />
+              {l.nome} <span>{pct(l.pct)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .lings__barra {
+    display: flex;
+    gap: 2px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+  }
+
+  .lings__barra span {
+    min-width: 3px;
+  }
+
+  .lings__leg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--tinta-2);
+  }
+
+  .lings__leg li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .lings__leg i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .lings__leg span {
+    color: var(--tinta-3);
+  }
+
+  .lings--escuro .lings__leg {
+    color: var(--noite-texto);
+  }
+
+  .lings--escuro .lings__leg span {
+    color: var(--noite-suave);
+  }
+</style>

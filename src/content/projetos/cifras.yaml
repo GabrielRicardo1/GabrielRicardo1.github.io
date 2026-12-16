@@ -1,0 +1,12 @@
+titulo: Cifras e desafios
+subtitulo: Cifras clássicas, algoritmos e pequenos desafios de programação em Python.
+resumo: Cifra de César, Vigenère, Dijkstra e outros desafios resolvidos em Python.
+categorias: [software]
+nivel: arquivo
+ordem: 14
+ano: 2024
+contexto_tipo: Estudo
+status: codigo
+repos: [CryptoAndChallenges-python]
+stack:
+  - { nome: Python, uso: 'algoritmos e criptografia clássica' }

@@ -1,0 +1,309 @@
+---
+import Icone from './Icone.astro';
+import { PERFIL } from '../data/perfil';
+
+const caminho = Astro.url.pathname;
+const itens = [
+  { href: '/projetos/', rotulo: 'Projetos', ativo: caminho.startsWith('/projetos') },
+  { href: '/sobre/', rotulo: 'Trajetória', ativo: caminho.startsWith('/sobre') },
+  { href: '/sobre/#competencias', rotulo: 'Competências', ativo: false },
+];
+---
+
+<header class="topo" data-topo>
+  <div class="largura topo__linha">
+    <a class="marca" href="/" aria-label="Gabriel Couto Ricardo, página inicial">
+      <span class="marca__mono" aria-hidden="true">G<i>R</i></span>
+      <span class="marca__nome">Gabriel Couto Ricardo</span>
+    </a>
+
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="navegacao" data-menu>
+      <Icone nome="menu" />
+      <span class="sr-only">Abrir menu</span>
+    </button>
+
+    <nav id="navegacao" class="nav" aria-label="Principal">
+      <ul>
+        {
+          itens.map((i) => (
+            <li>
+              <a href={i.href} aria-current={i.ativo ? 'page' : undefined}>
+                {i.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav__externos">
+        <a href={PERFIL.github} target="_blank" rel="noopener" class="nav__icone">
+          <Icone nome="github" />
+          <span class="sr-only">GitHub</span>
+        </a>
+        <a href={PERFIL.linkedin} target="_blank" rel="noopener" class="nav__icone">
+          <Icone nome="linkedin" />
+          <span class="sr-only">LinkedIn</span>
+        </a>
+        <a href="#contato" class="botao botao--peq">Contato</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--papel) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .topo.rolado {
+    border-bottom-color: var(--linha);
+  }
+
+  .topo__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 72px;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .marca__mono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--tinta);
+    border-radius: 50%;
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: -0.04em;
+    transition:
+      background 0.3s var(--curva),
+      color 0.3s var(--curva);
+  }
+
+  .marca__mono i {
+    color: var(--latao-texto);
+    transition: color 0.3s;
+  }
+
+  .marca:hover .marca__mono {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .marca:hover .marca__mono i {
+    color: var(--latao-claro);
+  }
+
+  .marca__nome {
+    font-weight: 550;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav li {
+    margin: 0;
+  }
+
+  .nav ul a {
+    position: relative;
+    display: block;
+    padding: 8px 12px;
+    color: var(--tinta-2);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-radius: 999px;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .nav ul a:hover {
+    background: var(--papel-2);
+    color: var(--tinta);
+  }
+
+  .nav ul a[aria-current='page'] {
+    color: var(--tinta);
+  }
+
+  .nav ul a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--latao);
+  }
+
+  .nav__externos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav__icone {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--tinta-2);
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .nav__icone:hover {
+    background: var(--papel-2);
+    color: var(--tinta);
+  }
+
+  .nav__icone :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav__externos .botao {
+    margin-left: 6px;
+  }
+
+  .topo__menu {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    cursor: pointer;
+  }
+
+  .topo__menu :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .marca__nome {
+      font-size: 0.875rem;
+    }
+
+    .topo__menu {
+      display: grid;
+    }
+
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      padding: 16px var(--margem) 28px;
+      background: var(--papel);
+      border-bottom: 1px solid var(--linha);
+      box-shadow: 0 24px 40px -24px rgba(18, 22, 30, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.25s var(--curva),
+        transform 0.25s var(--curva),
+        visibility 0.25s;
+    }
+
+    .nav.aberta {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .nav ul {
+      flex-direction: column;
+    }
+
+    .nav ul a {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--linha);
+      border-radius: 0;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .nav ul a:hover {
+      background: none;
+    }
+
+    .nav ul a[aria-current='page']::after {
+      left: auto;
+      right: 0;
+      top: 50%;
+      bottom: auto;
+    }
+
+    .nav__externos .botao {
+      margin-left: auto;
+    }
+  }
+</style>
+
+<script>
+  const topo = document.querySelector<HTMLElement>('[data-topo]')!;
+  const botao = topo.querySelector<HTMLButtonElement>('[data-menu]')!;
+  const nav = topo.querySelector<HTMLElement>('.nav')!;
+
+  const marcar = () => topo.classList.toggle('rolado', window.scrollY > 8);
+  marcar();
+  window.addEventListener('scroll', marcar, { passive: true });
+
+  const fechar = () => {
+    nav.classList.remove('aberta');
+    botao.setAttribute('aria-expanded', 'false');
+  };
+  botao.addEventListener('click', () => {
+    const aberta = nav.classList.toggle('aberta');
+    botao.setAttribute('aria-expanded', String(aberta));
+  });
+  nav.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) fechar();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fechar();
+  });
+</script>

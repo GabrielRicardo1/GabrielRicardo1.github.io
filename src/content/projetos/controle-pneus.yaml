@@ -1,0 +1,13 @@
+titulo: Controle de pneus
+subtitulo: Cadastro e rodízio de pneus de caminhões, com validação e desenho dos eixos na tela.
+resumo: Sistema em C para cadastro e rodízio de pneus de caminhões, com validação dos dados e desenho dos eixos em ASCII.
+categorias: [software]
+nivel: arquivo
+ordem: 11
+ano: 2026
+contexto_tipo: Faculdade
+status: codigo
+repos: [TrabalhoN2Algoritmos2]
+mapa: { t: 0.9, d: 0.1, m: 0 }
+stack:
+  - { nome: C, uso: 'matrizes, validação e interface no terminal' }

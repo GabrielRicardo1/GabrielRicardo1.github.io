@@ -1,0 +1,201 @@
+---
+import Icone from './Icone.astro';
+import { imagem, type Projeto } from '../lib/dados';
+import { CATEGORIAS, STATUS } from '../data/categorias';
+
+interface Props {
+  projeto: Projeto;
+  indice: number;
+  invertido?: boolean;
+}
+const { projeto, indice, invertido = false } = Astro.props;
+const d = projeto.data;
+const capa = d.capa ? imagem(d.capa) : null;
+const url = `/projetos/${projeto.id}/`;
+---
+
+<article class:list={['destaque', { 'destaque--inv': invertido }]}>
+  <a class="destaque__imagem revelar" href={url} tabindex="-1" aria-hidden="true">
+    {
+      capa && (
+        <div class="janela">
+          <div class="janela__barra">
+            <i />
+            <i />
+            <i />
+            {d.demo && <span>{d.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
+          </div>
+          <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 58vw" width={capa.width} height={capa.height} alt="" loading="lazy" decoding="async" />
+        </div>
+      )
+    }
+  </a>
+
+  <div class="destaque__texto revelar" style="--atraso:120ms">
+    <div class="destaque__meta">
+      <span class="destaque__num mono">{String(indice).padStart(2, '0')}</span>
+      <span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}>{STATUS[d.status]}</span>
+    </div>
+    <h3><a href={url}>{d.titulo}</a></h3>
+    <p class="destaque__sub">{d.subtitulo}</p>
+
+    {
+      d.cartao && (
+        <dl class="destaque__historia">
+          <div>
+            <dt>Problema</dt>
+            <dd>{d.cartao.problema}</dd>
+          </div>
+          <div>
+            <dt>Objetivo</dt>
+            <dd>{d.cartao.objetivo}</dd>
+          </div>
+          <div>
+            <dt>Valor</dt>
+            <dd>{d.cartao.valor}</dd>
+          </div>
+        </dl>
+      )
+    }
+
+    <p class="destaque__cats">{d.categorias.slice(0, 3).map((c) => CATEGORIAS[c as keyof typeof CATEGORIAS].curto).join(' · ')}</p>
+
+    <div class="destaque__acoes">
+      <a class="botao" href={url}>Ler a história <Icone nome="seta" /></a>
+      {
+        d.demo && (
+          <a class="link-seta" href={d.demo} target="_blank" rel="noopener">
+            Abrir o projeto <Icone nome="diagonal" />
+          </a>
+        )
+      }
+      <a class="link-seta" href={`https://github.com/GabrielRicardo1/${d.repos[0]}`} target="_blank" rel="noopener">
+        Código <Icone nome="diagonal" />
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .destaque {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .destaque--inv .destaque__imagem {
+    order: 2;
+  }
+
+  .destaque__imagem {
+    display: block;
+  }
+
+  .destaque__imagem .janela {
+    transition:
+      transform 0.7s var(--curva),
+      box-shadow 0.7s var(--curva);
+  }
+
+  .destaque__imagem img {
+    transition: transform 1.2s var(--curva);
+  }
+
+  .destaque:hover .destaque__imagem .janela {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 0 rgba(18, 22, 30, 0.04), 0 30px 60px -28px rgba(18, 22, 30, 0.45);
+  }
+
+  .destaque:hover .destaque__imagem img {
+    transform: scale(1.02);
+  }
+
+  .destaque__meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .destaque__num {
+    font-size: var(--t-micro);
+    color: var(--latao-texto);
+  }
+
+  .destaque h3 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    letter-spacing: -0.025em;
+  }
+
+  .destaque h3 a {
+    text-decoration: none;
+    background: linear-gradient(var(--latao), var(--latao)) no-repeat 0 92% / 0 2px;
+    transition: background-size 0.5s var(--curva);
+  }
+
+  .destaque h3 a:hover {
+    background-size: 100% 2px;
+  }
+
+  .destaque__sub {
+    margin: 12px 0 26px;
+    font-size: var(--t-media);
+    line-height: 1.45;
+    color: var(--tinta-2);
+  }
+
+  .destaque__historia {
+    display: grid;
+    margin: 0 0 18px;
+    border-top: 1px solid var(--linha);
+  }
+
+  .destaque__historia > div {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .destaque__historia dt {
+    padding-top: 3px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+
+  .destaque__historia dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+
+  .destaque__cats {
+    margin-bottom: 26px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+  }
+
+  .destaque__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+
+  @media (max-width: 960px) {
+    .destaque {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .destaque--inv .destaque__imagem {
+      order: 0;
+    }
+  }
+</style>

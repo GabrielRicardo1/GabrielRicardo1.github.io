@@ -1,0 +1,12 @@
+titulo: Labirinto no terminal
+subtitulo: Jogo em C com bombas, pontuação e cores ANSI.
+resumo: Jogo de labirinto no terminal feito para a disciplina de Algoritmos II, com bombas, pontuação e cores.
+categorias: [software]
+nivel: arquivo
+ordem: 12
+ano: 2026
+contexto_tipo: Faculdade
+status: codigo
+repos: [TrabalhoN1Algoritmos2]
+stack:
+  - { nome: C, uso: 'lógica do jogo e cores ANSI no terminal' }

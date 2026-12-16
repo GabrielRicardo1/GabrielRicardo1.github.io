@@ -1,0 +1,121 @@
+---
+// Liga o id usado no conteúdo (visual.graficos, resultados.graficos) ao gráfico e aos dados.
+// Os dados vêm de src/data/series, gerados por scripts/dados_projetos.py.
+import Barras from './Barras.astro';
+import Linhas from './Linhas.astro';
+import Colunas from './Colunas.astro';
+import backtest from '../../data/series/lastro-backtest.json';
+import mensal from '../../data/series/olist-mensal.json';
+import atraso from '../../data/series/olist-atraso.json';
+import { pct } from '../../lib/dados';
+
+interface Props {
+  id: string;
+  escuro?: boolean;
+}
+const { id, escuro = false } = Astro.props;
+
+const COR: Record<string, { cor: string; espessura?: number; tracejado?: boolean }> = {
+  meta_h20_p050: { cor: '#b08433', espessura: 2.6 },
+  meta_h10_p055: { cor: '#b08433', espessura: 2.6 },
+  cruzamento_10_60: { cor: '#2e6e6a', espessura: 1.8 },
+  ibovespa: { cor: '#12161e', espessura: 1.6 },
+  cdi: { cor: '#8f897b', espessura: 1.4, tracejado: true },
+};
+
+// queda em relação ao pico anterior, calculada sobre a curva semanal
+const drawdown = (v: number[]) => {
+  let pico = -Infinity;
+  return v.map((x) => {
+    pico = Math.max(pico, x);
+    return x / pico - 1;
+  });
+};
+
+const nomes: Record<string, string> = {
+  meta_h20_p050: 'Meta-modelo',
+  meta_h10_p055: 'Meta-modelo',
+  cruzamento_10_60: 'Regra do notebook',
+  ibovespa: 'Ibovespa',
+  cdi: 'CDI',
+};
+const seriesBacktest = backtest.series.map((s) => ({ id: s.id, nome: nomes[s.id] ?? s.nome, ...COR[s.id], valores: s.valores }));
+const ddIbov = backtest.series.find((s) => s.id === 'ibovespa')?.drawdown ?? 0;
+const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ?? 0;
+---
+
+{
+  id === 'lastro-acerto' && (
+    <Barras
+      escuro={escuro}
+      titulo="O modelo de 96% acerta a direção do preço tanto quanto uma moeda"
+      subtitulo="Random forest com as variáveis do notebook original, ações da B3, validação walk-forward"
+      max={1}
+      referencia={{ valor: 0.5, rotulo: '50%: o acerto de uma moeda' }}
+      itens={[
+        { rotulo: 'No alvo do notebook', detalhe: 'média de 10 dias acima da de 60', valor: 0.964, texto: '96,4%', tipo: 'neutro' },
+        { rotulo: 'Na direção do preço', detalhe: 'alta ou queda em 20 pregões', valor: 0.5, texto: '50,0%', tipo: 'destaque' },
+        { rotulo: 'Apostando sempre na alta', detalhe: 'sem modelo nenhum', valor: 0.541, texto: '54,1%', tipo: 'neutro' },
+      ]}
+      fonte="Lastro, laboratório quant (experimento A). O alvo original é quase uma função das variáveis do mesmo dia, por isso o número alto."
+    />
+  )
+}
+
+{
+  id === 'lastro-backtest' && (
+    <Linhas
+      id="lastro-backtest"
+      titulo={`Menos queda que o Ibovespa, mas sem provar que não foi sorte`}
+      subtitulo="Backtest fora da amostra desde 2018, retreino anual, até 20 posições, caixa a CDI e 0,10% de custo por lado"
+      datas={backtest.datas}
+      modos={[
+        { id: 'crescimento', rotulo: 'R$ 1 investido', formato: 'multiplo', base: 1, series: seriesBacktest },
+        {
+          id: 'queda',
+          rotulo: 'Queda desde o pico',
+          formato: 'pct',
+          base: 0,
+          series: seriesBacktest.filter((s) => s.id !== 'cdi').map((s) => ({ ...s, valores: drawdown(s.valores) })),
+        },
+      ]}
+      fonte={`Curvas semanais do laboratório do Lastro. Meta-modelo na configuração principal (horizonte 20, probabilidade mínima 0,50), fixada antes de ver o resultado. Pior queda: ${pct(ddMeta)} contra ${pct(ddIbov)} do Ibovespa, em dados diários.`}
+    />
+  )
+}
+
+{
+  id === 'olist-mensal' && (
+    <Colunas
+      id="olist-mensal"
+      titulo="Depois da Black Friday de 2017, as vendas não voltaram ao patamar anterior"
+      subtitulo="Pedidos e receita por mês. Passe o mouse para comparar com o mesmo mês do ano anterior"
+      meses={mensal.meses}
+      modos={[
+        { id: 'pedidos', rotulo: 'Pedidos', formato: 'inteiro', valores: mensal.pedidos },
+        { id: 'receita', rotulo: 'Receita', formato: 'moeda-mil', valores: mensal.receita },
+      ]}
+      destaque={{ mes: '2017-11', texto: 'Black Friday' }}
+      fonte="Base pública da Olist, jan/2017 a ago/2018, sem pedidos cancelados ou indisponíveis. Receita somada sem repetir pagamentos do mesmo pedido."
+    />
+  )
+}
+
+{
+  id === 'olist-atraso' && (
+    <Barras
+      escuro={escuro}
+      titulo={`Com atraso, a nota 1 passa de ${pct(atraso.nota1_no_prazo)} para ${pct(atraso.nota1_atrasado)} dos pedidos`}
+      subtitulo="Nota média (de 1 a 5) pela situação da entrega em relação ao prazo prometido"
+      max={5}
+      itens={atraso.faixas.map((f) => ({
+        rotulo: f.faixa,
+        detalhe: `${pct(f.participacao, 1)} dos pedidos`,
+        valor: f.nota,
+        texto: f.nota.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+        tipo: f.atraso ? 'alerta' : 'bom',
+      }))}
+      fonte={`Base pública da Olist. ${pct(atraso.pct_atrasados)} dos pedidos entregues chegaram depois do prazo prometido.`}
+    />
+  )
+}

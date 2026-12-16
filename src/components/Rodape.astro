@@ -1,0 +1,231 @@
+---
+import Icone from './Icone.astro';
+import { PERFIL } from '../data/perfil';
+import { GITHUB, dataLonga } from '../lib/dados';
+---
+
+<footer class="rodape secao--escura" id="contato">
+  <div class="largura">
+    <div class="rodape__cta">
+      <div>
+        <p class="rotulo">Contato</p>
+        <h2>Tem um problema com dados, processo ou mercado? <em>Vamos conversar.</em></h2>
+      </div>
+      <div class="rodape__canais">
+        <div class="canal canal--email">
+          <span class="canal__tipo">E-mail</span>
+          <a href={`mailto:${PERFIL.email}`} class="canal__valor">{PERFIL.email}</a>
+          <button type="button" class="canal__copiar" data-copiar={PERFIL.email} aria-label="Copiar e-mail">
+            <Icone nome="copiar" class="i-copiar" />
+            <Icone nome="ok" class="i-ok" />
+            <span class="canal__aviso" role="status" aria-live="polite"></span>
+          </button>
+        </div>
+        <a class="canal" href={PERFIL.linkedin} target="_blank" rel="noopener">
+          <span class="canal__tipo">LinkedIn</span>
+          <span class="canal__valor">in/gabrielcoutoricardo</span>
+          <Icone nome="diagonal" />
+        </a>
+        <a class="canal" href={PERFIL.github} target="_blank" rel="noopener">
+          <span class="canal__tipo">GitHub</span>
+          <span class="canal__valor">GabrielRicardo1</span>
+          <Icone nome="diagonal" />
+        </a>
+      </div>
+    </div>
+
+    <div class="rodape__base">
+      <p>
+        {PERFIL.nome} · {PERFIL.local}
+      </p>
+      <p>
+        Dados dos repositórios lidos da API do GitHub em {dataLonga(GITHUB.gerado_em)}. Nada aqui é recomendação de investimento.
+      </p>
+      <p>
+        <a href="https://github.com/GabrielRicardo1/GabrielRicardo1.github.io" target="_blank" rel="noopener">Código deste site</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    padding-top: clamp(72px, 10vw, 128px);
+    padding-bottom: 36px;
+  }
+
+  .rodape__cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+    padding-bottom: clamp(56px, 8vw, 96px);
+    border-bottom: 1px solid var(--noite-linha);
+  }
+
+  .rodape h2 {
+    font-size: var(--t-h2);
+    max-width: 14ch;
+  }
+
+  .rodape h2 em {
+    color: var(--latao-claro);
+  }
+
+  .rodape__canais {
+    display: grid;
+    border-top: 1px solid var(--noite-linha);
+  }
+
+  .canal {
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--noite-linha);
+    color: var(--noite-texto);
+    text-decoration: none;
+  }
+
+  a.canal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(212, 176, 106, 0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  a.canal:hover::before {
+    opacity: 1;
+  }
+
+  .canal :global(svg) {
+    width: 18px;
+    height: 18px;
+    color: var(--noite-suave);
+    transition:
+      transform 0.3s var(--curva),
+      color 0.3s;
+  }
+
+  a.canal:hover :global(svg) {
+    transform: translate(2px, -2px);
+    color: var(--latao-claro);
+  }
+
+  .canal__tipo {
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--noite-suave);
+  }
+
+  .canal__valor {
+    overflow: hidden;
+    font-family: var(--serif);
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--noite-texto);
+    text-decoration: none;
+  }
+
+  .canal--email .canal__valor:hover {
+    color: var(--latao-claro);
+  }
+
+  .canal__copiar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--noite-linha);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .canal__copiar:hover {
+    border-color: var(--noite-suave);
+  }
+
+  .canal__copiar :global(svg) {
+    grid-area: 1 / 1;
+    width: 16px;
+    height: 16px;
+  }
+
+  .canal__copiar :global(.i-ok) {
+    opacity: 0;
+    color: var(--latao-claro);
+  }
+
+  .canal__copiar.copiado :global(.i-ok) {
+    opacity: 1;
+  }
+
+  .canal__copiar.copiado :global(.i-copiar) {
+    opacity: 0;
+  }
+
+  .canal__aviso {
+    position: absolute;
+    right: calc(100% + 10px);
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--latao-claro);
+    white-space: nowrap;
+  }
+
+  .rodape__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-top: 28px;
+    font-size: var(--t-peq);
+  }
+
+  .rodape__base p {
+    margin: 0;
+  }
+
+  .rodape__base a {
+    color: var(--noite-texto);
+  }
+
+  @media (max-width: 860px) {
+    .rodape__cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .canal {
+      grid-template-columns: 70px minmax(0, 1fr) auto;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const aviso = b.querySelector('.canal__aviso')!;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copiar!);
+        b.classList.add('copiado');
+        aviso.textContent = 'Copiado';
+        setTimeout(() => {
+          b.classList.remove('copiado');
+          aviso.textContent = '';
+        }, 1800);
+      } catch {
+        aviso.textContent = 'Não deu para copiar';
+      }
+    });
+  });
+</script>

@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { PERFIL } from '../data/perfil';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  imagem?: string; // caminho absoluto a partir da raiz do site
+  tipo?: 'website' | 'article' | 'profile';
+  jsonld?: Record<string, unknown>;
+  semIndice?: boolean;
+}
+
+const { titulo, descricao, imagem = '/og.png', tipo = 'website', jsonld, semIndice = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(imagem, Astro.site).href;
+const tituloCompleto = titulo === PERFIL.nome ? `${PERFIL.nome} · ${PERFIL.cargo}` : `${titulo} · ${PERFIL.nome}`;
+
+const pessoa = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PERFIL.nome,
+  url: PERFIL.site,
+  email: `mailto:${PERFIL.email}`,
+  jobTitle: 'Estagiário de Data Analytics e Automação',
+  address: { '@type': 'PostalAddress', addressLocality: 'Balneário Camboriú', addressRegion: 'SC', addressCountry: 'BR' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Instituto Federal Catarinense' },
+  ],
+  knowsAbout: ['Engenharia de dados', 'Análise de dados', 'Automação de processos', 'Mercado financeiro', 'Python', 'SQL', 'dbt', 'Power BI'],
+  sameAs: [PERFIL.github, PERFIL.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    {!semIndice && <link rel="canonical" href={canonica} />}
+    {semIndice && <meta name="robots" content="noindex" />}
+    <meta name="author" content={PERFIL.nome} />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light" />
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={PERFIL.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={og} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld ?? pessoa)} />
+    <script is:inline>
+      document.documentElement.classList.remove('sem-js');
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+
+    <script>
+      // revela blocos ao entrar na tela; sem suporte, mostra tudo
+      const alvos = document.querySelectorAll<HTMLElement>('.revelar');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entradas) => {
+            for (const e of entradas) {
+              if (e.isIntersecting) {
+                e.target.classList.add('visivel');
+                obs.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        alvos.forEach((el) => obs.observe(el));
+      } else {
+        alvos.forEach((el) => el.classList.add('visivel'));
+      }
+    </script>
+  </body>
+</html>

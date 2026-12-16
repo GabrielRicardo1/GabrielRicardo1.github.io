@@ -1,0 +1,794 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Linguagens from '../../components/projeto/Linguagens.astro';
+import { projetos, imagem, urlProjeto, repo, mesAno, GITHUB } from '../../lib/dados';
+import { CATEGORIAS, STATUS, type ChaveCategoria } from '../../data/categorias';
+
+const todos = await projetos();
+const grupos = [
+  { id: 'principais', titulo: 'Projetos principais', sub: 'Produtos completos, com página de história, demonstração ao vivo e camada técnica.', itens: todos.filter((p) => p.data.nivel === 'estrategico') },
+  { id: 'ensino', titulo: 'Ensino', sub: 'Material que construí para ensinar programação.', itens: todos.filter((p) => p.data.nivel === 'secundario') },
+  { id: 'arquivo', titulo: 'Arquivo', sub: 'Exercícios e trabalhos de faculdade e cursos. Mostram de onde veio a base; os links abrem o GitHub.', itens: todos.filter((p) => p.data.nivel === 'arquivo').sort((a, b) => b.data.ano - a.data.ano || a.data.ordem - b.data.ordem) },
+];
+
+const contagem = Object.keys(CATEGORIAS)
+  .map((c) => ({ id: c as ChaveCategoria, n: todos.filter((p) => p.data.categorias.includes(c)).length }))
+  .filter((c) => c.n > 0);
+const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
+---
+
+<Base
+  titulo="Projetos"
+  descricao="Project hub de Gabriel Couto Ricardo: projetos de engenharia de dados, análise, machine learning e mercado financeiro, com filtros por área, demonstrações ao vivo e links para o código."
+>
+  <section class="topo-hub">
+    <div class="largura">
+      <p class="rotulo">Project hub</p>
+      <div class="topo-hub__grade">
+        <h1>Projetos</h1>
+        <div>
+          <p class="topo-hub__lead">
+            Cada projeto contado do problema ao resultado. Os principais têm página própria, com uma leitura para quem decide e outra para quem avalia o código.
+          </p>
+          <p class="topo-hub__github mono">
+            {todos.length} projetos aqui · {GITHUB.usuario.repos_publicos} repositórios públicos no{' '}
+            <a href={GITHUB.usuario.url} target="_blank" rel="noopener">GitHub</a> · dados lidos em {mesAno(GITHUB.gerado_em)}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filtros" data-filtros>
+    <div class="largura filtros__linha">
+      <div class="filtros__chips" role="group" aria-label="Filtrar por área">
+        <button type="button" class="chip" data-cat="todas" aria-pressed="true">
+          Todos <span>{todos.length}</span>
+        </button>
+        {
+          contagem.map((c) => (
+            <button type="button" class="chip" data-cat={c.id} aria-pressed="false">
+              {CATEGORIAS[c.id].nome} <span>{c.n}</span>
+            </button>
+          ))
+        }
+      </div>
+      <label class="filtros__vivo">
+        <input type="checkbox" data-so-no-ar />
+        <span class="filtros__chave" aria-hidden="true"></span>
+        Só os que estão no ar <span class="mono">({noAr})</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="largura hub">
+    <p class="hub__status sr-only" role="status" aria-live="polite" data-status></p>
+
+    {
+      grupos.map((g) => (
+        <section class="grupo" id={g.id} data-grupo>
+          <header class="grupo__cabeca">
+            <h2>{g.titulo}</h2>
+            <p>{g.sub}</p>
+          </header>
+
+          {g.id === 'principais' && (
+            <div class="principais">
+              {g.itens.map((p) => {
+                const capa = p.data.capa ? imagem(p.data.capa) : null;
+                return (
+                  <article class="card-p revelar" data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status}>
+                    <a href={urlProjeto(p)} class="card-p__img" tabindex="-1" aria-hidden="true">
+                      {capa && <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt="" loading="lazy" />}
+                    </a>
+                    <div class="card-p__texto">
+                      <ul class="etiquetas">
+                        <li>
+                          <span class:list={['etiqueta', { 'etiqueta--viva': p.data.status === 'no-ar' }]}>{STATUS[p.data.status]}</span>
+                        </li>
+                        {p.data.categorias.slice(0, 3).map((c) => (
+                          <li>
+                            <span class="etiqueta">{CATEGORIAS[c as ChaveCategoria].curto}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <h3>
+                        <a href={urlProjeto(p)}>{p.data.titulo}</a>
+                      </h3>
+                      <p class="card-p__resumo">{p.data.resumo}</p>
+                      {p.data.cartao && (
+                        <dl class="card-p__pov">
+                          <div>
+                            <dt>Problema</dt>
+                            <dd>{p.data.cartao.problema}</dd>
+                          </div>
+                          <div>
+                            <dt>Objetivo</dt>
+                            <dd>{p.data.cartao.objetivo}</dd>
+                          </div>
+                          <div>
+                            <dt>Resultado</dt>
+                            <dd>{p.data.cartao.valor}</dd>
+                          </div>
+                        </dl>
+                      )}
+                      <p class="card-p__stack mono">{p.data.stack.slice(0, 6).map((s) => s.nome).join(' · ')}</p>
+                      <Linguagens repos={p.data.repos} />
+                      <div class="card-p__acoes">
+                        <a class="botao botao--peq" href={urlProjeto(p)}>
+                          Ler a história <Icone nome="seta" />
+                        </a>
+                        {p.data.demo && (
+                          <a class="link-seta" href={p.data.demo} target="_blank" rel="noopener">
+                            Abrir <Icone nome="diagonal" />
+                          </a>
+                        )}
+                        <a class="link-seta" href={`https://github.com/GabrielRicardo1/${p.data.repos[0]}`} target="_blank" rel="noopener">
+                          Código <Icone nome="diagonal" />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {g.id === 'ensino' && (
+            <div class="secundarios">
+              {g.itens.map((p) => {
+                const capa = p.data.capa ? imagem(p.data.capa) : null;
+                return (
+                  <article class="card-s revelar" data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status}>
+                    {capa && (
+                      <a href={urlProjeto(p)} class="card-s__img" tabindex="-1" aria-hidden="true">
+                        <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 760px) 100vw, 40vw" width={capa.width} height={capa.height} alt="" loading="lazy" />
+                      </a>
+                    )}
+                    <div class="card-s__texto">
+                      <p class="card-s__meta mono">
+                        {p.data.contexto_tipo} · {p.data.ano}
+                      </p>
+                      <h3>
+                        <a href={urlProjeto(p)}>{p.data.titulo}</a>
+                      </h3>
+                      <p>{p.data.subtitulo}</p>
+                      {p.data.cartao && <p class="card-s__valor">{p.data.cartao.valor}</p>}
+                      <p class="card-p__stack mono">{p.data.stack.map((s) => s.nome).join(' · ')}</p>
+                      <a class="link-seta" href={urlProjeto(p)}>
+                        Ver o projeto <Icone nome="seta" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {g.id === 'arquivo' && (
+            <ul class="arquivo">
+              {g.itens.map((p) => {
+                const info = repo(p.data.repos[0]);
+                return (
+                  <li data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status}>
+                    <a href={urlProjeto(p)} target="_blank" rel="noopener">
+                      <span class="arquivo__ano mono">{p.data.ano}</span>
+                      <span class="arquivo__titulo">
+                        {p.data.titulo}
+                        <small>{p.data.contexto_tipo}</small>
+                      </span>
+                      <span class="arquivo__resumo">{p.data.resumo}</span>
+                      <span class="arquivo__ling">
+                        <Linguagens repos={p.data.repos} legenda={false} />
+                        <small class="mono">{p.data.stack.map((s) => s.nome).join(' · ')}</small>
+                        {info && <small class="mono">{info.commits} commits</small>}
+                      </span>
+                      <Icone nome="diagonal" titulo="Abre no GitHub" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    <div class="vazio" data-vazio hidden>
+      <p>Nenhum projeto com esse filtro.</p>
+      <button type="button" class="botao botao--linha" data-limpar>Mostrar todos</button>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .topo-hub {
+    padding: clamp(40px, 6vw, 80px) 0 clamp(32px, 4vw, 48px);
+  }
+
+  .topo-hub__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px clamp(32px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .topo-hub h1 {
+    font-size: clamp(3.2rem, 2rem + 6vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  .topo-hub__lead {
+    font-size: var(--t-media);
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+
+  .topo-hub__github {
+    margin-top: 16px;
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+  }
+
+  @media (max-width: 860px) {
+    .topo-hub__grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* filtros */
+  .filtros {
+    position: sticky;
+    top: 72px;
+    z-index: 20;
+    padding: 12px 0;
+    background: color-mix(in srgb, var(--papel) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .filtros__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .filtros__chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+    padding-right: 24px;
+  }
+
+  .filtros__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tinta-2);
+    font: 500 var(--t-peq) / 1 var(--sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  .chip span {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--tinta-3);
+  }
+
+  .chip:hover {
+    border-color: var(--tinta);
+  }
+
+  .chip[aria-pressed='true'] {
+    border-color: var(--tinta);
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .chip[aria-pressed='true'] span {
+    color: var(--latao-claro);
+  }
+
+  .filtros__vivo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    font-size: var(--t-peq);
+    color: var(--tinta-2);
+    cursor: pointer;
+  }
+
+  .filtros__vivo input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .filtros__chave {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--linha-forte);
+    transition: background 0.25s;
+  }
+
+  .filtros__chave::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--branco);
+    transition: transform 0.25s var(--curva);
+  }
+
+  .filtros__vivo input:checked + .filtros__chave {
+    background: var(--petroleo);
+  }
+
+  .filtros__vivo input:checked + .filtros__chave::after {
+    transform: translateX(14px);
+  }
+
+  .filtros__vivo input:focus-visible + .filtros__chave {
+    outline: 2px solid var(--latao);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 760px) {
+    .filtros__linha {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .filtros__chips {
+      margin-inline: calc(var(--margem) * -1);
+      padding-inline: var(--margem);
+    }
+  }
+
+  /* grupos */
+  .hub {
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+
+  .grupo {
+    padding-top: clamp(48px, 6vw, 80px);
+  }
+
+  .grupo[hidden] {
+    display: none;
+  }
+
+  .grupo__cabeca {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 16px 48px;
+    align-items: baseline;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--tinta);
+  }
+
+  .grupo__cabeca h2 {
+    font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+  }
+
+  .grupo__cabeca p {
+    margin: 0;
+    font-size: var(--t-peq);
+    color: var(--tinta-3);
+  }
+
+  @media (max-width: 760px) {
+    .grupo__cabeca {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  [data-item][hidden] {
+    display: none !important;
+  }
+
+  /* principais */
+  .principais {
+    display: grid;
+    gap: 24px;
+  }
+
+  .card-p {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--branco);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.4s var(--curva);
+  }
+
+  .card-p:hover {
+    border-color: var(--linha-forte);
+    box-shadow: var(--sombra);
+  }
+
+  .card-p__img {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--noite);
+  }
+
+  .card-p__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 1s var(--curva);
+  }
+
+  .card-p:hover .card-p__img img {
+    transform: scale(1.03);
+  }
+
+  .card-p__texto {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .card-p h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    letter-spacing: -0.025em;
+  }
+
+  .card-p h3 a,
+  .card-s h3 a {
+    text-decoration: none;
+  }
+
+  .card-p h3 a:hover,
+  .card-s h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--latao);
+    text-decoration-thickness: 2px;
+  }
+
+  .card-p__resumo {
+    margin: 0;
+    color: var(--tinta-2);
+  }
+
+  .card-p__pov {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--linha);
+  }
+
+  .card-p__pov > div {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .card-p__pov dt {
+    padding-top: 2px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+
+  .card-p__pov dd {
+    margin: 0;
+    font-size: var(--t-peq);
+    line-height: 1.5;
+  }
+
+  .card-p__stack {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--tinta-3);
+  }
+
+  .card-p__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .card-p {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-p__img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  /* secundários */
+  .secundarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card-s {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--branco);
+    transition: border-color 0.3s;
+  }
+
+  .card-s:hover {
+    border-color: var(--linha-forte);
+  }
+
+  .card-s__img {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .card-s__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s var(--curva);
+  }
+
+  .card-s:hover .card-s__img img {
+    transform: scale(1.03);
+  }
+
+  .card-s__texto {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 26px;
+  }
+
+  .card-s__texto p {
+    margin: 0;
+  }
+
+  .card-s__meta {
+    font-size: var(--t-micro);
+    color: var(--latao-texto);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .card-s h3 {
+    font-size: 1.75rem;
+  }
+
+  .card-s__valor {
+    padding-left: 12px;
+    border-left: 2px solid var(--latao);
+    font-size: var(--t-peq);
+    color: var(--tinta-2);
+  }
+
+  /* cartão sem imagem: tipográfico, com o título maior */
+  .card-s:not(:has(.card-s__img)) {
+    grid-template-rows: 1fr;
+    background: var(--papel-2);
+  }
+
+  .card-s:not(:has(.card-s__img)) .card-s__texto {
+    align-content: end;
+    padding: clamp(28px, 4vw, 44px);
+  }
+
+  .card-s:not(:has(.card-s__img)) h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  }
+
+  @media (max-width: 760px) {
+    .secundarios {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* arquivo */
+  .arquivo {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .arquivo li {
+    margin: 0;
+  }
+
+  .arquivo a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(180px, 0.9fr) minmax(0, 1.5fr) 200px 24px;
+    gap: 20px;
+    align-items: start;
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--linha);
+    text-decoration: none;
+    transition: background 0.25s;
+  }
+
+  .arquivo a:hover {
+    background: var(--branco);
+  }
+
+  .arquivo__ano {
+    padding-top: 4px;
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+  }
+
+  .arquivo__titulo {
+    display: grid;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--tinta);
+  }
+
+  .arquivo__titulo small {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--tinta-3);
+  }
+
+  .arquivo__resumo {
+    font-size: var(--t-peq);
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  .arquivo__ling {
+    display: grid;
+    gap: 6px;
+    padding-top: 6px;
+  }
+
+  .arquivo__ling small {
+    font-size: 0.6875rem;
+    color: var(--tinta-3);
+  }
+
+  .arquivo a > :global(svg) {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    color: var(--tinta-3);
+    transition: transform 0.3s var(--curva);
+  }
+
+  .arquivo a:hover > :global(svg) {
+    color: var(--tinta);
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 860px) {
+    .arquivo a {
+      grid-template-columns: 48px minmax(0, 1fr) 20px;
+      gap: 6px 12px;
+    }
+
+    .arquivo__resumo,
+    .arquivo__ling {
+      grid-column: 2;
+    }
+
+    .arquivo a > :global(svg) {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  .vazio {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding: 64px 0;
+    color: var(--tinta-3);
+  }
+</style>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-filtros]');
+  if (raiz) {
+    const chips = raiz.querySelectorAll<HTMLButtonElement>('[data-cat]');
+    const soNoAr = raiz.querySelector<HTMLInputElement>('[data-so-no-ar]')!;
+    const itens = document.querySelectorAll<HTMLElement>('[data-item]');
+    const grupos = document.querySelectorAll<HTMLElement>('[data-grupo]');
+    const vazio = document.querySelector<HTMLElement>('[data-vazio]')!;
+    const status = document.querySelector<HTMLElement>('[data-status]')!;
+    let cat = 'todas';
+
+    const aplicar = (salvar = true) => {
+      let visiveis = 0;
+      itens.forEach((it) => {
+        const ok = (cat === 'todas' || it.dataset.cats!.split(' ').includes(cat)) && (!soNoAr.checked || it.dataset.status === 'no-ar');
+        it.hidden = !ok;
+        if (ok) {
+          visiveis++;
+          it.classList.add('visivel');
+        }
+      });
+      grupos.forEach((g) => (g.hidden = !g.querySelector('[data-item]:not([hidden])')));
+      vazio.hidden = visiveis > 0;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+      status.textContent = `${visiveis} ${visiveis === 1 ? 'projeto' : 'projetos'}`;
+      if (salvar) {
+        const url = new URL(location.href);
+        if (cat === 'todas') url.searchParams.delete('categoria');
+        else url.searchParams.set('categoria', cat);
+        if (soNoAr.checked) url.searchParams.set('no-ar', '1');
+        else url.searchParams.delete('no-ar');
+        history.replaceState(null, '', url);
+      }
+    };
+
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        cat = c.dataset.cat!;
+        aplicar();
+      }),
+    );
+    soNoAr.addEventListener('change', () => aplicar());
+    document.querySelector('[data-limpar]')?.addEventListener('click', () => {
+      cat = 'todas';
+      soNoAr.checked = false;
+      aplicar();
+    });
+
+    const q = new URLSearchParams(location.search);
+    const inicial = q.get('categoria');
+    if (inicial && [...chips].some((c) => c.dataset.cat === inicial)) cat = inicial;
+    if (q.get('no-ar') === '1') soNoAr.checked = true;
+    if (cat !== 'todas' || soNoAr.checked) {
+      aplicar(false);
+      raiz.querySelector<HTMLButtonElement>(`[data-cat="${cat}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  }
+</script>

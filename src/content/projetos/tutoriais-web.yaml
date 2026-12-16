@@ -1,0 +1,65 @@
+titulo: Tutoriais de aplicações web
+subtitulo: Dois tutoriais que escrevi para alunos do técnico em informática colocarem a primeira aplicação no ar.
+resumo: >-
+  Do zero a uma API em TypeScript com banco de dados, e depois login com token, autorização e
+  cadastro completo, rodando no navegador pelo GitHub Codespaces.
+categorias: [ensino, software]
+nivel: secundario
+ordem: 4
+ano: 2024
+contexto_tipo: Ensino
+status: codigo
+repos:
+  - Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web
+  - Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web
+mapa: { t: 0.82, d: 0.16, m: 0.02 }
+
+stack:
+  - { nome: TypeScript e Node, uso: 'a API dos dois tutoriais' }
+  - { nome: Express, uso: 'rotas e middlewares de acesso' }
+  - { nome: SQLite, uso: 'banco criado na primeira execução' }
+  - { nome: GitHub Codespaces, uso: 'ambiente pronto no navegador, sem instalar nada' }
+  - { nome: REST Client, uso: 'testar as rotas de dentro do editor' }
+
+cartao:
+  problema: Alunos do primeiro ano precisavam ter a experiência de colocar uma aplicação no ar numa aula de duas horas.
+  objetivo: Um passo a passo que funciona para quem nunca programou um servidor, direto no navegador.
+  valor: Usado em atividades avaliativas no primeiro e no segundo ano do curso técnico.
+
+executivo:
+  problema: >-
+    Numa atividade avaliativa de duas horas, alunos do primeiro ano do técnico precisavam sair com uma
+    aplicação funcionando, sem entender ainda cada detalhe do código.
+  solucao: >-
+    Um tutorial passo a passo no GitHub Codespaces, que roda no navegador. Um segundo tutorial, para o
+    segundo ano, continua o primeiro com login, permissões e cadastro completo.
+  valor: >-
+    Os alunos terminavam com uma API funcionando e testada. As dúvidas eram tiradas presencialmente, e
+    depois do segundo tutorial vinha uma avaliação sobre o conteúdo.
+
+contexto:
+  texto: |
+    Os dois tutoriais foram escritos para alunos do curso técnico em informática. O primeiro fazia parte de uma atividade avaliativa de duas horas no primeiro ano. O segundo, para o segundo ano, era seguido de uma avaliação.
+
+solucao:
+  texto: |
+    **Primeira aplicação web.** No fim do passo a passo, o aluno tem uma API em TypeScript com Express e SQLite, com as rotas de criar, listar, editar e excluir usuários testadas pelo REST Client.
+
+    **Autenticação e CRUD.** Mostra na prática a diferença entre autenticação e autorização: login com token, rotas que só funcionam para quem está logado e edição ou exclusão permitida apenas ao dono do cadastro.
+
+engenharia:
+  texto: |
+    O segundo tutorial parte da versão final do primeiro. As rotas protegidas recebem o token e passam por um middleware que confere quem é o usuário e se ele pode mexer naquele cadastro.
+  codigo:
+    linguagem: text
+    titulo: Rotas do tutorial de autenticação
+    conteudo: |
+      POST   /token               login
+      GET    /users/:token        dados de quem está logado
+      PUT    /users/:id/:token    editar, só o dono do cadastro
+      DELETE /users/:id/:token    excluir, só o dono do cadastro
+      DELETE /token/:token        logout
+
+aprendizados:
+  texto: |
+    Escrever para quem está começando obriga a explicar o óbvio, e o tutorial faz isso de propósito. Também ensinou a prever onde o aluno trava: o Codespaces às vezes demora, e o texto avisa antes que isso vire frustração.

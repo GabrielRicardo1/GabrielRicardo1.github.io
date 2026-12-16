@@ -1,0 +1,370 @@
+---
+// Trajetória em linhas paralelas: formação, experiência e projetos publicados.
+// Datas de projeto = criação do repositório no GitHub.
+import { EXPERIENCIAS, FORMACAO } from '../data/perfil';
+import { repo, GITHUB } from '../lib/dados';
+
+interface Props {
+  compacta?: boolean;
+}
+const { compacta = false } = Astro.props;
+
+const INICIO = new Date('2022-01-01').getTime();
+const FIM = new Date('2027-07-01').getTime();
+const hoje = new Date(GITHUB.gerado_em).getTime();
+const pos = (iso: string | number) => {
+  const t = typeof iso === 'number' ? iso : new Date(iso.length === 7 ? `${iso}-01` : iso).getTime();
+  return Math.max(0, Math.min(100, ((t - INICIO) / (FIM - INICIO)) * 100));
+};
+
+const anos = [2022, 2023, 2024, 2025, 2026, 2027].map((a) => ({ a, x: pos(`${a}-01`) }));
+
+const formacao = FORMACAO.map((f) => ({
+  rotulo: f.titulo,
+  sub: f.lugar,
+  x: pos(f.inicio),
+  w: pos(f.fim) - pos(f.inicio),
+  aberto: pos(f.fim) >= 100,
+  href: '/sobre/#formacao',
+}));
+
+const experiencia = [...EXPERIENCIAS].reverse().map((e) => ({
+  rotulo: e.empresa,
+  sub: e.cargo,
+  x: pos(e.inicio),
+  w: (e.fim ? pos(e.fim) : pos(hoje)) - pos(e.inicio),
+  atual: !e.fim,
+  href: `/sobre/#${e.id}`,
+}));
+
+const marcos = [
+  { rotulo: 'Tutoriais para alunos', repo: 'Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web', href: '/projetos/tutoriais-web/', baixo: false },
+  { rotulo: 'sciencecar', repo: 'sciencecar', href: '/projetos/sciencecar/', baixo: true },
+  { rotulo: 'Matemática para dados', repo: 'Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI', href: '/projetos/#arquivo', baixo: false },
+  { rotulo: 'Lastro e Olist', repo: 'lastro', href: '/projetos/', baixo: true },
+].map((m) => {
+  const criado = repo(m.repo)?.criado ?? '2026-12-01';
+  return { ...m, x: pos(criado), data: criado };
+});
+---
+
+<div class:list={['tempo', { 'tempo--compacta': compacta }]}>
+  <div class="tempo__rolagem" tabindex="0" aria-label="Linha do tempo, role para o lado no celular">
+    <div class="tempo__quadro">
+      <div class="tempo__anos" aria-hidden="true">
+        {
+          anos.map((a) => (
+            <span style={`left:${a.x}%`}>
+              <i />
+              {a.a}
+            </span>
+          ))
+        }
+        <span class="tempo__hoje" style={`left:${pos(hoje)}%`}>hoje</span>
+        <b class="tempo__agora" style={`left:${pos(hoje)}%`}></b>
+      </div>
+
+      <div class="tempo__linha">
+        <p class="tempo__grupo mono">Formação</p>
+        <div class="tempo__pista">
+          {
+            formacao.map((f, i) => (
+              <a class:list={['faixa', 'faixa--formacao', { 'faixa--aberta': f.aberto }]} href={f.href} style={`left:${f.x}%;width:${f.w}%;--i:${i}`}>
+                <strong>{f.rotulo}</strong>
+                <span>{f.sub}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="tempo__linha">
+        <p class="tempo__grupo mono">Experiência</p>
+        <div class="tempo__pista">
+          {
+            experiencia.map((e, i) => (
+              <a class:list={['faixa', 'faixa--exp', { 'faixa--atual': e.atual }]} href={e.href} style={`left:${e.x}%;width:${e.w}%;--i:${i + 2}`} title={`${e.rotulo}: ${e.sub}`}>
+                <strong>{e.rotulo}</strong>
+                <span>{e.sub}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="tempo__linha tempo__linha--marcos">
+        <p class="tempo__grupo mono">Projetos</p>
+        <div class="tempo__pista">
+          {
+            marcos.map((m, i) => (
+              <a class:list={['marco', { 'marco--baixo': m.baixo, 'marco--fim': m.x > 85 }]} href={m.href} style={`left:${m.x}%;--i:${i + 5}`}>
+                <i />
+                <span>{m.rotulo}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .tempo__rolagem {
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .tempo__rolagem:focus-visible {
+    outline-offset: 6px;
+  }
+
+  .tempo__quadro {
+    --rotulos: 120px;
+    position: relative;
+    min-width: 860px;
+    padding-top: 34px;
+  }
+
+  .tempo__anos {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--rotulos);
+    right: 0;
+    pointer-events: none;
+  }
+
+  .tempo__anos span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+    transform: translateX(-50%);
+  }
+
+  .tempo__anos span i {
+    position: absolute;
+    top: 22px;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px dashed var(--linha);
+  }
+
+  .tempo__anos .tempo__hoje {
+    top: -2px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--latao);
+    color: var(--branco);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    height: fit-content;
+  }
+
+  .tempo__agora {
+    position: absolute;
+    top: 22px;
+    bottom: 0;
+    z-index: 2;
+    width: 0;
+    border-left: 1.5px solid var(--latao);
+  }
+
+  .tempo__linha {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rotulos) minmax(0, 1fr);
+    align-items: center;
+    min-height: 74px;
+    border-top: 1px solid var(--linha);
+  }
+
+  .tempo__grupo {
+    margin: 0;
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+
+  .tempo__pista {
+    position: relative;
+    height: 74px;
+  }
+
+  .faixa {
+    position: absolute;
+    top: 14px;
+    display: grid;
+    align-content: center;
+    min-height: 46px;
+    padding: 6px 10px;
+    overflow: hidden;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    transform-origin: left;
+    animation: crescer 0.9s var(--curva) both;
+    animation-delay: calc(var(--i) * 90ms);
+    transition: filter 0.2s;
+  }
+
+  @keyframes crescer {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .faixa:hover {
+    filter: brightness(1.08);
+  }
+
+  .faixa strong {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .faixa span {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .faixa--formacao {
+    border: 1px solid var(--linha-forte);
+    background: var(--branco);
+    color: var(--tinta-2);
+  }
+
+  .faixa--formacao strong {
+    color: var(--tinta);
+  }
+
+  .faixa--aberta {
+    border-right: 0;
+    border-radius: 4px 0 0 4px;
+    mask-image: linear-gradient(90deg, #000 75%, transparent);
+  }
+
+  .faixa--exp {
+    background: var(--tinta);
+    color: #b9bec8;
+  }
+
+  .faixa--exp strong {
+    color: var(--papel);
+  }
+
+  .faixa--atual {
+    background: var(--latao-texto);
+    color: #f1e4c6;
+  }
+
+  .marco {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: block;
+    text-decoration: none;
+    animation: surgir-marco 0.6s var(--curva) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+
+  @keyframes surgir-marco {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .marco i {
+    position: absolute;
+    top: 30px;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+    background: var(--papel);
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+
+  .marco span {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--tinta-2);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .marco--baixo span {
+    top: 48px;
+  }
+
+  .marco--fim span {
+    transform: translateX(-100%);
+    padding-right: 10px;
+  }
+
+  .marco:hover i {
+    background: var(--latao);
+    transform: scale(1.2);
+  }
+
+  .marco:hover span {
+    color: var(--tinta);
+  }
+
+  /* no celular o rótulo de cada linha sobe e fica preso à esquerda enquanto a linha rola */
+  @media (max-width: 720px) {
+    .tempo__quadro {
+      --rotulos: 0px;
+      min-width: 720px;
+    }
+
+    .tempo__linha {
+      min-height: 92px;
+      align-items: end;
+      padding-top: 26px;
+    }
+
+    .tempo__grupo {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      align-self: start;
+      width: max-content;
+      margin-top: -20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faixa,
+    .marco {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // No celular a linha do tempo não cabe: abre já no trecho mais recente.
+  document.querySelectorAll<HTMLElement>('.tempo__rolagem').forEach((r) => {
+    if (r.scrollWidth > r.clientWidth) r.scrollLeft = r.scrollWidth;
+  });
+</script>

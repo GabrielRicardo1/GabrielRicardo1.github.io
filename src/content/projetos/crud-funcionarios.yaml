@@ -1,0 +1,13 @@
+titulo: Cadastro de funcionários
+subtitulo: Aplicação web em Flask com as quatro operações de um CRUD.
+resumo: Cadastro, listagem, edição e exclusão de funcionários com nome, cargo, salário, CPF e data de contratação, em Flask com templates Jinja e Bootstrap.
+categorias: [software]
+nivel: arquivo
+ordem: 13
+ano: 2024
+contexto_tipo: Estudo
+status: codigo
+repos: [CRUD-e-POO-para-Gestao-de-Funcionarios]
+stack:
+  - { nome: Flask, uso: 'rotas e formulários' }
+  - { nome: Jinja e Bootstrap, uso: 'páginas' }

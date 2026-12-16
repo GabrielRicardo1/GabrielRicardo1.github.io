@@ -1,0 +1,102 @@
+{
+ "lastro/ativo": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/carteira": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/comparar": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/lab": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/linhagem": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/macro": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/mercado": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/visao": {
+  "w": 1440,
+  "h": 900
+ },
+ "lastro/wealth": {
+  "w": 1440,
+  "h": 900
+ },
+ "olist/c1-5-linha-do-tempo": {
+  "w": 1600,
+  "h": 665
+ },
+ "olist/c2-4-prazo-estimado": {
+  "w": 1538,
+  "h": 732
+ },
+ "olist/c3-2-parcelas": {
+  "w": 1600,
+  "h": 689
+ },
+ "olist/c4-1-atraso-nota": {
+  "w": 1425,
+  "h": 685
+ },
+ "olist/c5-1-metricas-horizontais": {
+  "w": 1600,
+  "h": 473
+ },
+ "olist/c6-1-desdobramento": {
+  "w": 1600,
+  "h": 666
+ },
+ "olist/c7-1-alvo": {
+  "w": 1600,
+  "h": 882
+ },
+ "olist/c7-10-backtest": {
+  "w": 1600,
+  "h": 832
+ },
+ "olist/c8-2-caudas": {
+  "w": 1600,
+  "h": 622
+ },
+ "olist/c8-8-carteiras": {
+  "w": 1600,
+  "h": 1089
+ },
+ "olist/site": {
+  "w": 1400,
+  "h": 875
+ },
+ "olist/slide-01": {
+  "w": 1280,
+  "h": 720
+ },
+ "olist/slide-05": {
+  "w": 1280,
+  "h": 720
+ },
+ "olist/slide-12": {
+  "w": 1280,
+  "h": 720
+ },
+ "sciencecar/carrinho": {
+  "w": 1600,
+  "h": 1600
+ },
+ "sciencecar/sensor": {
+  "w": 1600,
+  "h": 1600
+ }
+}

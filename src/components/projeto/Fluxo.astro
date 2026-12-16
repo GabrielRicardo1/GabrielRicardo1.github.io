@@ -1,0 +1,164 @@
+---
+// Diagrama do caminho dos dados, da fonte à entrega.
+interface Props {
+  etapas: { etapa: string; itens: string[] }[];
+}
+const { etapas } = Astro.props;
+---
+
+<ol class="fluxo revelar" aria-label="Caminho dos dados">
+  {
+    etapas.map((e, i) => (
+      <li class="fluxo__etapa" style={`--i:${i}`}>
+        <span class="fluxo__num mono">{String(i + 1).padStart(2, '0')}</span>
+        <p class="fluxo__nome">{e.etapa}</p>
+        <ul>
+          {e.itens.map((it) => (
+            <li>{it}</li>
+          ))}
+        </ul>
+        {i < etapas.length - 1 && (
+          <span class="fluxo__seta" aria-hidden="true">
+            <i />
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .fluxo {
+    --n: 5;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: etapa;
+  }
+
+  .fluxo__etapa {
+    position: relative;
+    margin: 0;
+    padding: 18px 18px 20px;
+    border: 1px solid var(--noite-linha);
+    border-radius: var(--raio-g);
+    background: var(--noite-2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.6s var(--curva),
+      transform 0.6s var(--curva),
+      border-color 0.3s;
+    transition-delay: calc(var(--i) * 110ms);
+  }
+
+  .visivel .fluxo__etapa,
+  :global(.sem-js) .fluxo__etapa {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fluxo__etapa:hover {
+    border-color: var(--latao-claro);
+  }
+
+  .fluxo__num {
+    display: block;
+    margin-bottom: 14px;
+    font-size: var(--t-micro);
+    color: var(--latao-claro);
+  }
+
+  .fluxo__nome {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--noite-texto);
+  }
+
+  .fluxo ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fluxo ul li {
+    margin: 0;
+    padding: 5px 0;
+    border-top: 1px solid var(--noite-linha);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--noite-suave);
+  }
+
+  /* conector com um pulso andando, sugere o dado passando */
+  .fluxo__seta {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 28px;
+    height: 1px;
+    background: var(--noite-linha);
+    overflow: hidden;
+  }
+
+  .fluxo__seta i {
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 8px;
+    height: 1px;
+    background: var(--latao-claro);
+    animation: passar 2.4s linear infinite;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+
+  @keyframes passar {
+    to {
+      transform: translateX(44px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .fluxo {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .fluxo__seta {
+      top: 100%;
+      left: 32px;
+      width: 1px;
+      height: 22px;
+    }
+
+    .fluxo__seta i {
+      left: 0;
+      top: -8px;
+      width: 1px;
+      height: 8px;
+      animation-name: descer;
+    }
+
+    @keyframes descer {
+      to {
+        transform: translateY(36px);
+      }
+    }
+
+    .fluxo ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fluxo ul li {
+      padding: 3px 9px;
+      border: 1px solid var(--noite-linha);
+      border-radius: 999px;
+    }
+  }
+</style>
