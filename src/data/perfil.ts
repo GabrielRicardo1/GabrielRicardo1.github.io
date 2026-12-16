@@ -4,7 +4,7 @@
 export const PERFIL = {
   nome: 'Gabriel Couto Ricardo',
   curto: 'Gabriel Ricardo',
-  cargo: 'Dados, automação e mercado financeiro',
+  cargo: 'Engenharia de dados, automação e mercado financeiro',
   local: 'Balneário Camboriú, SC',
   email: 'gcoutoricardo@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gabrielcoutoricardo/',
@@ -90,7 +90,16 @@ export const CERTIFICACOES = [
   { titulo: 'Power Automate for Desktop', lugar: 'Microsoft', periodo: 'nov/2025', detalhe: 'Automação de sistema e serviços, banco de dados e fluxos desktop e na nuvem.' },
 ];
 
-export type Curso = { titulo: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string };
+export type Curso = { titulo: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; andamento?: boolean };
+
+// formação longa em andamento (lista de cursos no repositório de estudos)
+export const FORMACAO_LIVRE: Curso = {
+  titulo: 'Formação em Data Science',
+  lugar: 'Data Science Academy',
+  periodo: 'em andamento',
+  detalhe: 'Nove cursos, de estatística e machine learning a séries temporais com Spark e Databricks e cloud com SageMaker e Fabric. Inclui Fundamentos de Data Science e IA.',
+  andamento: true,
+};
 
 export const CURSOS: Curso[] = [
   {
@@ -100,5 +109,4 @@ export const CURSOS: Curso[] = [
     detalhe: '72 horas, com 98% de aproveitamento.',
     verificar: 'https://mycourse.app/1yQXWLuMUHNfLz6V7',
   },
-  { titulo: 'Fundamentos de Data Science e IA', lugar: 'Data Science Academy' },
 ];

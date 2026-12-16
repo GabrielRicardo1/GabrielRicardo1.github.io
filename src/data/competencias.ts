@@ -27,16 +27,18 @@ export const AREAS: Area[] = [
     id: 'engenharia',
     nome: 'Engenharia de dados',
     frase: 'Buscar o dado na fonte, organizar em camadas e travar o processo quando um número não fecha.',
-    onde: ['lastro', 'eqi'],
+    onde: ['lastro', 'eqi', 'brf'],
     ferramentas: [
-      { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro no Lastro; na EQI, pipelines que juntam Jira, Salesforce e Marketing Cloud' },
+      { nome: 'ETL e integração de sistemas', como: 'na EQI, pipelines em Python e APIs REST com Jira, Salesforce e Marketing Cloud; na BRF, ETL em C# e SQL Server ligado ao SAP' },
+      { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro no Lastro, com cache e registro de cada execução' },
       { nome: 'SQL e modelagem', como: 'warehouse do Lastro em PostgreSQL; na EQI, a modelagem por trás dos KPIs executivos' },
-      { nome: 'dbt', como: '60 modelos em staging, intermediate, core e consumo, com 99 testes de dados' },
+      { nome: 'dbt e qualidade de dados', como: '60 modelos em staging, intermediate, core e consumo, com 99 testes que travam o pipeline' },
       { nome: 'Docker e GitHub Actions', como: 'ambiente reproduzível e CI com lint, testes, dbt parse e deploy' },
     ],
     provas: [
       { rotulo: 'Lastro', href: '/projetos/lastro/' },
       { rotulo: 'EQI Investimentos', href: '/sobre/#eqi' },
+      { rotulo: 'BRF', href: '/sobre/#brf' },
     ],
   },
   {

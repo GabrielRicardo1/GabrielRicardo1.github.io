@@ -32,6 +32,12 @@ const pontos = [
   { id: 'brf', nome: 'BRF', detalhe: 'automação de processos financeiros', href: '/sobre/#brf', t: 0.62, d: 0.12, m: 0.26, tipo: 'experiencia' as const },
 ];
 
+const trabalho = [
+  { n: 'Integração', t: 'Dados de várias fontes, num fluxo só', p: 'Integrações e pipelines em Python, APIs REST e SQL que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos.' },
+  { n: 'Modelagem', t: 'Um indicador, uma definição', p: 'A modelagem por trás dos KPIs, para que cada número seja consistente entre as áreas de Customer Experience e rastreável até a fonte.' },
+  { n: 'Produto', t: 'Uma visão executiva', p: 'Uma aplicação web interna em Django que reúne os indicadores numa única visão para quem decide.' },
+];
+
 const passos = [
   { t: 'Buscar na fonte', p: 'Pego o dado de onde ele nasce, sem planilha copiada no caminho.', ex: 'Cotações da B3, balanços da CVM, juros do Banco Central.' },
   { t: 'Organizar e testar', p: 'Estruturo em camadas e escrevo testes que param o processo se um número não fecha.', ex: `${linhagem.modelos} modelos e ${linhagem.testes} testes no Lastro.` },
@@ -48,7 +54,7 @@ const passos = [
   <section class="hero">
     <div class="largura hero__grade">
       <div class="hero__texto">
-        <p class="rotulo">Tecnologia · Dados · Mercado financeiro</p>
+        <p class="rotulo">Engenharia de dados · Analytics · Mercado financeiro</p>
         <h1>
           Construo o caminho do dado bruto até a decisão, <em>e desconfio de todo número bonito no meio dele.</em>
         </h1>
@@ -102,6 +108,36 @@ const passos = [
       <div class="destaques">
         {principais.map((p, i) => <ProjetoDestaque projeto={p} indice={i + 1} invertido={i % 2 === 1} />)}
       </div>
+    </div>
+  </section>
+
+  <!-- NO TRABALHO -->
+  <section class="secao" id="trabalho" aria-labelledby="trabalho-titulo">
+    <div class="largura">
+      <header class="cabeca cabeca--lado">
+        <div>
+          <p class="rotulo">No trabalho</p>
+          <h2 id="trabalho-titulo">Hoje, na EQI Investimentos: <em>os indicadores de uma área inteira numa só plataforma</em></h2>
+        </div>
+        <a class="link-seta" href="/sobre/#eqi">A experiência completa <Icone nome="seta" /></a>
+      </header>
+      <ol class="trabalho">
+        {
+          trabalho.map((t, i) => (
+            <li class="revelar" style={`--atraso:${i * 80}ms`}>
+              <span class="trabalho__n mono">{t.n}</span>
+              <h3>{t.t}</h3>
+              <p>{t.p}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="trabalho__nota">
+        <span class="etiquetas">
+          {['Python', 'Django', 'SQL', 'APIs REST', 'Power BI'].map((f) => <span class="etiqueta">{f}</span>)}
+        </span>
+        <span>Projeto interno: o código e os dados não são públicos.</span>
+      </p>
     </div>
   </section>
 
@@ -180,7 +216,7 @@ const passos = [
         <div>
           <p class="rotulo">Trajetória</p>
           <h2>Da operação à automação, <em>e da automação aos dados</em></h2>
-          <p>Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros e hoje trabalho com dados e automação numa empresa de investimentos.</p>
+          <p>Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros na BRF e hoje, como analista na EQI Investimentos, construo a plataforma que reúne os indicadores de Customer Experience.</p>
         </div>
         <a class="link-seta" href="/sobre/">A trajetória completa <Icone nome="seta" /></a>
       </header>
@@ -192,6 +228,68 @@ const passos = [
 </Base>
 
 <style>
+  /* no trabalho */
+  .trabalho {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trabalho li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--tinta);
+  }
+
+  .trabalho__n {
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--latao-texto);
+  }
+
+  .trabalho h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 420;
+    line-height: 1.15;
+  }
+
+  .trabalho p {
+    margin: 0;
+    color: var(--tinta-2);
+  }
+
+  .trabalho__nota {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin: clamp(28px, 4vw, 44px) 0 0;
+    font-size: var(--t-peq);
+    color: var(--tinta-3);
+  }
+
+  .trabalho__nota .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .trabalho {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   /* abertura */
   .hero {
     padding: clamp(40px, 6vw, 72px) 0 clamp(56px, 7vw, 96px);

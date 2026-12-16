@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
-import { EXPERIENCIAS, FORMACAO, CERTIFICACOES, CURSOS, PERFIL } from '../data/perfil';
+import { EXPERIENCIAS, FORMACAO, FORMACAO_LIVRE, CERTIFICACOES, CURSOS, PERFIL } from '../data/perfil';
 import { AREAS, FONTES } from '../data/competencias';
 ---
 
@@ -101,7 +101,7 @@ import { AREAS, FONTES } from '../data/competencias';
         <ul class="form">
           {
             FORMACAO.map((f) => (
-              <li class="revelar form--larga">
+              <li class="revelar">
                 <span class="form__periodo mono">{f.periodo}</span>
                 <strong>{f.titulo}</strong>
                 <span>
@@ -111,6 +111,15 @@ import { AREAS, FONTES } from '../data/competencias';
               </li>
             ))
           }
+          <li class="revelar">
+            <span class="form__periodo mono">Formação livre</span>
+            <strong>{FORMACAO_LIVRE.titulo}</strong>
+            <span>
+              {FORMACAO_LIVRE.lugar}
+              <em class="etiqueta etiqueta--viva">em andamento</em>
+            </span>
+            <p class="form__detalhe">{FORMACAO_LIVRE.detalhe}</p>
+          </li>
           {
             CERTIFICACOES.map((c) => (
               <li class="revelar">
@@ -418,7 +427,7 @@ import { AREAS, FONTES } from '../data/competencias';
   }
 
   .form li {
-    grid-column: span 3;
+    grid-column: span 2;
     display: grid;
     align-content: start;
     gap: 6px;
@@ -441,7 +450,7 @@ import { AREAS, FONTES } from '../data/competencias';
     line-height: 1.2;
   }
 
-  .form span:last-child {
+  .form li > span:not(.form__periodo) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -451,10 +460,6 @@ import { AREAS, FONTES } from '../data/competencias';
 
   .form em {
     font-style: normal;
-  }
-
-  .form .form--larga {
-    grid-column: span 3;
   }
 
   .form__lugar {
@@ -468,13 +473,18 @@ import { AREAS, FONTES } from '../data/competencias';
     color: var(--tinta-2);
   }
 
+  @media (max-width: 1000px) {
+    .form li {
+      grid-column: span 3;
+    }
+  }
+
   @media (max-width: 700px) {
     .form {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .form li,
-    .form .form--larga {
+    .form li {
       grid-column: auto;
     }
   }
