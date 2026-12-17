@@ -1,8 +1,9 @@
 titulo: Matemática e estatística para dados
-subtitulo: Recomendação com vetores, uma rede neural escrita do zero e PCA na curva de juros, com a matemática feita em NumPy.
+subtitulo: Vetores, redes neurais, PCA, Transformers e regressão aplicados a crédito, curva de juros, volatilidade e câmbio, com a matemática feita à mão.
 resumo: >-
-  Projetos do curso de matemática aplicada da Data Science Academy refeitos com cuidado: cada técnica
-  conferida contra o scikit-learn, testada e aplicada em dados reais de crédito e de juros.
+  Projetos do curso de matemática e estatística aplicada da Data Science Academy refeitos com cuidado:
+  cada técnica conferida contra uma biblioteca de referência, testada e aplicada em dados reais de crédito,
+  juros, volatilidade e câmbio.
 categorias: [ml, financeira]
 nivel: secundario
 ordem: 5
@@ -17,30 +18,33 @@ stack:
   - { nome: NumPy, uso: 'produtos de matrizes, autovalores, SVD e gradiente descendente escritos à mão' }
   - { nome: pandas, uso: 'leitura e preparo das bases' }
   - { nome: scikit-learn, uso: 'referência para conferir cada implementação' }
+  - { nome: PyTorch, uso: 'Transformer escrito camada por camada e conferido contra o do próprio PyTorch' }
+  - { nome: statsmodels, uso: 'regressões com erro-padrão agrupado, Newey-West e efeitos fixos' }
   - { nome: NLTK, uso: 'stemming das sinopses no sistema de recomendação' }
   - { nome: SymPy, uso: 'derivadas e determinantes exatos nas anotações' }
-  - { nome: pytest, uso: '20 testes cobrindo os três projetos' }
+  - { nome: pytest, uso: '39 testes cobrindo os seis projetos' }
 
 cartao:
   problema: Em curso, é fácil rodar o código da aula e seguir em frente sem saber se a conta está certa.
   objetivo: Implementar cada técnica do zero, conferir contra uma biblioteca de referência e testar em dados reais.
-  valor: Erros do material encontrados e corrigidos, e duas aplicações no mercado financeiro.
+  valor: Erros do material encontrados e corrigidos, e aplicações em crédito, juros, volatilidade e câmbio.
 
 executivo:
   problema: >-
     Os projetos do curso mostram vetores, matrizes e autovetores em funcionamento, mas o código da aula
     vem pronto e com dados de exemplo. Não dá para saber se o resultado está certo só rodando.
   solucao: >-
-    Refiz cada projeto seguindo o roteiro das aulas, com a matemática em NumPy, comparação com o
-    scikit-learn e testes. Depois apliquei as mesmas técnicas a pedidos de crédito e à curva de juros do
-    Tesouro Direto.
+    Refiz cada projeto seguindo o roteiro das aulas, com a matemática escrita à mão, comparação com uma
+    biblioteca de referência e testes. Depois apliquei as mesmas técnicas a pedidos de crédito, à curva de
+    juros do Tesouro Direto, à volatilidade do BOVA11 e à exposição de 81 ações ao dólar.
   valor: >-
     No sistema de recomendação, 45% dos filmes recebiam as recomendações de outro filme por um erro de
-    índice. Na curva de juros, dois movimentos (nível e inclinação) explicam 96% da variação diária.
+    índice. Na curva de juros, dois movimentos (nível e inclinação) explicam 96% da variação diária. Na
+    volatilidade do BOVA11, um Transformer empata com uma regressão de 4 coeficientes.
 
 contexto:
   texto: |
-    O curso de Matemática e Estatística Aplicada para Data Science, Machine Learning e IA, da Data Science Academy, tem 10 projetos. O repositório reúne os três primeiros, os exercícios e as anotações dos laboratórios, e cresce conforme avanço.
+    O curso de Matemática e Estatística Aplicada para Data Science, Machine Learning e IA, da Data Science Academy, tem 10 projetos. O repositório reúne os seis primeiros, os exercícios e as anotações dos laboratórios, e cresce conforme avanço.
 
 solucao:
   texto: |
@@ -49,28 +53,44 @@ solucao:
     **Rede neural do zero.** Um neurônio com sigmoide treinado por gradiente descendente, só com operações de matriz. Os pesos batem com os do scikit-learn, e o modelo foi aplicado a 1.000 pedidos de crédito com a matriz de custo do banco.
 
     **PCA com autovetores.** O algoritmo pela matriz de covariância, comparado com as três versões do curso e com o SVD, e aplicado à curva prefixada do Tesouro Direto de 2007 a 2026.
+
+    **Transformer para séries temporais.** Atenção, várias cabeças e encoder escritos em PyTorch e comparados com modelos simples. Na volatilidade diária do BOVA11, o Transformer disputa com o HAR, a referência da literatura, com teste de Diebold-Mariano e um script que prevê o próximo pregão.
+
+    **Variáveis categóricas.** One-hot, ordinal e target encoding escritos à mão e testados na base de crédito, com uma coluna sintética de 300 categorias para medir o efeito do vazamento.
+
+    **Modelagem estatística.** A regressão de expectativa de vida do curso revista com VIF, erro-padrão agrupado e efeitos fixos, e a mesma ferramenta aplicada para medir quanto cada ação sobe ou cai com o dólar, mantido o Ibovespa.
   tecnico: |
     - cosseno: com as linhas em norma 1, a matriz de similaridades inteira sai de um produto `X @ X.T` sobre a matriz esparsa de termos
     - neurônio: forward `X @ w + b`, backward `X.T @ (p - y) / n`, conferido por derivada numérica
     - PCA: `eigh` na covariância, sinal dos autovetores fixado, equivalência com SVD testada
+    - Transformer: a camada do encoder dá o mesmo resultado da `nn.TransformerEncoderLayer` com os mesmos pesos
+    - volatilidade: estimador de Parkinson, alvo em log, perdas RMSE e QLIKE, Diebold-Mariano com Newey-West
+    - câmbio: retornos semanais, porque a PTAX é fixada às 13h e a bolsa fecha às 17h
 
 visual:
   galeria:
+    - { src: matematica-estatistica/sensibilidade-dolar, titulo: Exposição ao dólar, legenda: 'Quanto cada ação sobe ou cai para 1% de alta do dólar na semana, com o Ibovespa constante.' }
+    - { src: matematica-estatistica/volatilidade-teste, titulo: Volatilidade do BOVA11, legenda: 'O Transformer empata com o HAR no erro quadrático, mas reage mais devagar aos picos de risco.' }
     - { src: matematica-estatistica/curva-componentes, titulo: Curva de juros, legenda: 'Nível e inclinação explicam 96% da variação diária da curva prefixada, de 2007 a 2026.' }
     - { src: matematica-estatistica/deslocamento-indice, titulo: O erro do índice, legenda: 'No código do curso, o rótulo do índice deixava de ser a posição do filme na matriz de similaridade.' }
     - { src: matematica-estatistica/avaliacao-generos, titulo: Avaliação sem gabarito, legenda: 'Com os gêneros fora do modelo, a correção do índice vale mais que a troca de técnica.' }
     - { src: matematica-estatistica/custo-limiar, titulo: Custo do crédito, legenda: 'Com a matriz de custo do banco, o limiar de 1/6 corta o custo em cerca de 30%.' }
     - { src: matematica-estatistica/fronteira-decisao, titulo: Fronteira de decisão, legenda: 'O neurônio com a taxa de aprendizado do curso e com uma taxa maior.' }
     - { src: matematica-estatistica/tipo-cancer, titulo: PCA sem rótulos, legenda: 'O 1º componente ordena as amostras pelo tipo de câncer de pulmão.' }
+    - { src: matematica-estatistica/codificacoes-credito, titulo: Vazamento no crédito, legenda: 'Uma coluna de puro sorteio leva a AUC a 0,89 quando o target encoding usa a base inteira.' }
+    - { src: matematica-estatistica/entre-e-dentro, titulo: Dentro de cada país, legenda: 'Com efeitos fixos, sobram HIV, vacinação e escolaridade.' }
 
 resultados:
   texto: |
     - **Recomendação:** 69,4% das recomendações dividem algum gênero com o filme de origem, contra 50% sorteando e 62,8% no código original.
     - **Crédito:** 79,3% de acerto e AUC de 0,81. Pelo custo, o limiar de 1/6 reduz o prejuízo de 238 para 165 no teste.
     - **Curva de juros:** nível explica 91,5% da variação diária e inclinação 4,3%.
+    - **Volatilidade do BOVA11:** RMSE de 0,802 no Transformer e 0,805 no HAR em 727 pregões de teste, sem diferença estatística.
+    - **Expectativa de vida:** com erro-padrão agrupado por país, os erros-padrão ficam de 2,4 a 3,1 vezes maiores.
+    - **Câmbio:** Suzano e Klabin sobem cerca de 1% e 0,8% para cada 1% do dólar; educação, construção e shoppings caem.
   metricas:
     - { valor: '45%', rotulo: 'dos filmes recebiam as recomendações de outro filme no código original' }
-    - { valor: '0,00003', rotulo: 'de diferença máxima entre os pesos do meu neurônio e os do scikit-learn' }
+    - { valor: '0,89', rotulo: 'de AUC tirada de uma coluna de puro sorteio, por vazamento no target encoding', nota: 'Sem vazamento: 0,77' }
     - { valor: '-30%', rotulo: 'de custo no crédito trocando o limiar de 0,5 pelo de 1/6' }
     - { valor: '96%', rotulo: 'da variação diária da curva de juros explicada por dois componentes' }
 
@@ -84,6 +104,10 @@ aprendizados:
       texto: 'Descrito como respostas de alunos a um quiz, o dataset do PCA tem nomes de linhagens de câncer de pulmão, e o PCA separa os dois tipos.'
     - titulo: Artefato também aparece no PCA
       texto: 'O terceiro componente da curva de juros não é a curvatura dos livros, e sim a emenda entre títulos sem cupom e com cupom.'
+    - titulo: Mais parâmetros não é mais acerto
+      texto: 'Na série do curso, uma regressão de 51 coeficientes chega ao piso do ruído, e o Transformer de 275 mil parâmetros empata com repetir o último valor.'
+    - titulo: O horário da variável importa
+      texto: 'Com dados diários, a exposição ao dólar sai menor em três de cada quatro ações, porque a PTAX é fixada quatro horas antes do fechamento da bolsa.'
 
 avisos:
   - 'Projetos de estudo. Nada aqui é recomendação de investimento ou modelo de crédito para uso real.'

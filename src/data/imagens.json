@@ -39,6 +39,10 @@
   "w": 1469,
   "h": 565
  },
+ "matematica-estatistica/codificacoes-credito": {
+  "w": 1522,
+  "h": 717
+ },
  "matematica-estatistica/curva-componentes": {
   "w": 1294,
   "h": 679
@@ -51,13 +55,25 @@
   "w": 1242,
   "h": 588
  },
+ "matematica-estatistica/entre-e-dentro": {
+  "w": 1381,
+  "h": 657
+ },
  "matematica-estatistica/fronteira-decisao": {
   "w": 1600,
   "h": 650
  },
+ "matematica-estatistica/sensibilidade-dolar": {
+  "w": 1600,
+  "h": 680
+ },
  "matematica-estatistica/tipo-cancer": {
   "w": 1600,
   "h": 679
+ },
+ "matematica-estatistica/volatilidade-teste": {
+  "w": 1600,
+  "h": 611
  },
  "olist/c1-5-linha-do-tempo": {
   "w": 1600,
