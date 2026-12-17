@@ -1,5 +1,5 @@
 titulo: Matemática e estatística para dados
-subtitulo: Vetores, redes neurais, PCA, Transformers e regressão aplicados a crédito, curva de juros, volatilidade e câmbio, com a matemática feita à mão.
+subtitulo: Vetores, redes neurais, PCA, Transformers, regressão, distribuições e testes estatísticos aplicados a crédito, juros, volatilidade, câmbio e risco de cauda, com a matemática feita à mão.
 resumo: >-
   Projetos do curso de matemática e estatística aplicada da Data Science Academy refeitos com cuidado:
   cada técnica conferida contra uma biblioteca de referência, testada e aplicada em dados reais de crédito,
@@ -19,15 +19,16 @@ stack:
   - { nome: pandas, uso: 'leitura e preparo das bases' }
   - { nome: scikit-learn, uso: 'referência para conferir cada implementação' }
   - { nome: PyTorch, uso: 'Transformer escrito camada por camada e conferido contra o do próprio PyTorch' }
-  - { nome: statsmodels, uso: 'regressões com erro-padrão agrupado, Newey-West e efeitos fixos' }
+  - { nome: SciPy, uso: 'distribuições, integrais e testes de hipótese, conferidos contra contas à mão' }
+  - { nome: statsmodels, uso: 'regressões com erro-padrão agrupado, Newey-West, HC3 e efeitos fixos, testes de diagnóstico e LOWESS de referência' }
   - { nome: NLTK, uso: 'stemming das sinopses no sistema de recomendação' }
   - { nome: SymPy, uso: 'derivadas e determinantes exatos nas anotações' }
-  - { nome: pytest, uso: '39 testes cobrindo os seis projetos' }
+  - { nome: pytest, uso: '67 testes cobrindo os dez projetos' }
 
 cartao:
   problema: Em curso, é fácil rodar o código da aula e seguir em frente sem saber se a conta está certa.
   objetivo: Implementar cada técnica do zero, conferir contra uma biblioteca de referência e testar em dados reais.
-  valor: Erros do material encontrados e corrigidos, e aplicações em crédito, juros, volatilidade e câmbio.
+  valor: Erros do material encontrados e corrigidos, e aplicações em crédito, juros, volatilidade, câmbio e risco de cauda.
 
 executivo:
   problema: >-
@@ -36,15 +37,17 @@ executivo:
   solucao: >-
     Refiz cada projeto seguindo o roteiro das aulas, com a matemática escrita à mão, comparação com uma
     biblioteca de referência e testes. Depois apliquei as mesmas técnicas a pedidos de crédito, à curva de
-    juros do Tesouro Direto, à volatilidade do BOVA11 e à exposição de 81 ações ao dólar.
+    juros do Tesouro Direto, à volatilidade do BOVA11, à exposição de 81 ações ao dólar e à cauda do
+    Ibovespa.
   valor: >-
     No sistema de recomendação, 45% dos filmes recebiam as recomendações de outro filme por um erro de
     índice. Na curva de juros, dois movimentos (nível e inclinação) explicam 96% da variação diária. Na
-    volatilidade do BOVA11, um Transformer empata com uma regressão de 4 coeficientes.
+    volatilidade do BOVA11, um Transformer empata com uma regressão de 4 coeficientes. No Ibovespa, a normal
+    prevê 8,6 dias além de 3 desvios em 13 anos; foram 33.
 
 contexto:
   texto: |
-    O curso de Matemática e Estatística Aplicada para Data Science, Machine Learning e IA, da Data Science Academy, tem 10 projetos. O repositório reúne os seis primeiros, os exercícios e as anotações dos laboratórios, e cresce conforme avanço.
+    O curso de Matemática e Estatística Aplicada para Data Science, Machine Learning e IA, da Data Science Academy, tem 10 projetos. O repositório reúne todos eles, os exercícios e as anotações dos laboratórios.
 
 solucao:
   texto: |
@@ -59,6 +62,14 @@ solucao:
     **Variáveis categóricas.** One-hot, ordinal e target encoding escritos à mão e testados na base de crédito, com uma coluna sintética de 300 categorias para medir o efeito do vazamento.
 
     **Modelagem estatística.** A regressão de expectativa de vida do curso revista com VIF, erro-padrão agrupado e efeitos fixos, e a mesma ferramenta aplicada para medir quanto cada ação sobe ou cai com o dólar, mantido o Ibovespa.
+
+    **Distribuições contínuas.** Integral por retângulos e por Simpson, uniforme, exponencial e normal com perguntas de negócio, e a cauda do Ibovespa comparada com a normal e a t de Student.
+
+    **Testes de suposições.** Cada teste da regressão do curso (VIF, rainbow, Durbin-Watson, Goldfeld-Quandt, Breusch-Pagan) refeito na ordem de dados que ele exige, e o mesmo diagnóstico no beta de 81 ações.
+
+    **Regressão não paramétrica.** LOWESS escrito à mão, com janela escolhida por validação cruzada, e a curva de impacto entre o retorno de hoje e a volatilidade de amanhã no BOVA11.
+
+    **Teste A/B.** Integridade dos grupos, teste de duas proporções com intervalo de confiança, poder e efeito mínimo detectável, e uma simulação de testes A/A para medir o custo de olhar o resultado todo dia.
   tecnico: |
     - cosseno: com as linhas em norma 1, a matriz de similaridades inteira sai de um produto `X @ X.T` sobre a matriz esparsa de termos
     - neurônio: forward `X @ w + b`, backward `X.T @ (p - y) / n`, conferido por derivada numérica
@@ -66,10 +77,19 @@ solucao:
     - Transformer: a camada do encoder dá o mesmo resultado da `nn.TransformerEncoderLayer` com os mesmos pesos
     - volatilidade: estimador de Parkinson, alvo em log, perdas RMSE e QLIKE, Diebold-Mariano com Newey-West
     - câmbio: retornos semanais, porque a PTAX é fixada às 13h e a bolsa fecha às 17h
+    - testes de ordem: rainbow pela distância ao centro, Durbin-Watson e Goldfeld-Quandt na ordem que tem significado, não no treino embaralhado
+    - LOWESS: pesos tricúbicos e iterações robustas com bisquare, igual ao statsmodels até a 14ª casa
+    - normalidade com parâmetros estimados: Lilliefors no lugar do KS
+    - A/B: z de duas proporções igual ao qui-quadrado sem Yates e à regressão logística; tamanho de amostra conferido contra o `NormalIndPower`
 
 visual:
   galeria:
     - { src: matematica-estatistica/sensibilidade-dolar, titulo: Exposição ao dólar, legenda: 'Quanto cada ação sobe ou cai para 1% de alta do dólar na semana, com o Ibovespa constante.' }
+    - { src: matematica-estatistica/caudas-ibovespa, titulo: A cauda do Ibovespa, legenda: 'Dias além de 3, 4 e 5 desvios: 33, 15 e 9 observados, contra 8,6, 0,2 e 0,002 na normal.' }
+    - { src: matematica-estatistica/curva-de-impacto, titulo: Curva de impacto, legenda: 'Qualquer dia forte aumenta o risco de amanhã, e a queda aumenta mais: um V torto que a reta não vê.' }
+    - { src: matematica-estatistica/intervalo-e-poder, titulo: Teste A/B, legenda: 'O intervalo inclui o zero, mas o teste só via efeitos a partir de 0,34 ponto percentual.' }
+    - { src: matematica-estatistica/espiadas, titulo: Olhar todo dia, legenda: 'Em testes A/A simulados, parar no primeiro p < 0,05 leva o falso positivo de 5% para 27%.' }
+    - { src: matematica-estatistica/suposicoes-acoes, titulo: Suposições do beta, legenda: 'Em 81 ações, a independência passa, mas normalidade e variância constante falham.' }
     - { src: matematica-estatistica/volatilidade-teste, titulo: Volatilidade do BOVA11, legenda: 'O Transformer empata com o HAR no erro quadrático, mas reage mais devagar aos picos de risco.' }
     - { src: matematica-estatistica/curva-componentes, titulo: Curva de juros, legenda: 'Nível e inclinação explicam 96% da variação diária da curva prefixada, de 2007 a 2026.' }
     - { src: matematica-estatistica/deslocamento-indice, titulo: O erro do índice, legenda: 'No código do curso, o rótulo do índice deixava de ser a posição do filme na matriz de similaridade.' }
@@ -88,11 +108,15 @@ resultados:
     - **Volatilidade do BOVA11:** RMSE de 0,802 no Transformer e 0,805 no HAR em 727 pregões de teste, sem diferença estatística.
     - **Expectativa de vida:** com erro-padrão agrupado por país, os erros-padrão ficam de 2,4 a 3,1 vezes maiores.
     - **Câmbio:** Suzano e Klabin sobem cerca de 1% e 0,8% para cada 1% do dólar; educação, construção e shoppings caem.
+    - **Cauda do Ibovespa:** no pior dia em mil, a normal prevê queda de 4,6%, a t de Student 6,9% e o histórico mostra 12,6%.
+    - **Suposições do beta:** o erro-padrão comum sai, na mediana, com metade do tamanho do robusto.
+    - **Teste A/B:** intervalo de -0,09 a +0,38 ponto percentual; o efeito do CTA, se existe, é menor que 0,34 p.p.
   metricas:
     - { valor: '45%', rotulo: 'dos filmes recebiam as recomendações de outro filme no código original' }
     - { valor: '0,89', rotulo: 'de AUC tirada de uma coluna de puro sorteio, por vazamento no target encoding', nota: 'Sem vazamento: 0,77' }
     - { valor: '-30%', rotulo: 'de custo no crédito trocando o limiar de 0,5 pelo de 1/6' }
     - { valor: '96%', rotulo: 'da variação diária da curva de juros explicada por dois componentes' }
+    - { valor: '27%', rotulo: 'de falso positivo num teste A/B quando o resultado é olhado todo dia', nota: 'Olhando só no fim: 5%' }
 
 aprendizados:
   texto: |
@@ -108,6 +132,10 @@ aprendizados:
       texto: 'Na série do curso, uma regressão de 51 coeficientes chega ao piso do ruído, e o Transformer de 275 mil parâmetros empata com repetir o último valor.'
     - titulo: O horário da variável importa
       texto: 'Com dados diários, a exposição ao dólar sai menor em três de cada quatro ações, porque a PTAX é fixada quatro horas antes do fechamento da bolsa.'
+    - titulo: Teste certo, dados na ordem errada
+      texto: 'Rainbow, Durbin-Watson e Goldfeld-Quandt dependem da ordem das linhas. Rodados depois do train_test_split embaralhar tudo, não tinham como achar problema.'
+    - titulo: p-valor não é probabilidade da hipótese
+      texto: 'No teste A/B, um p-valor de 0,2 foi lido como "a página nova tem pouca chance de ser melhor". O intervalo e o poder mostram que faltava precisão, não efeito.'
 
 avisos:
   - 'Projetos de estudo. Nada aqui é recomendação de investimento ou modelo de crédito para uso real.'

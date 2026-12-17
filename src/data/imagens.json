@@ -39,6 +39,10 @@
   "w": 1469,
   "h": 565
  },
+ "matematica-estatistica/caudas-ibovespa": {
+  "w": 1413,
+  "h": 703
+ },
  "matematica-estatistica/codificacoes-credito": {
   "w": 1522,
   "h": 717
@@ -46,6 +50,10 @@
  "matematica-estatistica/curva-componentes": {
   "w": 1294,
   "h": 679
+ },
+ "matematica-estatistica/curva-de-impacto": {
+  "w": 1407,
+  "h": 726
  },
  "matematica-estatistica/custo-limiar": {
   "w": 1316,
@@ -59,13 +67,25 @@
   "w": 1381,
   "h": 657
  },
+ "matematica-estatistica/espiadas": {
+  "w": 1517,
+  "h": 679
+ },
  "matematica-estatistica/fronteira-decisao": {
   "w": 1600,
   "h": 650
  },
+ "matematica-estatistica/intervalo-e-poder": {
+  "w": 1600,
+  "h": 656
+ },
  "matematica-estatistica/sensibilidade-dolar": {
   "w": 1600,
   "h": 680
+ },
+ "matematica-estatistica/suposicoes-acoes": {
+  "w": 1600,
+  "h": 566
  },
  "matematica-estatistica/tipo-cancer": {
   "w": 1600,
