@@ -35,6 +35,30 @@
   "w": 1440,
   "h": 900
  },
+ "matematica-estatistica/avaliacao-generos": {
+  "w": 1469,
+  "h": 565
+ },
+ "matematica-estatistica/curva-componentes": {
+  "w": 1294,
+  "h": 679
+ },
+ "matematica-estatistica/custo-limiar": {
+  "w": 1316,
+  "h": 633
+ },
+ "matematica-estatistica/deslocamento-indice": {
+  "w": 1242,
+  "h": 588
+ },
+ "matematica-estatistica/fronteira-decisao": {
+  "w": 1600,
+  "h": 650
+ },
+ "matematica-estatistica/tipo-cancer": {
+  "w": 1600,
+  "h": 679
+ },
  "olist/c1-5-linha-do-tempo": {
   "w": 1600,
   "h": 665
