@@ -102,10 +102,13 @@ export const AREAS: Area[] = [
       { nome: 'Validação', como: 'walk-forward e k-fold purgado com embargo, comparados ao k-fold embaralhado' },
       { nome: 'SHAP e seleção de variáveis', como: 'o que cada indicador pesou no modelo e quanto se perde ao cortar variáveis' },
       { nome: 'Estatística', como: 'Deflated Sharpe Ratio para separar resultado de sorte entre várias tentativas' },
+      { nome: 'Inferência e diagnóstico', como: 'suposições da regressão testadas na ordem certa, erro-padrão robusto no beta de 81 ações e a cauda do Ibovespa contra a normal e a t' },
+      { nome: 'Teste A/B', como: 'intervalo de confiança, poder e efeito mínimo detectável, e o falso positivo de olhar o resultado todo dia' },
     ],
     provas: [
       { rotulo: 'Laboratório do Lastro', href: '/projetos/lastro/#resultados' },
       { rotulo: 'Olist, cena 7', href: '/projetos/olist/#resultados' },
+      { rotulo: 'Matemática e estatística', href: '/projetos/matematica-estatistica/' },
     ],
   },
   {
