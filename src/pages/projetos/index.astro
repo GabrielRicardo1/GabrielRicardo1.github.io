@@ -33,8 +33,12 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
             Cada projeto contado do problema ao resultado. Os principais têm página própria, com uma leitura para quem decide e outra para quem avalia o código.
           </p>
           <p class="topo-hub__github mono">
-            {todos.length} projetos aqui · {GITHUB.usuario.repos_publicos} repositórios públicos no{' '}
-            <a href={GITHUB.usuario.url} target="_blank" rel="noopener">GitHub</a> · dados lidos em {mesAno(GITHUB.gerado_em)}
+            {todos.length} projetos aqui · <span data-gh-publicos>{GITHUB.usuario.repos_publicos}</span> repositórios públicos no{' '}
+            <a href={GITHUB.usuario.url} target="_blank" rel="noopener">GitHub</a>
+          </p>
+          <p class="sync" data-gh-sync data-estado="base">
+            <i aria-hidden="true"></i>
+            <span data-gh-sync-texto>Dados do GitHub de {mesAno(GITHUB.gerado_em)}</span>
           </p>
         </div>
       </div>
@@ -49,8 +53,8 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
         </button>
         {
           contagem.map((c) => (
-            <button type="button" class="chip" data-cat={c.id} aria-pressed="false">
-              {CATEGORIAS[c.id].nome} <span>{c.n}</span>
+            <button type="button" class="chip" data-cat={c.id} aria-pressed="false" title={CATEGORIAS[c.id].nome}>
+              {CATEGORIAS[c.id].curto} <span>{c.n}</span>
             </button>
           ))
         }
@@ -79,9 +83,9 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
               {g.itens.map((p) => {
                 const capa = p.data.capa ? imagem(p.data.capa) : null;
                 return (
-                  <article class="card-p revelar" data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status}>
+                  <article class="card-p revelar" data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status} style={`view-transition-name:vt-item-${p.id}`}>
                     <a href={urlProjeto(p)} class="card-p__img" tabindex="-1" aria-hidden="true">
-                      {capa && <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt="" loading="lazy" />}
+                      {capa && <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt="" loading="lazy" decoding="async" style={`view-transition-name:vt-capa-${p.id}`} />}
                     </a>
                     <div class="card-p__texto">
                       <ul class="etiquetas">
@@ -94,7 +98,7 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
                           </li>
                         ))}
                       </ul>
-                      <h3>
+                      <h3 style={`view-transition-name:vt-titulo-${p.id}`}>
                         <a href={urlProjeto(p)}>{p.data.titulo}</a>
                       </h3>
                       <p class="card-p__resumo">{p.data.resumo}</p>
@@ -141,17 +145,17 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
               {g.itens.map((p) => {
                 const capa = p.data.capa ? imagem(p.data.capa) : null;
                 return (
-                  <article class="card-s revelar" data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status}>
+                  <article class="card-s revelar" data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status} style={`view-transition-name:vt-item-${p.id}`}>
                     {capa && (
                       <a href={urlProjeto(p)} class="card-s__img" tabindex="-1" aria-hidden="true">
-                        <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 760px) 100vw, 40vw" width={capa.width} height={capa.height} alt="" loading="lazy" />
+                        <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 760px) 100vw, 40vw" width={capa.width} height={capa.height} alt="" loading="lazy" decoding="async" style={`view-transition-name:vt-capa-${p.id}`} />
                       </a>
                     )}
                     <div class="card-s__texto">
                       <p class="card-s__meta mono">
                         {p.data.contexto_tipo} · {p.data.ano}
                       </p>
-                      <h3>
+                      <h3 style={`view-transition-name:vt-titulo-${p.id}`}>
                         <a href={urlProjeto(p)}>{p.data.titulo}</a>
                       </h3>
                       <p>{p.data.subtitulo}</p>
@@ -172,7 +176,7 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
               {g.itens.map((p) => {
                 const info = repo(p.data.repos[0]);
                 return (
-                  <li data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status}>
+                  <li data-item data-cats={p.data.categorias.join(' ')} data-status={p.data.status} style={`view-transition-name:vt-item-${p.id}`}>
                     <a href={urlProjeto(p)} target="_blank" rel="noopener">
                       <span class="arquivo__ano mono">{p.data.ano}</span>
                       <span class="arquivo__titulo">
@@ -183,7 +187,11 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
                       <span class="arquivo__ling">
                         <Linguagens repos={p.data.repos} legenda={false} />
                         <small class="mono">{p.data.stack.map((s) => s.nome).join(' · ')}</small>
-                        {info && <small class="mono">{info.commits} commits</small>}
+                        {info && (
+                          <small class="mono">
+                            {info.commits} commits · <time datetime={info.atualizado} data-gh-push={p.data.repos[0]} data-relativo>{mesAno(info.atualizado)}</time>
+                          </small>
+                        )}
                       </span>
                       <Icone nome="diagonal" titulo="Abre no GitHub" />
                     </a>
@@ -227,6 +235,10 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
     color: var(--tinta-2);
   }
 
+  .topo-hub .sync {
+    margin-top: 8px;
+  }
+
   .topo-hub__github {
     margin-top: 16px;
     font-size: var(--t-micro);
@@ -264,8 +276,20 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
-    mask-image: linear-gradient(90deg, #000 92%, transparent);
     padding-right: 24px;
+  }
+
+  /* o esmaecido só aparece do lado em que ainda há filtros escondidos */
+  .filtros__chips[data-mais-dir] {
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+
+  .filtros__chips[data-mais-esq] {
+    mask-image: linear-gradient(90deg, transparent, #000 12%);
+  }
+
+  .filtros__chips[data-mais-esq][data-mais-dir] {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
 
   .filtros__chips::-webkit-scrollbar {
@@ -785,18 +809,33 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
       }
     };
 
+    // troca de filtro com transição: os cards que ficam deslizam até a nova posição
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+    const comTransicao = (fn: () => void) => {
+      if (!document.startViewTransition || calmo.matches) return fn();
+      document.startViewTransition(fn);
+    };
+
     chips.forEach((c) =>
       c.addEventListener('click', () => {
         cat = c.dataset.cat!;
-        aplicar();
+        comTransicao(aplicar);
       }),
     );
-    soNoAr.addEventListener('change', () => aplicar());
+    soNoAr.addEventListener('change', () => comTransicao(aplicar));
     document.querySelector('[data-limpar]')?.addEventListener('click', () => {
       cat = 'todas';
       soNoAr.checked = false;
-      aplicar();
+      comTransicao(aplicar);
     });
+
+    const faixa = raiz.querySelector<HTMLElement>('.filtros__chips')!;
+    const bordas = () => {
+      faixa.toggleAttribute('data-mais-esq', faixa.scrollLeft > 4);
+      faixa.toggleAttribute('data-mais-dir', faixa.scrollLeft + faixa.clientWidth < faixa.scrollWidth - 4);
+    };
+    faixa.addEventListener('scroll', bordas, { passive: true });
+    new ResizeObserver(bordas).observe(faixa);
 
     const q = new URLSearchParams(location.search);
     const inicial = q.get('categoria');

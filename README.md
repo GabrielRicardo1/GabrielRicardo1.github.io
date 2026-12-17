@@ -17,7 +17,7 @@ No ar em https://gabrielricardo1.github.io/
 - CSS próprio, sem biblioteca de componentes. Fontes Newsreader, Geist e Geist Mono servidas pelo próprio site.
 - Os gráficos são SVG montados no build a partir de séries extraídas dos repositórios dos projetos (`src/data/series/`).
 - Os dados dos repositórios (linguagens, commits, datas) vêm da API do GitHub no build. A lista de quais repositórios aparecem é escolhida à mão em `src/data/repos.json`.
-- Publicado pelo GitHub Actions no GitHub Pages a cada push na `main` e uma vez por semana, para atualizar os números do GitHub.
+- Publicado pelo GitHub Actions no GitHub Pages a cada push na `main` e todo dia, para atualizar os números do GitHub. No navegador, a página ainda busca a versão atual na API e guarda por 15 minutos.
 
 ## Rodar localmente
 

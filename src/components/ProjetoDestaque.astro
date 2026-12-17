@@ -25,7 +25,7 @@ const url = `/projetos/${projeto.id}/`;
             <i />
             {d.demo && <span>{d.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
           </div>
-          <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 58vw" width={capa.width} height={capa.height} alt="" loading="lazy" decoding="async" />
+          <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 58vw" width={capa.width} height={capa.height} alt="" loading="lazy" decoding="async" style={`view-transition-name:vt-capa-${projeto.id}`} />
         </div>
       )
     }
@@ -36,7 +36,7 @@ const url = `/projetos/${projeto.id}/`;
       <span class="destaque__num mono">{String(indice).padStart(2, '0')}</span>
       <span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}>{STATUS[d.status]}</span>
     </div>
-    <h3><a href={url}>{d.titulo}</a></h3>
+    <h3 style={`view-transition-name:vt-titulo-${projeto.id}`}><a href={url}>{d.titulo}</a></h3>
     <p class="destaque__sub">{d.subtitulo}</p>
 
     {

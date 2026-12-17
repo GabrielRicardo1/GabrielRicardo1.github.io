@@ -57,7 +57,23 @@ Para colocar um gráfico numa página, use o id em `visual.graficos` ou `resulta
 npm run github
 ```
 
-Atualiza `src/data/github.json` com linguagens, commits, datas e licença. Repositórios privados são ignorados mesmo que estejam na lista. Se a API falhar, o arquivo anterior continua valendo e o build não quebra. No deploy isso roda sozinho, toda semana.
+Atualiza `src/data/github.json` com linguagens, commits, último commit, datas e licença dos repositórios de `repos.json`, e a lista `atividade` com os últimos commits de todos os repositórios públicos (menos forks, arquivados e o README do perfil). Repositórios privados são ignorados mesmo que estejam na lista. Se a API falhar, o arquivo anterior continua valendo e o build não quebra. No deploy isso roda sozinho, todo dia às 6h de Brasília. Localmente, sem token, a API corta em 60 requisições por hora; com o token da conta pessoal:
+
+```bash
+GITHUB_TOKEN=$(GH_CONFIG_DIR=~/.config/gh-pessoal gh auth token) npm run github
+```
+
+### No navegador
+
+O HTML já sai com os dados do build. Depois que a página carrega, `src/scripts/github-vivo.ts` busca a versão atual na API pública do GitHub e troca só os trechos marcados:
+
+- `data-gh-publicos`: número de repositórios públicos.
+- `<time data-gh-push="<repo>">`: data do último push; com `data-relativo`, vira "há 2 horas".
+- `data-gh-descricao="<repo>"`: descrição do repositório.
+- `data-gh-sync`: o aviso de sincronização (ponto verde quando veio da API agora, cinza quando é o dado do build, latão quando a API falhou e ficou o que estava guardado).
+- `components/Atividade.astro`: a lista de últimos commits da página inicial.
+
+São 2 requisições por visita (usuário e lista de repositórios) mais 1 por repositório que recebeu push depois da última leitura. O resultado fica 15 minutos no `localStorage`. Se a API responder com limite de requisições, o navegador para de chamar até o horário de reset que ela informa. Com economia de dados ligada ou sem rede, nada é buscado.
 
 ## Imagens de compartilhamento e ícones
 
@@ -94,4 +110,6 @@ npm run build && npm run links -- --externos
 
 ## Visual
 
-Cores, tipografia e espaçamentos estão nas variáveis do topo de `src/styles/global.css`. Paleta: papel (`--papel`), tinta (`--tinta`), latão como cor de destaque (`--latao`), e petróleo e ferrugem só nos gráficos, para comparar o que melhora e o que piora.
+Cores, tipografia e espaçamentos estão nas variáveis do topo de `src/styles/global.css`.
+
+Movimento: a troca de página usa a transição nativa do navegador (`@view-transition` no CSS, sem JS). Título e capa de um projeto têm `view-transition-name` igual no card e na página, então o navegador leva um até o outro. Os números grandes contam até o valor quando aparecem, e a barra de leitura das páginas de projeto acompanha a rolagem. A transição e a contagem desligam com `prefers-reduced-motion`. Paleta: papel (`--papel`), tinta (`--tinta`), latão como cor de destaque (`--latao`), e petróleo e ferrugem só nos gráficos, para comparar o que melhora e o que piora.

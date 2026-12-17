@@ -1,0 +1,206 @@
+---
+// Últimos commits nos repositórios públicos. Sai do build com a leitura da API
+// e o navegador troca pela versão atual (src/scripts/github-vivo.ts).
+import Icone from './Icone.astro';
+import { GITHUB, dataCurta, projetosPorRepo } from '../lib/dados';
+
+interface Props {
+  limite?: number;
+}
+const { limite = 5 } = Astro.props;
+const mapa = await projetosPorRepo();
+const itens = GITHUB.atividade.slice(0, limite);
+const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`;
+---
+
+<div class="ativ" data-ativ data-limite={limite} data-projetos={JSON.stringify(mapa)} data-usuario={GITHUB.usuario.login}>
+  <p class="sync" data-gh-sync data-estado="base">
+    <i aria-hidden="true"></i>
+    <span data-gh-sync-texto>Dados do GitHub de {dataCurta(GITHUB.gerado_em)}</span>
+  </p>
+  <ol class="ativ__lista" data-ativ-lista>
+    {
+      itens.map((i) => {
+        const p = mapa[i.repo];
+        return (
+          <li class="ativ__item" data-chave={i.repo + i.sha}>
+            <time class="ativ__quando mono" datetime={i.data} data-relativo>
+              {dataCurta(i.data)}
+            </time>
+            <div class="ativ__corpo">
+              <a class="ativ__projeto" href={p?.href ?? repoUrl(i.repo)} {...(p ? {} : { target: '_blank', rel: 'noopener' })}>
+                {p?.titulo ?? i.repo}
+              </a>
+              {i.mensagem && <p class="ativ__msg">{i.mensagem}</p>}
+            </div>
+            {i.sha && (
+              <a class="ativ__sha mono" href={i.url} target="_blank" rel="noopener" aria-label={`Commit ${i.sha} de ${p?.titulo ?? i.repo} no GitHub`}>
+                {i.sha}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+  <a class="link-seta ativ__perfil" href={GITHUB.usuario.url} target="_blank" rel="noopener">
+    Perfil completo no GitHub <Icone nome="diagonal" />
+  </a>
+</div>
+
+<style is:global>
+  /* global: os itens novos são criados no navegador, sem o atributo de escopo do Astro */
+  .ativ {
+    display: grid;
+    gap: 18px;
+  }
+
+  .ativ__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--tinta);
+  }
+
+  .ativ__item {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    margin: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .ativ__item--novo {
+    animation: ativ-entra 0.7s var(--curva) both;
+  }
+
+  @keyframes ativ-entra {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+      background: color-mix(in srgb, var(--latao) 12%, transparent);
+    }
+  }
+
+  .ativ__quando {
+    font-size: var(--t-micro);
+    color: var(--tinta-3);
+    white-space: nowrap;
+  }
+
+  .ativ__corpo {
+    min-width: 0;
+  }
+
+  .ativ__projeto {
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    color: var(--tinta);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .ativ__projeto:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--latao);
+  }
+
+  .ativ__msg {
+    margin: 4px 0 0;
+    font-size: var(--t-peq);
+    line-height: 1.5;
+    color: var(--tinta-3);
+  }
+
+  .ativ__sha {
+    padding: 3px 8px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    color: var(--tinta-3);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .ativ__sha:hover {
+    border-color: var(--tinta);
+    color: var(--tinta);
+  }
+
+  .ativ__perfil {
+    justify-self: start;
+    font-size: var(--t-peq);
+  }
+
+  @media (max-width: 600px) {
+    .ativ__item {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 12px;
+    }
+
+    .ativ__quando {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  import { aoAtualizar, relativo } from '../scripts/github-vivo';
+
+  document.querySelectorAll<HTMLElement>('[data-ativ]').forEach((raiz) => {
+    const lista = raiz.querySelector<HTMLOListElement>('[data-ativ-lista]')!;
+    const limite = Number(raiz.dataset.limite);
+    const usuario = raiz.dataset.usuario!;
+    const projetos = JSON.parse(raiz.dataset.projetos!) as Record<string, { titulo: string; href: string }>;
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, classe: string, texto?: string) => {
+      const e = document.createElement(tag);
+      e.className = classe;
+      if (texto) e.textContent = texto;
+      return e;
+    };
+
+    aoAtualizar((estado) => {
+      const antes = [...lista.querySelectorAll<HTMLElement>('[data-chave]')].map((li) => li.dataset.chave);
+      const itens = estado.atividade.slice(0, limite);
+      // mesma lista que já está na tela: não mexe no DOM
+      if (itens.length === antes.length && itens.every((i, n) => i.repo + i.sha === antes[n])) return;
+      lista.replaceChildren(
+        ...itens.map((i) => {
+          const chave = i.repo + i.sha;
+          const p = projetos[i.repo];
+          const li = el('li', 'ativ__item');
+          li.dataset.chave = chave;
+          if (!antes.includes(chave)) li.classList.add('ativ__item--novo');
+          const quando = el('time', 'ativ__quando mono', relativo(i.data));
+          quando.dateTime = i.data;
+          quando.dataset.relativo = '';
+          const corpo = el('div', 'ativ__corpo');
+          const link = el('a', 'ativ__projeto', p?.titulo ?? i.repo);
+          link.href = p?.href ?? `https://github.com/${usuario}/${i.repo}`;
+          if (!p) {
+            link.target = '_blank';
+            link.rel = 'noopener';
+          }
+          corpo.append(link);
+          if (i.mensagem) corpo.append(el('p', 'ativ__msg', i.mensagem));
+          li.append(quando, corpo);
+          if (i.sha) {
+            const sha = el('a', 'ativ__sha mono', i.sha);
+            sha.href = i.url;
+            sha.target = '_blank';
+            sha.rel = 'noopener';
+            sha.setAttribute('aria-label', `Commit ${i.sha} de ${p?.titulo ?? i.repo} no GitHub`);
+            li.append(sha);
+          }
+          return li;
+        }),
+      );
+    });
+  });
+</script>

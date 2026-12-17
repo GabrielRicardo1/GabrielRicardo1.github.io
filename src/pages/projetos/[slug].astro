@@ -64,6 +64,7 @@ const jsonld = {
 
 <Base titulo={d.titulo} descricao={descricao} imagem={og} tipo="article" jsonld={jsonld}>
   <article class="projeto" data-projeto>
+    <div class="progresso" aria-hidden="true"></div>
     <!-- ABERTURA -->
     <header class="abertura">
       <div class="largura">
@@ -79,7 +80,7 @@ const jsonld = {
               <li><span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}>{STATUS[d.status]}</span></li>
               <li><span class="etiqueta">{d.contexto_tipo} · {d.ano}</span></li>
             </ul>
-            <h1>{d.titulo}</h1>
+            <h1 style={`view-transition-name:vt-titulo-${projeto.id}`}>{d.titulo}</h1>
             <p class="abertura__sub">{d.subtitulo}</p>
             <p class="abertura__cats">
               {d.categorias.map((c) => <a href={`/projetos/?categoria=${c}`}>{CATEGORIAS[c as keyof typeof CATEGORIAS].nome}</a>)}
@@ -115,7 +116,7 @@ const jsonld = {
                     <i />
                     {d.demo && <span>{d.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
                   </div>
-                  <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt={`Tela principal de ${d.titulo}`} fetchpriority="high" />
+                  <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt={`Tela principal de ${d.titulo}`} fetchpriority="high" style={`view-transition-name:vt-capa-${projeto.id}`} />
                 </div>
               </figure>
             )
@@ -460,14 +461,18 @@ const jsonld = {
                   <a class="acesso__item" href={`https://github.com/GabrielRicardo1/${r}`} target="_blank" rel="noopener">
                     <span class="acesso__tipo mono">Repositório</span>
                     <span class="acesso__nome">{r}</span>
-                    {info?.descricao && <span class="acesso__desc">{info.descricao}</span>}
+                    {info?.descricao && <span class="acesso__desc" data-gh-descricao={r}>{info.descricao}</span>}
                     <Linguagens repos={[r]} />
                     {info && (
                       <span class="acesso__meta mono">
-                        criado em {mesAno(info.criado)} · última atualização em {mesAno(info.atualizado)}
+                        criado em {mesAno(info.criado)} · {info.commits} commits · último push{' '}
+                        <time datetime={info.atualizado} data-gh-push={r} data-relativo>
+                          em {mesAno(info.atualizado)}
+                        </time>
                         {info.licenca && info.licenca !== 'NOASSERTION' ? ` · licença ${info.licenca}` : ''}
                       </span>
                     )}
+                    {info?.ultimo_commit && <span class="acesso__commit">“{info.ultimo_commit.mensagem}”</span>}
                     <Icone nome="diagonal" />
                   </a>
                 );
@@ -511,6 +516,33 @@ const jsonld = {
 </Base>
 
 <style>
+  /* barra de leitura presa ao cabeçalho, movida pela própria rolagem (sem JS) */
+  .progresso {
+    position: fixed;
+    top: 71px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--latao);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .progresso {
+      animation: progresso linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @keyframes progresso {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   /* ---------- abertura ---------- */
   .abertura {
     padding: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 80px);
@@ -1362,6 +1394,12 @@ const jsonld = {
 
   .acesso__desc {
     font-size: var(--t-peq);
+    color: var(--tinta-3);
+  }
+
+  .acesso__commit {
+    font-size: var(--t-peq);
+    font-style: italic;
     color: var(--tinta-3);
   }
 

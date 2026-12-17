@@ -15,6 +15,9 @@ export const urlProjeto = (p: Projeto) =>
 
 // ---------- GitHub ----------
 
+export type Commit = { mensagem: string; data: string; sha: string; url: string };
+export type ItemAtividade = Commit & { repo: string; push: string };
+
 export type Repo = {
   url: string;
   descricao: string;
@@ -26,10 +29,23 @@ export type Repo = {
   licenca: string | null;
   linguagens: Record<string, number>;
   commits: number;
+  ultimo_commit?: Commit | null;
 };
 
 const repos = github.repos as Record<string, Repo>;
-export const GITHUB = { gerado_em: github.gerado_em, usuario: github.usuario };
+export const GITHUB = {
+  gerado_em: github.gerado_em,
+  usuario: github.usuario,
+  atividade: ((github as { atividade?: ItemAtividade[] }).atividade ?? []) as ItemAtividade[],
+};
+
+// repositório -> página do projeto no site, para a atividade recente apontar para a história
+export async function projetosPorRepo() {
+  const mapa: Record<string, { titulo: string; href: string }> = {};
+  for (const p of await projetos()) for (const r of p.data.repos) mapa[r] ??= { titulo: p.data.titulo, href: urlProjeto(p) };
+  mapa['GabrielRicardo1.github.io'] ??= { titulo: 'Este site', href: '/' };
+  return mapa;
+}
 
 export function repo(nome: string): Repo | undefined {
   return repos[nome];
@@ -89,6 +105,10 @@ const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'o
 export function mesAno(iso: string) {
   const d = new Date(iso);
   return `${MESES[d.getUTCMonth()]}/${d.getUTCFullYear()}`;
+}
+
+export function dataCurta(iso: string) {
+  return new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' }).replace(/\./g, '');
 }
 
 export function dataLonga(iso: string) {

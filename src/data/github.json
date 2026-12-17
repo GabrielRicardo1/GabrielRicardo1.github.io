@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-16T17:16:18.355Z",
+ "gerado_em": "2026-12-17T17:42:13.785Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
@@ -13,7 +13,7 @@
    "homepage": "https://gabrielricardo1.github.io/lastro/",
    "criado": "2026-12-16T13:49:34Z",
    "atualizado": "2026-12-16T17:01:12Z",
-   "estrelas": 0,
+   "estrelas": 1,
    "topicos": [
     "b3",
     "data-engineering",
@@ -28,13 +28,19 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "TypeScript": 251204,
-    "Python": 125814,
+    "TypeScript": 251244,
+    "Python": 129752,
     "CSS": 17029,
     "Dockerfile": 1364,
     "HTML": 660
    },
-   "commits": 10
+   "commits": 10,
+   "ultimo_commit": {
+    "mensagem": "README em inglês, versão em português e licença MIT",
+    "data": "2026-12-16T17:01:10Z",
+    "sha": "304006a",
+    "url": "https://github.com/GabrielRicardo1/lastro/commit/304006adfb698be2362122e73c9dc6cebe8a88fe"
+   }
   },
   "olist-storytelling": {
    "url": "https://github.com/GabrielRicardo1/olist-storytelling",
@@ -64,12 +70,18 @@
     "JavaScript": 2384,
     "PowerShell": 836
    },
-   "commits": 2
+   "commits": 2,
+   "ultimo_commit": {
+    "mensagem": "Licença MIT",
+    "data": "2026-12-16T17:07:19Z",
+    "sha": "170ce1a",
+    "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/170ce1a7a3c765d48ce2df3cafe51723ef699f25"
+   }
   },
   "sciencecar": {
    "url": "https://github.com/GabrielRicardo1/sciencecar",
    "descricao": "LEGO SPIKE Prime car driven by a PS4 controller or keyboard, used to teach programming and physics to kids",
-   "homepage": null,
+   "homepage": "https://gabrielricardo1.github.io/projetos/sciencecar/",
    "criado": "2024-09-16T22:41:14Z",
    "atualizado": "2026-12-16T13:52:01Z",
    "estrelas": 1,
@@ -84,14 +96,20 @@
    "linguagens": {
     "Python": 1930
    },
-   "commits": 4
+   "commits": 4,
+   "ultimo_commit": {
+    "mensagem": "Rewrite README and give the photos descriptive names",
+    "data": "2026-12-16T13:46:34Z",
+    "sha": "d01fcbb",
+    "url": "https://github.com/GabrielRicardo1/sciencecar/commit/d01fcbb4f35be70c3dba2749ebffe83a8a9fc85b"
+   }
   },
   "Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web": {
    "url": "https://github.com/GabrielRicardo1/Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web",
    "descricao": "Tutorial para alunos do técnico em informática: primeira API com TypeScript, Express e SQLite no GitHub Codespaces",
-   "homepage": null,
+   "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-07-12T11:37:38Z",
-   "atualizado": "2026-12-16T13:51:58Z",
+   "atualizado": "2026-12-17T12:50:09Z",
    "estrelas": 0,
    "topicos": [
     "beginners",
@@ -106,14 +124,20 @@
     "HTML": 4369,
     "TypeScript": 2320
    },
-   "commits": 41
+   "commits": 42,
+   "ultimo_commit": {
+    "mensagem": "Usa endereços de exemplo e nomes neutros nos exemplos do tutorial",
+    "data": "2026-12-17T12:50:06Z",
+    "sha": "994d39d",
+    "url": "https://github.com/GabrielRicardo1/Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
+   }
   },
   "Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web": {
    "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web",
    "descricao": "Tutorial para alunos do técnico em informática: autenticação com token, autorização e CRUD com Express e SQLite",
-   "homepage": null,
+   "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-08-29T12:30:45Z",
-   "atualizado": "2026-12-16T13:51:47Z",
+   "atualizado": "2026-12-17T12:46:31Z",
    "estrelas": 0,
    "topicos": [
     "authentication",
@@ -130,28 +154,43 @@
     "HTML": 3537,
     "JavaScript": 3348
    },
-   "commits": 21
+   "commits": 22,
+   "ultimo_commit": {
+    "mensagem": "Usa endereços de exemplo nos usuários de teste",
+    "data": "2026-12-17T12:44:24Z",
+    "sha": "1b24acd",
+    "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
+   }
   },
   "Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI": {
    "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI",
-   "descricao": "Exercises from the Applied Mathematics and Statistics for Data Science course (Data Science Academy), in Python",
+   "descricao": "Matemática e estatística para data science em Python: recomendação com vetores, rede neural do zero, PCA na curva de juros, exercícios e anotações (curso da Data Science Academy)",
    "homepage": null,
    "criado": "2026-03-08T22:15:29Z",
-   "atualizado": "2026-12-16T13:51:28Z",
+   "atualizado": "2026-12-17T17:26:13Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
+    "linear-algebra",
     "mathematics",
     "matplotlib",
     "numpy",
+    "pca",
     "python",
     "statistics"
    ],
    "licenca": null,
    "linguagens": {
-    "Python": 9189
+    "Jupyter Notebook": 3501132,
+    "Python": 72602
    },
-   "commits": 4
+   "commits": 28,
+   "ultimo_commit": {
+    "mensagem": "README com os projetos 7 a 10",
+    "data": "2026-12-17T17:26:09Z",
+    "sha": "49f346e",
+    "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+   }
   },
   "TrabalhoN2Algoritmos2": {
    "url": "https://github.com/GabrielRicardo1/TrabalhoN2Algoritmos2",
@@ -169,7 +208,13 @@
    "linguagens": {
     "C": 24069
    },
-   "commits": 2
+   "commits": 2,
+   "ultimo_commit": {
+    "mensagem": "Adiciona README",
+    "data": "2026-12-16T13:46:33Z",
+    "sha": "7f7866b",
+    "url": "https://github.com/GabrielRicardo1/TrabalhoN2Algoritmos2/commit/7f7866bbb053e20f6491049399b27e152045c709"
+   }
   },
   "TrabalhoN1Algoritmos2": {
    "url": "https://github.com/GabrielRicardo1/TrabalhoN1Algoritmos2",
@@ -188,7 +233,13 @@
    "linguagens": {
     "C": 9881
    },
-   "commits": 9
+   "commits": 9,
+   "ultimo_commit": {
+    "mensagem": "Move o código para a raiz e adiciona README",
+    "data": "2026-12-16T13:46:33Z",
+    "sha": "e11d9a9",
+    "url": "https://github.com/GabrielRicardo1/TrabalhoN1Algoritmos2/commit/e11d9a9f728026db315192db6130aff0e265ba00"
+   }
   },
   "CRUD-e-POO-para-Gestao-de-Funcionarios": {
    "url": "https://github.com/GabrielRicardo1/CRUD-e-POO-para-Gestao-de-Funcionarios",
@@ -209,7 +260,13 @@
     "Python": 2523,
     "CSS": 168
    },
-   "commits": 7
+   "commits": 7,
+   "ultimo_commit": {
+    "mensagem": "Remove cache do Python, adiciona requirements e instruções de execução",
+    "data": "2026-12-16T13:46:31Z",
+    "sha": "63cbeb5",
+    "url": "https://github.com/GabrielRicardo1/CRUD-e-POO-para-Gestao-de-Funcionarios/commit/63cbeb5e88a96fced835e2a54f318aa7a58bca9a"
+   }
   },
   "CryptoAndChallenges-python": {
    "url": "https://github.com/GabrielRicardo1/CryptoAndChallenges-python",
@@ -230,7 +287,13 @@
    "linguagens": {
     "Python": 16123
    },
-   "commits": 17
+   "commits": 17,
+   "ultimo_commit": {
+    "mensagem": "Rewrite README as an index of the scripts",
+    "data": "2026-12-16T13:46:32Z",
+    "sha": "001b136",
+    "url": "https://github.com/GabrielRicardo1/CryptoAndChallenges-python/commit/001b13676f06ba84205359160810c30c5ce10cf0"
+   }
   },
   "ExerciciosAlgoritmos": {
    "url": "https://github.com/GabrielRicardo1/ExerciciosAlgoritmos",
@@ -248,7 +311,63 @@
    "linguagens": {
     "C": 36500
    },
-   "commits": 12
+   "commits": 12,
+   "ultimo_commit": {
+    "mensagem": "Organiza os exercícios por assunto e adiciona README",
+    "data": "2026-12-16T13:46:32Z",
+    "sha": "e4d4110",
+    "url": "https://github.com/GabrielRicardo1/ExerciciosAlgoritmos/commit/e4d41101e2454c09591fa671f9549350e839bdea"
+   }
   }
- }
+ },
+ "atividade": [
+  {
+   "repo": "GabrielRicardo1.github.io",
+   "push": "2026-12-17T17:27:41Z",
+   "mensagem": "Matemática e estatística: projetos 7 a 10",
+   "data": "2026-12-17T17:27:38Z",
+   "sha": "1f57131",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/1f57131127b9205087cd92e6bc14e03cfe07b64e"
+  },
+  {
+   "repo": "Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI",
+   "push": "2026-12-17T17:26:13Z",
+   "mensagem": "README com os projetos 7 a 10",
+   "data": "2026-12-17T17:26:09Z",
+   "sha": "49f346e",
+   "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+  },
+  {
+   "repo": "Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web",
+   "push": "2026-12-17T12:50:09Z",
+   "mensagem": "Usa endereços de exemplo e nomes neutros nos exemplos do tutorial",
+   "data": "2026-12-17T12:50:06Z",
+   "sha": "994d39d",
+   "url": "https://github.com/GabrielRicardo1/Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
+  },
+  {
+   "repo": "Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web",
+   "push": "2026-12-17T12:46:31Z",
+   "mensagem": "Usa endereços de exemplo nos usuários de teste",
+   "data": "2026-12-17T12:44:24Z",
+   "sha": "1b24acd",
+   "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
+  },
+  {
+   "repo": "olist-storytelling",
+   "push": "2026-12-16T17:07:20Z",
+   "mensagem": "Licença MIT",
+   "data": "2026-12-16T17:07:19Z",
+   "sha": "170ce1a",
+   "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/170ce1a7a3c765d48ce2df3cafe51723ef699f25"
+  },
+  {
+   "repo": "lastro",
+   "push": "2026-12-16T17:01:12Z",
+   "mensagem": "README em inglês, versão em português e licença MIT",
+   "data": "2026-12-16T17:01:10Z",
+   "sha": "304006a",
+   "url": "https://github.com/GabrielRicardo1/lastro/commit/304006adfb698be2362122e73c9dc6cebe8a88fe"
+  }
+ ]
 }

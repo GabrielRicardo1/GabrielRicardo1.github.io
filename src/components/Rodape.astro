@@ -39,7 +39,11 @@ import { GITHUB, dataLonga } from '../lib/dados';
         {PERFIL.nome} · {PERFIL.local}
       </p>
       <p>
-        Dados dos repositórios lidos da API do GitHub em {dataLonga(GITHUB.gerado_em)}. Nada aqui é recomendação de investimento.
+        <span class="sync" data-gh-sync data-estado="base">
+          <i aria-hidden="true"></i>
+          <span data-gh-sync-texto>Dados do GitHub de {dataLonga(GITHUB.gerado_em)}</span>
+        </span>
+        <br />Nada aqui é recomendação de investimento.
       </p>
       <p>
         <a href="/curriculo/">Currículo</a> · <a href="https://github.com/GabrielRicardo1/GabrielRicardo1.github.io" target="_blank" rel="noopener">Código deste site</a>

@@ -28,9 +28,9 @@
   --noite-texto: #e9e4d8;
   --noite-suave: #a3a9b4;
 
-  --serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
-  --sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --serif: 'Newsreader Variable', 'Newsreader', 'Newsreader reserva', Georgia, 'Times New Roman', serif;
+  --sans: 'Geist Variable', 'Geist', 'Geist reserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono', 'Geist Mono reserva', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   --largura: 1240px;
   --margem: clamp(20px, 5vw, 56px);
@@ -47,6 +47,46 @@
 
   --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sombra: 0 1px 0 rgba(18, 22, 30, 0.04), 0 12px 32px -18px rgba(18, 22, 30, 0.28);
+}
+
+/* Fontes de reserva com a métrica ajustada às fontes do site: enquanto Newsreader e
+   Geist carregam, o texto ocupa o mesmo espaço e a página não pula quando elas chegam.
+   Valores medidos no navegador com canvas.measureText sobre um trecho do site. */
+@font-face {
+  font-family: 'Newsreader reserva';
+  src: local('Georgia');
+  size-adjust: 101.92%;
+  ascent-override: 72.61%;
+  descent-override: 26.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader reserva';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 91.14%;
+  ascent-override: 81.2%;
+  descent-override: 29.63%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist reserva';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 101.69%;
+  ascent-override: 99.32%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Mono reserva';
+  src: local('Courier New'), local('CourierNewPSMT');
+  size-adjust: 99.98%;
+  ascent-override: 101.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }
 
 /* ==========================================================================
@@ -592,9 +632,80 @@ li::marker {
   font-size: inherit;
 }
 
+/* sinal de sincronização com o GitHub: ponto + texto */
+.sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  color: var(--tinta-3);
+}
+
+.sync i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cinza-dado);
+  transition: background 0.4s;
+}
+
+.sync[data-estado='ok'] i {
+  background: var(--petroleo);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--petroleo) 50%, transparent);
+  animation: pulso 2.4s 2;
+}
+
+.sync[data-estado='buscando'] i {
+  background: var(--latao);
+  animation: piscar 1s infinite alternate;
+}
+
+.sync[data-estado='antigo'] i {
+  background: var(--latao);
+}
+
+.secao--escura .sync {
+  color: var(--noite-suave);
+}
+
+@keyframes piscar {
+  to {
+    opacity: 0.25;
+  }
+}
+
 /* ==========================================================================
    Movimento
    ========================================================================== */
+
+/* transição entre páginas: o navegador faz o crossfade e, onde o mesmo
+   view-transition-name aparece nas duas páginas, leva o elemento de um lugar ao outro */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--curva);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--curva);
+}
+
+/* o cabeçalho fica parado durante a troca */
+.topo {
+  view-transition-name: topo;
+}
+
+::view-transition-group(topo) {
+  animation: none;
+}
 
 .revelar {
   opacity: 0;
@@ -619,6 +730,10 @@ li::marker {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
   }
 
   *,

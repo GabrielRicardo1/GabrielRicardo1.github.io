@@ -3,9 +3,9 @@ name: Publicar site
 on:
   push:
     branches: [main]
-  # uma vez por semana, para atualizar os dados lidos da API do GitHub
+  # todo dia, para o HTML sair com os dados do GitHub do dia (o navegador ainda busca a versão atual)
   schedule:
-    - cron: '0 9 * * 1'
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:

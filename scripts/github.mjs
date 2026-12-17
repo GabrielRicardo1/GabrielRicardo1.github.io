@@ -23,14 +23,26 @@ async function api(caminho) {
   return r;
 }
 
-// total de commits do branch padrão: pede 1 por página e lê o número da última página
-async function contarCommits(repo) {
+// pede 1 commit por página: o corpo traz o último commit e o cabeçalho link,
+// o número da última página, que é o total de commits do branch padrão
+async function commits(repo) {
   const r = await api(`repos/${USUARIO}/${repo}/commits?per_page=1`);
-  const link = r.headers.get('link') ?? '';
-  const ultima = link.match(/[?&]page=(\d+)>; rel="last"/);
-  if (ultima) return Number(ultima[1]);
-  return (await r.json()).length;
+  const lista = await r.json();
+  const ultima = (r.headers.get('link') ?? '').match(/[?&]page=(\d+)>; rel="last"/);
+  return { total: ultima ? Number(ultima[1]) : lista.length, ultimo: resumoCommit(lista[0]) };
 }
+
+function resumoCommit(c) {
+  if (!c) return null;
+  return {
+    mensagem: c.commit.message.split('\n')[0].slice(0, 140),
+    data: c.commit.committer?.date ?? c.commit.author?.date,
+    sha: c.sha.slice(0, 7),
+    url: c.html_url,
+  };
+}
+
+const ATIVIDADE = 6;
 
 async function main() {
   const nomes = JSON.parse(await readFile(new URL('src/data/repos.json', RAIZ), 'utf8'));
@@ -45,6 +57,7 @@ async function main() {
       continue;
     }
     const linguagens = await (await api(`repos/${USUARIO}/${nome}/languages`)).json();
+    const c = await commits(nome);
     repos[nome] = {
       url: r.html_url,
       descricao: r.description ?? '',
@@ -55,9 +68,21 @@ async function main() {
       topicos: r.topics ?? [],
       licenca: r.license?.spdx_id ?? null,
       linguagens,
-      commits: await contarCommits(nome),
+      commits: c.total,
+      ultimo_commit: c.ultimo,
     };
     console.log(`${nome}: ${repos[nome].commits} commits`);
+  }
+
+  // atividade recente: todos os repositórios públicos, não só os do site,
+  // menos forks, arquivados e o README do perfil
+  const publicos = await (await api(`users/${USUARIO}/repos?per_page=100&sort=pushed`)).json();
+  const atividade = [];
+  for (const r of publicos) {
+    if (atividade.length >= ATIVIDADE) break;
+    if (r.private || r.fork || r.archived || r.name === USUARIO) continue;
+    const ultimo = repos[r.name]?.ultimo_commit ?? (await commits(r.name)).ultimo;
+    if (ultimo) atividade.push({ repo: r.name, push: r.pushed_at, ...ultimo });
   }
 
   const dados = {
@@ -69,6 +94,7 @@ async function main() {
       desde: usuario.created_at,
     },
     repos,
+    atividade,
   };
   await writeFile(SAIDA, JSON.stringify(dados, null, 1) + '\n');
   console.log(`github.json atualizado (${Object.keys(repos).length} repositórios)`);

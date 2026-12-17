@@ -5,6 +5,7 @@ import MapaTernario from '../components/MapaTernario.astro';
 import ProjetoDestaque from '../components/ProjetoDestaque.astro';
 import Grafico from '../components/graficos/Grafico.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
+import Atividade from '../components/Atividade.astro';
 import { projetos, urlProjeto, temPagina } from '../lib/dados';
 import { PERFIL } from '../data/perfil';
 import { CATEGORIAS } from '../data/categorias';
@@ -182,7 +183,7 @@ const passos = [
       <header class="cabeca cabeca--lado">
         <div>
           <p class="rotulo">Mais trabalhos</p>
-          <h2>Ensino, faculdade e <em>a base técnica</em></h2>
+          <h2>Estudos, ensino e <em>a base técnica</em></h2>
         </div>
         <a class="link-seta" href="/projetos/">Abrir o hub de projetos <Icone nome="seta" /></a>
       </header>
@@ -206,6 +207,17 @@ const passos = [
           })
         }
       </ul>
+
+      <div class="agora">
+        <div class="agora__texto revelar">
+          <p class="rotulo">Em andamento</p>
+          <h3>O que mudou nos repositórios</h3>
+          <p>Os últimos commits, lidos da API do GitHub quando você abre a página.</p>
+        </div>
+        <div class="revelar" style="--atraso:80ms">
+          <Atividade />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -512,6 +524,30 @@ const passos = [
       padding: 24px 0;
       border-left: 0;
       border-bottom: 1px solid var(--noite-linha);
+    }
+  }
+
+  /* em andamento */
+  .agora {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(28px, 5vw, 80px);
+    margin-top: clamp(64px, 8vw, 112px);
+  }
+
+  .agora h3 {
+    margin-bottom: 14px;
+    font-size: var(--t-h3);
+  }
+
+  .agora__texto p:not(.rotulo) {
+    max-width: 34ch;
+    color: var(--tinta-3);
+  }
+
+  @media (max-width: 860px) {
+    .agora {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
