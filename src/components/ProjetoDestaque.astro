@@ -61,7 +61,7 @@ const url = `/projetos/${projeto.id}/`;
     <p class="destaque__cats">{d.categorias.slice(0, 3).map((c) => CATEGORIAS[c as keyof typeof CATEGORIAS].curto).join(' · ')}</p>
 
     <div class="destaque__acoes">
-      <a class="botao" href={url}>Ver estudo de caso <Icone nome="seta" /></a>
+      <a class="botao" href={url}>Ler a história <Icone nome="seta" /></a>
       {
         d.demo && (
           <a class="link-seta" href={d.demo} target="_blank" rel="noopener">
