@@ -7,7 +7,7 @@ import { CATEGORIAS, STATUS, type ChaveCategoria } from '../../data/categorias';
 
 const todos = await projetos();
 const grupos = [
-  { id: 'principais', titulo: 'Projetos principais', sub: 'Produtos completos, com página de história, demonstração ao vivo e camada técnica.', itens: todos.filter((p) => p.data.nivel === 'estrategico') },
+  { id: 'principais', titulo: 'Projetos principais', sub: 'Produtos completos, com estudo de caso, demonstração ao vivo e camada técnica.', itens: todos.filter((p) => p.data.nivel === 'estrategico') },
   { id: 'estudos', titulo: 'Estudos', sub: 'Projetos de curso refeitos além do roteiro, com testes e dados reais.', itens: todos.filter((p) => p.data.nivel === 'secundario' && !p.data.categorias.includes('ensino')) },
   { id: 'ensino', titulo: 'Ensino', sub: 'Material que construí para ensinar programação.', itens: todos.filter((p) => p.data.nivel === 'secundario' && p.data.categorias.includes('ensino')) },
   { id: 'arquivo', titulo: 'Arquivo', sub: 'Exercícios e trabalhos de faculdade e cursos. Mostram de onde veio a base; os links abrem o GitHub.', itens: todos.filter((p) => p.data.nivel === 'arquivo').sort((a, b) => b.data.ano - a.data.ano || a.data.ordem - b.data.ordem) },
@@ -122,7 +122,7 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
                       <Linguagens repos={p.data.repos} />
                       <div class="card-p__acoes">
                         <a class="botao botao--peq" href={urlProjeto(p)}>
-                          Ler a história <Icone nome="seta" />
+                          Ver estudo de caso <Icone nome="seta" />
                         </a>
                         {p.data.demo && (
                           <a class="link-seta" href={p.data.demo} target="_blank" rel="noopener">

@@ -48,16 +48,16 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'lastro-acerto' && (
     <Barras
       escuro={escuro}
-      titulo="O modelo de 96% acerta a direção do preço tanto quanto uma moeda"
+      titulo="Modelo de 96% de acurácia: na direção do preço, desempenho equivalente ao acaso"
       subtitulo="Random forest com as variáveis do notebook original, ações da B3, validação walk-forward"
       max={1}
-      referencia={{ valor: 0.5, rotulo: '50%: o acerto de uma moeda' }}
+      referencia={{ valor: 0.5, rotulo: '50%: acerto ao acaso' }}
       itens={[
         { rotulo: 'No alvo do notebook', detalhe: 'média de 10 dias acima da de 60', valor: 0.964, texto: '96,4%', tipo: 'neutro' },
         { rotulo: 'Na direção do preço', detalhe: 'alta ou queda em 20 pregões', valor: 0.5, texto: '50,0%', tipo: 'destaque' },
         { rotulo: 'Apostando sempre na alta', detalhe: 'sem modelo nenhum', valor: 0.541, texto: '54,1%', tipo: 'neutro' },
       ]}
-      fonte="Lastro, laboratório quant (experimento A). O alvo original é quase uma função das variáveis do mesmo dia, por isso o número alto."
+      fonte="Lastro, laboratório quant (experimento A). O alvo original é praticamente uma função das variáveis do mesmo dia, o que explica a acurácia alta."
     />
   )
 }

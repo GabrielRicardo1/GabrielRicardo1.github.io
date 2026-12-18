@@ -60,8 +60,8 @@ function paginaInicial() {
     h1 { font-size: 86px; margin-top: 34px; max-width: 1000px; }
   </style>
   <div class="tudo">
-    <p class="rotulo mono">Engenharia de dados · Analytics · Mercado financeiro</p>
-    <h1>Construo o caminho do dado bruto até a decisão, <em>e desconfio de todo número bonito.</em></h1>
+    <p class="rotulo mono">Portfólio · Python · SQL · dbt</p>
+    <h1>Engenharia de dados e analytics <em>para o mercado financeiro.</em></h1>
   </div>
   <div class="rodape">${assinatura}<span class="mono">gabrielricardo1.github.io</span></div>`;
 }

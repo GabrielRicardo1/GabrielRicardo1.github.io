@@ -40,10 +40,10 @@ const trabalho = [
 ];
 
 const passos = [
-  { t: 'Buscar na fonte', p: 'Pego o dado de onde ele nasce, sem planilha copiada no caminho.', ex: 'Cotações da B3, balanços da CVM, juros do Banco Central.' },
-  { t: 'Organizar e testar', p: 'Estruturo em camadas e escrevo testes que param o processo se um número não fecha.', ex: `${linhagem.modelos} modelos e ${linhagem.testes} testes no Lastro.` },
-  { t: 'Analisar com desconfiança', p: 'Comparo cada resultado com a referência mais simples antes de acreditar nele.', ex: 'O modelo de 96% contra apostar sempre na alta.' },
-  { t: 'Entregar para quem decide', p: 'O resultado vira tela, apresentação ou automação que alguém de fora da área consegue usar.', ex: 'Dez telas no Lastro, 24 slides gerados dos dados na Olist.' },
+  { t: 'Dados na origem', p: 'Coleta direto das fontes oficiais, sem planilhas intermediárias.', ex: 'Cotações da B3, balanços da CVM, juros do Banco Central.' },
+  { t: 'Modelagem e testes', p: 'Camadas modeladas em dbt, com testes que interrompem o pipeline quando um número não fecha.', ex: `${linhagem.modelos} modelos e ${linhagem.testes} testes no Lastro.` },
+  { t: 'Validação', p: 'Todo resultado é comparado a uma referência simples antes de ser considerado.', ex: 'O modelo de 96% contra apostar sempre na alta.' },
+  { t: 'Entrega', p: 'O resultado vira produto: telas, apresentações ou automações usadas por quem não é da área.', ex: 'Dez telas no Lastro, 24 slides gerados dos dados na Olist.' },
 ];
 ---
 
@@ -55,16 +55,16 @@ const passos = [
   <section class="hero">
     <div class="largura hero__grade">
       <div class="hero__texto">
-        <p class="rotulo">Engenharia de dados · Analytics · Mercado financeiro</p>
+        <p class="rotulo">Python · SQL · dbt · Power BI</p>
         <h1>
-          Construo o caminho do dado bruto até a decisão, <em>e desconfio de todo número bonito no meio dele.</em>
+          Engenharia de dados e analytics <em>para o mercado financeiro.</em>
         </h1>
         <p class="hero__lead">
-          Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde construo a plataforma interna de indicadores da área. Estudo Sistemas de Informação, tenho a CPA da ANBIMA e levo dados e automação para onde um erro de conta custa caro: o mercado financeiro.
+          Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde desenvolvo a plataforma interna de indicadores da área. Construo pipelines, modelos de dados testados e análises que chegam prontas para quem decide. Graduando em Sistemas de Informação, com certificação CPA da ANBIMA.
         </p>
         <div class="botoes">
           <a class="botao" href="/projetos/">Ver os projetos <Icone nome="seta" /></a>
-          <a class="botao botao--linha" href="/sobre/">Minha trajetória</a>
+          <a class="botao botao--linha" href="/sobre/">Trajetória</a>
         </div>
         <p class="hero__redes">
           <a href={PERFIL.github} target="_blank" rel="noopener"><Icone nome="github" /> GitHub</a>
@@ -102,7 +102,7 @@ const passos = [
       <header class="cabeca cabeca--lado">
         <div>
           <p class="rotulo">Projetos em destaque</p>
-          <h2>Dois produtos completos, <em>do dado bruto à tela</em></h2>
+          <h2>Produtos de dados completos, <em>da ingestão à interface</em></h2>
         </div>
         <a class="link-seta" href="/projetos/">Todos os projetos <Icone nome="seta" /></a>
       </header>
@@ -118,7 +118,7 @@ const passos = [
       <header class="cabeca cabeca--lado">
         <div>
           <p class="rotulo">No trabalho</p>
-          <h2 id="trabalho-titulo">Hoje, na EQI Investimentos: <em>os indicadores de uma área inteira numa só plataforma</em></h2>
+          <h2 id="trabalho-titulo">Na EQI Investimentos: <em>plataforma de indicadores de Customer Experience</em></h2>
         </div>
         <a class="link-seta" href="/sobre/#eqi">A experiência completa <Icone nome="seta" /></a>
       </header>
@@ -147,13 +147,13 @@ const passos = [
     <div class="largura">
       <div class="pensar">
         <div class="pensar__texto revelar">
-          <p class="rotulo">Como eu penso</p>
-          <h2>Um modelo com 96% de acerto. <em>Eu não acreditei.</em></h2>
+          <p class="rotulo">Método</p>
+          <h2>Validação antes da conclusão</h2>
           <p>
-            Um notebook popular no Kaggle prevê sinais de compra e venda com mais de 90% de acerto. Reproduzi nas ações da B3 e fiz a pergunta que importa para quem investe: ele acerta para onde o preço vai?
+            Um notebook popular no Kaggle reporta mais de 90% de acurácia na previsão de sinais de compra e venda. Reproduzi o modelo com ações da B3 e avaliei a métrica que importa para uma decisão de investimento: a direção do preço.
           </p>
           <p>
-            Acerta metade das vezes. Apostar sempre na alta acerta mais. O número alto vinha de um alvo que era quase uma cópia das informações de entrada, o tipo de erro que passa despercebido num relatório. É o que eu procuro antes de mostrar qualquer resultado.
+            Na direção de 20 pregões, a acurácia cai para 50%, abaixo dos 54% obtidos apostando sempre na alta. O resultado original vinha de um alvo derivado das próprias variáveis de entrada, um caso de vazamento de informação. Essa verificação faz parte de todo resultado que publico.
           </p>
           <a class="link-seta link-seta--claro" href="/projetos/lastro/#resultados">Ver o laboratório do Lastro <Icone nome="seta" /></a>
         </div>
@@ -183,7 +183,7 @@ const passos = [
       <header class="cabeca cabeca--lado">
         <div>
           <p class="rotulo">Mais trabalhos</p>
-          <h2>Estudos, ensino e <em>a base técnica</em></h2>
+          <h2>Estudos, ensino e <em>fundamentos técnicos</em></h2>
         </div>
         <a class="link-seta" href="/projetos/">Abrir o hub de projetos <Icone nome="seta" /></a>
       </header>
@@ -210,9 +210,9 @@ const passos = [
 
       <div class="agora">
         <div class="agora__texto revelar">
-          <p class="rotulo">Em andamento</p>
-          <h3>O que mudou nos repositórios</h3>
-          <p>Os últimos commits, lidos da API do GitHub quando você abre a página.</p>
+          <p class="rotulo">Atividade recente</p>
+          <h3>Últimos commits</h3>
+          <p>Atualizações mais recentes nos repositórios públicos, sincronizadas com a API do GitHub a cada visita.</p>
         </div>
         <div class="revelar" style="--atraso:80ms">
           <Atividade />
@@ -227,7 +227,7 @@ const passos = [
       <header class="cabeca cabeca--lado">
         <div>
           <p class="rotulo">Trajetória</p>
-          <h2>Da operação à automação, <em>e da automação aos dados</em></h2>
+          <h2>De operações e automação RPA <em>a dados no mercado financeiro</em></h2>
           <p>Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros na BRF e hoje, como analista na EQI Investimentos, construo a plataforma que reúne os indicadores de Customer Experience.</p>
         </div>
         <a class="link-seta" href="/sobre/">A trajetória completa <Icone nome="seta" /></a>
