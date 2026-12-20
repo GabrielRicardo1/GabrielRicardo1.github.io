@@ -15,6 +15,11 @@ const principais = (await getCollection('projetos'))
 
 const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+// no currículo, os cursos da mesma escola da formação livre entram numa linha só, para caber em uma página
+const cursosDaFormacao = CURSOS.filter((c) => c.lugar === FORMACAO_LIVRE.lugar);
+const outrosCursos = CURSOS.filter((c) => c.lugar !== FORMACAO_LIVRE.lugar);
+const horas = (c: (typeof CURSOS)[number]) => c.detalhe?.match(/^(\d+) horas/)?.[1];
+
 const COMPETENCIAS = [
   { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, ETL, modelagem de dados' },
   { area: 'BI e análise', itens: 'Power BI, KPIs executivos, análise exploratória, visualização de dados' },
@@ -122,6 +127,9 @@ const COMPETENCIAS = [
           <div class="cv-mini">
             <strong>{FORMACAO_LIVRE.titulo}</strong>
             <span>{FORMACAO_LIVRE.lugar} · em andamento</span>
+            {cursosDaFormacao.length > 0 && (
+              <span>Concluídos: {cursosDaFormacao.map((c) => `${c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)} h)` : ''}`).join('; ')}</span>
+            )}
           </div>
           {
             CERTIFICACOES.map((c) => (
@@ -134,7 +142,7 @@ const COMPETENCIAS = [
             ))
           }
           {
-            CURSOS.map((c) => (
+            outrosCursos.map((c) => (
               <div class="cv-mini">
                 <strong>{c.titulo}</strong>
                 <span>

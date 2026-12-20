@@ -90,7 +90,7 @@ export const CERTIFICACOES = [
   { titulo: 'Power Automate for Desktop', lugar: 'Microsoft', periodo: 'nov/2025', detalhe: 'Automação de sistema e serviços, banco de dados e fluxos desktop e na nuvem.' },
 ];
 
-export type Curso = { titulo: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; andamento?: boolean };
+export type Curso = { titulo: string; curto?: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; andamento?: boolean };
 
 // formação longa em andamento (lista de cursos no repositório de estudos)
 export const FORMACAO_LIVRE: Curso = {
@@ -103,7 +103,24 @@ export const FORMACAO_LIVRE: Curso = {
 
 export const CURSOS: Curso[] = [
   {
+    titulo: 'Data Science para Análise Multivariada de Dados',
+    curto: 'Análise Multivariada de Dados',
+    lugar: 'Data Science Academy',
+    periodo: 'dez/2026',
+    detalhe: '80 horas, com 94% de aproveitamento.',
+    verificar: 'https://mycourse.app/Sgett3cG5loSC0igC',
+  },
+  {
+    titulo: 'Matemática e Estatística Aplicada para Data Science, Machine Learning e IA',
+    curto: 'Matemática e Estatística Aplicada',
+    lugar: 'Data Science Academy',
+    periodo: 'dez/2026',
+    detalhe: '84 horas, com 92% de aproveitamento.',
+    verificar: 'https://mycourse.app/nULUv3lT40igA4roZ',
+  },
+  {
     titulo: 'Storytelling, Dashboards e Técnicas de Apresentação para Cientistas de Dados',
+    curto: 'Storytelling e Dashboards',
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '72 horas, com 98% de aproveitamento.',
