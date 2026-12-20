@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-20T19:48:07.870Z",
+ "gerado_em": "2026-12-20T21:25:50.834Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
@@ -197,7 +197,7 @@
    "descricao": "Análise multivariada em Python: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering e regressão multi-target, com os erros do material documentados e dados reais de mercado e do Banco Central",
    "homepage": null,
    "criado": "2026-12-20T19:16:01Z",
-   "atualizado": "2026-12-20T19:16:12Z",
+   "atualizado": "2026-12-20T21:07:46Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -213,12 +213,12 @@
     "Jupyter Notebook": 6475009,
     "Python": 71926
    },
-   "commits": 14,
+   "commits": 15,
    "ultimo_commit": {
-    "mensagem": "Projeto 6 (PCA em sensores industriais) e aula de PCA do zero",
-    "data": "2026-12-20T18:14:21Z",
-    "sha": "70fce9c",
-    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/70fce9ccdd2a288fbb23e0717bcdb335c0325ac9"
+    "mensagem": "Projetos 9 e 10: rede neural para a umidade e API para servir a rede",
+    "data": "2026-12-20T21:07:42Z",
+    "sha": "1c24f29",
+    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/1c24f29d3b4c63fbbe06180122edd16580ced3ed"
    }
   },
   "TrabalhoN2Algoritmos2": {
@@ -352,19 +352,19 @@
  "atividade": [
   {
    "repo": "analise-multivariada",
-   "push": "2026-12-20T19:16:12Z",
-   "mensagem": "Projeto 6 (PCA em sensores industriais) e aula de PCA do zero",
-   "data": "2026-12-20T18:14:21Z",
-   "sha": "70fce9c",
-   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/70fce9ccdd2a288fbb23e0717bcdb335c0325ac9"
+   "push": "2026-12-20T21:07:46Z",
+   "mensagem": "Projetos 9 e 10: rede neural para a umidade e API para servir a rede",
+   "data": "2026-12-20T21:07:42Z",
+   "sha": "1c24f29",
+   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/1c24f29d3b4c63fbbe06180122edd16580ced3ed"
   },
   {
    "repo": "GabrielRicardo1.github.io",
-   "push": "2026-12-20T18:19:32Z",
-   "mensagem": "Certificados de Matemática e Estatística e de Análise Multivariada; no currículo, cursos da DSA numa linha só",
-   "data": "2026-12-20T18:19:29Z",
-   "sha": "83ee143",
-   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/83ee1432dbacf8d285677b6eaab3e00e4e30ea00"
+   "push": "2026-12-20T20:19:09Z",
+   "mensagem": "Análise multivariada: página do curso com os oito projetos, linha do tempo e competências",
+   "data": "2026-12-20T20:19:03Z",
+   "sha": "f20144c",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/f20144c9a7709f9aad8f27ae23af32eaded39f35"
   },
   {
    "repo": "lastro",

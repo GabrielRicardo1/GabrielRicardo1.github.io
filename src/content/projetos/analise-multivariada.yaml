@@ -1,7 +1,7 @@
 titulo: Análise multivariada de dados
-subtitulo: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering e regressão multi-target, com cada resultado do curso conferido e refeito em dados reais de mercado, do Banco Central e de fábrica.
+subtitulo: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering, regressão multi-target e uma rede neural servida por API, com cada resultado do curso conferido e refeito em dados reais de mercado, do Banco Central e de fábrica.
 resumo: >-
-  Anotações e oito projetos do curso de análise multivariada da Data Science Academy. Os testes foram escritos
+  Anotações e dez projetos do curso de análise multivariada da Data Science Academy. Os testes foram escritos
   com NumPy e conferidos contra o statsmodels e o scikit-learn. Em quase todo projeto, o material tinha um erro
   ou um atalho escondido nos dados que mudava a conclusão.
 categorias: [ml, financeira]
@@ -21,7 +21,8 @@ stack:
   - { nome: XGBoost, uso: 'seleção de modelos e detecção de fraude em contas Ethereum' }
   - { nome: factor_analyzer, uso: 'referência para KMO, Bartlett e extração por eixos principais' }
   - { nome: pandas, uso: 'limpeza das bases do curso e das séries do SGS do Banco Central' }
-  - { nome: pytest, uso: '66 testes cobrindo as anotações e os oito projetos' }
+  - { nome: Keras e Flask, uso: 'rede densa avaliada em janelas no tempo e servida por uma API com validação de entrada' }
+  - { nome: pytest, uso: '85 testes cobrindo as anotações e os dez projetos' }
 
 cartao:
   problema: Os projetos do curso rodam de ponta a ponta e dão números bonitos, mas vários dos números não se sustentam.
@@ -68,6 +69,8 @@ solucao:
     **Fraude em Ethereum.** O bloco de tokens vem vazio só nas fraudes e zero só nas legítimas, e a imputação do curso ensina o modelo a usar isso.
 
     **Regressão multi-target.** Na base do curso dá para calcular o erro mínimo; nas séries do Banco Central, o VAR conjunto não ganha dos modelos separados.
+
+    **Deep learning e API.** A rede da aula erra mais que prever a média porque o alvo não foi padronizado; avaliando em janelas no tempo, a estação do ano prevê a umidade melhor que qualquer rede. A API lê a entrada pelo nome do campo, e não pela ordem do JSON, e responde 400 ou 503 quando a entrada ou o modelo falham.
   tecnico: |
     - estatísticas de Wilks, Pillai, Hotelling-Lawley e Roy pelos autovalores de E⁻¹H, com as aproximações F do statsmodels
     - p-valores muito pequenos pelo log, sem parar no piso do float; MANOVA por permutação, M de Box e Mardia para checar as suposições
@@ -91,6 +94,7 @@ visual:
     - { src: analise-multivariada/escores-do-fator, titulo: Um fator só, legenda: 'O único fator que passa do acaso separa os clientes em dois blocos de 250.', simulado: true }
     - { src: analise-multivariada/media-e-desvio, titulo: Variância, não média, legenda: 'Nas 178 colunas anonimizadas, as médias das classes são iguais e o desvio da classe positiva é cerca de seis vezes maior.' }
     - { src: analise-multivariada/erro-acima-do-oraculo, titulo: O erro mínimo, legenda: 'Na base do curso, a regressão linear chega no piso do ruído e o Random Forest fica 44% acima no PIB.', simulado: true }
+    - { src: analise-multivariada/avaliacao-no-tempo, titulo: A estação ganha da rede, legenda: 'Em 5 janelas de 12 meses, repetir o mesmo mês do ano anterior erra menos que a rede corrigida; a da aula erra 25,24.' }
     - { src: analise-multivariada/efeito-do-desenho, titulo: Desenho amostral, legenda: 'Variância da média de cada desenho contra a amostra aleatória simples, nos 17.500 jogadores do FIFA 18.' }
 
 resultados:
@@ -101,6 +105,7 @@ resultados:
     - **PCA em sensores:** qualquer número de componentes fica em AUC de 0,67, contra 0,76 do Random Forest sem PCA; treinando no passado, todos caem para 0,53 a 0,59.
     - **Banco Central:** o VAR com mês do ano erra 17% menos que a média histórica no IPCA; atividade e câmbio não ganham da média.
     - **Segmentação:** o cancelamento, tirado do agrupamento, valida os grupos: 3%, 55% e 91%.
+    - **API da rede:** na versão da aula, os mesmos valores em outra ordem de campos davam umidade de 2,16 em vez de 72,15, com resposta 200.
   metricas:
     - { valor: '1.204', rotulo: 'de 1.335 contas legítimas viravam fraude pelo atalho do modelo do curso' }
     - { valor: '44%', rotulo: 'do erro da Random Forest escondido por sortear linhas do mesmo país' }
