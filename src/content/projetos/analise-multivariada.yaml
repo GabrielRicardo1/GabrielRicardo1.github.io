@@ -22,6 +22,7 @@ stack:
   - { nome: factor_analyzer, uso: 'referência para KMO, Bartlett e extração por eixos principais' }
   - { nome: pandas, uso: 'limpeza das bases do curso e das séries do SGS do Banco Central' }
   - { nome: Keras e Flask, uso: 'rede densa avaliada em janelas no tempo e servida por uma API com validação de entrada' }
+  - { nome: matplotlib, uso: 'as figuras dos notebooks, com o mesmo estilo nos dez projetos' }
   - { nome: pytest, uso: '85 testes cobrindo as anotações e os dez projetos' }
 
 cartao:
@@ -82,22 +83,23 @@ solucao:
     - Diebold-Mariano para comparar previsões; janela expansiva de 178 meses com séries do SGS
 
 visual:
+  graficos: [multivariada-expectativa]
   galeria:
     - { src: analise-multivariada/correlacao-acoes, titulo: 81 ações da B3, legenda: 'Só pela correlação dos retornos semanais, aparecem os blocos de bancos, commodities e economia doméstica.' }
     - { src: analise-multivariada/atalho-erc20, titulo: O atalho da fraude, legenda: 'No modelo do curso, trocar o zero pelo campo vazio faz 1.204 de 1.335 contas legítimas virarem fraude.' }
-    - { src: analise-multivariada/erro-por-etapa, titulo: Países nunca vistos, legenda: 'O erro da expectativa de vida para países fora do treino, do modelo do curso ao gradient boosting.' }
     - { src: analise-multivariada/previsao-bcb, titulo: Indicadores do Banco Central, legenda: 'Um mês à frente, só o IPCA fica abaixo da média histórica; atividade e câmbio não.' }
     - { src: analise-multivariada/pc2-no-tempo, titulo: O relógio da fábrica, legenda: 'Na SECOM, o 2º componente acompanha o calendário do processo e a queda da taxa de falha.' }
     - { src: analise-multivariada/segunda-feira-bova11, titulo: Segunda-feira no BOVA11, legenda: 'O gap de abertura da segunda varia mais, e o pregão dela é o mais calmo da semana.' }
     - { src: analise-multivariada/correlacao-total-e-intra, titulo: Correlação de grupos, legenda: 'A correlação de 0,9 entre as variáveis some dentro dos três grupos de clientes.', simulado: true }
     - { src: analise-multivariada/tres-grupos, titulo: Três grupos de 33, legenda: 'Os grupos aparecem nos componentes principais e em blocos contínuos de linhas do arquivo.', simulado: true }
     - { src: analise-multivariada/escores-do-fator, titulo: Um fator só, legenda: 'O único fator que passa do acaso separa os clientes em dois blocos de 250.', simulado: true }
-    - { src: analise-multivariada/media-e-desvio, titulo: Variância, não média, legenda: 'Nas 178 colunas anonimizadas, as médias das classes são iguais e o desvio da classe positiva é cerca de seis vezes maior.' }
+    - { src: analise-multivariada/media-e-desvio, titulo: 'Variância, não média', legenda: 'Nas 178 colunas anonimizadas, as médias das classes são iguais e o desvio da classe positiva é cerca de seis vezes maior.' }
     - { src: analise-multivariada/erro-acima-do-oraculo, titulo: O erro mínimo, legenda: 'Na base do curso, a regressão linear chega no piso do ruído e o Random Forest fica 44% acima no PIB.', simulado: true }
     - { src: analise-multivariada/avaliacao-no-tempo, titulo: A estação ganha da rede, legenda: 'Em 5 janelas de 12 meses, repetir o mesmo mês do ano anterior erra menos que a rede corrigida; a da aula erra 25,24.' }
     - { src: analise-multivariada/efeito-do-desenho, titulo: Desenho amostral, legenda: 'Variância da média de cada desenho contra a amostra aleatória simples, nos 17.500 jogadores do FIFA 18.' }
 
 resultados:
+  graficos: [multivariada-bcb, multivariada-umidade]
   texto: |
     - **Fraude em Ethereum:** sem o atalho e avaliando por grupo, AUC de 0,992; para pegar 96,7% das fraudes, precisão de 84,8%. A "AUC de 97%" da aula tinha sido calculada com as classes previstas.
     - **Expectativa de vida:** erro de 2,91 anos para 37 países fora do treino, contra 5,07 do modelo do curso.
@@ -111,7 +113,6 @@ resultados:
     - { valor: '44%', rotulo: 'do erro da Random Forest escondido por sortear linhas do mesmo país' }
     - { valor: '41%', rotulo: 'das datas de cadastro estavam com mês e dia trocados' }
     - { valor: '0,99', rotulo: 'de AUC com um único número, o desvio de cada trecho do sinal' }
-    - { valor: '-17%', rotulo: 'de erro no IPCA um mês à frente com dados do Banco Central', nota: 'Atividade e câmbio: nenhum ganho' }
 
 aprendizados:
   texto: |

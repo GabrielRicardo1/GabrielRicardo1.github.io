@@ -119,3 +119,61 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
     />
   )
 }
+
+{
+  id === 'multivariada-expectativa' && (
+    <Barras
+      escuro={escuro}
+      titulo="Para um país que o modelo nunca viu, o erro cai de 5,07 para 2,91 anos"
+      subtitulo="Erro da expectativa de vida (RMSE, em anos) em 37 países fora do treino"
+      max={5.5}
+      itens={[
+        { rotulo: 'Curso, como publicado', detalhe: 'linhas sorteadas, sem outliers', valor: 4.23, texto: '4,23', tipo: 'neutro' },
+        { rotulo: 'Curso, em países novos', detalhe: 'todas as linhas, validação por país', valor: 5.07, texto: '5,07', tipo: 'alerta' },
+        { rotulo: 'Dígitos perdidos viram ausentes', valor: 4.73, texto: '4,73', tipo: 'neutro' },
+        { rotulo: 'Com log do HIV', valor: 4.14, texto: '4,14', tipo: 'neutro' },
+        { rotulo: 'Gradient boosting', valor: 2.91, texto: '2,91', tipo: 'bom' },
+      ]}
+      fonte="Base da OMS do curso, 193 países de 2000 a 2015. Sortear linhas põe o mesmo país no treino e no teste."
+    />
+  )
+}
+
+{
+  id === 'multivariada-bcb' && (
+    <Barras
+      escuro={escuro}
+      titulo="Um mês à frente, só a inflação fica abaixo da média histórica"
+      subtitulo="Erro do VAR com mês do ano em relação à média histórica, 178 meses de 2012 a 2026"
+      max={1.2}
+      referencia={{ valor: 1, rotulo: '1,00: o erro de prever a média histórica' }}
+      itens={[
+        { rotulo: 'IPCA', detalhe: 'Diebold-Mariano, p = 0,001', valor: 0.831, texto: '0,83', tipo: 'bom' },
+        { rotulo: 'Câmbio', detalhe: 'sem diferença significativa', valor: 0.994, texto: '0,99', tipo: 'neutro' },
+        { rotulo: 'Atividade (IBC-Br)', detalhe: 'sem diferença significativa', valor: 1.07, texto: '1,07', tipo: 'alerta' },
+      ]}
+      fonte="Séries do SGS do Banco Central (433, 24364, 3698 e 4189), previsão com janela expansiva."
+    />
+  )
+}
+
+{
+  id === 'multivariada-umidade' && (
+    <Barras
+      escuro={escuro}
+      titulo="Repetir o mesmo mês do ano anterior erra menos que a rede neural"
+      subtitulo="Erro absoluto médio da umidade em 5 janelas de 12 meses, de abril de 2018 a março de 2023"
+      max={4.5}
+      itens={[
+        { rotulo: 'Mesmo mês do ano anterior', valor: 3.06, texto: '3,06', tipo: 'bom' },
+        { rotulo: 'Média de cada mês do ano', valor: 3.15, texto: '3,15', tipo: 'bom' },
+        { rotulo: 'Ridge com atributos e mês', valor: 3.3, texto: '3,30', tipo: 'neutro' },
+        { rotulo: 'Ridge com atributos', valor: 3.45, texto: '3,45', tipo: 'neutro' },
+        { rotulo: 'Média do treino', valor: 3.59, texto: '3,59', tipo: 'neutro' },
+        { rotulo: 'Rede com alvo padronizado', valor: 3.99, texto: '3,99', tipo: 'alerta' },
+        { rotulo: 'Rede da aula', detalhe: 'fora da escala', valor: 25.24, texto: '25,24', tipo: 'alerta' },
+      ]}
+      fonte="Base do curso, 124 meses. O previsível é a estação, que a aula descarta junto com a data."
+    />
+  )
+}
