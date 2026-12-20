@@ -104,11 +104,13 @@ export const AREAS: Area[] = [
       { nome: 'Estatística', como: 'Deflated Sharpe Ratio para separar resultado de sorte entre várias tentativas' },
       { nome: 'Inferência e diagnóstico', como: 'suposições da regressão testadas na ordem certa, erro-padrão robusto no beta de 81 ações e a cauda do Ibovespa contra a normal e a t' },
       { nome: 'Teste A/B', como: 'intervalo de confiança, poder e efeito mínimo detectável, e o falso positivo de olhar o resultado todo dia' },
+      { nome: 'Análise multivariada', como: 'MANOVA, LDA, PCA, análise fatorial e clustering escritos com NumPy, e validação por grupo que expôs atalhos nos dados de fraude e de expectativa de vida' },
     ],
     provas: [
       { rotulo: 'Laboratório do Lastro', href: '/projetos/lastro/#resultados' },
       { rotulo: 'Olist, cena 7', href: '/projetos/olist/#resultados' },
       { rotulo: 'Matemática e estatística', href: '/projetos/matematica-estatistica/' },
+      { rotulo: 'Análise multivariada', href: '/projetos/analise-multivariada/' },
     ],
   },
   {

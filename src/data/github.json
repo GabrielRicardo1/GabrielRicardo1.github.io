@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-17T17:42:13.785Z",
+ "gerado_em": "2026-12-20T19:48:07.870Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
-  "repos_publicos": 13,
+  "repos_publicos": 14,
   "desde": "2022-06-03T09:45:47Z"
  },
  "repos": {
@@ -12,7 +12,7 @@
    "descricao": "Plataforma de análise de investimentos para profissionais: dados públicos da B3, CVM e BCB, dbt, laboratório quant e front em React",
    "homepage": "https://gabrielricardo1.github.io/lastro/",
    "criado": "2026-12-16T13:49:34Z",
-   "atualizado": "2026-12-16T17:01:12Z",
+   "atualizado": "2026-12-17T18:18:37Z",
    "estrelas": 1,
    "topicos": [
     "b3",
@@ -28,18 +28,18 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "TypeScript": 251244,
+    "TypeScript": 256192,
     "Python": 129752,
-    "CSS": 17029,
+    "CSS": 18760,
     "Dockerfile": 1364,
     "HTML": 660
    },
-   "commits": 10,
+   "commits": 13,
    "ultimo_commit": {
-    "mensagem": "README em inglês, versão em português e licença MIT",
-    "data": "2026-12-16T17:01:10Z",
-    "sha": "304006a",
-    "url": "https://github.com/GabrielRicardo1/lastro/commit/304006adfb698be2362122e73c9dc6cebe8a88fe"
+    "mensagem": "Gaveta do celular não fecha sozinha quando a tela termina de carregar",
+    "data": "2026-12-17T18:18:34Z",
+    "sha": "57953f0",
+    "url": "https://github.com/GabrielRicardo1/lastro/commit/57953f0900ccd0cdc5f6ca73c2b629d285fa7c78"
    }
   },
   "olist-storytelling": {
@@ -181,8 +181,8 @@
    ],
    "licenca": null,
    "linguagens": {
-    "Jupyter Notebook": 3501132,
-    "Python": 72602
+    "Jupyter Notebook": 5002894,
+    "Python": 89964
    },
    "commits": 28,
    "ultimo_commit": {
@@ -190,6 +190,35 @@
     "data": "2026-12-17T17:26:09Z",
     "sha": "49f346e",
     "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+   }
+  },
+  "analise-multivariada": {
+   "url": "https://github.com/GabrielRicardo1/analise-multivariada",
+   "descricao": "Análise multivariada em Python: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering e regressão multi-target, com os erros do material documentados e dados reais de mercado e do Banco Central",
+   "homepage": null,
+   "criado": "2026-12-20T19:16:01Z",
+   "atualizado": "2026-12-20T19:16:12Z",
+   "estrelas": 0,
+   "topicos": [
+    "data-science",
+    "machine-learning",
+    "manova",
+    "multivariate-analysis",
+    "pca",
+    "python",
+    "statistics"
+   ],
+   "licenca": null,
+   "linguagens": {
+    "Jupyter Notebook": 6475009,
+    "Python": 71926
+   },
+   "commits": 14,
+   "ultimo_commit": {
+    "mensagem": "Projeto 6 (PCA em sensores industriais) e aula de PCA do zero",
+    "data": "2026-12-20T18:14:21Z",
+    "sha": "70fce9c",
+    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/70fce9ccdd2a288fbb23e0717bcdb335c0325ac9"
    }
   },
   "TrabalhoN2Algoritmos2": {
@@ -322,12 +351,28 @@
  },
  "atividade": [
   {
+   "repo": "analise-multivariada",
+   "push": "2026-12-20T19:16:12Z",
+   "mensagem": "Projeto 6 (PCA em sensores industriais) e aula de PCA do zero",
+   "data": "2026-12-20T18:14:21Z",
+   "sha": "70fce9c",
+   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/70fce9ccdd2a288fbb23e0717bcdb335c0325ac9"
+  },
+  {
    "repo": "GabrielRicardo1.github.io",
-   "push": "2026-12-17T17:27:41Z",
-   "mensagem": "Matemática e estatística: projetos 7 a 10",
-   "data": "2026-12-17T17:27:38Z",
-   "sha": "1f57131",
-   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/1f57131127b9205087cd92e6bc14e03cfe07b64e"
+   "push": "2026-12-20T18:19:32Z",
+   "mensagem": "Certificados de Matemática e Estatística e de Análise Multivariada; no currículo, cursos da DSA numa linha só",
+   "data": "2026-12-20T18:19:29Z",
+   "sha": "83ee143",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/83ee1432dbacf8d285677b6eaab3e00e4e30ea00"
+  },
+  {
+   "repo": "lastro",
+   "push": "2026-12-17T18:18:37Z",
+   "mensagem": "Gaveta do celular não fecha sozinha quando a tela termina de carregar",
+   "data": "2026-12-17T18:18:34Z",
+   "sha": "57953f0",
+   "url": "https://github.com/GabrielRicardo1/lastro/commit/57953f0900ccd0cdc5f6ca73c2b629d285fa7c78"
   },
   {
    "repo": "Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI",
@@ -352,22 +397,6 @@
    "data": "2026-12-17T12:44:24Z",
    "sha": "1b24acd",
    "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
-  },
-  {
-   "repo": "olist-storytelling",
-   "push": "2026-12-16T17:07:20Z",
-   "mensagem": "Licença MIT",
-   "data": "2026-12-16T17:07:19Z",
-   "sha": "170ce1a",
-   "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/170ce1a7a3c765d48ce2df3cafe51723ef699f25"
-  },
-  {
-   "repo": "lastro",
-   "push": "2026-12-16T17:01:12Z",
-   "mensagem": "README em inglês, versão em português e licença MIT",
-   "data": "2026-12-16T17:01:10Z",
-   "sha": "304006a",
-   "url": "https://github.com/GabrielRicardo1/lastro/commit/304006adfb698be2362122e73c9dc6cebe8a88fe"
   }
  ]
 }

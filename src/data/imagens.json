@@ -1,4 +1,52 @@
 {
+ "analise-multivariada/atalho-erc20": {
+  "w": 1531,
+  "h": 669
+ },
+ "analise-multivariada/correlacao-acoes": {
+  "w": 1595,
+  "h": 1405
+ },
+ "analise-multivariada/correlacao-total-e-intra": {
+  "w": 1317,
+  "h": 616
+ },
+ "analise-multivariada/efeito-do-desenho": {
+  "w": 1434,
+  "h": 665
+ },
+ "analise-multivariada/erro-acima-do-oraculo": {
+  "w": 1600,
+  "h": 578
+ },
+ "analise-multivariada/erro-por-etapa": {
+  "w": 1369,
+  "h": 647
+ },
+ "analise-multivariada/escores-do-fator": {
+  "w": 1035,
+  "h": 571
+ },
+ "analise-multivariada/media-e-desvio": {
+  "w": 1600,
+  "h": 511
+ },
+ "analise-multivariada/pc2-no-tempo": {
+  "w": 1576,
+  "h": 621
+ },
+ "analise-multivariada/previsao-bcb": {
+  "w": 1485,
+  "h": 618
+ },
+ "analise-multivariada/segunda-feira-bova11": {
+  "w": 1401,
+  "h": 540
+ },
+ "analise-multivariada/tres-grupos": {
+  "w": 1600,
+  "h": 563
+ },
  "lastro/ativo": {
   "w": 1440,
   "h": 900

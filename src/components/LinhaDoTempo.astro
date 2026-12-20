@@ -56,6 +56,7 @@ const marcos = [
   { rotulo: 'sciencecar', repo: 'sciencecar', href: '/projetos/sciencecar/', baixo: true },
   { rotulo: 'Matemática para dados', repo: 'Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI', href: '/projetos/matematica-estatistica/', baixo: false },
   { rotulo: 'Lastro e Olist', repo: 'lastro', href: '/projetos/', baixo: true },
+  { rotulo: 'Análise multivariada', repo: 'analise-multivariada', href: '/projetos/analise-multivariada/', baixo: false },
 ].map((m) => {
   const criado = repo(m.repo)?.criado ?? '2026-12-01';
   return { ...m, x: pos(criado), data: criado, desvio: 0 };

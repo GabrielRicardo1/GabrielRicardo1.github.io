@@ -1,0 +1,128 @@
+titulo: Análise multivariada de dados
+subtitulo: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering e regressão multi-target, com cada resultado do curso conferido e refeito em dados reais de mercado, do Banco Central e de fábrica.
+resumo: >-
+  Anotações e oito projetos do curso de análise multivariada da Data Science Academy. Os testes foram escritos
+  com NumPy e conferidos contra o statsmodels e o scikit-learn. Em quase todo projeto, o material tinha um erro
+  ou um atalho escondido nos dados que mudava a conclusão.
+categorias: [ml, financeira]
+nivel: secundario
+ordem: 6
+ano: 2026
+contexto_tipo: Curso
+status: estudo
+repos: [analise-multivariada]
+capa: analise-multivariada/correlacao-total-e-intra
+mapa: { t: 0.25, d: 0.55, m: 0.2 }
+
+stack:
+  - { nome: NumPy, uso: 'Wilks, Pillai, Hotelling, MANCOVA, LDA, K-means, silhueta, estatística gap e PCA escritos à mão' }
+  - { nome: statsmodels, uso: 'referência para MANOVA e Hotelling, e VAR e causalidade de Granger com dados do Banco Central' }
+  - { nome: scikit-learn, uso: 'pipelines com validação cruzada por grupo e temporal, Random Forest, PLS e regressão em cadeia' }
+  - { nome: XGBoost, uso: 'seleção de modelos e detecção de fraude em contas Ethereum' }
+  - { nome: factor_analyzer, uso: 'referência para KMO, Bartlett e extração por eixos principais' }
+  - { nome: pandas, uso: 'limpeza das bases do curso e das séries do SGS do Banco Central' }
+  - { nome: pytest, uso: '66 testes cobrindo as anotações e os oito projetos' }
+
+cartao:
+  problema: Os projetos do curso rodam de ponta a ponta e dão números bonitos, mas vários dos números não se sustentam.
+  objetivo: Refazer cada análise conferindo o que os dados são e o que cada etapa faz com eles, e aplicar a mesma técnica a dados reais.
+  valor: Atalhos nos dados e erros do material documentados com evidência, e as técnicas testadas em ações da B3, séries do Banco Central e sensores de fábrica.
+
+executivo:
+  problema: >-
+    Análise multivariada mexe com muitas variáveis ao mesmo tempo, e o erro costuma estar escondido: uma coluna que
+    vaza o alvo, uma correlação que vem de grupos e não das variáveis, um teste avaliado nos mesmos dados em que foi
+    escolhido. Rodar o código da aula não mostra nada disso.
+  solucao: >-
+    Implementei os testes e algoritmos com NumPy e conferi cada um contra uma biblioteca de referência. Em cada projeto,
+    antes de modelar, olhei o que as colunas são. Depois apliquei as técnicas a 81 ações da B3, ao BOVA11, às séries de
+    inflação, atividade e câmbio do Banco Central e a uma base pública de sensores de uma fábrica de semicondutores.
+  valor: >-
+    Na fraude em Ethereum, o modelo do curso aprendia a forma de coleta: com um campo vazio, 1.204 de 1.335 contas
+    legítimas viravam fraude. Na expectativa de vida, sortear linhas escondia 44% do erro, e o erro para países novos
+    caiu de 5,07 para 2,91 anos. Com dados do Banco Central, só a inflação é previsível um mês à frente, e modelar os
+    indicadores juntos não ganha de modelar cada um sozinho.
+
+contexto:
+  texto: |
+    O curso Data Science para Análise Multivariada de Dados, da Data Science Academy, tem três partes de fundamentos (amostragem, testes de hipóteses multivariados, visualização) e uma sequência de projetos. O repositório reúne as anotações das aulas e os projetos, cada um com módulo, testes, notebook executado e README.
+
+solucao:
+  texto: |
+    **Testes multivariados.** T² de Hotelling, MANOVA, MANCOVA e LDA saem do mesmo problema de autovalores e batem com o statsmodels e o scikit-learn. No BOVA11, o dia da semana não muda o retorno médio, mas a segunda tem o pregão mais calmo e o gap de abertura mais arriscado.
+
+    **Amostragem.** Com os 17.500 jogadores do FIFA 18 como população: estratificar por setor corta a variância da média de GK diving a 4% da amostra simples, e 350 jogadores sorteados por clube valem 33 sorteados um a um.
+
+    **Exploratória de clientes.** 41% das datas de cadastro estavam com mês e dia trocados, 183 clientes eram duplicados e o filtro de outliers apagava as rendas ausentes antes da imputação.
+
+    **Seleção de modelos.** As 178 colunas anonimizadas são um sinal, e as classes diferem na variância: o desvio do trecho sozinho dá AUC de 0,99, e cinco atributos de amplitude empatam com um XGBoost de 178 colunas.
+
+    **Expectativa de vida.** A validação por país mostra o erro que o sorteio de linhas escondia; corrigindo dígitos perdidos e com gradient boosting, o erro para países nunca vistos cai de 5,07 para 2,91 anos.
+
+    **Segmentação.** Silhueta, estatística gap e mistura gaussiana escolhem 2, 3 e 5 grupos; os dados têm três grupos de exatamente 33 clientes, e a correlação de 0,9 entre as variáveis vem toda da diferença entre eles.
+
+    **Análise fatorial.** Só um fator passa da análise paralela, e ele é um corte em dois grupos de 250 clientes. O segundo fator do curso é um caso Heywood sobre um código de categoria.
+
+    **PCA em sensores.** O material roda sobre dados sorteados. Na SECOM (1.567 lotes, 590 sensores), o PCA piora a previsão de falha e o segundo componente é um relógio do processo.
+
+    **Fraude em Ethereum.** O bloco de tokens vem vazio só nas fraudes e zero só nas legítimas, e a imputação do curso ensina o modelo a usar isso.
+
+    **Regressão multi-target.** Na base do curso dá para calcular o erro mínimo; nas séries do Banco Central, o VAR conjunto não ganha dos modelos separados.
+  tecnico: |
+    - estatísticas de Wilks, Pillai, Hotelling-Lawley e Roy pelos autovalores de E⁻¹H, com as aproximações F do statsmodels
+    - p-valores muito pequenos pelo log, sem parar no piso do float; MANOVA por permutação, M de Box e Mardia para checar as suposições
+    - K-means com início k-means++ e silhueta conferidos contra o scikit-learn; estatística gap com referência uniforme nos componentes principais
+    - decomposição T = W + B para separar a correlação dentro e entre grupos
+    - análise paralela de Horn para o número de fatores e de componentes
+    - validação cruzada por grupo (país, endereço) e temporal; PCA, imputação e reamostragem sempre dentro do pipeline
+    - média condicional da normal multivariada para prever um alvo sabendo outro
+    - Diebold-Mariano para comparar previsões; janela expansiva de 178 meses com séries do SGS
+
+visual:
+  galeria:
+    - { src: analise-multivariada/correlacao-acoes, titulo: 81 ações da B3, legenda: 'Só pela correlação dos retornos semanais, aparecem os blocos de bancos, commodities e economia doméstica.' }
+    - { src: analise-multivariada/atalho-erc20, titulo: O atalho da fraude, legenda: 'No modelo do curso, trocar o zero pelo campo vazio faz 1.204 de 1.335 contas legítimas virarem fraude.' }
+    - { src: analise-multivariada/erro-por-etapa, titulo: Países nunca vistos, legenda: 'O erro da expectativa de vida para países fora do treino, do modelo do curso ao gradient boosting.' }
+    - { src: analise-multivariada/previsao-bcb, titulo: Indicadores do Banco Central, legenda: 'Um mês à frente, só o IPCA fica abaixo da média histórica; atividade e câmbio não.' }
+    - { src: analise-multivariada/pc2-no-tempo, titulo: O relógio da fábrica, legenda: 'Na SECOM, o 2º componente acompanha o calendário do processo e a queda da taxa de falha.' }
+    - { src: analise-multivariada/segunda-feira-bova11, titulo: Segunda-feira no BOVA11, legenda: 'O gap de abertura da segunda varia mais, e o pregão dela é o mais calmo da semana.' }
+    - { src: analise-multivariada/correlacao-total-e-intra, titulo: Correlação de grupos, legenda: 'A correlação de 0,9 entre as variáveis some dentro dos três grupos de clientes.', simulado: true }
+    - { src: analise-multivariada/tres-grupos, titulo: Três grupos de 33, legenda: 'Os grupos aparecem nos componentes principais e em blocos contínuos de linhas do arquivo.', simulado: true }
+    - { src: analise-multivariada/escores-do-fator, titulo: Um fator só, legenda: 'O único fator que passa do acaso separa os clientes em dois blocos de 250.', simulado: true }
+    - { src: analise-multivariada/media-e-desvio, titulo: Variância, não média, legenda: 'Nas 178 colunas anonimizadas, as médias das classes são iguais e o desvio da classe positiva é cerca de seis vezes maior.' }
+    - { src: analise-multivariada/erro-acima-do-oraculo, titulo: O erro mínimo, legenda: 'Na base do curso, a regressão linear chega no piso do ruído e o Random Forest fica 44% acima no PIB.', simulado: true }
+    - { src: analise-multivariada/efeito-do-desenho, titulo: Desenho amostral, legenda: 'Variância da média de cada desenho contra a amostra aleatória simples, nos 17.500 jogadores do FIFA 18.' }
+
+resultados:
+  texto: |
+    - **Fraude em Ethereum:** sem o atalho e avaliando por grupo, AUC de 0,992; para pegar 96,7% das fraudes, precisão de 84,8%. A "AUC de 97%" da aula tinha sido calculada com as classes previstas.
+    - **Expectativa de vida:** erro de 2,91 anos para 37 países fora do treino, contra 5,07 do modelo do curso.
+    - **Seleção de modelos:** Random Forest com cinco atributos, AUC de 0,994 no teste.
+    - **PCA em sensores:** qualquer número de componentes fica em AUC de 0,67, contra 0,76 do Random Forest sem PCA; treinando no passado, todos caem para 0,53 a 0,59.
+    - **Banco Central:** o VAR com mês do ano erra 17% menos que a média histórica no IPCA; atividade e câmbio não ganham da média.
+    - **Segmentação:** o cancelamento, tirado do agrupamento, valida os grupos: 3%, 55% e 91%.
+  metricas:
+    - { valor: '1.204', rotulo: 'de 1.335 contas legítimas viravam fraude pelo atalho do modelo do curso' }
+    - { valor: '44%', rotulo: 'do erro da Random Forest escondido por sortear linhas do mesmo país' }
+    - { valor: '41%', rotulo: 'das datas de cadastro estavam com mês e dia trocados' }
+    - { valor: '0,99', rotulo: 'de AUC com um único número, o desvio de cada trecho do sinal' }
+    - { valor: '-17%', rotulo: 'de erro no IPCA um mês à frente com dados do Banco Central', nota: 'Atividade e câmbio: nenhum ganho' }
+
+aprendizados:
+  texto: |
+    Em análise multivariada, o resultado mais importante costuma vir antes do modelo: entender de onde vem a correlação e o que cada coluna carrega.
+  desafios:
+    - titulo: Correlação de grupo não é redundância
+      texto: 'Na segmentação e na análise fatorial, a correlação alta entre as variáveis vinha só da diferença entre grupos. Dentro deles, ela some.'
+    - titulo: A coleta vaza para o modelo
+      texto: 'Na fraude em Ethereum, o jeito de gravar "sem tokens" mudava com a classe. O modelo aprendeu a coleta, não a fraude.'
+    - titulo: Sortear linhas não é testar o futuro
+      texto: 'Com o mesmo país no treino e no teste, ou o mesmo período de fábrica, a validação aleatória promete um erro que não se repete.'
+    - titulo: Prever junto só ajuda em um caso
+      texto: 'Modelar vários alvos juntos só ganha quando os erros são correlacionados e parte dos alvos já é conhecida. Com os mesmos atributos para todos, a regressão conjunta é a separada.'
+    - titulo: Escolher e avaliar nos mesmos dados
+      texto: 'No PCA do curso, o número de componentes escolhido em dados sorteados chega a p = 0,04 se avaliado onde foi escolhido.'
+
+avisos:
+  - 'Projetos de estudo. Nada aqui é recomendação de investimento ou modelo para uso real.'
+  - 'As bases dos projetos de segmentação, análise fatorial e regressão multi-target são simuladas pelo curso; as imagens marcadas vêm delas.'
