@@ -47,7 +47,7 @@ executivo:
 
 contexto:
   texto: |
-    O curso Data Science para Análise Multivariada de Dados, da Data Science Academy, tem três partes de fundamentos (amostragem, testes de hipóteses multivariados, visualização) e uma sequência de projetos. O repositório reúne as anotações das aulas e os projetos, cada um com módulo, testes, notebook executado e README.
+    O curso Data Science para Análise Multivariada de Dados, um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy, tem três partes de fundamentos (amostragem, testes de hipóteses multivariados, visualização) e uma sequência de projetos. O repositório reúne as anotações das aulas e os projetos, cada um com módulo, testes, notebook executado e README.
 
 solucao:
   texto: |

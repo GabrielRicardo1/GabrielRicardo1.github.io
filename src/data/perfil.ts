@@ -94,10 +94,10 @@ export type Curso = { titulo: string; curto?: string; lugar: string; periodo?: s
 
 // formação longa em andamento (lista de cursos no repositório de estudos)
 export const FORMACAO_LIVRE: Curso = {
-  titulo: 'Formação em Data Science',
+  titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
   periodo: 'em andamento',
-  detalhe: 'Nove cursos, de estatística e machine learning a séries temporais com Spark e Databricks e cloud com SageMaker e Fabric. Inclui Fundamentos de Data Science e IA.',
+  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Os três primeiros estão concluídos, com os certificados abaixo.',
   andamento: true,
 };
 
