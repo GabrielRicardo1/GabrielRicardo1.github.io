@@ -104,8 +104,8 @@
     "url": "https://github.com/GabrielRicardo1/sciencecar/commit/d01fcbb4f35be70c3dba2749ebffe83a8a9fc85b"
    }
   },
-  "Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web": {
-   "url": "https://github.com/GabrielRicardo1/Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web",
+  "tutorial-primeira-aplicacao-web": {
+   "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web",
    "descricao": "Tutorial para alunos do técnico em informática: primeira API com TypeScript, Express e SQLite no GitHub Codespaces",
    "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-07-12T11:37:38Z",
@@ -129,11 +129,11 @@
     "mensagem": "Usa endereços de exemplo e nomes neutros nos exemplos do tutorial",
     "data": "2026-12-17T12:50:06Z",
     "sha": "994d39d",
-    "url": "https://github.com/GabrielRicardo1/Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
+    "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
    }
   },
-  "Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web": {
-   "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web",
+  "tutorial-autenticacao-crud": {
+   "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud",
    "descricao": "Tutorial para alunos do técnico em informática: autenticação com token, autorização e CRUD com Express e SQLite",
    "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-08-29T12:30:45Z",
@@ -159,11 +159,11 @@
     "mensagem": "Usa endereços de exemplo nos usuários de teste",
     "data": "2026-12-17T12:44:24Z",
     "sha": "1b24acd",
-    "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
+    "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
    }
   },
-  "Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI": {
-   "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI",
+  "applied-math-statistics": {
+   "url": "https://github.com/GabrielRicardo1/applied-math-statistics",
    "descricao": "Matemática e estatística para data science em Python: recomendação com vetores, rede neural do zero, PCA na curva de juros, exercícios e anotações (curso da Data Science Academy)",
    "homepage": null,
    "criado": "2026-03-08T22:15:29Z",
@@ -189,7 +189,7 @@
     "mensagem": "README com os projetos 7 a 10",
     "data": "2026-12-17T17:26:09Z",
     "sha": "49f346e",
-    "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
    }
   },
   "analise-multivariada": {
@@ -221,8 +221,8 @@
     "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/1c24f29d3b4c63fbbe06180122edd16580ced3ed"
    }
   },
-  "TrabalhoN2Algoritmos2": {
-   "url": "https://github.com/GabrielRicardo1/TrabalhoN2Algoritmos2",
+  "truck-tire-control-c": {
+   "url": "https://github.com/GabrielRicardo1/truck-tire-control-c",
    "descricao": "Sistema em C para cadastro e rodízio de pneus de caminhões, com validação e desenho dos eixos em ASCII (trabalho de Algoritmos II)",
    "homepage": null,
    "criado": "2026-06-10T22:36:45Z",
@@ -242,11 +242,11 @@
     "mensagem": "Adiciona README",
     "data": "2026-12-16T13:46:33Z",
     "sha": "7f7866b",
-    "url": "https://github.com/GabrielRicardo1/TrabalhoN2Algoritmos2/commit/7f7866bbb053e20f6491049399b27e152045c709"
+    "url": "https://github.com/GabrielRicardo1/truck-tire-control-c/commit/7f7866bbb053e20f6491049399b27e152045c709"
    }
   },
-  "TrabalhoN1Algoritmos2": {
-   "url": "https://github.com/GabrielRicardo1/TrabalhoN1Algoritmos2",
+  "terminal-maze-c": {
+   "url": "https://github.com/GabrielRicardo1/terminal-maze-c",
    "descricao": "Jogo de labirinto no terminal em C, com bombas, pontuação e cores ANSI (trabalho de Algoritmos II)",
    "homepage": null,
    "criado": "2026-04-10T13:22:07Z",
@@ -267,7 +267,7 @@
     "mensagem": "Move o código para a raiz e adiciona README",
     "data": "2026-12-16T13:46:33Z",
     "sha": "e11d9a9",
-    "url": "https://github.com/GabrielRicardo1/TrabalhoN1Algoritmos2/commit/e11d9a9f728026db315192db6130aff0e265ba00"
+    "url": "https://github.com/GabrielRicardo1/terminal-maze-c/commit/e11d9a9f728026db315192db6130aff0e265ba00"
    }
   },
   "CRUD-e-POO-para-Gestao-de-Funcionarios": {
@@ -375,28 +375,28 @@
    "url": "https://github.com/GabrielRicardo1/lastro/commit/57953f0900ccd0cdc5f6ca73c2b629d285fa7c78"
   },
   {
-   "repo": "Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI",
+   "repo": "applied-math-statistics",
    "push": "2026-12-17T17:26:13Z",
    "mensagem": "README com os projetos 7 a 10",
    "data": "2026-12-17T17:26:09Z",
    "sha": "49f346e",
-   "url": "https://github.com/GabrielRicardo1/Applied-Mathematics-and-Statistics-for-Data-Science-Machine-Learning-and-AI/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+   "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
   },
   {
-   "repo": "Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web",
+   "repo": "tutorial-primeira-aplicacao-web",
    "push": "2026-12-17T12:50:09Z",
    "mensagem": "Usa endereços de exemplo e nomes neutros nos exemplos do tutorial",
    "data": "2026-12-17T12:50:06Z",
    "sha": "994d39d",
-   "url": "https://github.com/GabrielRicardo1/Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
+   "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
   },
   {
-   "repo": "Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web",
+   "repo": "tutorial-autenticacao-crud",
    "push": "2026-12-17T12:46:31Z",
    "mensagem": "Usa endereços de exemplo nos usuários de teste",
    "data": "2026-12-17T12:44:24Z",
    "sha": "1b24acd",
-   "url": "https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
+   "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
   }
  ]
 }

@@ -7,6 +7,6 @@ ordem: 12
 ano: 2026
 contexto_tipo: Faculdade
 status: codigo
-repos: [TrabalhoN1Algoritmos2]
+repos: [terminal-maze-c]
 stack:
   - { nome: C, uso: 'lógica do jogo e cores ANSI no terminal' }

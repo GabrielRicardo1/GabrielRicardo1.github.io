@@ -7,7 +7,7 @@ ordem: 11
 ano: 2026
 contexto_tipo: Faculdade
 status: codigo
-repos: [TrabalhoN2Algoritmos2]
+repos: [truck-tire-control-c]
 mapa: { t: 0.9, d: 0.1, m: 0 }
 stack:
   - { nome: C, uso: 'matrizes, validação e interface no terminal' }

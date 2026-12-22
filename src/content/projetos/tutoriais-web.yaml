@@ -10,8 +10,8 @@ ano: 2024
 contexto_tipo: Ensino
 status: codigo
 repos:
-  - Tutorial-Basico-Ajudando-a-Criar-Sua-Primeira-Aplica-o-Web
-  - Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web
+  - tutorial-primeira-aplicacao-web
+  - tutorial-autenticacao-crud
 mapa: { t: 0.82, d: 0.16, m: 0.02 }
 
 stack:

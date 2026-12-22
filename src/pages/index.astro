@@ -13,10 +13,12 @@ import linhagem from '../data/series/lastro-linhagem.json';
 
 const todos = await projetos();
 const principais = todos.filter((p) => p.data.nivel === 'estrategico');
-const outros = [
-  ...todos.filter((p) => p.data.nivel === 'secundario'),
-  ...todos.filter((p) => p.data.nivel === 'arquivo').sort((a, b) => b.data.ano - a.data.ano || a.data.ordem - b.data.ordem),
-];
+// na página inicial só entram os secundários, do mais recente ao mais antigo;
+// o arquivo (trabalhos de faculdade) fica no hub, com um link no fim da lista
+const outros = todos
+  .filter((p) => p.data.nivel === 'secundario')
+  .sort((a, b) => b.data.ano - a.data.ano || b.data.ordem - a.data.ordem);
+const arquivados = todos.filter((p) => p.data.nivel === 'arquivo').length;
 
 const pontos = [
   ...todos
@@ -34,9 +36,9 @@ const pontos = [
 ];
 
 const trabalho = [
-  { n: 'Integração', t: 'Dados de várias fontes, num fluxo só', p: 'Integrações e pipelines em Python, APIs REST e SQL que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos.' },
+  { n: 'Integração', t: 'Dados de várias fontes, num fluxo só', p: 'Pipelines em Python e SQL, com carga diária, que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos.' },
   { n: 'Modelagem', t: 'Um indicador, uma definição', p: 'A modelagem por trás dos KPIs, para que cada número seja consistente entre as áreas de Customer Experience e rastreável até a fonte.' },
-  { n: 'Produto', t: 'Uma visão executiva', p: 'Uma aplicação web interna em Django que reúne os indicadores numa única visão para quem decide.' },
+  { n: 'Produto', t: 'Uma visão executiva', p: 'Uma aplicação em Django na AWS, com login corporativo e acesso por perfil, que reúne os indicadores para quem decide. As apresentações mensais saem dela prontas.' },
 ];
 
 const passos = [
@@ -135,7 +137,7 @@ const passos = [
       </ol>
       <p class="trabalho__nota">
         <span class="etiquetas">
-          {['Python', 'Django', 'SQL', 'APIs REST', 'Power BI'].map((f) => <span class="etiqueta">{f}</span>)}
+          {['Python', 'SQL', 'Django', 'PostgreSQL', 'AWS', 'Docker'].map((f) => <span class="etiqueta">{f}</span>)}
         </span>
         <span>Projeto interno: o código e os dados não são públicos.</span>
       </p>
@@ -207,6 +209,15 @@ const passos = [
           })
         }
       </ul>
+      {
+        arquivados > 0 && (
+          <p class="lista__mais">
+            <a class="link-seta" href="/projetos/#arquivo">
+              Mais {arquivados} trabalhos de faculdade no arquivo <Icone nome="seta" />
+            </a>
+          </p>
+        )
+      }
 
       <div class="agora">
         <div class="agora__texto revelar">
@@ -618,6 +629,11 @@ const passos = [
     transition:
       transform 0.3s var(--curva),
       color 0.3s;
+  }
+
+  .lista__mais {
+    margin: 20px 0 0;
+    font-size: var(--t-peq);
   }
 
   .lista__ir :global(svg) {

@@ -95,7 +95,6 @@ const pessoa = {
 
     <script>
       import { iniciar } from '../scripts/github-vivo';
-      iniciar();
 
       // números grandes contam até o valor quando aparecem. O texto final já está no
       // HTML; a largura fica travada durante a contagem para não empurrar o resto.
@@ -144,6 +143,14 @@ const pessoa = {
         alvos.forEach((el) => obs.observe(el));
       } else {
         alvos.forEach((el) => el.classList.add('visivel'));
+      }
+
+      // dados ao vivo do GitHub por último: se a API ou o script falharem,
+      // a página continua com o que veio do build e nada some da tela
+      try {
+        iniciar();
+      } catch (erro) {
+        console.warn('github-vivo:', erro);
       }
     </script>
   </body>

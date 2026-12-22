@@ -33,7 +33,7 @@ export const AREAS: Area[] = [
       { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro no Lastro, com cache e registro de cada execução' },
       { nome: 'SQL e modelagem', como: 'warehouse do Lastro em PostgreSQL; na EQI, a modelagem por trás dos KPIs executivos' },
       { nome: 'dbt e qualidade de dados', como: '60 modelos em staging, intermediate, core e consumo, com 99 testes que travam o pipeline' },
-      { nome: 'Docker e GitHub Actions', como: 'ambiente reproduzível e CI com lint, testes, dbt parse e deploy' },
+      { nome: 'AWS, Docker e GitHub Actions', como: 'na EQI, a plataforma de indicadores roda na AWS com deploy automatizado; no Lastro, ambiente reproduzível e CI com lint, testes, dbt parse e deploy' },
     ],
     provas: [
       { rotulo: 'Lastro', href: '/projetos/lastro/' },
@@ -50,7 +50,7 @@ export const AREAS: Area[] = [
       { nome: 'pandas', como: 'tratamento de 116 mil linhas da Olist sem contar pedido ou pagamento duas vezes' },
       { nome: 'matplotlib e seaborn', como: 'gráficos com título que já diz a conclusão, uma cor de destaque e rótulo direto no dado' },
       { nome: 'Power BI', como: 'dashboards executivos e acompanhamento de KPIs na EQI' },
-      { nome: 'python-pptx', como: 'apresentação de 24 slides gerada direto dos dados' },
+      { nome: 'python-pptx', como: 'as apresentações executivas mensais na EQI e os 24 slides da Olist, gerados direto dos dados' },
       { nome: 'Storytelling com dados', como: 'curso de 72 h da Data Science Academy, com 98% de aproveitamento, e a narrativa em cenas da Olist' },
     ],
     provas: [
@@ -119,7 +119,7 @@ export const AREAS: Area[] = [
     frase: 'Entregar o resultado numa interface que alguém de fora da área consegue usar.',
     onde: ['lastro', 'eqi', 'ensino', 'faculdade'],
     ferramentas: [
-      { nome: 'Django', como: 'plataforma web interna de indicadores de Customer Experience na EQI' },
+      { nome: 'Django', como: 'plataforma interna de indicadores na EQI, com PostgreSQL, login corporativo pelo Entra ID e acesso por perfil' },
       { nome: 'React e TypeScript', como: 'front do Lastro: 10 telas, gráficos em SVG próprio e carteira salva no navegador' },
       { nome: 'FastAPI', como: 'API que serve os mesmos pacotes de dados do site' },
       { nome: 'Express e Flask', como: 'APIs e CRUDs usados nos tutoriais para alunos e em exercícios' },

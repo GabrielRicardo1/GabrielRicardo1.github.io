@@ -36,8 +36,8 @@ export const EXPERIENCIAS: Experiencia[] = [
     fim: null,
     periodo: 'mai/2026 até hoje',
     texto:
-      'Desenvolvo uma plataforma web interna que reúne os indicadores de Customer Experience numa única visão executiva. Construo as integrações e os pipelines em Python, Django, SQL e APIs REST, ligando Jira, Salesforce, Marketing Cloud e bancos de dados corporativos, e modelo os dados por trás dos KPIs para que cada número seja consistente e rastreável.',
-    ferramentas: ['Python', 'Django', 'SQL', 'APIs REST', 'Power BI', 'Playwright'],
+      'Desenvolvo o CX Analytics, plataforma web interna que reúne os indicadores de Customer Experience numa única visão executiva. Construo os pipelines em Python e SQL, com carga diária, que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos, e modelo os dados por trás dos KPIs para que cada número seja consistente e rastreável até a fonte. A aplicação, em Django e PostgreSQL, roda na AWS com deploy por Docker e GitHub Actions, login corporativo pelo Microsoft Entra ID e acesso por perfil. As apresentações executivas mensais saem dos dados automaticamente, com python-pptx.',
+    ferramentas: ['Python', 'SQL', 'Django', 'PostgreSQL', 'AWS', 'Docker', 'GitHub Actions', 'APIs REST', 'python-pptx', 'Power BI'],
     etapas: [
       {
         cargo: 'Analista de Customer Experience',
