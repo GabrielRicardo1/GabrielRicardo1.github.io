@@ -51,6 +51,30 @@
   "w": 1600,
   "h": 563
  },
+ "cloud-sagemaker-fabric/custo-por-camada": {
+  "w": 1433,
+  "h": 506
+ },
+ "cloud-sagemaker-fabric/endpoint-x-bedrock": {
+  "w": 1264,
+  "h": 611
+ },
+ "cloud-sagemaker-fabric/idade-imputada": {
+  "w": 1101,
+  "h": 539
+ },
+ "cloud-sagemaker-fabric/validacao-aninhada": {
+  "w": 1295,
+  "h": 516
+ },
+ "cloud-sagemaker-fabric/vazamento": {
+  "w": 1344,
+  "h": 478
+ },
+ "cloud-sagemaker-fabric/vies-da-busca": {
+  "w": 1483,
+  "h": 554
+ },
  "lastro/ativo": {
   "w": 1440,
   "h": 900

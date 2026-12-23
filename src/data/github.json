@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-23T14:45:36.719Z",
+ "gerado_em": "2026-12-23T16:02:18.488Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
-  "repos_publicos": 15,
+  "repos_publicos": 16,
   "desde": "2022-06-03T09:45:47Z"
  },
  "repos": {
@@ -375,9 +375,41 @@
     "sha": "e61f54f",
     "url": "https://github.com/GabrielRicardo1/ExerciciosAlgoritmos/commit/e61f54f73e8659b0ce17767e01c389cb132eff2a"
    }
+  },
+  "cloud-sagemaker-fabric": {
+   "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric",
+   "descricao": "Projetos do curso de Cloud Computing para Data Science (SageMaker e Fabric): orçamento de arquitetura, HPO do XGBoost e limpeza com Processing, tudo verificável sem conta na nuvem",
+   "homepage": null,
+   "criado": "2026-12-23T15:57:04Z",
+   "atualizado": "2026-12-23T15:59:21Z",
+   "estrelas": 0,
+   "topicos": [],
+   "licenca": "MIT",
+   "linguagens": {
+    "Jupyter Notebook": 620911,
+    "HTML": 69443,
+    "Python": 64668,
+    "JavaScript": 1971,
+    "Dockerfile": 909
+   },
+   "commits": 6,
+   "ultimo_commit": {
+    "mensagem": "Link da calculadora publicada no GitHub Pages",
+    "data": "2026-12-23T15:59:17Z",
+    "sha": "be018f8",
+    "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/be018f8e9ae596025333e223969b3471aa0f1427"
+   }
   }
  },
  "atividade": [
+  {
+   "repo": "cloud-sagemaker-fabric",
+   "push": "2026-12-23T15:59:21Z",
+   "mensagem": "Link da calculadora publicada no GitHub Pages",
+   "data": "2026-12-23T15:59:17Z",
+   "sha": "be018f8",
+   "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/be018f8e9ae596025333e223969b3471aa0f1427"
+  },
   {
    "repo": "trava",
    "push": "2026-12-23T14:42:19Z",
@@ -417,14 +449,6 @@
    "data": "2026-12-22T01:34:26Z",
    "sha": "04cfb69",
    "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/04cfb6904ca71581820820b0867f78e6d42f72c9"
-  },
-  {
-   "repo": "tutorial-autenticacao-crud",
-   "push": "2026-12-22T01:34:24Z",
-   "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
-   "data": "2026-12-22T01:34:22Z",
-   "sha": "cce301a",
-   "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/cce301afab17778dc36ead85417e3a3ecaade1b3"
   }
  ]
 }

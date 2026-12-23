@@ -1,0 +1,98 @@
+titulo: Data science na nuvem com SageMaker e Fabric
+subtitulo: Orçamento de arquitetura com preços reais da AWS, busca de hiperparâmetros do XGBoost e um job de limpeza no SageMaker Processing, refeitos para rodar e ser testados sem conta na nuvem.
+resumo: >-
+  Projetos do curso de Cloud Computing para data science da Data Science Academy, em andamento. O que o curso
+  roda no SageMaker tem aqui uma versão local, com o código de nuvem ao lado e testado contra uma AWS simulada.
+categorias: [engenharia, ml]
+nivel: secundario
+ordem: 7
+ano: 2026
+contexto_tipo: Curso
+status: estudo
+repos: [cloud-sagemaker-fabric]
+demo: https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projetos/01-orcamento-arquitetura/calculadora/
+capa: cloud-sagemaker-fabric/custo-por-camada
+mapa: { t: 0.55, d: 0.4, m: 0.05 }
+
+stack:
+  - { nome: AWS Price List API, uso: 'preços de lista de S3, Glue, Athena, QuickSight, Kinesis, SageMaker, Redshift, EMR, OpenSearch e Bedrock, sem conta' }
+  - { nome: JavaScript, uso: 'calculadora de custo no navegador, conferida num teste contra a conta em Python' }
+  - { nome: XGBoost e Optuna, uso: 'a busca bayesiana do SageMaker refeita local, no mesmo espaço de hiperparâmetros' }
+  - { nome: boto3, uso: 'role, bucket e Processing Job criados pela API, sem o SDK do SageMaker' }
+  - { nome: moto, uso: 'AWS simulada para testar IAM, S3 e a submissão do job' }
+  - { nome: Docker, uso: 'ambiente de trabalho com AWS CLI e o script de limpeza rodando com as pastas do SageMaker' }
+  - { nome: GitHub Actions, uso: '45 testes a cada push e um job que constrói a imagem e roda a limpeza em Python 3.9 e pandas 1.1.3, as versões da imagem da AWS' }
+
+cartao:
+  problema: O curso treina, ajusta e limpa dados no SageMaker, e sem conta na AWS nada disso dá para conferir.
+  objetivo: Rodar cada projeto sem nuvem, com o código de nuvem escrito ao lado e testado contra uma AWS simulada.
+  valor: Três projetos rodando de ponta a ponta, uma calculadora de custo publicada e o vazamento na busca de hiperparâmetros do curso medido.
+
+executivo:
+  problema: >-
+    Nuvem para data science custa dinheiro e esconde o que acontece: o job sobe, roda e devolve um número. Sem
+    conta, não dá para repetir; com conta, cada tentativa custa e demora alguns minutos.
+  solucao: >-
+    Cada projeto tem uma versão que roda na máquina e no GitHub Actions. Os preços vêm da API pública da AWS, a
+    busca de hiperparâmetros roda no Optuna e o job de limpeza roda com o mesmo arranjo de pastas do container do
+    SageMaker. O código que iria para a AWS está ao lado, testado contra o moto.
+  valor: >-
+    No orçamento, a arquitetura grande custa US$ 37,2 mil por mês e 80% disso é o endpoint de GPU; o mesmo modelo
+    pelo Bedrock sai 24 vezes mais barato nesse volume. Na busca do XGBoost, 26% do teste do curso tinha cópia
+    exata no treino, e com essas cópias a validação mostrava RMSE de 0,62 quando o real era 0,71.
+
+contexto:
+  texto: |
+    O curso Cloud Computing Data Science, com Amazon SageMaker e Microsoft Fabric, é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Ele está em andamento; esta página cresce a cada projeto. Decidi não abrir conta na AWS para o curso, então cada projeto diz o que rodou local e o que é só código de nuvem.
+
+solucao:
+  texto: |
+    **Orçamento de arquitetura.** Três cenários (painel de e-commerce, previsão de vendas em tempo real e chatbot com RAG sobre um LLM ajustado) orçados com os preços da Price List API para a Virgínia e São Paulo. No pequeno, US$ 331 por mês, 88% é licença do QuickSight. No grande, US$ 37,2 mil, 80% é o endpoint de GPU, e para ele empatar com o Bedrock cada instância teria que servir cerca de 7.900 tokens por segundo sem parar. A [calculadora](https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projetos/01-orcamento-arquitetura/calculadora/) deixa trocar qualquer premissa.
+
+    **Busca de hiperparâmetros do XGBoost.** A nota de 6.497 vinhos da UCI, com a busca bayesiana do SageMaker refeita no Optuna. 1.177 linhas (18%) são repetidas, e 26% do teste do curso tem cópia exata no treino: nelas o modelo acerta a nota 95% das vezes, contra 54% nas outras. Com as cópias, a busca escolhe `max_depth` 7 em 7 de 8 sementes; sem elas, 4 ou 5 em 7 de 8. Em validação cruzada aninhada sem as repetidas, a busca nova ganha do XGBoost padrão nas 10 dobras, por pouco (RMSE de 0,697 contra 0,726).
+
+    **Limpeza no SageMaker Processing.** O job do curso refeito pela API do boto3, com o script rodando local e no CI com as pastas que o SageMaker monta no container. Testando contra o moto, o script de configuração do curso falha em us-east-1 (o bucket não é criado) e deixa a role sem permissão se a execução cair no meio. O job custaria menos de meio centavo de dólar; o que pesa é esperar a instância subir.
+  tecnico: |
+    - preços por SKU e data de publicação, com faixas de preço e Savings Plans do SageMaker; a mesma conta em Python e JavaScript a partir de um `cenarios.json`
+    - análise de sensibilidade por premissa e ponto de equilíbrio entre endpoint próprio e cobrança por token
+    - validação cruzada aninhada (5 dobras x 2) com a busca refeita dentro de cada dobra, na base sem repetidas
+    - o modelo que veio no material lido sem `pickle.load`: opcodes com `pickletools` e conversão num ambiente separado com XGBoost 1.7
+    - `create_processing_job` montado como função pura, conferido contra os caminhos que o script lê e grava
+    - política de IAM só com o que o job usa, gravada em toda execução; nome do bucket com conta e região tirados do STS
+    - script do container validado com a gramática do Python 3.9 e rodado no CI na combinação de pandas e numpy da imagem `sagemaker-scikit-learn:1.2-1`
+
+visual:
+  galeria:
+    - { src: cloud-sagemaker-fabric/custo-por-camada, titulo: Onde vai o dinheiro, legenda: 'Composição do custo mensal nos três cenários: licença de BI no pequeno, GPU ligada no grande.' }
+    - { src: cloud-sagemaker-fabric/endpoint-x-bedrock, titulo: Endpoint próprio contra Bedrock, legenda: 'Custo mensal da geração de texto conforme o volume de conversas, com e sem Savings Plan.' }
+    - { src: cloud-sagemaker-fabric/vazamento, titulo: Cópias do treino no teste, legenda: 'Nas linhas de teste com cópia no treino, o modelo acerta a nota exata 95% das vezes; nas outras, 54%.' }
+    - { src: cloud-sagemaker-fabric/vies-da-busca, titulo: O que as cópias fazem com a busca, legenda: 'Com as repetidas, a busca prefere árvores fundas e a validação promete um erro menor do que o modelo entrega.' }
+    - { src: cloud-sagemaker-fabric/validacao-aninhada, titulo: Validação aninhada, legenda: 'Sem vazamento, a busca nova ganha do XGBoost padrão nas 10 dobras, por 0,03 de RMSE.' }
+    - { src: cloud-sagemaker-fabric/idade-imputada, titulo: Imputação pela mediana, legenda: 'As 6 idades faltantes viram 44 e o desvio padrão cai de 14,2 para 13,7.', simulado: true }
+
+resultados:
+  texto: |
+    - Orçamento: US$ 331, US$ 1.550 e US$ 37,2 mil por mês nos três cenários; São Paulo sai 7% mais cara no pequeno e 70% no grande.
+    - Busca do XGBoost: com as cópias, a validação mostra RMSE de 0,62 e o modelo entrega 0,71 em vinhos fora do treino. Arredondar a previsão, como faz o curso, piora o MSE de 0,392 para 0,452.
+    - A busca leva uns 20 segundos local; no SageMaker, o curso levou 7 minutos e meio.
+    - Limpeza: duas falhas do script de configuração do curso reproduzidas e cobertas por teste.
+  metricas:
+    - { valor: '24x', rotulo: 'mais barato o mesmo Llama 70B pelo Bedrock no volume do cenário grande' }
+    - { valor: '26%', rotulo: 'do teste do curso tinha cópia exata no treino' }
+    - { valor: '0,62 x 0,71', rotulo: 'RMSE que a validação mostra e o que o modelo entrega' }
+    - { valor: '45', rotulo: 'testes no GitHub Actions, os de AWS contra o moto' }
+
+aprendizados:
+  texto: |
+    Rodar sem conta obrigou a abrir cada caixa preta: o que o `ScriptProcessor` manda para a API, de onde vem cada preço, o que o tuner realmente compara. Para os tamanhos de dado do curso, a nuvem acrescenta mais espera do que capacidade.
+  desafios:
+    - titulo: Testar código de nuvem sem nuvem
+      texto: 'O moto confere a forma dos pedidos e o comportamento de S3 e IAM, mas não sobe container nem avalia permissão. O que ele não cobre ficou listado nos limites de cada projeto.'
+    - titulo: SDK que muda de versão
+      texto: 'A versão 3 do SDK do SageMaker trocou a API que o curso usa. No projeto 3, a chamada direta ao boto3 tirou essa dependência.'
+    - titulo: Linhas repetidas na validação
+      texto: 'Na base de vinhos, as cópias entre treino e teste mudaram a profundidade que a busca escolhe, além do erro reportado.'
+
+avisos:
+  - 'Projetos de estudo. Nada rodou numa conta da AWS; o que é só código de nuvem está indicado em cada projeto.'
+  - 'O dado do projeto de limpeza é sintético, gerado como no curso; a imagem marcada vem dele.'
