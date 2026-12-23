@@ -1,6 +1,8 @@
 ---
 // Barra de linguagens do repositório, lida da API do GitHub no build.
-import { linguagens, pct } from '../../lib/dados';
+import T from '../T.astro';
+import { linguagens, pct, OUTRAS } from '../../lib/dados';
+import { textos, atributos, preencher, juntar, type Texto } from '../../i18n';
 
 interface Props {
   repos: string[];
@@ -11,12 +13,15 @@ interface Props {
 const { repos, limite = 4, legenda = true, escuro = false } = Astro.props;
 const ls = linguagens(repos, limite);
 const soma = ls.reduce((a, l) => a + l.pct, 0) || 1;
+const t = textos('linguagens');
+const nome = (n: string): Texto => (n === OUTRAS ? t.outras : n);
+const lista = juntar(ls.map((l) => juntar([nome(l.nome), pct(l.pct)], ' ')), ', ');
 ---
 
 {
   ls.length > 0 && (
     <div class:list={['lings', { 'lings--escuro': escuro }]}>
-      <div class="lings__barra" role="img" aria-label={`Linguagens no GitHub: ${ls.map((l) => `${l.nome} ${pct(l.pct)}`).join(', ')}`}>
+      <div class="lings__barra" role="img" {...atributos({ 'aria-label': preencher(t.aria, { lista }) })}>
         {ls.map((l) => (
           <span style={`width:${((l.pct / soma) * 100).toFixed(2)}%;background:${l.cor}`} />
         ))}
@@ -26,7 +31,7 @@ const soma = ls.reduce((a, l) => a + l.pct, 0) || 1;
           {ls.map((l) => (
             <li>
               <i style={`background:${l.cor}`} />
-              {l.nome} <span>{pct(l.pct)}</span>
+              <T t={nome(l.nome)} /> <span><T t={pct(l.pct)} /></span>
             </li>
           ))}
         </ul>

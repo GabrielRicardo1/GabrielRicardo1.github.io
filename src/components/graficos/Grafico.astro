@@ -8,6 +8,19 @@ import backtest from '../../data/series/lastro-backtest.json';
 import mensal from '../../data/series/olist-mensal.json';
 import atraso from '../../data/series/olist-atraso.json';
 import { pct } from '../../lib/dados';
+import { textos, numero, preencher, comoPar } from '../../i18n';
+
+const g = textos('graficos');
+const faixa = (f: string) => {
+  const p = g.atraso.faixas[f as keyof typeof g.atraso.faixas];
+  if (!p) throw new Error(`Faixa sem tradução em i18n (graficos.atraso.faixas): ${f}`);
+  return p;
+};
+// número com casas fixas, na pontuação de cada língua (96,4% / 96.4%)
+const dec = (v: number, casas: number, sufixo = '') => {
+  const n = numero(v, { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  return { pt: n.pt + sufixo, en: n.en + sufixo };
+};
 
 interface Props {
   id: string;
@@ -32,14 +45,14 @@ const drawdown = (v: number[]) => {
   });
 };
 
-const nomes: Record<string, string> = {
-  meta_h20_p050: 'Meta-modelo',
-  meta_h10_p055: 'Meta-modelo',
-  cruzamento_10_60: 'Regra do notebook',
-  ibovespa: 'Ibovespa',
-  cdi: 'CDI',
+const nomes: Record<string, { pt: string; en: string }> = {
+  meta_h20_p050: g.backtest.meta,
+  meta_h10_p055: g.backtest.meta,
+  cruzamento_10_60: g.backtest.regra,
+  ibovespa: comoPar('Ibovespa'),
+  cdi: comoPar('CDI'),
 };
-const seriesBacktest = backtest.series.map((s) => ({ id: s.id, nome: nomes[s.id] ?? s.nome, ...COR[s.id], valores: s.valores }));
+const seriesBacktest = backtest.series.map((s) => ({ id: s.id, nome: nomes[s.id] ?? comoPar(s.nome), ...COR[s.id], valores: s.valores }));
 const ddIbov = backtest.series.find((s) => s.id === 'ibovespa')?.drawdown ?? 0;
 const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ?? 0;
 ---
@@ -48,16 +61,16 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'lastro-acerto' && (
     <Barras
       escuro={escuro}
-      titulo="O modelo de 96% acerta a direção do preço tanto quanto uma moeda"
-      subtitulo="Random forest com as variáveis do notebook original, ações da B3, validação walk-forward"
+      titulo={g.acerto.titulo}
+      subtitulo={g.acerto.subtitulo}
       max={1}
-      referencia={{ valor: 0.5, rotulo: '50%: o acerto de uma moeda' }}
+      referencia={{ valor: 0.5, rotulo: g.acerto.referencia }}
       itens={[
-        { rotulo: 'No alvo do notebook', detalhe: 'média de 10 dias acima da de 60', valor: 0.964, texto: '96,4%', tipo: 'neutro' },
-        { rotulo: 'Na direção do preço', detalhe: 'alta ou queda em 20 pregões', valor: 0.5, texto: '50,0%', tipo: 'destaque' },
-        { rotulo: 'Apostando sempre na alta', detalhe: 'sem modelo nenhum', valor: 0.541, texto: '54,1%', tipo: 'neutro' },
+        { ...g.acerto.itens[0], valor: 0.964, texto: dec(96.4, 1, '%'), tipo: 'neutro' },
+        { ...g.acerto.itens[1], valor: 0.5, texto: dec(50, 1, '%'), tipo: 'destaque' },
+        { ...g.acerto.itens[2], valor: 0.541, texto: dec(54.1, 1, '%'), tipo: 'neutro' },
       ]}
-      fonte="Lastro, laboratório quant (experimento A). O alvo original é quase uma função das variáveis do mesmo dia, por isso o número alto."
+      fonte={g.acerto.fonte}
     />
   )
 }
@@ -66,20 +79,20 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'lastro-backtest' && (
     <Linhas
       id="lastro-backtest"
-      titulo={`Menos queda que o Ibovespa, mas sem provar que não foi sorte`}
-      subtitulo="Backtest fora da amostra desde 2018, retreino anual, até 20 posições, caixa a CDI e 0,10% de custo por lado"
+      titulo={g.backtest.titulo}
+      subtitulo={g.backtest.subtitulo}
       datas={backtest.datas}
       modos={[
-        { id: 'crescimento', rotulo: 'R$ 1 investido', formato: 'multiplo', base: 1, series: seriesBacktest },
+        { id: 'crescimento', rotulo: g.backtest.crescimento, formato: 'multiplo', base: 1, series: seriesBacktest },
         {
           id: 'queda',
-          rotulo: 'Queda desde o pico',
+          rotulo: g.backtest.queda,
           formato: 'pct',
           base: 0,
           series: seriesBacktest.filter((s) => s.id !== 'cdi').map((s) => ({ ...s, valores: drawdown(s.valores) })),
         },
       ]}
-      fonte={`Curvas semanais do laboratório do Lastro. Meta-modelo na configuração principal (horizonte 20, probabilidade mínima 0,50), fixada antes de ver o resultado. Pior queda: ${pct(ddMeta)} contra ${pct(ddIbov)} do Ibovespa, em dados diários.`}
+      fonte={preencher(g.backtest.fonte, { meta: pct(ddMeta), ibov: pct(ddIbov) })}
     />
   )
 }
@@ -88,15 +101,15 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'olist-mensal' && (
     <Colunas
       id="olist-mensal"
-      titulo="Depois da Black Friday de 2017, as vendas não voltaram ao patamar anterior"
-      subtitulo="Pedidos e receita por mês. Passe o mouse para comparar com o mesmo mês do ano anterior"
+      titulo={g.mensal.titulo}
+      subtitulo={g.mensal.subtitulo}
       meses={mensal.meses}
       modos={[
-        { id: 'pedidos', rotulo: 'Pedidos', formato: 'inteiro', valores: mensal.pedidos },
-        { id: 'receita', rotulo: 'Receita', formato: 'moeda-mil', valores: mensal.receita },
+        { id: 'pedidos', rotulo: g.mensal.pedidos, formato: 'inteiro', valores: mensal.pedidos },
+        { id: 'receita', rotulo: g.mensal.receita, formato: 'moeda-mil', valores: mensal.receita },
       ]}
       destaque={{ mes: '2017-11', texto: 'Black Friday' }}
-      fonte="Base pública da Olist, jan/2017 a ago/2018, sem pedidos cancelados ou indisponíveis. Receita somada sem repetir pagamentos do mesmo pedido."
+      fonte={g.mensal.fonte}
     />
   )
 }
@@ -105,17 +118,17 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'olist-atraso' && (
     <Barras
       escuro={escuro}
-      titulo={`Com atraso, a nota 1 passa de ${pct(atraso.nota1_no_prazo)} para ${pct(atraso.nota1_atrasado)} dos pedidos`}
-      subtitulo="Nota média (de 1 a 5) pela situação da entrega em relação ao prazo prometido"
+      titulo={preencher(g.atraso.titulo, { antes: pct(atraso.nota1_no_prazo), depois: pct(atraso.nota1_atrasado) })}
+      subtitulo={g.atraso.subtitulo}
       max={5}
       itens={atraso.faixas.map((f) => ({
-        rotulo: f.faixa,
-        detalhe: `${pct(f.participacao, 1)} dos pedidos`,
+        rotulo: faixa(f.faixa),
+        detalhe: preencher(g.atraso.participacao, { pct: pct(f.participacao, 1) }),
         valor: f.nota,
-        texto: f.nota.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+        texto: numero(f.nota, { minimumFractionDigits: 2 }),
         tipo: f.atraso ? 'alerta' : 'bom',
       }))}
-      fonte={`Base pública da Olist. ${pct(atraso.pct_atrasados)} dos pedidos entregues chegaram depois do prazo prometido.`}
+      fonte={preencher(g.atraso.fonte, { pct: pct(atraso.pct_atrasados) })}
     />
   )
 }
@@ -124,17 +137,17 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'multivariada-expectativa' && (
     <Barras
       escuro={escuro}
-      titulo="Para um país que o modelo nunca viu, o erro cai de 5,07 para 2,91 anos"
-      subtitulo="Erro da expectativa de vida (RMSE, em anos) em 37 países fora do treino"
+      titulo={g.expectativa.titulo}
+      subtitulo={g.expectativa.subtitulo}
       max={5.5}
       itens={[
-        { rotulo: 'Curso, como publicado', detalhe: 'linhas sorteadas, sem outliers', valor: 4.23, texto: '4,23', tipo: 'neutro' },
-        { rotulo: 'Curso, em países novos', detalhe: 'todas as linhas, validação por país', valor: 5.07, texto: '5,07', tipo: 'alerta' },
-        { rotulo: 'Dígitos perdidos viram ausentes', valor: 4.73, texto: '4,73', tipo: 'neutro' },
-        { rotulo: 'Com log do HIV', valor: 4.14, texto: '4,14', tipo: 'neutro' },
-        { rotulo: 'Gradient boosting', valor: 2.91, texto: '2,91', tipo: 'bom' },
+        { ...g.expectativa.itens[0], valor: 4.23, texto: dec(4.23, 2), tipo: 'neutro' },
+        { ...g.expectativa.itens[1], valor: 5.07, texto: dec(5.07, 2), tipo: 'alerta' },
+        { ...g.expectativa.itens[2], valor: 4.73, texto: dec(4.73, 2), tipo: 'neutro' },
+        { ...g.expectativa.itens[3], valor: 4.14, texto: dec(4.14, 2), tipo: 'neutro' },
+        { ...g.expectativa.itens[4], valor: 2.91, texto: dec(2.91, 2), tipo: 'bom' },
       ]}
-      fonte="Base da OMS do curso, 193 países de 2000 a 2015. Sortear linhas põe o mesmo país no treino e no teste."
+      fonte={g.expectativa.fonte}
     />
   )
 }
@@ -143,16 +156,16 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'multivariada-bcb' && (
     <Barras
       escuro={escuro}
-      titulo="Um mês à frente, só a inflação fica abaixo da média histórica"
-      subtitulo="Erro do VAR com mês do ano em relação à média histórica, 178 meses de 2012 a 2026"
+      titulo={g.bcb.titulo}
+      subtitulo={g.bcb.subtitulo}
       max={1.2}
-      referencia={{ valor: 1, rotulo: '1,00: o erro de prever a média histórica' }}
+      referencia={{ valor: 1, rotulo: g.bcb.referencia }}
       itens={[
-        { rotulo: 'IPCA', detalhe: 'Diebold-Mariano, p = 0,001', valor: 0.831, texto: '0,83', tipo: 'bom' },
-        { rotulo: 'Câmbio', detalhe: 'sem diferença significativa', valor: 0.994, texto: '0,99', tipo: 'neutro' },
-        { rotulo: 'Atividade (IBC-Br)', detalhe: 'sem diferença significativa', valor: 1.07, texto: '1,07', tipo: 'alerta' },
+        { ...g.bcb.itens[0], valor: 0.831, texto: dec(0.83, 2), tipo: 'bom' },
+        { ...g.bcb.itens[1], valor: 0.994, texto: dec(0.99, 2), tipo: 'neutro' },
+        { ...g.bcb.itens[2], valor: 1.07, texto: dec(1.07, 2), tipo: 'alerta' },
       ]}
-      fonte="Séries do SGS do Banco Central (433, 24364, 3698 e 4189), previsão com janela expansiva."
+      fonte={g.bcb.fonte}
     />
   )
 }
@@ -161,19 +174,19 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
   id === 'multivariada-umidade' && (
     <Barras
       escuro={escuro}
-      titulo="Repetir o mesmo mês do ano anterior erra menos que a rede neural"
-      subtitulo="Erro absoluto médio da umidade em 5 janelas de 12 meses, de abril de 2018 a março de 2023"
+      titulo={g.umidade.titulo}
+      subtitulo={g.umidade.subtitulo}
       max={4.5}
       itens={[
-        { rotulo: 'Mesmo mês do ano anterior', valor: 3.06, texto: '3,06', tipo: 'bom' },
-        { rotulo: 'Média de cada mês do ano', valor: 3.15, texto: '3,15', tipo: 'bom' },
-        { rotulo: 'Ridge com atributos e mês', valor: 3.3, texto: '3,30', tipo: 'neutro' },
-        { rotulo: 'Ridge com atributos', valor: 3.45, texto: '3,45', tipo: 'neutro' },
-        { rotulo: 'Média do treino', valor: 3.59, texto: '3,59', tipo: 'neutro' },
-        { rotulo: 'Rede com alvo padronizado', valor: 3.99, texto: '3,99', tipo: 'alerta' },
-        { rotulo: 'Rede da aula', detalhe: 'fora da escala', valor: 25.24, texto: '25,24', tipo: 'alerta' },
+        { ...g.umidade.itens[0], valor: 3.06, texto: dec(3.06, 2), tipo: 'bom' },
+        { ...g.umidade.itens[1], valor: 3.15, texto: dec(3.15, 2), tipo: 'bom' },
+        { ...g.umidade.itens[2], valor: 3.3, texto: dec(3.3, 2), tipo: 'neutro' },
+        { ...g.umidade.itens[3], valor: 3.45, texto: dec(3.45, 2), tipo: 'neutro' },
+        { ...g.umidade.itens[4], valor: 3.59, texto: dec(3.59, 2), tipo: 'neutro' },
+        { ...g.umidade.itens[5], valor: 3.99, texto: dec(3.99, 2), tipo: 'alerta' },
+        { ...g.umidade.itens[6], valor: 25.24, texto: dec(25.24, 2), tipo: 'alerta' },
       ]}
-      fonte="Base do curso, 124 meses. O previsível é a estação, que a aula descarta junto com a data."
+      fonte={g.umidade.fonte}
     />
   )
 }

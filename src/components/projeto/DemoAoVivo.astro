@@ -2,14 +2,17 @@
 // O site do projeto rodando dentro da página. Só carrega quando a pessoa pede,
 // para não pesar o carregamento inicial.
 import Icone from '../Icone.astro';
+import T from '../T.astro';
 import { imagem } from '../../lib/dados';
+import { textos, atributos, preencher, type Par } from '../../i18n';
 
 interface Props {
   url: string;
   capa: string;
-  titulo: string;
+  titulo: Par;
 }
 const { url, capa, titulo } = Astro.props;
+const t = textos('demo');
 const img = imagem(capa);
 const endereco = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
@@ -20,17 +23,17 @@ const endereco = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
       <i></i><i></i><i></i>
       <span>{endereco}</span>
       <a class="demo__nova" href={url} target="_blank" rel="noopener">
-        Abrir em nova aba <Icone nome="diagonal" />
+        <T t={t.novaAba} /> <Icone nome="diagonal" />
       </a>
     </div>
     <div class="demo__palco">
-      <img src={img.src} srcset={img.srcset} sizes="(max-width: 1240px) 100vw, 1240px" width={img.width} height={img.height} alt={`Tela do ${titulo}`} loading="lazy" decoding="async" />
+      <img src={img.src} srcset={img.srcset} sizes="(max-width: 1240px) 100vw, 1240px" width={img.width} height={img.height} {...atributos({ alt: preencher(t.tela, { titulo }) })} loading="lazy" decoding="async" />
       <div class="demo__capa">
         <button type="button" class="botao" data-carregar>
           <Icone nome="play" />
-          Usar o {titulo} aqui
+          <T t={preencher(t.usar, { titulo })} />
         </button>
-        <p>O site real, no ar, carregado dentro desta página.</p>
+        <p><T t={t.real} /></p>
       </div>
       <p class="demo__estado mono" role="status" aria-live="polite"></p>
     </div>
@@ -141,18 +144,20 @@ const endereco = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 </style>
 
 <script>
+  import { txt } from '../../scripts/idioma';
+
   document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
     const botao = demo.querySelector<HTMLButtonElement>('[data-carregar]')!;
     const palco = demo.querySelector<HTMLElement>('.demo__palco')!;
     const estado = demo.querySelector<HTMLElement>('.demo__estado')!;
     botao.addEventListener('click', () => {
-      estado.textContent = 'Carregando...';
+      estado.textContent = txt('carregando');
       const frame = document.createElement('iframe');
       frame.src = demo.dataset.demo!;
-      frame.title = 'Demonstração ao vivo';
+      frame.title = txt('demonstracao');
       frame.setAttribute('loading', 'eager');
       const limite = setTimeout(() => {
-        estado.textContent = 'Está demorando. Se preferir, abra em nova aba.';
+        estado.textContent = txt('demorando');
       }, 8000);
       frame.addEventListener('load', () => {
         clearTimeout(limite);

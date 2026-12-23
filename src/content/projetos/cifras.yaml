@@ -10,3 +10,12 @@ status: codigo
 repos: [CryptoAndChallenges-python]
 stack:
   - { nome: Python, uso: 'algoritmos e criptografia clássica' }
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Ciphers and challenges
+  subtitulo: Classical ciphers, algorithms and small programming challenges in Python.
+  resumo: Caesar cipher, Vigenère, Dijkstra and other challenges solved in Python.
+  contexto_tipo: Study
+  stack:
+    - { nome: Python, uso: 'algorithms and classical cryptography' }

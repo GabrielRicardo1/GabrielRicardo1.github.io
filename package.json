@@ -11,7 +11,8 @@
     "github": "node scripts/github.mjs",
     "links": "node scripts/checar-links.mjs",
     "imagens-site": "node scripts/imagens-site.mjs",
-    "curriculo": "node scripts/curriculo.mjs"
+    "curriculo": "node scripts/curriculo.mjs",
+    "i18n": "node scripts/checar-i18n.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

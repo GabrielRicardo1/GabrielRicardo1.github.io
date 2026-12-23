@@ -8,6 +8,7 @@
 // são os dados.
 
 import type { ItemAtividade } from '../lib/dados';
+import { aoMudarIdioma, locale, txt } from './idioma';
 
 type Estado = {
   em: number;
@@ -36,7 +37,13 @@ export function aoAtualizar(fn: (e: Estado) => void) {
 
 // ---------- datas ----------
 
-const rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
+// um formatador por língua, criado na primeira vez que é usado
+const rtfs = new Map<string, Intl.RelativeTimeFormat>();
+const rtf = () => {
+  const l = locale();
+  if (!rtfs.has(l)) rtfs.set(l, new Intl.RelativeTimeFormat(l, { numeric: 'auto' }));
+  return rtfs.get(l)!;
+};
 const PASSOS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['year', 365 * 864e5],
   ['month', 30 * 864e5],
@@ -49,15 +56,15 @@ const PASSOS: [Intl.RelativeTimeFormatUnit, number][] = [
 export function relativo(iso: string | number) {
   // data no futuro (relógio do visitante atrasado) conta como agora
   const diff = Math.min(0, new Date(iso).getTime() - Date.now());
-  if (Math.abs(diff) < 6e4) return 'agora há pouco';
-  for (const [unidade, ms] of PASSOS) if (Math.abs(diff) >= ms) return rtf.format(Math.round(diff / ms), unidade);
-  return 'agora há pouco';
+  if (Math.abs(diff) < 6e4) return txt('agoraHaPouco');
+  for (const [unidade, ms] of PASSOS) if (Math.abs(diff) >= ms) return rtf().format(Math.round(diff / ms), unidade);
+  return txt('agoraHaPouco');
 }
 
 function atualizarTempos() {
   document.querySelectorAll<HTMLTimeElement>('time[data-relativo]').forEach((t) => {
     t.textContent = relativo(t.dateTime);
-    t.title = new Date(t.dateTime).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' });
+    t.title = new Date(t.dateTime).toLocaleString(locale(), { dateStyle: 'long', timeStyle: 'short' });
   });
 }
 
@@ -69,7 +76,7 @@ async function json<T>(caminho: string): Promise<T> {
     // sem requisições até o reset informado pela API
     const reset = Number(r.headers.get('x-ratelimit-reset')) * 1000 || Date.now() + 10 * 60_000;
     guardar(PAUSA, reset);
-    throw new Error(`limite da API até ${new Date(reset).toLocaleTimeString('pt-BR')}`);
+    throw new Error(`limite da API até ${new Date(reset).toISOString()}`);
   }
   if (!r.ok) throw new Error(`${r.status} em ${caminho}`);
   return r.json() as Promise<T>;
@@ -159,10 +166,10 @@ let ultimoSinal: [Sinal, string | number] | null = null;
 function sinalizar(sinal: Sinal, quando: string | number) {
   ultimoSinal = [sinal, quando];
   const textos: Record<Sinal, string> = {
-    buscando: 'Conferindo o GitHub…',
-    ok: `Sincronizado com o GitHub ${relativo(quando)}`,
-    antigo: `GitHub indisponível agora; dados lidos ${relativo(quando)}`,
-    base: `Dados do GitHub lidos ${relativo(quando)}`,
+    buscando: txt('buscando'),
+    ok: txt('sincronizado', { quando: relativo(quando) }),
+    antigo: txt('indisponivel', { quando: relativo(quando) }),
+    base: txt('lidos', { quando: relativo(quando) }),
   };
   document.querySelectorAll<HTMLElement>('[data-gh-sync]').forEach((el) => {
     el.dataset.estado = sinal;
@@ -207,8 +214,14 @@ export function iniciar() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') rodar();
   });
-  setInterval(() => {
+  const redesenhar = () => {
     atualizarTempos();
     if (ultimoSinal) sinalizar(...ultimoSinal);
-  }, 60_000);
+  };
+  setInterval(redesenhar, 60_000);
+  // troca de idioma: datas relativas, aviso de sincronização e lista de commits
+  aoMudarIdioma(() => {
+    redesenhar();
+    if (atual) ouvintes.forEach((fn) => fn(atual!));
+  });
 }

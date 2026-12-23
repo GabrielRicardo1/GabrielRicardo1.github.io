@@ -1,0 +1,82 @@
+---
+// Seletor PT-BR | EN. O destaque segue o <html lang> pelo CSS, então já aparece
+// certo na primeira pintura; aria-pressed é acertado pelo script.
+import { textos, atributos } from '../i18n';
+
+const t = textos('idioma');
+---
+
+<div class="idioma" role="group" {...atributos({ 'aria-label': t.grupo })}>
+  <button type="button" lang="pt-BR" data-idioma="pt-BR" aria-pressed="true" aria-label="Português (Brasil)">PT-BR</button>
+  <span class="idioma__sep" aria-hidden="true">|</span>
+  <button type="button" lang="en" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+</div>
+
+<style>
+  .idioma {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.06em;
+  }
+
+  .idioma button {
+    position: relative;
+    min-height: 38px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--tinta-3);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .idioma button:hover {
+    color: var(--tinta);
+  }
+
+  /* a língua ativa vem do <html lang>, não do clique, para não piscar ao carregar */
+  :global(html:not([lang='en'])) .idioma [data-idioma='pt-BR'],
+  :global(html[lang='en']) .idioma [data-idioma='en'] {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  :global(html:not([lang='en'])) .idioma [data-idioma='pt-BR']::after,
+  :global(html[lang='en']) .idioma [data-idioma='en']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--latao);
+  }
+
+  .idioma__sep {
+    color: var(--linha-forte);
+  }
+
+  /* telas bem estreitas: cabe ao lado do nome e do menu sem rolar para o lado */
+  @media (max-width: 380px) {
+    .idioma {
+      letter-spacing: 0.02em;
+    }
+
+    .idioma button {
+      padding: 0 3px;
+    }
+  }
+</style>
+
+<script>
+  import { iniciarIdioma } from '../scripts/idioma';
+
+  iniciarIdioma();
+</script>

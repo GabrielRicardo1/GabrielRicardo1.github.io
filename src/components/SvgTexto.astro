@@ -1,0 +1,25 @@
+---
+// <text> de SVG nas duas línguas. Dentro do SVG elementos desconhecidos não aparecem,
+// então em vez de <t-pt>/<t-en> saem dois <text>, marcados com data-l.
+import type { Texto } from '../i18n';
+
+interface Props {
+  t: Texto;
+  [atributo: string]: unknown;
+}
+const { t, ...resto } = Astro.props;
+const pt = typeof t === 'string' ? t : t.pt;
+const en = typeof t === 'string' ? t : t.en;
+if (!en?.trim()) throw new Error(`Tradução faltando: "${pt}"`);
+---
+
+{
+  pt === en ? (
+    <text {...resto}>{pt}</text>
+  ) : (
+    <>
+      <text {...resto} data-l="pt">{pt}</text>
+      <text {...resto} data-l="en">{en}</text>
+    </>
+  )
+}

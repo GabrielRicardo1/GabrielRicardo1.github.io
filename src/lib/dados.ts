@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import github from '../data/github.json';
 import imagens from '../data/imagens.json';
+import { textos, ingles, type Par } from '../i18n';
 
 export type Projeto = CollectionEntry<'projetos'>;
 
@@ -10,6 +11,8 @@ export async function projetos(): Promise<Projeto[]> {
 }
 
 export const temPagina = (p: Projeto) => p.data.nivel !== 'arquivo';
+// os dados do projeto em inglês (o bloco en do YAML por cima do português)
+export const emIngles = (p: Projeto) => ingles(p.data as Projeto['data'] & { en?: unknown });
 export const urlProjeto = (p: Projeto) =>
   temPagina(p) ? `/projetos/${p.id}/` : `https://github.com/GabrielRicardo1/${p.data.repos[0]}`;
 
@@ -41,9 +44,9 @@ export const GITHUB = {
 
 // repositório -> página do projeto no site, para a atividade recente apontar para a história
 export async function projetosPorRepo() {
-  const mapa: Record<string, { titulo: string; href: string }> = {};
-  for (const p of await projetos()) for (const r of p.data.repos) mapa[r] ??= { titulo: p.data.titulo, href: urlProjeto(p) };
-  mapa['GabrielRicardo1.github.io'] ??= { titulo: 'Este site', href: '/' };
+  const mapa: Record<string, { titulo: Par; href: string }> = {};
+  for (const p of await projetos()) for (const r of p.data.repos) mapa[r] ??= { titulo: { pt: p.data.titulo, en: emIngles(p).titulo }, href: urlProjeto(p) };
+  mapa['GabrielRicardo1.github.io'] ??= { titulo: textos('atividade').esteSite, href: '/' };
   return mapa;
 }
 
@@ -68,6 +71,8 @@ const CORES_LINGUAGEM: Record<string, string> = {
 };
 export const corLinguagem = (l: string) => CORES_LINGUAGEM[l] ?? '#9a9486';
 
+export const OUTRAS = 'Outras';
+
 export function linguagens(nomes: string[], limite = 4) {
   const soma: Record<string, number> = {};
   for (const n of nomes) for (const [l, b] of Object.entries(repo(n)?.linguagens ?? {})) soma[l] = (soma[l] ?? 0) + b;
@@ -78,7 +83,7 @@ export function linguagens(nomes: string[], limite = 4) {
   // linguagens abaixo de 1% só poluem a legenda: entram em "Outras" ou somem
   const principais = lista.slice(0, limite).filter((l) => l.pct >= 0.01);
   const resto = 1 - principais.reduce((a, l) => a + l.pct, 0);
-  if (resto >= 0.01) principais.push({ nome: 'Outras', pct: resto, cor: '#c9c3b5' });
+  if (resto >= 0.01) principais.push({ nome: OUTRAS, pct: resto, cor: '#c9c3b5' });
   return principais;
 }
 
@@ -100,20 +105,23 @@ export function imagem(chave: string) {
 
 // ---------- formatos ----------
 
+// cada formato devolve as duas línguas: { pt, en }
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESES_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export function mesAno(iso: string) {
+export function mesAno(iso: string): Par {
   const d = new Date(iso);
-  return `${MESES[d.getUTCMonth()]}/${d.getUTCFullYear()}`;
+  return { pt: `${MESES[d.getUTCMonth()]}/${d.getUTCFullYear()}`, en: `${MESES_EN[d.getUTCMonth()]} ${d.getUTCFullYear()}` };
 }
 
-export function dataCurta(iso: string) {
-  return new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' }).replace(/\./g, '');
-}
+const data = (iso: string, month: 'short' | 'long'): Par => {
+  const o: Intl.DateTimeFormatOptions = { day: 'numeric', month, year: 'numeric', timeZone: 'America/Sao_Paulo' };
+  return { pt: new Date(iso).toLocaleDateString('pt-BR', o).replace(/\./g, ''), en: new Date(iso).toLocaleDateString('en-US', o) };
+};
+export const dataCurta = (iso: string) => data(iso, 'short');
+export const dataLonga = (iso: string) => data(iso, 'long');
 
-export function dataLonga(iso: string) {
-  return new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
-}
-
-export const pct = (v: number, casas = 0) =>
-  `${(v * 100).toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })}%`;
+export const pct = (v: number, casas = 0): Par => {
+  const o = { minimumFractionDigits: casas, maximumFractionDigits: casas };
+  return { pt: `${(v * 100).toLocaleString('pt-BR', o)}%`, en: `${(v * 100).toLocaleString('en-US', o)}%` };
+};

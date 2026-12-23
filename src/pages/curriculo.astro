@@ -1,17 +1,29 @@
 ---
 // Currículo de uma página, montado com os mesmos dados do resto do site.
 // Na tela aparece como uma folha; na impressão (e no PDF gerado por
-// `npm run curriculo`) sai só a folha, em A4.
+// `npm run curriculo`) sai só a folha, em A4. A leitura em inglês traduz a tela;
+// a impressão e o PDF saem sempre em português (regra @media print no fim).
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
+import T from '../components/T.astro';
 import { PERFIL, EXPERIENCIAS, FORMACAO, FORMACAO_LIVRE, CERTIFICACOES, CURSOS } from '../data/perfil';
+import { emIngles } from '../lib/dados';
+import { textos, preencher, atributos, juntar, mapa, type Texto } from '../i18n';
+
+const t = textos('curriculo');
+const c = <I extends object>(item: I, k: keyof I & string): Texto => {
+  const pt = item[k] as unknown as string;
+  const en = ((item as { en?: Record<string, string | undefined> }).en)?.[k];
+  return en ? { pt, en } : pt;
+};
 
 const PDF = '/curriculo-gabriel-couto-ricardo.pdf';
 
 const principais = (await getCollection('projetos'))
   .filter((p) => p.data.nivel === 'estrategico')
-  .sort((a, b) => a.data.ordem - b.data.ordem);
+  .sort((a, b) => a.data.ordem - b.data.ordem)
+  .map((p) => ({ p, e: emIngles(p) }));
 
 const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -19,33 +31,29 @@ const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/,
 const cursosDaFormacao = CURSOS.filter((c) => c.lugar === FORMACAO_LIVRE.lugar);
 const outrosCursos = CURSOS.filter((c) => c.lugar !== FORMACAO_LIVRE.lugar);
 const horas = (c: (typeof CURSOS)[number]) => c.detalhe?.match(/^(\d+) horas/)?.[1];
+const concluidos = cursosDaFormacao.map((c) => `${c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)} h)` : ''}`).join('; ');
 
-const COMPETENCIAS = [
-  { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, ETL, modelagem de dados' },
-  { area: 'BI e análise', itens: 'Power BI, KPIs executivos, análise exploratória, visualização de dados' },
-  { area: 'Automação', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
-  { area: 'Desenvolvimento', itens: 'Django, FastAPI, React, TypeScript, APIs REST, Docker, GitHub Actions' },
-  { area: 'ML e finanças', itens: 'scikit-learn, XGBoost, SHAP, backtest, VaR, renda fixa e variável, opções' },
-];
+// as competências ficam no dicionário (curriculo.itens)
+const COMPETENCIAS = t.itens;
 ---
 
-<Base titulo="Currículo" descricao={`Currículo de ${PERFIL.nome}: dados, automação e mercado financeiro. Experiência, projetos, formação e certificações.`}>
+<Base titulo={t.titulo} descricao={preencher(t.descricao, { nome: PERFIL.nome })}>
   <div class="cv-pagina">
     <div class="cv-acoes largura">
-      <p class="rotulo">Currículo</p>
+      <p class="rotulo"><T t={t.rotulo} /></p>
       <div class="botoes">
         <a class="botao" href={PDF} download>
-          Baixar PDF <Icone nome="baixar" />
+          <T t={t.baixar} /> <Icone nome="baixar" />
         </a>
-        <button class="botao botao--linha" type="button" data-imprimir>Imprimir</button>
+        <button class="botao botao--linha" type="button" data-imprimir><T t={t.imprimir} /></button>
       </div>
     </div>
 
-    <article class="folha" aria-label={`Currículo de ${PERFIL.nome}`}>
+    <article class="folha" {...atributos({ 'aria-label': preencher(t.folha, { nome: PERFIL.nome }) })}>
       <header class="cv-topo">
         <div>
           <h1>{PERFIL.nome}</h1>
-          <p class="cv-cargo">{PERFIL.cargo}</p>
+          <p class="cv-cargo"><T t={c(PERFIL, 'cargo')} /></p>
         </div>
         <ul class="cv-contato">
           <li>{PERFIL.local}</li>
@@ -56,46 +64,44 @@ const COMPETENCIAS = [
         </ul>
       </header>
 
-      <p class="cv-resumo">
-        Trabalho com engenharia e análise de dados: pipelines ETL, integração de sistemas, modelagem de indicadores e aplicações web que entregam o dado pronto para quem decide. Hoje sou analista de Customer Experience na EQI Investimentos; antes, automatizei processos financeiros na MBRF com RPA. Nos projetos pessoais aplico isso ao mercado financeiro, com dbt, testes de dados e machine learning, e tenho a certificação CPA da ANBIMA.
-      </p>
+      <p class="cv-resumo"><T t={t.resumo} /></p>
 
       <section class="cv-secao">
-        <h2>Experiência</h2>
+        <h2><T t={t.experiencia} /></h2>
         {
           EXPERIENCIAS.map((e) => (
             <div class="cv-item">
               <div class="cv-item__linha">
                 <h3>
-                  {e.empresa} <span>· {e.cargo}</span>
+                  {e.empresa} <span>· <T t={c(e, 'cargo')} /></span>
                 </h3>
-                <p class="cv-data">{e.periodo}</p>
+                <p class="cv-data"><T t={c(e, 'periodo')} /></p>
               </div>
-              <p>{e.texto}</p>
+              <p><T t={c(e, 'texto')} /></p>
               {e.etapas && (
                 <p class="cv-etapas">
-                  {e.etapas.map((t, j) => (
+                  {e.etapas.map((x, j) => (
                     <>
-                      {j > 0 && ', após '}
-                      <strong>{t.cargo}</strong> ({t.periodo})
+                      {j > 0 && <T t={t.apos} />}
+                      <strong><T t={c(x, 'cargo')} /></strong> (<T t={c(x, 'periodo')} />)
                     </>
                   ))}
                 </p>
               )}
-              {e.resultado && <p class="cv-resultado">{e.resultado}</p>}
+              {e.resultado && <p class="cv-resultado"><T t={c(e, 'resultado')} /></p>}
             </div>
           ))
         }
       </section>
 
       <section class="cv-secao">
-        <h2>Projetos</h2>
+        <h2><T t={t.projetos} /></h2>
         {
-          principais.map((p) => (
+          principais.map(({ p, e }) => (
             <div class="cv-item">
               <div class="cv-item__linha">
                 <h3>
-                  {p.data.titulo} <span>· {p.data.contexto_tipo}, {p.data.ano}</span>
+                  <T t={{ pt: p.data.titulo, en: e.titulo }} /> <span>· <T t={{ pt: p.data.contexto_tipo, en: e.contexto_tipo }} />, {p.data.ano}</span>
                 </h3>
                 {p.data.demo && (
                   <p class="cv-data">
@@ -103,8 +109,8 @@ const COMPETENCIAS = [
                   </p>
                 )}
               </div>
-              <p>{p.data.resumo}</p>
-              <p class="cv-stack">{p.data.stack.slice(0, 6).map((s) => s.nome).join(' · ')}</p>
+              <p><T t={{ pt: p.data.resumo, en: e.resumo }} /></p>
+              <p class="cv-stack"><T t={{ pt: p.data.stack.slice(0, 6).map((s) => s.nome).join(' · '), en: e.stack.slice(0, 6).map((s) => s.nome).join(' · ') }} /></p>
             </div>
           ))
         }
@@ -112,43 +118,43 @@ const COMPETENCIAS = [
 
       <div class="cv-duas">
         <section class="cv-secao">
-          <h2>Formação</h2>
+          <h2><T t={t.formacao} /></h2>
           {
             FORMACAO.map((f) => (
               <div class="cv-mini">
-                <strong>{f.titulo}</strong>
+                <strong><T t={c(f, 'titulo')} /></strong>
                 <span>
-                  {f.lugar} · {f.periodo}
-                  {f.andamento && ' (em andamento)'}
+                  {f.lugar} · <T t={c(f, 'periodo')} />
+                  {f.andamento && <T t={t.emAndamento} />}
                 </span>
               </div>
             ))
           }
           <div class="cv-mini">
             <strong>{FORMACAO_LIVRE.titulo}</strong>
-            <span>{FORMACAO_LIVRE.lugar} · em andamento</span>
+            <span>{FORMACAO_LIVRE.lugar} · <T t={t.andamento} /></span>
             {cursosDaFormacao.length > 0 && (
-              <span>Concluídos: {cursosDaFormacao.map((c) => `${c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)} h)` : ''}`).join('; ')}</span>
+              <span><T t={preencher(t.concluidos, { lista: concluidos })} /></span>
             )}
           </div>
           {
-            CERTIFICACOES.map((c) => (
+            CERTIFICACOES.map((x) => (
               <div class="cv-mini">
-                <strong>Certificação {c.titulo}</strong>
+                <strong><T t={preencher(t.certificacao, { titulo: x.titulo })} /></strong>
                 <span>
-                  {c.lugar} · {c.periodo}
+                  {x.lugar} · <T t={c(x, 'periodo')} />
                 </span>
               </div>
             ))
           }
           {
-            outrosCursos.map((c) => (
+            outrosCursos.map((x) => (
               <div class="cv-mini">
-                <strong>{c.titulo}</strong>
+                <strong>{x.titulo}</strong>
                 <span>
-                  {c.lugar}
-                  {c.periodo && ` · ${c.periodo}`}
-                  {c.detalhe && ` · ${c.detalhe.replace(/\.$/, '')}`}
+                  {x.lugar}
+                  {x.periodo && <T t={juntar([' · ', c(x, 'periodo')])} />}
+                  {x.detalhe && <T t={mapa(juntar([' · ', c(x, 'detalhe')]), (s) => s.replace(/\.$/, ''))} />}
                 </span>
               </div>
             ))
@@ -156,12 +162,12 @@ const COMPETENCIAS = [
         </section>
 
         <section class="cv-secao">
-          <h2>Competências</h2>
+          <h2><T t={t.competencias} /></h2>
           {
-            COMPETENCIAS.map((c) => (
+            COMPETENCIAS.map((x) => (
               <div class="cv-mini">
-                <strong>{c.area}</strong>
-                <span>{c.itens}</span>
+                <strong><T t={x.area} /></strong>
+                <span><T t={x.itens} /></span>
               </div>
             ))
           }
@@ -169,7 +175,7 @@ const COMPETENCIAS = [
       </div>
 
       <p class="cv-rodape">
-        Projetos contados em detalhe, com demonstrações ao vivo, em <a href={PERFIL.site}>{semProtocolo(PERFIL.site)}</a>
+        <T t={t.rodape} /> <a href={PERFIL.site}>{semProtocolo(PERFIL.site)}</a>
       </p>
     </article>
   </div>
@@ -458,6 +464,15 @@ const COMPETENCIAS = [
 
     .folha a {
       text-decoration: none;
+    }
+
+    /* o currículo impresso sai sempre em português, mesmo com a tela em inglês */
+    :global(html[lang='en']) .folha :global(t-pt) {
+      display: contents !important;
+    }
+
+    :global(html[lang='en']) .folha :global(t-en) {
+      display: none !important;
     }
   }
 </style>

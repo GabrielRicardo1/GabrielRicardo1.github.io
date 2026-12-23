@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { CATEGORIAS } from './data/categorias';
+import { paridade } from './i18n/paridade';
 
 const chaveCategoria = z.enum(Object.keys(CATEGORIAS) as [string, ...string[]]);
 
@@ -80,6 +81,11 @@ const projetos = defineCollection({
       })
       .optional(),
     avisos: z.array(z.string()).default([]),
+    // versão em inglês: os mesmos campos de texto, na mesma ordem. A forma é conferida
+    // abaixo, e um texto sem tradução derruba o build com o caminho do campo.
+    en: z.record(z.string(), z.unknown()),
+  }).superRefine(({ en, ...pt }, ctx) => {
+    for (const erro of paridade(pt, en)) ctx.addIssue({ code: 'custom', message: erro });
   }),
 });
 

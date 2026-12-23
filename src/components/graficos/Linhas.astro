@@ -1,11 +1,14 @@
 ---
 // Linhas com rótulo direto no fim de cada série, alternância de modos e leitura no hover.
 // Desenhado no build em duas proporções (larga e estreita) para o texto não encolher no celular.
-import { marcas, formatar, espalhar, type Formato } from '../../lib/escala';
+import T from '../T.astro';
+import SvgTexto from '../SvgTexto.astro';
+import { marcas, formatarPar, espalhar, type Formato } from '../../lib/escala';
+import { textos, atributos, comoPar, juntar, preencher, type Texto } from '../../i18n';
 
 interface Serie {
   id: string;
-  nome: string;
+  nome: Texto;
   valores: number[];
   cor: string;
   espessura?: number;
@@ -13,21 +16,22 @@ interface Serie {
 }
 interface Modo {
   id: string;
-  rotulo: string;
+  rotulo: Texto;
   formato: Formato;
   series: Serie[];
   base?: number; // linha de referência (ex.: R$ 1 investido, 0% de queda)
 }
 interface Props {
   id: string;
-  titulo: string;
-  subtitulo?: string;
+  titulo: Texto;
+  subtitulo?: Texto;
   datas: string[];
   modos: Modo[];
-  fonte?: string;
+  fonte?: Texto;
 }
 
 const { id, titulo, subtitulo, datas, modos, fonte } = Astro.props;
+const tg = textos('graficos');
 
 const TAMANHOS = [
   { nome: 'largo', w: 880, h: 400, m: { t: 18, r: 150, b: 34, l: 58 }, fonte: 12.5 },
@@ -61,7 +65,7 @@ const desenhos = TAMANHOS.map((T) => {
     );
     return {
       ...modo,
-      ticks: ticks.map((t) => ({ v: t, y: y(t), txt: formatar(t, modo.formato, true) })),
+      ticks: ticks.map((t) => ({ v: t, y: y(t), txt: formatarPar(t, modo.formato, true) })),
       base: modo.base !== undefined ? y(modo.base) : null,
       caminhos: caminhos.map((c, k) => ({ ...c, yRot: ysRot[k] })),
       escala: { y0, y1 },
@@ -83,7 +87,7 @@ const leitura = {
   modos: modos.map((m) => ({
     id: m.id,
     formato: m.formato,
-    series: m.series.map((s) => ({ nome: s.nome, cor: s.cor, valores: s.valores.map((v) => Number(v.toFixed(4))) })),
+    series: m.series.map((s) => ({ nome: comoPar(s.nome), cor: s.cor, valores: s.valores.map((v) => Number(v.toFixed(4))) })),
   })),
   tamanhos: desenhos.map((d) => ({ nome: d.nome, w: d.w, h: d.h, l: d.m.l, iw: d.iw, t: d.m.t, ih: d.ih, escalas: d.modos.map((m) => m.escala) })),
 };
@@ -92,15 +96,15 @@ const leitura = {
 <figure class="linhas revelar" data-grafico-linhas id={`g-${id}`}>
   <div class="linhas__topo">
     <figcaption>
-      <p class="linhas__titulo">{titulo}</p>
-      {subtitulo && <p class="linhas__sub">{subtitulo}</p>}
+      <p class="linhas__titulo"><T t={titulo} /></p>
+      {subtitulo && <p class="linhas__sub"><T t={subtitulo} /></p>}
     </figcaption>
     {
       modos.length > 1 && (
-        <div class="alternar" role="group" aria-label="Escolher o que o gráfico mostra">
+        <div class="alternar" role="group" {...atributos({ 'aria-label': tg.alternarLinhas })}>
           {modos.map((m, i) => (
             <button type="button" data-modo={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-              {m.rotulo}
+              <T t={m.rotulo} />
             </button>
           ))}
         </div>
@@ -111,16 +115,14 @@ const leitura = {
   <div class="linhas__area">
     {
       desenhos.map((D) => (
-        <svg class={`linhas__svg linhas__svg--${D.nome}`} viewBox={`0 0 ${D.w} ${D.h}`} role="img" aria-label={`${titulo}. ${subtitulo ?? ''}`} style={`--fs:${D.fonte}px`}>
+        <svg class={`linhas__svg linhas__svg--${D.nome}`} viewBox={`0 0 ${D.w} ${D.h}`} role="img" {...atributos({ 'aria-label': juntar([titulo, subtitulo ?? ''], '. ') })} style={`--fs:${D.fonte}px`}>
           {D.modos.map((M, mi) => (
             <g class="modo" data-modo={M.id} data-ativo={mi === 0 ? 'true' : 'false'}>
               <g class="eixo">
                 {M.ticks.map((t) => (
                   <g>
                     <line x1={D.m.l} x2={D.m.l + D.iw} y1={t.y} y2={t.y} />
-                    <text x={D.m.l - 10} y={t.y + 4} text-anchor="end">
-                      {t.txt}
-                    </text>
+                    <SvgTexto t={t.txt} x={D.m.l - 10} y={t.y + 4} text-anchor="end" />
                   </g>
                 ))}
                 {M.base !== null && <line class="eixo__base" x1={D.m.l} x2={D.m.l + D.iw} y1={M.base} y2={M.base} />}
@@ -137,9 +139,7 @@ const leitura = {
                     class:list={['traco', { 'traco--tracejado': c.tracejado }]}
                   />
                   <circle cx={D.m.l + D.iw} cy={c.yFim} r="3" fill={c.cor} />
-                  <text class="serie__rotulo" x={D.m.l + D.iw + 10} y={c.yRot + 4} fill={c.cor}>
-                    {c.nome}
-                  </text>
+                  <SvgTexto t={c.nome} class="serie__rotulo" x={D.m.l + D.iw + 10} y={c.yRot + 4} fill={c.cor} />
                 </g>
               ))}
             </g>
@@ -160,9 +160,9 @@ const leitura = {
     <div class="dica" aria-hidden="true"></div>
   </div>
   <p class="sr-only">
-    {modos[0].series.map((s) => `${s.nome}: ${formatar(s.valores[s.valores.length - 1], modos[0].formato)} no fim do período.`).join(' ')}
+    <T t={juntar(modos[0].series.map((s) => preencher(tg.fimDoPeriodo, { nome: comoPar(s.nome), valor: formatarPar(s.valores[s.valores.length - 1], modos[0].formato) })), ' ')} />
   </p>
-  {fonte && <p class="linhas__fonte">{fonte}</p>}
+  {fonte && <p class="linhas__fonte"><T t={fonte} /></p>}
   <script type="application/json" set:html={JSON.stringify(leitura)} />
 </figure>
 
@@ -377,10 +377,11 @@ const leitura = {
 
 <script>
   import { formatar, rotuloData, type Formato } from '../../lib/escala';
+  import { idioma } from '../../scripts/idioma';
 
   type Leitura = {
     datas: string[];
-    modos: { id: string; formato: Formato; series: { nome: string; cor: string; valores: number[] }[] }[];
+    modos: { id: string; formato: Formato; series: { nome: { pt: string; en: string }; cor: string; valores: number[] }[] }[];
     tamanhos: { nome: string; w: number; h: number; l: number; iw: number; t: number; ih: number; escalas: { y0: number; y1: number }[] }[];
   };
 
@@ -414,10 +415,11 @@ const leitura = {
       svg.querySelector('.cursor line')!.setAttribute('x2', String(xi));
 
       const m = dados.modos[modo];
+      const l = idioma();
       dica.innerHTML =
-        `<div class="dica__data">${rotuloData(dados.datas[i])}</div>` +
+        `<div class="dica__data">${rotuloData(dados.datas[i], l)}</div>` +
         m.series
-          .map((s) => `<div class="dica__linha"><i style="background:${s.cor}"></i><span>${s.nome}</span><b>${formatar(s.valores[i], m.formato)}</b></div>`)
+          .map((s) => `<div class="dica__linha"><i style="background:${s.cor}"></i><span>${l === 'en' ? s.nome.en : s.nome.pt}</span><b>${formatar(s.valores[i], m.formato, false, l)}</b></div>`)
           .join('');
       const areaR = area.getBoundingClientRect();
       const px = xi * k + (r.left - areaR.left);

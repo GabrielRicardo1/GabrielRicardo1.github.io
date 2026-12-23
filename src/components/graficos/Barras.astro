@@ -1,19 +1,22 @@
 ---
 // Barras horizontais com rótulo direto. Cresce quando entra na tela.
+import T from '../T.astro';
+import type { Texto } from '../../i18n';
+
 interface Item {
-  rotulo: string;
+  rotulo: Texto;
   valor: number; // usado para o comprimento
-  texto: string; // o número escrito
-  detalhe?: string;
+  texto: Texto; // o número escrito
+  detalhe?: Texto;
   tipo?: 'destaque' | 'neutro' | 'alerta' | 'bom';
 }
 interface Props {
-  titulo: string;
-  subtitulo?: string;
+  titulo: Texto;
+  subtitulo?: Texto;
   itens: Item[];
   max: number;
-  referencia?: { valor: number; rotulo: string };
-  fonte?: string;
+  referencia?: { valor: number; rotulo: Texto };
+  fonte?: Texto;
   escuro?: boolean;
 }
 const { titulo, subtitulo, itens, max, referencia, fonte, escuro = false } = Astro.props;
@@ -22,21 +25,21 @@ const pct = (v: number) => `${Math.max(0, Math.min(1, v / max)) * 100}%`;
 
 <figure class:list={['barras', 'revelar', { 'barras--escuro': escuro }]}>
   <figcaption>
-    <p class="barras__titulo">{titulo}</p>
-    {subtitulo && <p class="barras__sub">{subtitulo}</p>}
+    <p class="barras__titulo"><T t={titulo} /></p>
+    {subtitulo && <p class="barras__sub"><T t={subtitulo} /></p>}
   </figcaption>
   <div class="barras__corpo" style={referencia ? `--ref:${pct(referencia.valor)}` : undefined}>
     {
       itens.map((it, i) => (
         <div class={`barra barra--${it.tipo ?? 'neutro'}`} style={`--v:${pct(it.valor)};--i:${i}`}>
           <span class="barra__rotulo">
-            {it.rotulo}
-            {it.detalhe && <small>{it.detalhe}</small>}
+            <T t={it.rotulo} />
+            {it.detalhe && <small><T t={it.detalhe} /></small>}
           </span>
           <span class="barra__trilho">
             <span class="barra__valor" />
           </span>
-          <span class="barra__num mono">{it.texto}</span>
+          <span class="barra__num mono"><T t={it.texto} /></span>
         </div>
       ))
     }
@@ -45,11 +48,11 @@ const pct = (v: number) => `${Math.max(0, Math.min(1, v / max)) * 100}%`;
     referencia && (
       <p class="barras__leg">
         <i aria-hidden="true" />
-        {referencia.rotulo}
+        <T t={referencia.rotulo} />
       </p>
     )
   }
-  {fonte && <p class="barras__fonte">{fonte}</p>}
+  {fonte && <p class="barras__fonte"><T t={fonte} /></p>}
 </figure>
 
 <style>

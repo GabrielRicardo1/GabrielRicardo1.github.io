@@ -10,3 +10,12 @@ status: codigo
 repos: [ExerciciosAlgoritmos]
 stack:
   - { nome: C, uso: 'lógica de programação' }
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Algorithm exercises
+  subtitulo: The programming logic exercises from college, organized by topic.
+  resumo: Sequences, conditionals, arrays and loops in C, organized by topic.
+  contexto_tipo: College
+  stack:
+    - { nome: C, uso: 'programming logic' }

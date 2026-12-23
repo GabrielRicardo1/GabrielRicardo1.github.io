@@ -139,3 +139,138 @@ aprendizados:
 
 avisos:
   - 'Projetos de estudo. Nada aqui é recomendação de investimento ou modelo de crédito para uso real.'
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Math and statistics for data
+  subtitulo: Vectors, neural networks, PCA, Transformers, regression, distributions and statistical tests applied to credit, interest rates, volatility, FX and tail risk, with the math done by hand.
+  resumo: >-
+    Projects from the Data Science Academy course on applied math and statistics, redone with care:
+    each technique checked against a reference library, tested and applied to real credit, interest rate,
+    volatility and FX data.
+  contexto_tipo: Course
+
+  stack:
+    - { nome: NumPy, uso: 'matrix products, eigenvalues, SVD and gradient descent written by hand' }
+    - { nome: pandas, uso: 'loading and preparing the datasets' }
+    - { nome: scikit-learn, uso: 'the reference for checking each implementation' }
+    - { nome: PyTorch, uso: 'a Transformer written layer by layer and checked against PyTorch''s own' }
+    - { nome: SciPy, uso: 'distributions, integrals and hypothesis tests, checked against hand calculations' }
+    - { nome: statsmodels, uso: 'regressions with clustered standard errors, Newey-West, HC3 and fixed effects, diagnostic tests and the reference LOWESS' }
+    - { nome: NLTK, uso: 'stemming the plot summaries in the recommender system' }
+    - { nome: SymPy, uso: 'exact derivatives and determinants in the notes' }
+    - { nome: pytest, uso: '67 tests covering the ten projects, running on GitHub Actions on every push' }
+
+  cartao:
+    problema: In a course, it is easy to run the class code and move on without knowing whether the math is right.
+    objetivo: Implement each technique from scratch, check it against a reference library and test it on real data.
+    valor: Errors in the course material found and fixed, and applications in credit, interest rates, volatility, FX and tail risk.
+
+  executivo:
+    problema: >-
+      The course projects show vectors, matrices and eigenvectors at work, but the class code
+      comes ready-made and with sample data. You cannot tell whether the result is right just by running it.
+    solucao: >-
+      I redid each project following the lesson plan, with the math written by hand, a comparison against a
+      reference library and tests. Then I applied the same techniques to credit applications, the Tesouro
+      Direto yield curve, BOVA11 volatility, the dollar exposure of 81 stocks and the Ibovespa tail.
+    valor: >-
+      In the recommender system, 45% of the movies were getting another movie's recommendations because of an
+      index error. On the yield curve, two movements (level and slope) explain 96% of the daily variation. On
+      BOVA11 volatility, a Transformer ties with a 4-coefficient regression. On the Ibovespa, the normal
+      distribution predicts 8.6 days beyond 3 standard deviations in 13 years; there were 33.
+
+  contexto:
+    texto: |
+      The Applied Mathematics and Statistics for Data Science, Machine Learning and AI course, one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program, has 10 projects. The repository brings together all of them, the exercises and the lab notes.
+
+  solucao:
+    texto: |
+      **Movie recommendation.** Each of the 4,800 movies in the TMDB dataset becomes a term vector (plot summary, genres, keywords, cast and director), and the recommended ones are those at the smallest angle. Cosine similarity is computed with normalized rows and a matrix product.
+
+      **Neural network from scratch.** A sigmoid neuron trained by gradient descent, using only matrix operations. The weights match scikit-learn's, and the model was applied to 1,000 credit applications with the bank's cost matrix.
+
+      **PCA with eigenvectors.** The algorithm via the covariance matrix, compared with the course's three versions and with SVD, and applied to the Tesouro Direto fixed-rate curve from 2007 to 2026.
+
+      **Transformer for time series.** Attention, multiple heads and an encoder written in PyTorch and compared with simple models. On BOVA11 daily volatility, the Transformer goes head to head with HAR, the benchmark in the literature, with a Diebold-Mariano test and a script that forecasts the next trading session.
+
+      **Categorical variables.** One-hot, ordinal and target encoding written by hand and tested on the credit dataset, with a synthetic column of 300 categories to measure the effect of leakage.
+
+      **Statistical modeling.** The course's life expectancy regression revisited with VIF, clustered standard errors and fixed effects, and the same tool applied to measure how much each stock rises or falls with the dollar, holding the Ibovespa constant.
+
+      **Continuous distributions.** Integrals by rectangles and by Simpson's rule, the uniform, exponential and normal distributions with business questions, and the Ibovespa tail compared with the normal and Student's t.
+
+      **Assumption tests.** Each test from the course regression (VIF, rainbow, Durbin-Watson, Goldfeld-Quandt, Breusch-Pagan) redone in the data order it requires, and the same diagnostics on the beta of 81 stocks.
+
+      **Nonparametric regression.** LOWESS written by hand, with the bandwidth chosen by cross-validation, and the impact curve between today's return and tomorrow's volatility on BOVA11.
+
+      **A/B test.** Group integrity, a two-proportion test with a confidence interval, power and minimum detectable effect, and a simulation of A/A tests to measure the cost of looking at the result every day.
+    tecnico: |
+      - cosine: with rows at norm 1, the entire similarity matrix comes from one product `X @ X.T` over the sparse term matrix
+      - neuron: forward `X @ w + b`, backward `X.T @ (p - y) / n`, checked against a numerical derivative
+      - PCA: `eigh` on the covariance, eigenvector signs fixed, equivalence with SVD tested
+      - Transformer: the encoder layer gives the same result as `nn.TransformerEncoderLayer` with the same weights
+      - volatility: Parkinson estimator, log target, RMSE and QLIKE losses, Diebold-Mariano with Newey-West
+      - FX: weekly returns, because PTAX is set at 1 p.m. and the stock exchange closes at 5 p.m.
+      - order tests: rainbow by distance to the center, Durbin-Watson and Goldfeld-Quandt in the order that carries meaning, not on the shuffled training set
+      - LOWESS: tricube weights and bisquare robustness iterations, matching statsmodels to the 13th decimal place
+      - normality with estimated parameters: Lilliefors instead of KS
+      - A/B: the two-proportion z test matches chi-square without Yates' correction and logistic regression; sample size checked against `NormalIndPower`
+
+  visual:
+    galeria:
+      - { titulo: Dollar exposure, legenda: 'How much each stock rises or falls for a 1% rise in the dollar over the week, with the Ibovespa held constant.' }
+      - { titulo: The Ibovespa tail, legenda: 'Days beyond 3, 4 and 5 standard deviations: 33, 15 and 9 observed, versus 8.6, 0.2 and 0.002 under the normal.' }
+      - { titulo: Impact curve, legenda: 'Any strong day raises tomorrow''s risk, and a drop raises it more: a lopsided V that a straight line misses.' }
+      - { titulo: A/B test, legenda: 'The interval includes zero, but the test could only see effects of 0.34 percentage point and up.' }
+      - { titulo: Looking every day, legenda: 'In simulated A/A tests, stopping at the first p < 0.05 takes the false positive rate from 5.5% to 27%.' }
+      - { titulo: Beta assumptions, legenda: 'Across 81 stocks, independence passes, but normality and constant variance fail.' }
+      - { titulo: BOVA11 volatility, legenda: 'The Transformer ties with HAR on squared error, but reacts more slowly to risk spikes.' }
+      - { titulo: Yield curve, legenda: 'Level and slope explain 96% of the daily variation in the fixed-rate curve, from 2007 to 2026.' }
+      - { titulo: The index error, legenda: 'In the course code, the index label stopped being the movie''s position in the similarity matrix.' }
+      - { titulo: Evaluation without an answer key, legenda: 'With genres left out of the model, fixing the index is worth more than switching techniques.' }
+      - { titulo: Credit cost, legenda: 'With the bank''s cost matrix, the 1/6 threshold cuts cost by about 30%.' }
+      - { titulo: Decision boundary, legenda: 'The neuron with the course''s learning rate and with a higher rate.' }
+      - { titulo: PCA without labels, legenda: 'The 1st component orders the samples by type of lung cancer.' }
+      - { titulo: Leakage in credit, legenda: 'A purely random column takes AUC to 0.89 when target encoding uses the whole dataset.' }
+      - { titulo: Within each country, legenda: 'With fixed effects, HIV, vaccination and schooling remain.' }
+
+  resultados:
+    texto: |
+      - Recommendation: 69.4% of the recommendations share some genre with the source movie, versus 50% at random and 62.8% in the original code.
+      - Credit: 79.3% accuracy and an AUC of 0.81. On cost, the 1/6 threshold reduces the loss from 238 to 165 on the test set.
+      - Yield curve: level explains 91.5% of the daily variation and slope 4.3%.
+      - BOVA11 volatility: RMSE of 0.802 for the Transformer and 0.805 for HAR over 727 test sessions, with no statistical difference.
+      - Life expectancy: with standard errors clustered by country, the standard errors come out 2.4 to 3.1 times larger.
+      - FX: Suzano and Klabin rise about 1% and 0.8% for each 1% move in the dollar; education, construction and shopping malls fall.
+      - Ibovespa tail: on the worst day in a thousand, the normal predicts a 4.6% drop, Student's t 6.9% and history shows 12.6%.
+      - Beta assumptions: the ordinary standard error comes out, at the median, half the size of the heteroskedasticity-consistent one.
+      - A/B test: an interval from -0.09 to +0.38 percentage points; the test only had an 80% chance of detecting effects of 0.34 pp and up.
+    metricas:
+      - { valor: '45%', rotulo: 'of the movies were getting another movie''s recommendations in the original code' }
+      - { valor: '0.89', rotulo: 'AUC from a purely random column, due to leakage in target encoding', nota: 'Without leakage: 0.77' }
+      - { valor: '-30%', rotulo: 'in credit cost by switching the threshold from 0.5 to 1/6' }
+      - { valor: '96%', rotulo: 'of the daily variation in the yield curve explained by two components' }
+      - { valor: '27%', rotulo: 'false positive rate in an A/B test when the result is checked every day', nota: 'Checking only at the end: 5%' }
+
+  aprendizados:
+    texto: |
+      Running the class code is not enough. The biggest gains came from checking what each line actually does to the data, not from switching techniques.
+    desafios:
+      - titulo: A label is not a position
+        texto: 'After rows are removed, the pandas index stops being the position in the matrix. The course code did not complain; it just gave the wrong recommendations.'
+      - titulo: The dataset was not what it claimed
+        texto: 'Described as student answers to a quiz, the PCA dataset has the names of lung cancer cell lines, and PCA separates the two types.'
+      - titulo: Artifacts show up in PCA too
+        texto: 'The third component of the yield curve is the seam between zero-coupon and coupon-bearing bonds, rather than the textbook curvature.'
+      - titulo: More parameters is not more accuracy
+        texto: 'On the course series, a 51-coefficient regression reaches the noise floor, and the 275,000-parameter Transformer ties with repeating the last value.'
+      - titulo: The timing of the variable matters
+        texto: 'With daily data, the dollar exposure comes out smaller in three out of four stocks, because PTAX is set four hours before the stock exchange closes.'
+      - titulo: Right test, data in the wrong order
+        texto: 'Rainbow, Durbin-Watson and Goldfeld-Quandt depend on the order of the rows. Run after train_test_split had shuffled everything, they had no way of finding a problem.'
+      - titulo: A p-value is not the probability of the hypothesis
+        texto: 'In the A/B test, a p-value of 0.2 was read as "the new page has little chance of being better". The interval and the power show that what was missing was precision, not effect.'
+
+  avisos:
+    - 'Study projects. Nothing here is investment advice or a credit model for real use.'

@@ -3,6 +3,10 @@
 // Datas de projeto = criação do repositório no GitHub.
 import { EXPERIENCIAS, FORMACAO } from '../data/perfil';
 import { repo, GITHUB } from '../lib/dados';
+import T from './T.astro';
+import { textos, atributos, campo, juntar } from '../i18n';
+
+const t = textos('linhaDoTempo');
 
 interface Props {
   compacta?: boolean;
@@ -35,7 +39,7 @@ const anos = [2022, 2023, 2024, 2025, 2026].map((a) => ({ a, x: pos(`${a}-01`), 
 const QUEBRA = pos('2024-07');
 
 const formacao = FORMACAO.map((f) => ({
-  rotulo: f.titulo,
+  rotulo: campo(f, 'titulo'),
   sub: f.lugar,
   x: pos(f.inicio),
   w: pos(f.fim) - pos(f.inicio),
@@ -47,16 +51,16 @@ const experiencia = [...EXPERIENCIAS].reverse().map((e) => {
   const x = pos(e.inicio);
   const w = (e.fim ? pos(e.fim) : pos(hoje)) - x;
   // mudança de cargo na mesma empresa vira um traço dentro da barra
-  const trocas = (e.etapas ?? []).filter((t) => t.inicio > e.inicio).map((t) => ({ cargo: t.cargo, x: ((pos(t.inicio) - x) / w) * 100 }));
-  return { rotulo: e.empresa, sub: e.cargo, x, w, atual: !e.fim, trocas, href: `/sobre/#${e.id}` };
+  const trocas = (e.etapas ?? []).filter((t) => t.inicio > e.inicio).map((t) => ({ x: ((pos(t.inicio) - x) / w) * 100 }));
+  return { rotulo: e.empresa, sub: campo(e, 'cargo'), x, w, atual: !e.fim, trocas, href: `/sobre/#${e.id}` };
 });
 
 const marcos = [
-  { rotulo: 'Tutoriais para alunos', repo: 'tutorial-primeira-aplicacao-web', href: '/projetos/tutoriais-web/', baixo: false },
-  { rotulo: 'sciencecar', repo: 'sciencecar', href: '/projetos/sciencecar/', baixo: true },
-  { rotulo: 'Matemática para dados', repo: 'applied-math-statistics', href: '/projetos/matematica-estatistica/', baixo: false },
-  { rotulo: 'Lastro, Trava e Olist', repo: 'lastro', href: '/projetos/', baixo: true },
-  { rotulo: 'Análise multivariada', repo: 'analise-multivariada', href: '/projetos/analise-multivariada/', baixo: false },
+  { rotulo: t.marcos[0], repo: 'tutorial-primeira-aplicacao-web', href: '/projetos/tutoriais-web/', baixo: false },
+  { rotulo: t.marcos[1], repo: 'sciencecar', href: '/projetos/sciencecar/', baixo: true },
+  { rotulo: t.marcos[2], repo: 'applied-math-statistics', href: '/projetos/matematica-estatistica/', baixo: false },
+  { rotulo: t.marcos[3], repo: 'lastro', href: '/projetos/', baixo: true },
+  { rotulo: t.marcos[4], repo: 'analise-multivariada', href: '/projetos/analise-multivariada/', baixo: false },
 ].map((m) => {
   const criado = repo(m.repo)?.criado ?? '2026-12-01';
   return { ...m, x: pos(criado), data: criado, desvio: 0 };
@@ -68,7 +72,7 @@ marcos.forEach((m, i) => {
 ---
 
 <div class:list={['tempo', { 'tempo--compacta': compacta }]}>
-  <div class="tempo__rolagem" tabindex="0" aria-label="Linha do tempo, role para o lado no celular">
+  <div class="tempo__rolagem" tabindex="0" {...atributos({ 'aria-label': t.aria })}>
     <div class="tempo__quadro">
       <div class="tempo__anos" aria-hidden="true">
         {
@@ -79,18 +83,18 @@ marcos.forEach((m, i) => {
             </span>
           ))
         }
-        <em class="tempo__quebra" style={`left:${QUEBRA}%`} title="Até 2024 a escala está comprimida" />
-        <span class="tempo__hoje" style={`left:${pos(hoje)}%`}>hoje</span>
+        <em class="tempo__quebra" style={`left:${QUEBRA}%`} {...atributos({ title: t.quebra })} />
+        <span class="tempo__hoje" style={`left:${pos(hoje)}%`}><T t={t.hoje} /></span>
         <b class="tempo__agora" style={`left:${pos(hoje)}%`}></b>
       </div>
 
       <div class="tempo__linha">
-        <p class="tempo__grupo mono">Formação</p>
+        <p class="tempo__grupo mono"><T t={t.formacao} /></p>
         <div class="tempo__pista">
           {
             formacao.map((f, i) => (
               <a class:list={['faixa', 'faixa--formacao', { 'faixa--aberta': f.aberto }]} href={f.href} style={`left:${f.x}%;width:${f.w}%;--i:${i}`}>
-                <strong>{f.rotulo}</strong>
+                <strong><T t={f.rotulo} /></strong>
                 <span>{f.sub}</span>
               </a>
             ))
@@ -99,13 +103,13 @@ marcos.forEach((m, i) => {
       </div>
 
       <div class="tempo__linha">
-        <p class="tempo__grupo mono">Experiência</p>
+        <p class="tempo__grupo mono"><T t={t.experiencia} /></p>
         <div class="tempo__pista">
           {
             experiencia.map((e, i) => (
-              <a class:list={['faixa', 'faixa--exp', { 'faixa--atual': e.atual }]} href={e.href} style={`left:${e.x}%;width:${e.w}%;--i:${i + 2}${e.trocas[0] ? `;--troca:${e.trocas[0].x}%` : ''}`} title={`${e.rotulo}: ${e.sub}`}>
+              <a class:list={['faixa', 'faixa--exp', { 'faixa--atual': e.atual }]} href={e.href} style={`left:${e.x}%;width:${e.w}%;--i:${i + 2}${e.trocas[0] ? `;--troca:${e.trocas[0].x}%` : ''}`} {...atributos({ title: juntar([e.rotulo, e.sub], ': ') })}>
                 <strong>{e.rotulo}</strong>
-                <span>{e.sub}</span>
+                <span><T t={e.sub} /></span>
               </a>
             ))
           }
@@ -113,13 +117,13 @@ marcos.forEach((m, i) => {
       </div>
 
       <div class="tempo__linha tempo__linha--marcos">
-        <p class="tempo__grupo mono">Projetos</p>
+        <p class="tempo__grupo mono"><T t={t.projetos} /></p>
         <div class="tempo__pista">
           {
             marcos.map((m, i) => (
               <a class:list={['marco', { 'marco--baixo': m.baixo, 'marco--fim': m.x > 85 }]} href={m.href} style={`left:calc(${m.x}% + ${m.desvio}px);--i:${i + 5}`}>
                 <i />
-                <span>{m.rotulo}</span>
+                <span><T t={m.rotulo} /></span>
               </a>
             ))
           }

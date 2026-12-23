@@ -177,3 +177,172 @@ aprendizados:
 
 avisos:
   - 'Base pública da Olist, licença CC BY-NC-SA 4.0. Nada aqui é recomendação de investimento.'
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: 'Olist: from the order to the stock market'
+  subtitulo: 97 thousand orders from a Brazilian marketplace explained for the business team, and the same sector seen through the stock market.
+  resumo: >-
+    Eight analyses in sequence, like chapters of a story: five on the operations of an
+    e-commerce company and three on the sector in the financial market, with a site, notebooks and a
+    24-slide presentation generated straight from the data.
+  contexto_tipo: Study project
+
+  stack:
+    - { nome: pandas, uso: 'cleaning the dataset and building tables with no repeated orders or payments' }
+    - { nome: matplotlib and seaborn, uso: 'all the charts, with two custom themes' }
+    - { nome: scikit-learn, uso: 'baseline models, feature selection and dimensionality reduction' }
+    - { nome: XGBoost and CatBoost, uso: 'classifiers for the trading strategy' }
+    - { nome: SHAP, uso: 'the weight of each indicator in the predictions' }
+    - { nome: scipy, uso: 'statistics for the market part' }
+    - { nome: yfinance and the Central Bank API, uso: 'adjusted prices, CDI and the dollar' }
+    - { nome: python-pptx, uso: 'presentation built from the data' }
+
+  cartao:
+    problema: An e-commerce company more than doubled in size in one year, but the business team did not know what was driving the growth or where to act.
+    objetivo: Answer, with data, what drives sales, what hurts satisfaction and what the stock market says about the sector.
+    valor: Two clear levers for the business, delivering on time and bringing customers back, and a critical look at market models.
+
+  destaques:
+    - { valor: '97 thousand', rotulo: 'orders analyzed, from January 2017 to August 2018' }
+    - { valor: '2.4x', rotulo: 'more orders in 2018 than in the same period of 2017' }
+    - { valor: '47%', rotulo: 'of late orders get a review score of 1, versus 8% of those delivered on time' }
+    - { valor: '24', rotulo: 'slides generated straight from the data, with nothing assembled by hand' }
+
+  executivo:
+    problema: >-
+      A Brazilian marketplace more than doubled in size in one year. The business team's question was
+      simple: what sustains this growth, what leaves customers dissatisfied and where to act first.
+    solucao: >-
+      Eight analyses in sequence, like chapters. Five look at operations (sales, deliveries, payments,
+      satisfaction and marketing) and three look at the same sector on the stock market. Everything becomes a
+      site with the charts and a 24-slide presentation.
+    valor: >-
+      The growth came from new customers, and only 3% buy again. The biggest satisfaction lever is
+      delivering on time: with a late delivery, the lowest score goes from 8% to 47% of orders.
+
+  contexto:
+    texto: |
+      Olist published a dataset with about 97 thousand real orders from its marketplace, from January 2017 to August 2018: items, payments, delivery deadlines, reviews and customers, with personal data anonymized.
+
+      The project started as a course exercise. I redid the numbers from scratch, and the analysis grew into a second part: the same sector seen by the financial market, with e-commerce stocks on B3 and in the United States.
+    tecnico: |
+      - `dataset1.csv`: unified version of the *Brazilian E-Commerce Public Dataset by Olist* (CC BY-NC-SA 4.0 license), one row per combination of order, item and payment
+      - `dataset2.csv`: payments only, one row per payment
+      - Market: B3 COTAHIST files, adjusted prices from Yahoo Finance, and CDI and the dollar from the Central Bank's SGS API, downloaded on the first run and cached
+
+  problema:
+    texto: |
+      The first trap was in the dataset itself. Each row is a combination of order, item and payment: there are 116 thousand rows for 97 thousand orders. Summing the amount paid directly gives **R$ 20.2 million**. The actual revenue is **R$ 15.6 million**. Anyone who built the chart without checking this would present revenue 29% higher than the real figure.
+
+      Then came the business question: the company had grown a lot, but it was not clear whether through ticket size, repeat purchases or new customers, nor what made a customer give a low score.
+    tecnico: |
+      Rules applied in `notebooks/preparo.py`:
+
+      - orders counted by unique `order_id`
+      - revenue summed after removing repeated `order_id` + `payment_sequential`
+      - revenue by category taken from the items (price + shipping cost), without repeating `order_id` + `order_item_id`
+      - each order counts once in the reviews
+      - series with complete months, from Jan 2017 to Aug 2018, excluding canceled or unavailable orders
+
+  objetivo:
+    texto: |
+      Deliver answers, not 50 charts. Each chapter ends with conclusions that someone on the business team can turn into action, and each chart has a title that already states the conclusion.
+    tecnico: |
+      Chart style: a title with the conclusion and a subtitle with what is measured, one highlight color and the rest in gray, labels directly on the data, no dual axes. The market part uses its own dark theme, with green and red reserved for gains and losses.
+
+  solucao:
+    texto: |
+      The project is divided into eight scenes. Each one is a notebook that ends with its conclusions, and all of them feed the site and the presentation.
+    passos:
+      - { titulo: Sales over time, texto: 'How revenue and orders evolved, and how much weight Black Friday carried.' }
+      - { titulo: Categories and deliveries, texto: 'Where sales are concentrated and how far the promised delivery deadline is from the actual one.' }
+      - { titulo: Payments, texto: 'Credit card, boleto, installments and what installments do to the ticket.' }
+      - { titulo: Satisfaction, texto: 'What leads a customer to give a score of 1, by delivery deadline, category and state.' }
+      - { titulo: Marketing, texto: 'Repeat purchases, growing categories, times of day and the funnel from order to good review.' }
+      - { titulo: The sector on the stock market, texto: 'E-commerce stocks on B3 and in the US, interest rates and the dollar over the period.' }
+      - { titulo: Trading with machine learning, texto: 'A well-known Kaggle notebook reproduced with Magazine Luiza in place of bitcoin.' }
+      - { titulo: Equities on B3, texto: 'Risk, beta, correlation, factors, out-of-sample portfolios and VaR across 64 stocks.' }
+    tecnico: |
+      `reproduzir.py` runs the eight scenes in order and builds the presentation. The market scenes (6 to 8) run on their own, without the Olist dataset:
+
+      ```
+      python reproduzir.py          # everything
+      python reproduzir.py 6 7 8    # market only
+      ```
+
+  visual:
+    texto: >-
+      The project site is live with all the charts. The chart below was built from the
+      dataset's own numbers; hover over it to see each month.
+    galeria:
+      - { titulo: Project site, legenda: 'The full story, scene by scene, with the charts and the conclusions.' }
+      - { titulo: Presentation, legenda: 'Opening of the 24 slides generated with python-pptx from the data.' }
+      - { titulo: Sales over time, legenda: 'Monthly revenue, with Black Friday 2017 as the biggest month in the series.' }
+      - { titulo: Promised delivery deadline, legenda: 'The delivery deadline shown at checkout is 2.3 times the actual delivery time.' }
+      - { titulo: Late delivery and review score, legenda: 'With a delay of 4 days or more, the average score falls below 2.5.' }
+      - { titulo: Installments, legenda: 'In 10 installments, the average purchase is 4.3 times a single-payment purchase.' }
+      - { titulo: Official data is not ready-made data, legenda: 'The MGLU3 split shows up in the B3 file as an 87% drop.' }
+      - { titulo: The crossover signal, legenda: 'In MGLU3, the signal flips 9 times in two years, always after the trend has already changed.' }
+      - { titulo: Out-of-sample portfolios, legenda: 'Portfolio construction rules against BOVA11, with monthly rebalancing and costs.' }
+
+  engenharia:
+    texto: |
+      The notebooks do not repeat code: data loading, counting rules and chart style live in shared Python modules. One script runs everything in order, and the presentation is built in code from the same numbers.
+    fluxo:
+      - { etapa: Data, itens: [Olist dataset, B3 COTAHIST, Yahoo Finance, Central Bank] }
+      - { etapa: Preparation, itens: ['preparo.py', 'mercado.py with cache'] }
+      - { etapa: Analysis, itens: [8 notebooks, conclusions per scene] }
+      - { etapa: Charts, itens: ['estilo.py', 'estilo_mercado.py'] }
+      - { etapa: Delivery, itens: [static site, 24 slides in PPTX and PDF] }
+    decisoes:
+      - titulo: Count it right before making it pretty
+        texto: 'Tables with one row per order and one per item, built once and used in every scene. That is what separates R$ 15.6 million from R$ 20.2 million.'
+      - titulo: Change the chart, not the message
+        texto: 'The 24-slice pie chart, the sunburst and the category funnel from the course material became bars, small multiples and a heatmap. Scene 5 shows the comparison.'
+      - titulo: Distrust the official data
+        texto: 'COTAHIST does not adjust for splits. Three Yahoo returns with adjustment errors were checked against B3 and removed.'
+      - titulo: State the bias out loud
+        texto: 'The stock universe uses current tickers. Companies that left the exchange were left out, and the notebooks warn that this creates survivorship bias.'
+    tecnico: |
+      ```
+      notebooks/
+        cena-1 ... cena-5     part 1: Olist operations
+        cena-6 ... cena-8     part 2: financial market
+        preparo.py            loading and tables without repetition
+        mercado.py            B3, Yahoo and Central Bank collection, portfolio metrics
+        estilo.py             colors and chart functions for part 1
+        estilo_mercado.py     dark theme for part 2
+      apresentacao/
+        gerar_slides.py       builds the .pptx from the data
+      reproduzir.py           runs everything in order
+      ```
+
+  resultados:
+    texto: |
+      In operations, the growth came from volume: the average ticket stayed flat at R$ 161, and only 3% of customers bought more than once in 20 months. The delivery deadline shown at checkout is 2.3 times the actual delivery time. Even so, when an order is late, the score plummets.
+
+      In the market, the same care with the data showed that good numbers can mislead: the trading model gets 88% of the signal right, as in the original notebook, but repeating yesterday's signal, with no model at all, gets 97% right.
+    metricas:
+      - { valor: 'R$ 161', rotulo: 'average ticket, flat: the growth came from new customers', nota: 'Only 3% bought more than once' }
+      - { valor: '2.3x', rotulo: 'is the ratio between the delivery deadline promised at checkout and the actual delivery time' }
+      - { valor: '77.5%', rotulo: 'of customers satisfied, above the 70% target', nota: 'With any delay, only 34% are satisfied' }
+      - { valor: '-35%', rotulo: 'maximum drawdown of the minimum variance portfolio, versus -47% for BOVA11', nota: 'Out of sample, rebalanced every month, with costs' }
+    tecnico: |
+      **Scene 7.** With technical indicators, XGBoost reaches 88% accuracy and GBM, CatBoost and random forest stay close to 86%. Using only the 12 most important variables keeps the accuracy; compressing everything into 5 components (PCA, ICA or SVD) costs 5 to 10 points. For the price direction over 5 trading sessions, the best model gets 56% right, versus 54% for a fixed guess, within the margin of error.
+
+      **Scene 8.** From 2014 to 2026, BOVA11 returned 11.0% per year, less than one point above CDI (10.1%), with 24% volatility. The Ibovespa had 16 days beyond 4 standard deviations, when a normal distribution would predict 0.2. The third of stocks with the lowest beta had a median Sharpe of 0.20, versus 0.10 for the highest third. In the 99% VaR backtest, only the historical method passed the Kupiec test.
+
+  aprendizados:
+    texto: |
+      Before any chart, it is worth asking what each row of the dataset represents. That care changed several results compared with the original course material, and the notebooks explain each case.
+    desafios:
+      - titulo: Dataset granularity
+        texto: 'One row per order, item and payment at the same time. Left untreated, revenue goes up 29%.'
+      - titulo: Misleading correlation
+        texto: 'Olist revenue has a correlation of up to 0.89 with Magazine Luiza stock in levels, because everything rose together. In monthly changes the relationship disappears.'
+      - titulo: Twelve years change the story
+        texto: 'During the Olist period, listed e-commerce did well. From 2012 to 2026, Amazon rose 8,592% in reais, and Casas Bahia and Americanas lost 99%.'
+
+  avisos:
+    - 'Public Olist dataset, CC BY-NC-SA 4.0 license. Nothing here is investment advice.'

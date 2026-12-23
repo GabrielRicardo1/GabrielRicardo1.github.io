@@ -1,10 +1,14 @@
 ---
 // Triângulo tecnologia / dados / mercado. Cada ponto é um trabalho posicionado
 // pelo peso de cada área nele (leitura editorial, não métrica).
+import T from './T.astro';
+import SvgTexto from './SvgTexto.astro';
+import { textos, atributos, juntar, mapa, type Par } from '../i18n';
+
 interface Ponto {
   id: string;
-  nome: string;
-  detalhe: string;
+  nome: Par;
+  detalhe: Par;
   href: string;
   t: number;
   d: number;
@@ -15,6 +19,7 @@ interface Props {
   pontos: Ponto[];
 }
 const { pontos } = Astro.props;
+const t = textos('mapa');
 
 const A = { x: 70, y: 468 }; // tecnologia
 const B = { x: 300, y: 70 }; // dados
@@ -40,7 +45,7 @@ const marcados = pontos.map((p, i) => {
 ---
 
 <figure class="mapa" aria-labelledby="mapa-legenda">
-  <svg viewBox="0 0 600 540" role="group" aria-label="Mapa dos trabalhos entre tecnologia, dados e mercado financeiro">
+  <svg viewBox="0 0 600 540" role="group" {...atributos({ 'aria-label': t.aria })}>
     <defs>
       <linearGradient id="mapa-fundo" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#ffffff" stop-opacity="0.65"></stop>
@@ -56,16 +61,16 @@ const marcados = pontos.map((p, i) => {
 
     <g class="mapa__vertices" aria-hidden="true">
       <g class="vertice" transform={`translate(${B.x} ${B.y - 34})`}>
-        <text class="vertice__nome" text-anchor="middle">Dados</text>
-        <text class="vertice__sub" text-anchor="middle" y="17">engenharia, análise, ML</text>
+        <SvgTexto t={t.dados} class="vertice__nome" text-anchor="middle" />
+        <SvgTexto t={t.dadosSub} class="vertice__sub" text-anchor="middle" y="17" />
       </g>
       <g class="vertice" transform={`translate(${A.x - 6} ${A.y + 34})`}>
-        <text class="vertice__nome" text-anchor="start">Tecnologia</text>
-        <text class="vertice__sub" text-anchor="start" y="17">software, automação</text>
+        <SvgTexto t={t.tecnologia} class="vertice__nome" text-anchor="start" />
+        <SvgTexto t={t.tecnologiaSub} class="vertice__sub" text-anchor="start" y="17" />
       </g>
       <g class="vertice" transform={`translate(${C.x + 6} ${C.y + 34})`}>
-        <text class="vertice__nome" text-anchor="end">Mercado</text>
-        <text class="vertice__sub" text-anchor="end" y="17">investimentos, risco</text>
+        <SvgTexto t={t.mercado} class="vertice__nome" text-anchor="end" />
+        <SvgTexto t={t.mercadoSub} class="vertice__sub" text-anchor="end" y="17" />
       </g>
       <circle cx={A.x} cy={A.y} r="3.5" class="vertice__ponto"></circle>
       <circle cx={B.x} cy={B.y} r="3.5" class="vertice__ponto"></circle>
@@ -78,9 +83,11 @@ const marcados = pontos.map((p, i) => {
           href={p.href}
           class={`ponto ponto--${p.tipo}`}
           style={`--i:${p.i}`}
-          aria-label={`${p.nome}: ${p.detalhe}`}
-          data-nome={p.nome}
-          data-detalhe={p.detalhe}
+          {...atributos({ 'aria-label': juntar([p.nome, p.detalhe], ': ') })}
+          data-nome={p.nome.pt}
+          data-nome-en={p.nome.en}
+          data-detalhe={p.detalhe.pt}
+          data-detalhe-en={p.detalhe.en}
           data-x={p.x.toFixed(1)}
           data-y={p.y.toFixed(1)}
           target={p.href.startsWith('http') ? '_blank' : undefined}
@@ -89,9 +96,7 @@ const marcados = pontos.map((p, i) => {
           <circle class="ponto__halo" cx={p.x} cy={p.y} r="22" />
           <circle class="ponto__marca" cx={p.x} cy={p.y} r={p.tipo === 'principal' ? 8 : p.tipo === 'experiencia' ? 6.5 : 5} />
           {p.tipo === 'principal' && (
-            <text class="ponto__fixo" x={p.x + (p.esquerda ? -16 : 16)} y={p.y + 5} text-anchor={p.esquerda ? 'end' : 'start'}>
-              {p.nome.split(':')[0]}
-            </text>
+            <SvgTexto t={mapa(p.nome, (n) => n.split(':')[0])} class="ponto__fixo" x={p.x + (p.esquerda ? -16 : 16)} y={p.y + 5} text-anchor={p.esquerda ? 'end' : 'start'} />
           )}
         </a>
       ))
@@ -103,9 +108,9 @@ const marcados = pontos.map((p, i) => {
     </g>
   </svg>
   <figcaption id="mapa-legenda">
-    <span class="leg"><i class="leg__ponto"></i>projeto</span>
-    <span class="leg"><i class="leg__anel"></i>experiência profissional</span>
-    <span class="leg__nota">Posição pelo peso de cada área no trabalho. Passe o mouse ou navegue com Tab.</span>
+    <span class="leg"><i class="leg__ponto"></i><T t={t.projeto} /></span>
+    <span class="leg"><i class="leg__anel"></i><T t={t.experiencia} /></span>
+    <span class="leg__nota"><T t={t.nota} /></span>
   </figcaption>
 </figure>
 
@@ -303,14 +308,16 @@ const marcados = pontos.map((p, i) => {
 </style>
 
 <script>
+  import { escolher } from '../scripts/idioma';
+
   document.querySelectorAll<SVGSVGElement>('.mapa svg').forEach((svg) => {
     const dica = svg.querySelector<SVGGElement>('.dica')!;
     const fundo = dica.querySelector('rect')!;
     const [nome, detalhe] = dica.querySelectorAll<SVGTextElement>('text');
 
     const mostrar = (p: SVGAElement) => {
-      nome.textContent = p.dataset.nome ?? '';
-      detalhe.textContent = p.dataset.detalhe ?? '';
+      nome.textContent = escolher(p.dataset.nome, p.dataset.nomeEn) ?? '';
+      detalhe.textContent = escolher(p.dataset.detalhe, p.dataset.detalheEn) ?? '';
       const largura = Math.max(nome.getComputedTextLength(), detalhe.getComputedTextLength()) + 24;
       const x = Number(p.dataset.x);
       const y = Number(p.dataset.y);

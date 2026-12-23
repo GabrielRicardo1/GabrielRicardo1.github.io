@@ -1,51 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
+import T from '../components/T.astro';
 import imagens from '../data/imagens.json';
+import { textos, atributos, type Par } from '../i18n';
+
+const t = textos('mercado');
 
 const lastro = 'https://gabrielricardo1.github.io/lastro/';
 const trava = 'https://gabrielricardo1.github.io/trava/';
 
 // pior resultado entre 79 ações, operação de um mês vencendo em 26/10/2026 (trava/site/dados/estudo.json)
-const piores = [{"n": "Só a ação", "v": -41.9}, {"n": "Venda coberta", "v": -38.5}, {"n": "Put protetora", "v": -13.4}, {"n": "Collar", "v": -5.0}, {"n": "Fence", "v": -31.9}, {"n": "Trava de alta", "v": -4.2}, {"n": "Venda de put", "v": -33.1}, {"n": "Capital protegido", "v": 0.0}];
+// os nomes ficam no dicionário (mercado.piores), na mesma ordem; collar e fence (3 e 4) em destaque
+const piores = [-41.9, -38.5, -13.4, -5.0, -31.9, -4.2, -33.1, 0.0].map((v, i) => ({ n: t.piores[i], v, destaque: i === 3 || i === 4 }));
 const maior = Math.max(...piores.map((x) => -x.v));
-const pct = (v: number) => (v === 0 ? '0%' : v.toLocaleString('pt-BR', { minimumFractionDigits: 1 }).replace('-', '−') + '%');
+const umPct = (v: number, locale: string) => (v === 0 ? '0%' : v.toLocaleString(locale, { minimumFractionDigits: 1 }).replace('-', '−') + '%');
+const pct = (v: number): Par => ({ pt: umPct(v, 'pt-BR'), en: umPct(v, 'en-US') });
 
 const achados = [
-  {
-    t: 'A venda coberta ganhou da ação em 67% das vezes e rendeu menos',
-    p: 'São 9.863 montagens de 3 meses desde 2015. Média de 3,3%, contra 4,9% de quem só carregou a ação, com a vol calibrada por 1,14 milhão de opções negociadas.',
-    href: trava + '#estudo', r: 'Estudo do Trava',
-  },
-  {
-    t: 'Um modelo com 96% de acerto não previa o preço',
-    p: 'O alvo era quase uma cópia dos dados de entrada. Na direção do preço em 20 pregões, o acerto caiu para 50%, abaixo de apostar sempre na alta.',
-    href: '/projetos/lastro/#resultados', r: 'Laboratório do Lastro',
-  },
+  { ...t.achados[0], href: trava + '#estudo' },
+  { ...t.achados[1], href: '/projetos/lastro/#resultados' },
 ];
 
 const temas = [
-  { t: 'Ações', p: 'Balanços trimestrais, múltiplos históricos, proventos e filtros sobre 81 empresas', href: lastro + '#/mercado', r: 'Lastro' },
-  { t: 'Juros e inflação', p: 'Curva nominal e real, inflação implícita, Focus e juro real', href: lastro + '#/macro', r: 'Lastro' },
-  { t: 'Risco', p: 'VaR histórico, EWMA e FHS com teste de Kupiec, drawdown, beta e correlação', href: '/projetos/lastro/#resultados', r: 'Lastro' },
-  { t: 'Opções', p: 'Preço, gregas e teste histórico de sete estruturas com ações', href: trava, r: 'Trava' },
-  { t: 'Carteiras', p: 'Contribuição de cada ativo para o risco, concentração e fatores no estilo do NEFIN', href: lastro + '#/carteira', r: 'Lastro' },
-  { t: 'Varejo', p: 'A operação de um e-commerce e as ações do setor na bolsa', href: '/projetos/olist/', r: 'Olist' },
-];
+  { href: lastro + '#/mercado', r: 'Lastro' },
+  { href: lastro + '#/macro', r: 'Lastro' },
+  { href: '/projetos/lastro/#resultados', r: 'Lastro' },
+  { href: trava, r: 'Trava' },
+  { href: lastro + '#/carteira', r: 'Lastro' },
+  { href: '/projetos/olist/', r: 'Olist' },
+].map((x, i) => ({ ...x, ...t.temas[i] }));
 ---
 
-<Base titulo="Mercado financeiro" descricao="O mercado financeiro nos projetos de Gabriel Couto Ricardo: ações, juros, risco, opções e carteiras, com dados públicos e resultados que dá para conferir.">
+<Base titulo={t.titulo} descricao={t.descricao}>
   <section class="abre">
     <div class="largura abre__grade">
       <div>
-        <h1>Mercado financeiro</h1>
-        <p class="abre__lead">
-          É o tema dos meus projetos pessoais. Trabalho com dados da B3, da CVM, do Banco Central e do Tesouro para estudar ações, juros, risco e opções. Tenho a certificação CPA, da ANBIMA.
-        </p>
+        <h1><T t={t.titulo} /></h1>
+        <p class="abre__lead"><T t={t.lead} /></p>
       </div>
       <div class="abre__telas">
-        <a href="/projetos/lastro/"><img src="/img/projetos/lastro/visao-800.webp" width={imagens['lastro/visao'].w} height={imagens['lastro/visao'].h} alt="Tela do Lastro com Ibovespa, juros, classes de ativos e maiores variações do dia" /></a>
-        <a href="/projetos/trava/"><img src="/img/projetos/trava/montar-800.webp" width={imagens['trava/montar'].w} height={imagens['trava/montar'].h} alt="Tela do Trava com o resultado de um collar em PETR4 no vencimento" /></a>
+        <a href="/projetos/lastro/"><img src="/img/projetos/lastro/visao-800.webp" width={imagens['lastro/visao'].w} height={imagens['lastro/visao'].h} {...atributos({ alt: t.altLastro })} /></a>
+        <a href="/projetos/trava/"><img src="/img/projetos/trava/montar-800.webp" width={imagens['trava/montar'].w} height={imagens['trava/montar'].h} {...atributos({ alt: t.altTrava })} /></a>
       </div>
     </div>
   </section>
@@ -53,17 +49,17 @@ const temas = [
   <section class="secao secao--escura">
     <div class="largura choque">
       <div>
-        <h2>O dia em que o Ibovespa caiu 13,88%</h2>
-        <p>Refiz oito posições em 79 ações, montadas um mês antes e vencendo em 26/10/2026. O gráfico mostra o pior resultado de cada uma.</p>
-        <p>Collar e fence são duas formas de proteção. O collar parou em 5% de perda. O fence só protege até 85% do preço, e dali para baixo a queda volta a ser do investidor.</p>
-        <p class="choque__nota">Prêmios calculados por modelo, com a vol calibrada pelos prêmios negociados na B3.</p>
-        <a class="link-seta" href={trava + '#estudo'}>Ver o estudo <Icone nome="diagonal" /></a>
+        <h2><T t={t.choque.titulo} /></h2>
+        <p><T t={t.choque.p1} /></p>
+        <p><T t={t.choque.p2} /></p>
+        <p class="choque__nota"><T t={t.choque.nota} /></p>
+        <a class="link-seta" href={trava + '#estudo'}><T t={t.choque.link} /> <Icone nome="diagonal" /></a>
       </div>
       <dl class="piores">
         {piores.map((x) => (
-          <div class:list={{ destaque: x.n === 'Collar' || x.n === 'Fence' }}>
-            <dt>{x.n}</dt>
-            <dd><i style={`width:${(-x.v / maior) * 100}%`}></i><span>{pct(x.v)}</span></dd>
+          <div class:list={{ destaque: x.destaque }}>
+            <dt><T t={x.n} /></dt>
+            <dd><i style={`width:${(-x.v / maior) * 100}%`}></i><span><T t={pct(x.v)} /></span></dd>
           </div>
         ))}
       </dl>
@@ -74,9 +70,9 @@ const temas = [
     <div class="largura achados">
       {achados.map((a) => (
         <article>
-          <h2>{a.t}</h2>
-          <p>{a.p}</p>
-          <a class="link-seta" href={a.href}>{a.r} <Icone nome={a.href.startsWith('http') ? 'diagonal' : 'seta'} /></a>
+          <h2><T t={a.t} /></h2>
+          <p><T t={a.p} /></p>
+          <a class="link-seta" href={a.href}><T t={a.r} /> <Icone nome={a.href.startsWith('http') ? 'diagonal' : 'seta'} /></a>
         </article>
       ))}
     </div>
@@ -84,10 +80,10 @@ const temas = [
 
   <section class="secao">
     <div class="largura">
-      <h2>O que já dá para abrir e usar</h2>
+      <h2><T t={t.usar} /></h2>
       <ul class="temas">
-        {temas.map((t) => (
-          <li><a href={t.href}><strong>{t.t}</strong><span>{t.p}</span><em>{t.r}</em></a></li>
+        {temas.map((x) => (
+          <li><a href={x.href}><strong><T t={x.t} /></strong><span><T t={x.p} /></span><em>{x.r}</em></a></li>
         ))}
       </ul>
     </div>

@@ -1,23 +1,27 @@
 ---
 // Colunas mensais com alternância de medida, destaque anotado e comparação com o mesmo mês do ano anterior.
-import { marcas, formatar, MESES, type Formato } from '../../lib/escala';
+import T from '../T.astro';
+import SvgTexto from '../SvgTexto.astro';
+import { marcas, formatarPar, MESES, MESES_EN, type Formato } from '../../lib/escala';
+import { textos, atributos, type Texto } from '../../i18n';
 
 interface Modo {
   id: string;
-  rotulo: string;
+  rotulo: Texto;
   formato: Formato;
   valores: number[];
 }
 interface Props {
   id: string;
-  titulo: string;
-  subtitulo?: string;
+  titulo: Texto;
+  subtitulo?: Texto;
   meses: string[]; // AAAA-MM
   modos: Modo[];
-  destaque?: { mes: string; texto: string };
-  fonte?: string;
+  destaque?: { mes: string; texto: Texto };
+  fonte?: Texto;
 }
 const { id, titulo, subtitulo, meses, modos, destaque, fonte } = Astro.props;
+const tg = textos('graficos');
 
 const TAMANHOS = [
   { nome: 'largo', w: 880, h: 360, m: { t: 40, r: 12, b: 46, l: 70 }, fonte: 12.5, rotulos: (_m: number) => true },
@@ -41,7 +45,7 @@ const desenhos = TAMANHOS.map((T) => {
       const y = (v: number) => T.m.t + ih - (v / topo) * ih;
       return {
         ...M,
-        ticks: ticks.map((t) => ({ y: y(t), txt: formatar(t, M.formato, true) })),
+        ticks: ticks.map((t) => ({ y: y(t), txt: formatarPar(t, M.formato, true) })),
         barras: M.valores.map((v, i) => {
           const [a, m] = meses[i].split('-').map(Number);
           return {
@@ -51,7 +55,7 @@ const desenhos = TAMANHOS.map((T) => {
             w: larg,
             ano: String(a),
             mes: m,
-            rotulo: T.rotulos(m) ? MESES[m - 1] : '',
+            rotulo: T.rotulos(m) ? { pt: MESES[m - 1], en: MESES_EN[m - 1] } : null,
             destaque: destaque?.mes === meses[i],
           };
         }),
@@ -70,15 +74,15 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
 <figure class="colunas revelar" data-grafico-colunas id={`g-${id}`}>
   <div class="colunas__topo">
     <figcaption>
-      <p class="colunas__titulo">{titulo}</p>
-      {subtitulo && <p class="colunas__sub">{subtitulo}</p>}
+      <p class="colunas__titulo"><T t={titulo} /></p>
+      {subtitulo && <p class="colunas__sub"><T t={subtitulo} /></p>}
     </figcaption>
     {
       modos.length > 1 && (
-        <div class="alternar" role="group" aria-label="Escolher a medida">
+        <div class="alternar" role="group" {...atributos({ 'aria-label': tg.alternarColunas })}>
           {modos.map((m, i) => (
             <button type="button" data-modo={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-              {m.rotulo}
+              <T t={m.rotulo} />
             </button>
           ))}
         </div>
@@ -88,16 +92,14 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
   <div class="colunas__area">
     {
       desenhos.map((D) => (
-        <svg class={`colunas__svg colunas__svg--${D.nome}`} viewBox={`0 0 ${D.w} ${D.h}`} role="img" aria-label={titulo} style={`--fs:${D.fonte}px`}>
+        <svg class={`colunas__svg colunas__svg--${D.nome}`} viewBox={`0 0 ${D.w} ${D.h}`} role="img" {...atributos({ 'aria-label': titulo })} style={`--fs:${D.fonte}px`}>
           {D.modos.map((M, mi) => (
             <g class="modo" data-modo={M.id} data-ativo={mi === 0 ? 'true' : 'false'}>
               <g class="eixo">
                 {M.ticks.map((t) => (
                   <g>
                     <line x1={D.m.l} x2={D.m.l + D.iw} y1={t.y} y2={t.y} />
-                    <text x={D.m.l - 10} y={t.y + 4} text-anchor="end">
-                      {t.txt}
-                    </text>
+                    <SvgTexto t={t.txt} x={D.m.l - 10} y={t.y + 4} text-anchor="end" />
                   </g>
                 ))}
               </g>
@@ -106,16 +108,12 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
                   <rect class="coluna__alvo" x={b.x - 3} y={D.m.t} width={b.w + 6} height={D.ih} />
                   <rect class="coluna__barra" x={b.x} y={b.y} width={b.w} height={b.h} rx="1.5" />
                   {b.rotulo && (
-                    <text class="coluna__mes" x={b.x + b.w / 2} y={D.m.t + D.ih + 16} text-anchor="middle">
-                      {b.rotulo}
-                    </text>
+                    <SvgTexto t={b.rotulo} class="coluna__mes" x={b.x + b.w / 2} y={D.m.t + D.ih + 16} text-anchor="middle" />
                   )}
                   {b.destaque && destaque && (
                     <g class="anotacao">
                       <line x1={b.x + b.w / 2} x2={b.x + b.w / 2} y1={b.y - 6} y2={b.y - 18} />
-                      <text x={b.x + b.w / 2} y={b.y - 24} text-anchor="middle">
-                        {destaque.texto}
-                      </text>
+                      <SvgTexto t={destaque.texto} x={b.x + b.w / 2} y={b.y - 24} text-anchor="middle" />
                     </g>
                   )}
                 </g>
@@ -137,7 +135,7 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
     }
     <div class="dica" aria-hidden="true"></div>
   </div>
-  {fonte && <p class="colunas__fonte">{fonte}</p>}
+  {fonte && <p class="colunas__fonte"><T t={fonte} /></p>}
   <script type="application/json" set:html={JSON.stringify(leitura)} />
 </figure>
 
@@ -350,6 +348,7 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
 
 <script>
   import { formatar, rotuloData, type Formato } from '../../lib/escala';
+  import { idioma, locale, txt } from '../../scripts/idioma';
 
   type Leitura = { meses: string[]; modos: { id: string; formato: Formato; valores: number[] }[] };
 
@@ -377,9 +376,9 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
       const anterior = dados.meses.indexOf(`${Number(mes.slice(0, 4)) - 1}${mes.slice(4)}`);
       const comp =
         anterior >= 0
-          ? `<div class="dica__comp">${(m.valores[i] / m.valores[anterior]).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}x o mesmo mês de ${Number(mes.slice(0, 4)) - 1}</div>`
+          ? `<div class="dica__comp">${txt('mesmoMes', { x: (m.valores[i] / m.valores[anterior]).toLocaleString(locale(), { maximumFractionDigits: 1 }), ano: String(Number(mes.slice(0, 4)) - 1) })}</div>`
           : '';
-      dica.innerHTML = `<div class="dica__data">${rotuloData(mes)}</div><div class="dica__valor">${formatar(m.valores[i], m.formato)}</div>${comp}`;
+      dica.innerHTML = `<div class="dica__data">${rotuloData(mes, idioma())}</div><div class="dica__valor">${formatar(m.valores[i], m.formato, false, idioma())}</div>${comp}`;
       const barra = g.querySelector('.coluna__barra')!.getBoundingClientRect();
       const areaR = area.getBoundingClientRect();
       const cx = barra.left - areaR.left + barra.width / 2;

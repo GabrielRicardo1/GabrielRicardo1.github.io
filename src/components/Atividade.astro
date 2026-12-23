@@ -2,7 +2,9 @@
 // Últimos commits nos repositórios públicos. Sai do build com a leitura da API
 // e o navegador troca pela versão atual (src/scripts/github-vivo.ts).
 import Icone from './Icone.astro';
+import T from './T.astro';
 import { GITHUB, dataCurta, projetosPorRepo } from '../lib/dados';
+import { textos, atributos, preencher } from '../i18n';
 
 interface Props {
   limite?: number;
@@ -11,12 +13,15 @@ const { limite = 5 } = Astro.props;
 const mapa = await projetosPorRepo();
 const itens = GITHUB.atividade.slice(0, limite);
 const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`;
+const t = textos('atividade');
+const tr = textos('rodape');
+const cliente = textos('cliente');
 ---
 
 <div class="ativ" data-ativ data-limite={limite} data-projetos={JSON.stringify(mapa)} data-usuario={GITHUB.usuario.login}>
   <p class="sync" data-gh-sync data-estado="base">
     <i aria-hidden="true"></i>
-    <span data-gh-sync-texto>Dados do GitHub de {dataCurta(GITHUB.gerado_em)}</span>
+    <span data-gh-sync-texto><T t={preencher(tr.dadosGithub, { data: dataCurta(GITHUB.gerado_em) })} /></span>
   </p>
   <ol class="ativ__lista" data-ativ-lista>
     {
@@ -25,16 +30,16 @@ const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`
         return (
           <li class="ativ__item" data-chave={i.repo + i.sha}>
             <time class="ativ__quando mono" datetime={i.data} data-relativo>
-              {dataCurta(i.data)}
+              <T t={dataCurta(i.data)} />
             </time>
             <div class="ativ__corpo">
               <a class="ativ__projeto" href={p?.href ?? repoUrl(i.repo)} {...(p ? {} : { target: '_blank', rel: 'noopener' })}>
-                {p?.titulo ?? i.repo}
+                <T t={p?.titulo ?? i.repo} />
               </a>
               {i.mensagem && <p class="ativ__msg">{i.mensagem}</p>}
             </div>
             {i.sha && (
-              <a class="ativ__sha mono" href={i.url} target="_blank" rel="noopener" aria-label={`Commit ${i.sha} de ${p?.titulo ?? i.repo} no GitHub`}>
+              <a class="ativ__sha mono" href={i.url} target="_blank" rel="noopener" {...atributos({ 'aria-label': preencher(cliente.commitAria, { sha: i.sha, projeto: p?.titulo ?? i.repo }) })}>
                 {i.sha}
               </a>
             )}
@@ -44,7 +49,7 @@ const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`
     }
   </ol>
   <a class="link-seta ativ__perfil" href={GITHUB.usuario.url} target="_blank" rel="noopener">
-    Perfil completo no GitHub <Icone nome="diagonal" />
+    <T t={t.perfil} /> <Icone nome="diagonal" />
   </a>
 </div>
 
@@ -151,12 +156,14 @@ const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`
 
 <script>
   import { aoAtualizar, relativo } from '../scripts/github-vivo';
+  import { idioma, escolher, txt } from '../scripts/idioma';
 
   document.querySelectorAll<HTMLElement>('[data-ativ]').forEach((raiz) => {
     const lista = raiz.querySelector<HTMLOListElement>('[data-ativ-lista]')!;
     const limite = Number(raiz.dataset.limite);
     const usuario = raiz.dataset.usuario!;
-    const projetos = JSON.parse(raiz.dataset.projetos!) as Record<string, { titulo: string; href: string }>;
+    const projetos = JSON.parse(raiz.dataset.projetos!) as Record<string, { titulo: { pt: string; en: string }; href: string }>;
+    let desenhadoEm = idioma();
 
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, classe: string, texto?: string) => {
       const e = document.createElement(tag);
@@ -169,7 +176,8 @@ const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`
       const antes = [...lista.querySelectorAll<HTMLElement>('[data-chave]')].map((li) => li.dataset.chave);
       const itens = estado.atividade.slice(0, limite);
       // mesma lista que já está na tela: não mexe no DOM
-      if (itens.length === antes.length && itens.every((i, n) => i.repo + i.sha === antes[n])) return;
+      if (desenhadoEm === idioma() && itens.length === antes.length && itens.every((i, n) => i.repo + i.sha === antes[n])) return;
+      desenhadoEm = idioma();
       lista.replaceChildren(
         ...itens.map((i) => {
           const chave = i.repo + i.sha;
@@ -181,7 +189,8 @@ const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`
           quando.dateTime = i.data;
           quando.dataset.relativo = '';
           const corpo = el('div', 'ativ__corpo');
-          const link = el('a', 'ativ__projeto', p?.titulo ?? i.repo);
+          const titulo = p ? escolher(p.titulo.pt, p.titulo.en) : i.repo;
+          const link = el('a', 'ativ__projeto', titulo);
           link.href = p?.href ?? `https://github.com/${usuario}/${i.repo}`;
           if (!p) {
             link.target = '_blank';
@@ -195,7 +204,7 @@ const repoUrl = (r: string) => `https://github.com/${GITHUB.usuario.login}/${r}`
             sha.href = i.url;
             sha.target = '_blank';
             sha.rel = 'noopener';
-            sha.setAttribute('aria-label', `Commit ${i.sha} de ${p?.titulo ?? i.repo} no GitHub`);
+            sha.setAttribute('aria-label', txt('commitAria', { sha: i.sha, projeto: titulo }));
             li.append(sha);
           }
           return li;

@@ -1,14 +1,18 @@
 ---
 import Icone from './Icone.astro';
+import Idioma from './Idioma.astro';
+import T from './T.astro';
 import { PERFIL } from '../data/perfil';
+import { textos, atributos } from '../i18n';
 
+const t = textos('cabecalho');
 const caminho = Astro.url.pathname;
 const itens = [
-  { href: '/projetos/', rotulo: 'Projetos', ativo: caminho.startsWith('/projetos') },
-  { href: '/mercado/', rotulo: 'Mercado', ativo: caminho.startsWith('/mercado') },
-  { href: '/sobre/', rotulo: 'Trajetória', ativo: caminho.startsWith('/sobre') },
-  { href: '/sobre/#competencias', rotulo: 'Competências', ativo: false },
-  { href: '/curriculo/', rotulo: 'Currículo', ativo: caminho.startsWith('/curriculo') },
+  { href: '/projetos/', rotulo: t.projetos, ativo: caminho.startsWith('/projetos') },
+  { href: '/mercado/', rotulo: t.mercado, ativo: caminho.startsWith('/mercado') },
+  { href: '/sobre/', rotulo: t.trajetoria, ativo: caminho.startsWith('/sobre') },
+  { href: '/sobre/#competencias', rotulo: t.competencias, ativo: false },
+  { href: '/curriculo/', rotulo: t.curriculo, ativo: caminho.startsWith('/curriculo') },
 ];
 ---
 
@@ -17,21 +21,21 @@ const itens = [
     <a class="marca" href="/">
       <span class="marca__mono" aria-hidden="true">G<i>R</i></span>
       <span class="marca__nome">Gabriel Couto Ricardo</span>
-      <span class="sr-only">, página inicial</span>
+      <span class="sr-only"><T t={t.inicio} /></span>
     </a>
 
     <button class="topo__menu" type="button" aria-expanded="false" aria-controls="navegacao" data-menu>
       <Icone nome="menu" />
-      <span class="sr-only">Abrir menu</span>
+      <span class="sr-only"><T t={t.abrirMenu} /></span>
     </button>
 
-    <nav id="navegacao" class="nav" aria-label="Principal">
+    <nav id="navegacao" class="nav" {...atributos({ 'aria-label': t.navegacao })}>
       <ul>
         {
           itens.map((i) => (
             <li>
               <a href={i.href} aria-current={i.ativo ? 'page' : undefined}>
-                {i.rotulo}
+                <T t={i.rotulo} />
               </a>
             </li>
           ))
@@ -46,9 +50,13 @@ const itens = [
           <Icone nome="linkedin" />
           <span class="sr-only">LinkedIn</span>
         </a>
-        <a href="#contato" class="botao botao--peq">Contato</a>
+        <a href="#contato" class="botao botao--peq"><T t={t.contato} /></a>
       </div>
     </nav>
+
+    <div class="topo__idioma">
+      <Idioma />
+    </div>
   </div>
 </header>
 
@@ -124,6 +132,12 @@ const itens = [
     display: flex;
     align-items: center;
     gap: 28px;
+    margin-left: auto;
+  }
+
+  .topo__idioma {
+    display: flex;
+    margin-left: -14px;
   }
 
   .nav ul {
@@ -228,6 +242,12 @@ const itens = [
 
     .topo__menu {
       display: grid;
+      order: 2;
+    }
+
+    .topo__idioma {
+      order: 1;
+      margin: 0 -14px 0 auto;
     }
 
     .nav {

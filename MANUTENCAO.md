@@ -1,6 +1,6 @@
 # Manutenção
 
-Como mexer no site sem quebrar nada. Tudo que é texto e dado fica em `src/content/` e `src/data/`; os componentes quase nunca precisam mudar.
+Como mexer no site sem quebrar nada. Tudo que é texto e dado fica em `src/content/`, `src/data/` e `src/i18n/`; os componentes quase nunca precisam mudar.
 
 ## Adicionar um projeto
 
@@ -96,7 +96,24 @@ A página `/curriculo/` é montada com os mesmos dados de `src/data/perfil.ts` e
 
 - `src/data/perfil.ts`: contato, experiências (com os cargos dentro da mesma empresa em `etapas`), formação, certificações e cursos. É a fonte do site e do currículo.
 - `src/data/competencias.ts`: as áreas da página de trajetória, cada uma com as ferramentas, onde foram usadas e os links para conferir.
-- O texto corrido da trajetória está direto em `src/pages/sobre.astro`.
+- O texto corrido da trajetória fica no dicionário, em `sobre.texto` de `src/i18n/pt-BR.ts` (e a versão em inglês em `src/i18n/en.ts`).
+- Cada item tem um campo `en` com os textos em inglês. Nomes próprios (empresa, escola, título de curso) ficam só no original.
+
+## Português e inglês
+
+O site abre em português e tem um seletor `PT-BR | EN` no cabeçalho. A troca é na hora, sem recarregar: o HTML já sai com as duas línguas e o CSS mostra a do `<html lang>`. A escolha fica no `localStorage` (chave `lang`) e vale para as outras páginas.
+
+- Textos da interface: `src/i18n/pt-BR.ts` e `src/i18n/en.ts`, com as mesmas chaves. O `en.ts` é tipado pelo português, então `npm run check` acusa chave faltando, e o build também para.
+- Projetos: o bloco `en:` no fim de cada YAML repete os campos de texto na mesma ordem, em inglês. O resto (imagens, links, números de ano, repositórios) vem do português. Campo novo no português sem o par em inglês quebra o build.
+- Perfil e competências: o campo `en` de cada item em `src/data/perfil.ts` e `src/data/competencias.ts`.
+- Nos componentes, texto visível passa por `<T t={...} />`, e atributos (`alt`, `title`, `aria-label`) por `atributos({...})`. No navegador, `txt('chave')` de `src/scripts/idioma.ts` lê os textos do script.
+- O currículo traduz a tela, mas a impressão e o PDF saem sempre em português.
+
+```bash
+npm run i18n
+```
+
+Confere as chaves dos dois dicionários, os blocos `en` dos projetos, travessão e palavras proibidas no inglês, e texto em português escrito direto num componente. Também avisa quando os números de um texto não batem entre as duas línguas, para revisar à mão. O deploy roda essa conferência antes do build.
 
 ## Publicar
 

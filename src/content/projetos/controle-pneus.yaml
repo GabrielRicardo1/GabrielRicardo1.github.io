@@ -11,3 +11,12 @@ repos: [truck-tire-control-c]
 mapa: { t: 0.9, d: 0.1, m: 0 }
 stack:
   - { nome: C, uso: 'matrizes, validação e interface no terminal' }
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Tire control
+  subtitulo: Truck tire registration and rotation, with validation and the axles drawn on screen.
+  resumo: A C system for registering and rotating truck tires, with data validation and the axles drawn in ASCII.
+  contexto_tipo: College
+  stack:
+    - { nome: C, uso: 'matrices, validation and a terminal interface' }

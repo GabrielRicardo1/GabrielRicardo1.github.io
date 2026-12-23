@@ -1,7 +1,9 @@
 ---
 import Icone from './Icone.astro';
-import { imagem, type Projeto } from '../lib/dados';
-import { CATEGORIAS, STATUS } from '../data/categorias';
+import T from './T.astro';
+import { imagem, emIngles, type Projeto } from '../lib/dados';
+import { CATEGORIAS, STATUS, STATUS_EN } from '../data/categorias';
+import { textos, juntar, campo } from '../i18n';
 
 interface Props {
   projeto: Projeto;
@@ -12,6 +14,8 @@ const { projeto, indice, invertido = false } = Astro.props;
 const d = projeto.data;
 const capa = d.capa ? imagem(d.capa) : null;
 const url = `/projetos/${projeto.id}/`;
+const e = emIngles(projeto);
+const t = textos('cartao');
 ---
 
 <article class:list={['destaque', { 'destaque--inv': invertido }]}>
@@ -34,43 +38,43 @@ const url = `/projetos/${projeto.id}/`;
   <div class="destaque__texto revelar" style="--atraso:120ms">
     <div class="destaque__meta">
       <span class="destaque__num mono">{String(indice).padStart(2, '0')}</span>
-      <span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}>{STATUS[d.status]}</span>
+      <span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}><T t={{ pt: STATUS[d.status], en: STATUS_EN[d.status] }} /></span>
     </div>
-    <h3 style={`view-transition-name:vt-titulo-${projeto.id}`}><a href={url}>{d.titulo}</a></h3>
-    <p class="destaque__sub">{d.subtitulo}</p>
+    <h3 style={`view-transition-name:vt-titulo-${projeto.id}`}><a href={url}><T t={{ pt: d.titulo, en: e.titulo }} /></a></h3>
+    <p class="destaque__sub"><T t={{ pt: d.subtitulo, en: e.subtitulo }} /></p>
 
     {
       d.cartao && (
         <dl class="destaque__historia">
           <div>
-            <dt>Problema</dt>
-            <dd>{d.cartao.problema}</dd>
+            <dt><T t={t.problema} /></dt>
+            <dd><T t={{ pt: d.cartao.problema, en: e.cartao!.problema }} /></dd>
           </div>
           <div>
-            <dt>Objetivo</dt>
-            <dd>{d.cartao.objetivo}</dd>
+            <dt><T t={t.objetivo} /></dt>
+            <dd><T t={{ pt: d.cartao.objetivo, en: e.cartao!.objetivo }} /></dd>
           </div>
           <div>
-            <dt>Valor</dt>
-            <dd>{d.cartao.valor}</dd>
+            <dt><T t={t.valor} /></dt>
+            <dd><T t={{ pt: d.cartao.valor, en: e.cartao!.valor }} /></dd>
           </div>
         </dl>
       )
     }
 
-    <p class="destaque__cats">{d.categorias.slice(0, 3).map((c) => CATEGORIAS[c as keyof typeof CATEGORIAS].curto).join(' · ')}</p>
+    <p class="destaque__cats"><T t={juntar(d.categorias.slice(0, 3).map((c) => campo(CATEGORIAS[c as keyof typeof CATEGORIAS], 'curto')), ' · ')} /></p>
 
     <div class="destaque__acoes">
-      <a class="botao" href={url}>Ler a história <Icone nome="seta" /></a>
+      <a class="botao" href={url}><T t={t.lerHistoria} /> <Icone nome="seta" /></a>
       {
         d.demo && (
           <a class="link-seta" href={d.demo} target="_blank" rel="noopener">
-            Abrir o projeto <Icone nome="diagonal" />
+            <T t={t.abrirProjeto} /> <Icone nome="diagonal" />
           </a>
         )
       }
       <a class="link-seta" href={`https://github.com/GabrielRicardo1/${d.repos[0]}`} target="_blank" rel="noopener">
-        Código <Icone nome="diagonal" />
+        <T t={t.codigo} /> <Icone nome="diagonal" />
       </a>
     </div>
   </div>

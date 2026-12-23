@@ -1,0 +1,27 @@
+---
+// Um texto nas duas línguas. Sai como <t-pt>…</t-pt><t-en>…</t-en>; o CSS global
+// mostra só a do <html lang> (display: contents, então não muda o layout).
+// Texto igual nas duas línguas sai uma vez só, sem marcação.
+import type { Texto } from '../i18n';
+
+interface Props {
+  t: Texto;
+  html?: boolean; // o texto já é HTML (markdown convertido, <em> do título)
+}
+const { t, html = false } = Astro.props;
+const pt = typeof t === 'string' ? t : t.pt;
+const en = typeof t === 'string' ? t : t.en;
+if (typeof pt !== 'string' || typeof en !== 'string' || !en.trim()) {
+  throw new Error(`Tradução faltando: "${String(pt).slice(0, 80)}"`);
+}
+---
+
+{
+  pt === en ? (
+    html ? <Fragment set:html={pt} /> : pt
+  ) : html ? (
+    <><t-pt set:html={pt} /><t-en set:html={en} /></>
+  ) : (
+    <><t-pt>{pt}</t-pt><t-en>{en}</t-en></>
+  )
+}

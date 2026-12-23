@@ -1,11 +1,14 @@
 ---
 // Ícones de traço simples, só onde ajudam a entender a ação.
+import { atributos, comoPar, type Texto } from '../i18n';
+
 interface Props {
   nome: 'seta' | 'diagonal' | 'github' | 'linkedin' | 'email' | 'copiar' | 'ok' | 'menu' | 'fechar' | 'ampliar' | 'play' | 'baixo' | 'esquerda' | 'direita' | 'baixar';
   class?: string;
-  titulo?: string;
+  titulo?: Texto;
 }
-const { nome, class: classe, titulo } = Astro.props;
+const { nome, class: classe } = Astro.props;
+const titulo = Astro.props.titulo === undefined ? undefined : comoPar(Astro.props.titulo);
 const classes = [nome === 'seta' ? 'seta' : nome === 'diagonal' ? 'diagonal' : '', classe].filter(Boolean).join(' ');
 ---
 
@@ -22,7 +25,7 @@ const classes = [nome === 'seta' ? 'seta' : nome === 'diagonal' ? 'diagonal' : '
   aria-hidden={titulo ? undefined : 'true'}
   role={titulo ? 'img' : undefined}
 >
-  {titulo && <title>{titulo}</title>}
+  {titulo && <title {...atributos({ texto: titulo })}>{titulo.pt}</title>}
   {nome === 'seta' && <path d="M4 12h15M13 6l6 6-6 6" />}
   {nome === 'diagonal' && <path d="M7 17 17 7M8 7h9v9" />}
   {nome === 'esquerda' && <path d="M15 5l-7 7 7 7" />}

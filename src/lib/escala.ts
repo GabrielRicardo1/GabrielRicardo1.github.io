@@ -12,29 +12,38 @@ export function marcas(min: number, max: number, alvo = 5): number[] {
 }
 
 export type Formato = 'multiplo' | 'pct' | 'inteiro' | 'moeda-mil' | 'nota';
+type Idioma = 'pt-BR' | 'en';
 
-const nf = (v: number, casas: number) =>
-  v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+// a moeda continua em reais nas duas línguas; muda só a pontuação (R$ 1,25 / R$ 1.25)
+const nf = (v: number, casas: number, l: Idioma) =>
+  v.toLocaleString(l === 'en' ? 'en-US' : 'pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
-export function formatar(v: number, f: Formato, curto = false): string {
+export function formatar(v: number, f: Formato, curto = false, l: Idioma = 'pt-BR'): string {
+  const en = l === 'en';
   switch (f) {
     case 'multiplo':
-      return `R$ ${nf(v, 2)}`;
+      return `R$ ${nf(v, 2, l)}`;
     case 'pct':
-      return `${nf(v * 100, curto ? 0 : 1)}%`;
+      return `${nf(v * 100, curto ? 0 : 1, l)}%`;
     case 'inteiro':
-      return nf(v, 0);
+      return nf(v, 0, l);
     case 'moeda-mil':
-      return curto ? `R$ ${nf(v / 1e6, 1)} mi` : `R$ ${nf(v / 1e3, 0)} mil`;
+      if (curto) return en ? `R$ ${nf(v / 1e6, 1, l)}M` : `R$ ${nf(v / 1e6, 1, l)} mi`;
+      return en ? `R$ ${nf(v / 1e3, 0, l)}k` : `R$ ${nf(v / 1e3, 0, l)} mil`;
     case 'nota':
-      return nf(v, 2);
+      return nf(v, 2, l);
   }
 }
 
-export const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+// as duas línguas de uma vez, para o que é desenhado no build
+export const formatarPar = (v: number, f: Formato, curto = false) => ({ pt: formatar(v, f, curto, 'pt-BR'), en: formatar(v, f, curto, 'en') });
 
-export function rotuloData(iso: string) {
+export const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+export const MESES_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function rotuloData(iso: string, l: Idioma = 'pt-BR') {
   const [a, m, d] = iso.split('-').map(Number);
+  if (l === 'en') return d ? `${MESES_EN[m - 1]} ${d}, ${a}` : `${MESES_EN[m - 1]} ${a}`;
   return d ? `${d} ${MESES[m - 1]} ${a}` : `${MESES[m - 1]}/${a}`;
 }
 

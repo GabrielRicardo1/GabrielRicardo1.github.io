@@ -132,3 +132,130 @@ aprendizados:
 avisos:
   - 'Projetos de estudo. Nada aqui é recomendação de investimento ou modelo para uso real.'
   - 'As bases dos projetos de segmentação, análise fatorial e regressão multi-target são simuladas pelo curso; as imagens marcadas vêm delas.'
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Multivariate data analysis
+  subtitulo: MANOVA, Hotelling, LDA, PCA, factor analysis, clustering, multi-target regression and a neural network served through an API, with every course result checked and redone on real market, Central Bank and factory data.
+  resumo: >-
+    Notes and ten projects from the Data Science Academy course on multivariate analysis. The tests were written
+    in NumPy and checked against statsmodels and scikit-learn. In almost every project, the material had an error
+    or a shortcut hidden in the data that changed the conclusion.
+  contexto_tipo: Course
+
+  stack:
+    - { nome: NumPy, uso: 'Wilks, Pillai, Hotelling, MANCOVA, LDA, K-means, silhouette, gap statistic and PCA written by hand' }
+    - { nome: statsmodels, uso: 'reference for MANOVA and Hotelling, and VAR and Granger causality with Central Bank data' }
+    - { nome: scikit-learn, uso: 'pipelines with group and time-based cross-validation, Random Forest, PLS and chained regression' }
+    - { nome: XGBoost, uso: 'model selection and fraud detection in Ethereum accounts' }
+    - { nome: factor_analyzer, uso: 'reference for KMO, Bartlett and principal axis extraction' }
+    - { nome: pandas, uso: 'cleaning the course datasets and the Central Bank SGS series' }
+    - { nome: Keras and Flask, uso: 'dense network evaluated on time windows and served by an API with input validation' }
+    - { nome: matplotlib, uso: 'the notebook figures, with the same style across the ten projects' }
+    - { nome: pytest, uso: '85 tests covering the notes and the ten projects, running on GitHub Actions on every push' }
+
+  cartao:
+    problema: The course projects run end to end and produce nice-looking numbers, but several of those numbers do not hold up.
+    objetivo: Redo each analysis checking what the data is and what each step does to it, and apply the same technique to real data.
+    valor: Data shortcuts and errors in the material documented with evidence, and the techniques tested on B3 stocks, Central Bank series and factory sensors.
+
+  executivo:
+    problema: >-
+      Multivariate analysis deals with many variables at once, and the error is usually hidden: a column that
+      leaks the target, a correlation that comes from groups and not from the variables, a test evaluated on the same data
+      it was chosen on. Running the class code shows none of this.
+    solucao: >-
+      I implemented the tests and algorithms in NumPy and checked each one against a reference library. In each project,
+      before modeling, I looked at what the columns are. Then I applied the techniques to 81 B3 stocks, to BOVA11, to the
+      Central Bank's inflation, activity and exchange rate series and to a public sensor dataset from a semiconductor factory.
+    valor: >-
+      In the Ethereum fraud project, the course model was learning how the data was collected: with an empty field, 1,204 of 1,335
+      legitimate accounts became fraud. In life expectancy, a random row split made the error look 30% smaller (2.04 versus 2.93 years), and the error for new countries
+      fell from 5.07 to 2.91 years. With Central Bank data, only inflation is predictable one month ahead, and modeling the
+      indicators together does not beat modeling each one alone.
+
+  contexto:
+    texto: |
+      The course Data Science para Análise Multivariada de Dados, one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program, has three fundamentals parts (sampling, multivariate hypothesis tests, visualization) and a sequence of projects. The repository gathers the class notes and the projects, each with a module, tests, an executed notebook and a README.
+
+  solucao:
+    texto: |
+      **Multivariate tests.** Hotelling's T², MANOVA, MANCOVA and LDA come out of the same eigenvalue problem and match statsmodels and scikit-learn. On BOVA11, the day of the week does not change the mean return, but Monday has the calmest trading session and the riskiest opening gap.
+
+      **Sampling.** With the 17,500 FIFA 18 players as the population: stratifying by position group cuts the variance of the mean GK diving to 4% of that of simple random sampling, and 350 players drawn by club are worth 33 drawn one by one.
+
+      **Customer exploratory analysis.** 41% of the signup dates had month and day swapped, 183 customers were duplicates and the outlier filter deleted the missing incomes before imputation.
+
+      **Model selection.** The 178 anonymized columns are a signal, and the classes differ in variance: the standard deviation of the segment alone gives an AUC of 0.99, and five amplitude features tie with a 178-column XGBoost.
+
+      **Life expectancy.** Validation by country shows the error that the random row split was hiding; fixing lost digits and using gradient boosting, the error for never-seen countries falls from 5.07 to 2.91 years.
+
+      **Segmentation.** Silhouette, gap statistic and Gaussian mixture pick 2, 3 and 5 groups; the data has three groups of exactly 33 customers, and the 0.9 correlation between the variables comes entirely from the difference between them.
+
+      **Factor analysis.** Only one factor passes parallel analysis, and it is a split into two groups of 250 customers. The course's second factor is a Heywood case on a category code.
+
+      **PCA on sensors.** The material runs on randomly generated data. On SECOM (1,567 lots, 590 sensors), PCA makes failure prediction worse and the second component is a clock of the process.
+
+      **Ethereum fraud.** The token block comes empty only in fraud cases and zero only in legitimate ones, and the course's imputation teaches the model to use that.
+
+      **Multi-target regression.** On the course dataset the minimum error can be calculated; on the Central Bank series, the joint VAR does not beat the separate models.
+
+      **Deep learning and API.** The class network does worse than predicting the mean because the target was not standardized; evaluated on time windows, the season of the year predicts humidity better than any network. The API reads the input by field name, not by the order of the JSON, and responds 400 or 503 when the input or the model fails.
+    tecnico: |
+      - Wilks, Pillai, Hotelling-Lawley and Roy statistics from the eigenvalues of E⁻¹H, with the statsmodels F approximations
+      - very small p-values computed on the log, without stopping at the float floor; permutation MANOVA, Box's M and Mardia to check the assumptions
+      - K-means with k-means++ initialization and silhouette checked against scikit-learn; gap statistic with a uniform reference on the principal components
+      - T = W + B decomposition to separate within-group and between-group correlation
+      - Horn's parallel analysis for the number of factors and of components
+      - group (country, address) and time-based cross-validation; PCA, imputation and resampling always inside the pipeline
+      - conditional mean of the multivariate normal to predict one target given another
+      - Diebold-Mariano to compare forecasts; 178-month expanding window with SGS series
+
+  visual:
+    galeria:
+      - { titulo: 81 B3 stocks, legenda: 'From the correlation of weekly returns alone, the blocks of banks, commodities and the domestic economy appear.' }
+      - { titulo: The fraud shortcut, legenda: 'In the course model, replacing the zero with an empty field turns 1,204 of 1,335 legitimate accounts into fraud.' }
+      - { titulo: Central Bank indicators, legenda: 'One month ahead, only IPCA beats the historical mean; activity and the exchange rate do not.' }
+      - { titulo: The factory clock, legenda: 'On SECOM, the 2nd component tracks the process calendar and the drop in the failure rate.' }
+      - { titulo: Monday on BOVA11, legenda: 'Monday''s opening gap varies more, and its trading session is the calmest of the week.' }
+      - { titulo: Group correlation, legenda: 'The 0.9 correlation between the variables disappears within the three customer groups.' }
+      - { titulo: Three groups of 33, legenda: 'The groups show up in the principal components and in contiguous blocks of rows in the file.' }
+      - { titulo: A single factor, legenda: 'The only factor that beats chance splits the customers into two blocks of 250.' }
+      - { titulo: 'Same mean, five times the standard deviation', legenda: 'In the 178 anonymized columns, the class means are equal and the standard deviation of the positive class is about five times larger in every column (341 versus 69).' }
+      - { titulo: The minimum error, legenda: 'On the course dataset, linear regression reaches the noise floor and Random Forest is 44% above it for GDP.' }
+      - { titulo: The season beats the network, legenda: 'In 5 windows of 12 months, repeating the same month of the previous year has a lower error than the corrected network; the class network''s error is 25.24.' }
+      - { titulo: Sampling design, legenda: 'Variance of the mean for each design versus simple random sampling, across the 17,500 FIFA 18 players.' }
+
+  resultados:
+    texto: |
+      - Ethereum fraud: without the shortcut and evaluating by group, AUC of 0.992; to catch 96.7% of the fraud cases, precision of 84.8%. The class's "AUC of 0.9728" had been calculated with the predicted classes.
+      - Life expectancy: error of 2.91 years for 37 countries left out of training, versus 5.07 for the course model.
+      - Model selection: Random Forest with five features, AUC of 0.994 on the test set.
+      - PCA on sensors: from 2 to 200 components, AUC stays between 0.62 and 0.67 (0.53 with only one), versus 0.76 for Random Forest without PCA; training on the past, all of them drop to 0.53 to 0.59.
+      - Central Bank: the VAR with month of the year has a 17% lower error than the historical mean for IPCA; activity and the exchange rate do not beat the mean.
+      - Segmentation: churn, kept out of the clustering, validates the groups: 3%, 55% and 91%.
+      - Network API: in the class version, the same values in a different field order gave a humidity of 2.16 instead of 72.15, with a 200 response.
+    metricas:
+      - { valor: '1,204', rotulo: 'of 1,335 legitimate accounts became fraud through the course model''s shortcut' }
+      - { valor: '30%', rotulo: 'is how much smaller the Random Forest error looks when rows from the same country land in both training and test' }
+      - { valor: '41%', rotulo: 'of the signup dates had month and day swapped' }
+      - { valor: '0.99', rotulo: 'AUC from a single number, the standard deviation of each signal segment' }
+
+  aprendizados:
+    texto: |
+      In multivariate analysis, the most important result usually comes before the model: understanding where the correlation comes from and what each column carries.
+    desafios:
+      - titulo: Group correlation is not redundancy
+        texto: 'In segmentation and factor analysis, the high correlation between the variables came only from the difference between groups. Within them, it disappears.'
+      - titulo: Data collection leaks into the model
+        texto: 'In Ethereum fraud, the way "no tokens" was recorded changed with the class. The model learned the collection, not the fraud.'
+      - titulo: A random row split does not test the future
+        texto: 'With the same country in training and test, or the same factory period, random validation promises an error that does not repeat.'
+      - titulo: Predicting jointly helps in only one case
+        texto: 'Modeling several targets together only wins when the errors are correlated and some of the targets are already known. With the same features for all of them, joint regression is the same as separate regression.'
+      - titulo: Choosing and evaluating on the same data
+        texto: 'In the course PCA, the number of components chosen on random data reaches p = 0.04 if evaluated where it was chosen.'
+
+  avisos:
+    - 'Study projects. Nothing here is investment advice or a model for real use.'
+    - 'The datasets of the segmentation, factor analysis and multi-target regression projects are simulated by the course; the marked images come from them.'

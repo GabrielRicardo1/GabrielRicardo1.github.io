@@ -1,21 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
-import { projetos, temPagina } from '../lib/dados';
+import T from '../components/T.astro';
+import { projetos, temPagina, emIngles } from '../lib/dados';
+import { textos } from '../i18n';
 
+const t = textos('naoEncontrada');
 const paginas = (await projetos()).filter(temPagina);
 ---
 
-<Base titulo="Página não encontrada" descricao="Esta página não existe. Veja os projetos de Gabriel Couto Ricardo." semIndice>
+<Base titulo={t.titulo} descricao={t.descricao} semIndice>
   <section class="nf">
     <div class="largura nf__grade">
       <div>
-        <p class="rotulo">Erro 404</p>
-        <h1>Este endereço <em>não leva a lugar nenhum.</em></h1>
-        <p class="nf__texto">O link pode estar errado ou a página mudou de lugar. Os projetos continuam aqui:</p>
+        <p class="rotulo"><T t={t.rotulo} /></p>
+        <h1><T t={t.h1} html /></h1>
+        <p class="nf__texto"><T t={t.texto} /></p>
         <div class="botoes">
-          <a class="botao" href="/">Página inicial <Icone nome="seta" /></a>
-          <a class="botao botao--linha" href="/projetos/">Todos os projetos</a>
+          <a class="botao" href="/"><T t={t.inicio} /> <Icone nome="seta" /></a>
+          <a class="botao botao--linha" href="/projetos/"><T t={t.todos} /></a>
         </div>
       </div>
       <ul class="nf__lista">
@@ -23,7 +26,7 @@ const paginas = (await projetos()).filter(temPagina);
           paginas.map((p) => (
             <li>
               <a href={`/projetos/${p.id}/`}>
-                <span>{p.data.titulo}</span>
+                <span><T t={{ pt: p.data.titulo, en: emIngles(p).titulo }} /></span>
                 <Icone nome="seta" />
               </a>
             </li>
@@ -52,7 +55,7 @@ const paginas = (await projetos()).filter(temPagina);
     line-height: 1;
   }
 
-  .nf h1 em {
+  .nf h1 :global(em) {
     color: var(--latao-texto);
   }
 

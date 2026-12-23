@@ -103,6 +103,20 @@
   display: none !important;
 }
 
+/* idioma: cada texto sai nas duas línguas e só a do <html lang> aparece.
+   display: contents deixa o layout igual ao de um texto solto. */
+t-pt,
+t-en {
+  display: contents;
+}
+
+html[lang='en'] t-pt,
+html:not([lang='en']) t-en,
+html[lang='en'] [data-l='pt'],
+html:not([lang='en']) [data-l='en'] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -604,7 +618,8 @@ li::marker {
   margin: 0 0 1em;
 }
 
-.prosa > :last-child {
+.prosa > :last-child,
+.prosa > :is(t-pt, t-en) > :last-child {
   margin-bottom: 0;
 }
 

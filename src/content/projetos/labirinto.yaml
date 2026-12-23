@@ -10,3 +10,12 @@ status: codigo
 repos: [terminal-maze-c]
 stack:
   - { nome: C, uso: 'lógica do jogo e cores ANSI no terminal' }
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Terminal maze
+  subtitulo: A C game with bombs, scoring and ANSI colors.
+  resumo: A terminal maze game built for the Algorithms II course, with bombs, scoring and colors.
+  contexto_tipo: College
+  stack:
+    - { nome: C, uso: 'game logic and ANSI colors in the terminal' }

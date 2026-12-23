@@ -8,24 +8,32 @@ import fonteTitulo from '@fontsource-variable/newsreader/files/newsreader-latin-
 import fonteTexto from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import T from '../components/T.astro';
 import { PERFIL } from '../data/perfil';
 import { GITHUB } from '../lib/dados';
+import { textos, comoPar, mapa, atributos, type Texto } from '../i18n';
 
 interface Props {
-  titulo: string;
-  descricao: string;
+  titulo: Texto;
+  descricao: Texto;
   imagem?: string; // caminho absoluto a partir da raiz do site
   tipo?: 'website' | 'article' | 'profile';
   jsonld?: Record<string, unknown>;
   semIndice?: boolean;
 }
 
-const { titulo, descricao, imagem = '/og.png', tipo = 'website', jsonld, semIndice = false } = Astro.props;
+const { imagem = '/og.png', tipo = 'website', jsonld, semIndice = false } = Astro.props;
+const titulo = comoPar(Astro.props.titulo);
+const descricao = comoPar(Astro.props.descricao);
 // buscadores cortam perto de 160 caracteres: termina numa frase ou palavra inteira
-const resumo = descricao.length <= 160 ? descricao : descricao.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
+const resumo = mapa(descricao, (d) => (d.length <= 160 ? d : d.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…'));
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(imagem, Astro.site).href;
-const tituloCompleto = titulo === PERFIL.nome ? `${PERFIL.nome} · ${PERFIL.cargo}` : `${titulo} · ${PERFIL.nome}`;
+const cargo = { pt: PERFIL.cargo, en: PERFIL.en.cargo };
+const tituloCompleto = mapa(titulo, (t, l) => (t === PERFIL.nome ? `${PERFIL.nome} · ${l === 'en' ? cargo.en : cargo.pt}` : `${t} · ${PERFIL.nome}`));
+const t = textos('comum');
+// textos que os scripts escrevem no navegador, nas duas línguas
+const cliente = textos('cliente');
 
 const pessoa = {
   '@context': 'https://schema.org',
@@ -53,8 +61,30 @@ const pessoa = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
-    <title>{tituloCompleto}</title>
-    <meta name="description" content={resumo} />
+    <title {...atributos({ texto: tituloCompleto })}>{tituloCompleto.pt}</title>
+    <meta name="description" {...atributos({ content: resumo })} />
+    <script is:inline>
+      // idioma antes da primeira pintura: português, a menos que a pessoa tenha escolhido inglês
+      (function () {
+        var h = document.documentElement;
+        var l = 'pt-BR';
+        h.classList.remove('sem-js');
+        try {
+          if (localStorage.getItem('lang') === 'en') l = 'en';
+        } catch (e) {}
+        h.lang = l;
+        if (l !== 'en') return;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.getAttribute('data-i18n').split(' ').forEach(function (n) {
+            var texto = n === 'texto';
+            el.setAttribute('data-pt-' + n, texto ? el.textContent : el.getAttribute(n));
+            var v = el.getAttribute('data-en-' + n);
+            if (texto) el.textContent = v;
+            else el.setAttribute(n, v);
+          });
+        });
+      })();
+    </script>
     {!semIndice && <link rel="canonical" href={canonica} />}
     {semIndice && <meta name="robots" content="noindex" />}
     <meta name="author" content={PERFIL.nome} />
@@ -63,16 +93,17 @@ const pessoa = {
 
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content={PERFIL.nome} />
-    <meta property="og:title" content={tituloCompleto} />
-    <meta property="og:description" content={descricao} />
+    <meta property="og:title" content={tituloCompleto.pt} />
+    <meta property="og:description" content={descricao.pt} />
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={tituloCompleto} />
-    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:title" content={tituloCompleto.pt} />
+    <meta name="twitter:description" content={descricao.pt} />
     <meta name="twitter:image" content={og} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -81,41 +112,45 @@ const pessoa = {
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonld ?? pessoa)} />
-    <script is:inline>
-      document.documentElement.classList.remove('sem-js');
-    </script>
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular" href="#conteudo"><T t={t.pular} /></a>
     <Cabecalho />
     <main id="conteudo">
       <slot />
     </main>
     <Rodape />
 
+    <script type="application/json" id="i18n-cliente" set:html={JSON.stringify(cliente).replace(/</g, '\\u003c')} />
     <script type="application/json" id="github-base" set:html={JSON.stringify({ gerado_em: GITHUB.gerado_em, atividade: GITHUB.atividade }).replace(/</g, '\\u003c')} />
 
     <script>
       import { iniciar } from '../scripts/github-vivo';
+      import { idioma } from '../scripts/idioma';
 
       // números grandes contam até o valor quando aparecem. O texto final já está no
       // HTML; a largura fica travada durante a contagem para não empurrar o resto.
       const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const contar = (el: HTMLElement) => {
+      const contar = (numero: HTMLElement) => {
+        // o número pode estar nas duas línguas: conta só a versão visível
+        const en = idioma() === 'en';
+        const el = numero.querySelector<HTMLElement>(en ? 't-en' : 't-pt') ?? numero;
         const texto = el.textContent ?? '';
-        const m = texto.match(/^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(,\d+)?(.*)$/s);
+        const m = en ? texto.match(/^(\D*?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(.*)$/s) : texto.match(/^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(,\d+)?(.*)$/s);
         if (!m) return;
         const [, antes, inteiro, fracao = '', depois] = m;
-        const alvo = Number(inteiro.replace(/\./g, '') + fracao.replace(',', '.'));
+        const milhar = en ? ',' : '.';
+        const alvo = Number(inteiro.split(milhar).join('') + fracao.replace(',', '.'));
         if (!(alvo >= 2)) return;
         const casas = Math.max(0, fracao.length - 1);
-        const fmt = new Intl.NumberFormat('pt-BR', {
+        const fmt = new Intl.NumberFormat(en ? 'en-US' : 'pt-BR', {
           minimumFractionDigits: casas,
           maximumFractionDigits: casas,
-          useGrouping: inteiro.includes('.'),
+          useGrouping: inteiro.includes(milhar),
         });
-        el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+        // <t-pt>/<t-en> não têm caixa própria (display: contents): ganha uma antes de medir
         el.style.display = 'inline-block';
+        el.style.minWidth = `${el.getBoundingClientRect().width}px`;
         const inicio = performance.now();
         const passo = (t: number) => {
           const k = Math.min(1, (t - inicio) / 1100);

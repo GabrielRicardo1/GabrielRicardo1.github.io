@@ -197,3 +197,192 @@ aprendizados:
 avisos:
   - 'As telas Wealth e Assessores usam uma operação de assessoria inteiramente simulada. Nenhum dado vem de instituição ou cliente real.'
   - 'Os dados de mercado vêm de fontes públicas. Nada aqui é recomendação de investimento.'
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Lastro
+  subtitulo: An investment analysis platform for people who work in investments.
+  resumo: >-
+    Brings together public data from B3, CVM, the Central Bank and the Treasury in a tested database, with ten screens
+    for advisors, equities specialists and wealth managers, a simulated advisory operation and a
+    quantitative lab.
+  contexto_tipo: Personal project
+
+  stack:
+    - { nome: Python, uso: 'source ingestion, the advisory simulation and the quant lab' }
+    - { nome: PostgreSQL, uso: 'database with the raw, staging, intermediate, core, consumo, simulado and quant schemas' }
+    - { nome: dbt, uso: '60 layered models and 99 data tests' }
+    - { nome: FastAPI, uso: 'API that serves the same packages as the site' }
+    - { nome: React and TypeScript, uso: 'front end with 10 screens, Vite and React Router' }
+    - { nome: Lightweight Charts, uso: 'candlestick charts; the others are custom SVG' }
+    - { nome: Docker Compose, uso: 'database, pipeline, API and site start with one command' }
+    - { nome: GitHub Actions, uso: 'lint, tests, dbt parse, build and deploy' }
+
+  cartao:
+    problema: Brazilian market data is public, but it is scattered across different formats and sites.
+    objetivo: Bring it all together in a reliable database and deliver the analyses investment professionals use day to day.
+    valor: Ten live screens covering 98 assets, fed by 60 data models and 99 automated tests.
+
+  destaques:
+    - { valor: '98', rotulo: 'assets tracked: 81 stocks, 12 real estate funds and 5 ETFs' }
+    - { valor: '60', rotulo: 'tables modeled and documented in dbt' }
+    - { valor: '99', rotulo: 'automated tests checking the data before it reaches the screen' }
+    - { valor: '10', rotulo: 'screens on the site, one for each question' }
+
+  executivo:
+    problema: >-
+      People who work in investments check several sites to put together an analysis: quotes on B3,
+      financial statements on CVM, interest rates on the Central Bank. Each source has its own format, and a
+      forgotten adjustment turns into a wrong number in front of the client.
+    solucao: >-
+      A system that pulls data straight from the official sources, organizes it in a database, checks
+      every number with automated tests and publishes a site with ten screens, from the market monitor
+      to the client's portfolio.
+    valor: >-
+      One place to answer market questions with numbers traceable back to the source. And a lab that
+      showed, with data, that a model with 96% accuracy was no use for predicting prices.
+
+  contexto:
+    texto: |
+      Advisors, equities specialists, wealth managers and sales managers make decisions with market data all day long. In Brazil almost all of it is public: B3 publishes daily quotes, CVM publishes financial statements, the Central Bank publishes interest rates, inflation and exchange rates, and the Treasury publishes government bond rates.
+
+      Access is not the problem. The work is in putting it together.
+    tecnico: |
+      - B3, COTAHIST files: daily quotes for stocks, FIIs and ETFs since 2014
+      - B3, payouts and corporate events: dividends, JCP, splits and reverse splits
+      - CVM, DFP and ITR: quarterly statements and share capital composition
+      - Central Bank, SGS and Focus: CDI, Selic, IPCA, the dollar and expectations
+      - Tesouro Transparente: LTN, NTN-F and NTN-B rates to build the curve
+      - Yahoo Finance: Ibovespa level, global indices and reconciliation
+
+  problema:
+    texto: |
+      Each source has its own format, frequency and pitfalls. B3's official file has the day's unadjusted price: Magazine Luiza's 8-for-1 split in 2017 shows up in it as an 87% drop. Tickers change names. A bank's balance sheet does not follow the same chart of accounts as a retailer's.
+
+      Without handling this, any indicator calculated on top of the data comes out wrong, and nobody notices by looking at the screen.
+    tecnico: |
+      The hard parts ended up in dbt's `intermediate` layer:
+
+      - code succession when the ticker changes, so the series continues
+      - events on the ex-date, with B3 first, then Yahoo confirmed by the price jump, then a documented manual adjustment
+      - daily total return, with payouts reinvested
+      - share capital scale per filing and de-cumulated quarters
+      - daily multiples calculated only with statements already published on that date, without looking ahead
+
+  objetivo:
+    texto: |
+      Build a database a professional can trust: every number with a known origin and checked before it shows up. On top of it, the screens these people use: market, asset, comparison, portfolio, interest rates, wealth management and advisor performance.
+    tecnico: |
+      Criteria set before starting:
+
+      - reproducible with one command, from download to site
+      - serverless site, reading static files
+      - data tests in the build, including reconciliation against an external source
+      - simulated data always marked as simulated, row by row
+
+  solucao:
+    texto: |
+      Lastro runs in five stages. Each one works on its own, or all of them run in sequence, with a single command.
+    passos:
+      - { titulo: Load, texto: 'Downloads each source, keeps the original file and logs the start, end and row count of each task.' }
+      - { titulo: Transform, texto: 'Organizes the data in layers and runs the tests. If a number does not add up, the process stops.' }
+      - { titulo: Simulate, texto: 'Generates a fictional advisory operation, with clients, advisors and flows, earning what the market actually earned each month.' }
+      - { titulo: Test strategies, texto: 'Trains and evaluates signal, risk and factor models, always out of sample.' }
+      - { titulo: Export, texto: 'Writes one data package per screen and one per asset. The site reads these files.' }
+    tecnico: |
+      ```
+      python -m lastro carregar | transformar | simular | quant | exportar | tudo
+      ```
+
+      FastAPI calls the same function as the exporter (`lastro.exportar.pacote`), so the static site and the API never diverge. The simulation uses a fixed seed, and every simulated row carries `origem = 'SIMULADO'`.
+
+  visual:
+    texto: >-
+      The site is live and can be used right now, with nothing to install. The Wealth and Advisors screens use the
+      simulated operation and show this notice on every page.
+    galeria:
+      - { titulo: Overview, legenda: 'Ibovespa, CDI, interest rates, the dollar, asset classes rebased to 100, top gainers and losers and the yield curve.' }
+      - { titulo: Market, legenda: 'Monitor and screener with preset filters (value, dividends, quality, trend) and free-form fields.' }
+      - { titulo: Asset, legenda: 'Candles, performance against the Ibovespa and CDI, fundamentals, multiples, payouts and risk for each stock.' }
+      - { titulo: Comparison, legenda: 'Up to five assets side by side on aligned dates: return, risk, correlation and fundamentals.' }
+      - { titulo: Portfolio, legenda: 'Users build or import their own portfolio and see risk, concentration and payouts. It stays in the browser only.' }
+      - { titulo: Wealth, legenda: 'Assets under custody, net inflows and market effect by team.' }
+      - { titulo: Lab, legenda: 'The Kaggle notebook reproduced and critiqued, an out-of-sample backtest and a luck test.' }
+      - { titulo: Macro and rates, legenda: 'Nominal and real curve, implied inflation, Focus and the real interest rate.' }
+      - { titulo: Methodology, legenda: 'Interactive lineage of the dbt models, metrics dictionary and limitations.' }
+
+  engenharia:
+    texto: |
+      The data goes through layers: from a faithful copy of the source to the tables each screen reads. Between one layer and the next, automated tests check uniqueness, null values, relationships between tables, plausible ranges and totals that have to add up.
+    fluxo:
+      - { etapa: Sources, itens: [B3, CVM, Central Bank, Treasury, Yahoo Finance] }
+      - { etapa: Ingestion, itens: [Python with caching, a log of every run] }
+      - { etapa: Warehouse, itens: [raw, staging, intermediate, core, consumo] }
+      - { etapa: Analysis, itens: [simulated advisory, quant lab] }
+      - { etapa: Delivery, itens: [static JSON, FastAPI, React and TypeScript] }
+    decisoes:
+      - titulo: Static files instead of a server
+        texto: 'The site does not need a backend. The exporter writes one package per screen and one per asset, published along with the build. The API exists for anyone who wants to query the data directly, calling the same function.'
+      - titulo: Data tests as a safeguard
+        texto: '99 tests in dbt, including the simulation''s accounting identity, the absence of look-ahead in the multiples and the reconciliation against an external source.'
+      - titulo: Simulated data flagged row by row
+        texto: 'Clients, advisors and flows are generated by explicit rules with a fixed seed. What is real is the market: CDI, Treasury bonds, stocks and funds earn what they actually earned.'
+      - titulo: Validation that keeps the future from leaking
+        texto: 'Models are evaluated with walk-forward and with purged k-fold with embargo, and compared with shuffled k-fold to measure how much it inflates the result.'
+    codigo:
+      titulo: Dividend screener with quality and liquidity, straight from the consumo schema
+      conteudo: |
+        select ticker, setor, p_l, dy_12m, roe, vol_12m
+        from consumo.equity_painel
+        where classe = 'acao'
+          and p_l between 0 and 10
+          and dy_12m >= 0.06
+          and roe >= 0.15
+          and volume_medio_21d >= 20e6   -- R$ 20 million per day
+        order by dy_12m desc;
+    tecnico: |
+      - pipeline/: ingestion (`lastro/fontes`), simulation (`lastro/simulacao`), lab (`lastro/quant`), queries and export
+      - warehouse/: dbt project with staging, intermediate, core and consumo
+      - api/: FastAPI serving the same packages as the export
+      - web/: Vite, React 19, TypeScript, React Router and Lightweight Charts
+      - Quality: pytest, Ruff, pre-commit and CI with pipeline lint and tests, `dbt parse`, front-end build and deploy to GitHub Pages
+
+  resultados:
+    texto: |
+      The product is live with ten screens covering 98 liquid assets. The most revealing result came from the lab.
+
+      The starting point was a public Kaggle notebook that predicts whether the 10-day average price will stay above the 60-day one, with over 90% accuracy. I applied it to B3 stocks. The model gets **96.4%** of the target right, but it gets the price direction over the next 20 trading sessions right only **50.0%** of the time. Always betting on a rise is right 54.1% of the time. The target was almost a copy of information the model was already receiving.
+    metricas:
+      - { valor: '50.0%', rotulo: 'accuracy on price direction for the model that seemed to be 96.4% accurate', nota: 'Always betting on a rise: 54.1%' }
+      - { valor: '-10%', rotulo: 'maximum drawdown in the best variant of the strategy, from 2018 onward', nota: 'Ibovespa over the same period: -47%' }
+      - { valor: '60%', rotulo: 'Deflated Sharpe in the best variant: the result is consistent with luck', nota: 'To rule out luck, it would need to exceed 95%' }
+      - { valor: '1%', rotulo: 'of assets reject the 99% VaR from filtered historical simulation in the Kupiec test', nota: 'Historical and EWMA: about 70%' }
+    tecnico: |
+      **Meta-labeling.** The notebook's rule becomes the primary model, and a random forest decides whether each signal is worth following (CUSUM events, triple-barrier labels, uniqueness weights). AUC falls from 0.560 in shuffled k-fold to 0.529 in purged k-fold and 0.523 in walk-forward: a small signal remains, 2 to 3 points of precision above the base rate.
+
+      **Backtest.** Retraining every January since 2018, using only labels already closed, up to 20 positions, cash at CDI and a cost of 0.10% per side. The main configuration (horizon 20, minimum probability 0.50) was fixed before seeing the result. No variant exceeds 95% on the Deflated Sharpe.
+
+      **Risk.** 1-day VaR with data up to the previous day, by historical simulation, EWMA (λ = 0.94) and FHS. The historical method is slow to change regime and EWMA underestimates the tail; FHS solves both.
+
+      **Factors.** Monthly MKT, SMB, HML, WML and IML since 2015, in the style of NEFIN.
+
+  aprendizados:
+    texto: |
+      The biggest lesson was about measurement. A high number means nothing without the right question and a simple benchmark next to it. Since then, every result I show comes with a comparison against the most naive way of solving the same problem.
+    desafios:
+      - titulo: An official price is not a ready-to-use price
+        texto: 'Corporate events and ticker changes break the series. I solved it with a priority order between sources and manual adjustments documented in a versioned dbt seed (`ajustes_eventos.csv`).'
+      - titulo: Banks do not fit the same mold
+        texto: 'Banks and insurers do not follow the chart of accounts of other companies. Margins and debt to EBITDA do not apply to them, and the documentation makes this explicit instead of showing a meaningless number.'
+      - titulo: Factors that move together
+        texto: 'With about 75 companies, the size (SMB) and liquidity (IML) factors have a correlation of 0.74. In the same regression, the betas blow up with opposite signs. Per-asset exposures use the Carhart model, and IML is kept only as a series.'
+      - titulo: Known limits
+        texto: 'The universe is 98 liquid assets, not the whole exchange. Market value before 2020 is estimated. The backtest does not model market impact or stock borrowing constraints.'
+    proximos:
+      - Scheduled daily update, instead of running the pipeline by hand
+      - Pipeline integration test against a CI Postgres with a small data sample
+      - Expand the universe to all stocks with minimum liquidity
+
+  avisos:
+    - 'The Wealth and Advisors screens use an entirely simulated advisory operation. No data comes from a real institution or client.'
+    - 'Market data comes from public sources. Nothing here is investment advice.'

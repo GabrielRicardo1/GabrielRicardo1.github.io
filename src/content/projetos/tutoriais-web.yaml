@@ -63,3 +63,61 @@ engenharia:
 aprendizados:
   texto: |
     Escrever para quem está começando obriga a explicar o óbvio, e o tutorial faz isso de propósito. Também ensinou a prever onde o aluno trava: o Codespaces às vezes demora, e o texto avisa antes que isso vire frustração.
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Web application tutorials
+  subtitulo: Two tutorials I wrote so students in a technical high school IT program could put their first application online.
+  resumo: >-
+    From zero to a TypeScript API with a database, then token login, authorization and a full
+    registration flow, running in the browser through GitHub Codespaces.
+  contexto_tipo: Teaching
+
+  stack:
+    - { nome: TypeScript and Node, uso: 'the API in both tutorials' }
+    - { nome: Express, uso: 'routes and access middlewares' }
+    - { nome: SQLite, uso: 'database created on the first run' }
+    - { nome: GitHub Codespaces, uso: 'a ready environment in the browser, with nothing to install' }
+    - { nome: REST Client, uso: 'testing the routes from inside the editor' }
+
+  cartao:
+    problema: First-year students needed the experience of putting an application online in a two-hour class.
+    objetivo: A step-by-step guide that works for someone who has never programmed a server, right in the browser.
+    valor: Used in graded activities in the first and second years of the technical program.
+
+  executivo:
+    problema: >-
+      In a two-hour graded activity, first-year students in the technical program needed to leave with a
+      working application, without yet understanding every detail of the code.
+    solucao: >-
+      A step-by-step tutorial in GitHub Codespaces, which runs in the browser. A second tutorial, for the
+      second year, picks up from the first with login, permissions and a full registration flow.
+    valor: >-
+      Students finished with a working, tested API. Questions were answered in person, and
+      the second tutorial was followed by an assessment on the content.
+
+  contexto:
+    texto: |
+      Both tutorials were written for students in a technical high school IT program. The first was part of a two-hour graded activity in the first year. The second, for the second year, was followed by an assessment.
+
+  solucao:
+    texto: |
+      **First web application.** At the end of the step-by-step guide, the student has a TypeScript API with Express and SQLite, with routes to create, list, edit and delete users, tested with REST Client.
+
+      **Authentication and CRUD.** Shows in practice the difference between authentication and authorization: token login, routes that only work for someone who is logged in, and editing or deleting allowed only to the owner of the record.
+
+  engenharia:
+    texto: |
+      The second tutorial starts from the final version of the first. Protected routes receive the token and go through a middleware that checks who the user is and whether they can change that record.
+    codigo:
+      titulo: Routes in the authentication tutorial
+      conteudo: |
+        POST   /token               login
+        GET    /users/:token        data of the logged-in user
+        PUT    /users/:id/:token    edit, owner of the record only
+        DELETE /users/:id/:token    delete, owner of the record only
+        DELETE /token/:token        logout
+
+  aprendizados:
+    texto: |
+      Writing for beginners forces you to explain the obvious, and the tutorial does that on purpose. It also taught me to anticipate where students get stuck: Codespaces is sometimes slow, and the text warns about it before it turns into frustration.

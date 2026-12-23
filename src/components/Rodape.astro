@@ -1,21 +1,25 @@
 ---
 import Icone from './Icone.astro';
 import { PERFIL } from '../data/perfil';
+import T from './T.astro';
 import { GITHUB, dataLonga } from '../lib/dados';
+import { textos, atributos, preencher } from '../i18n';
+
+const t = textos('rodape');
 ---
 
 <footer class="rodape secao--escura" id="contato">
   <div class="largura">
     <div class="rodape__cta">
       <div>
-        <p class="rotulo">Contato</p>
-        <h2>Tem um problema com dados, processo ou mercado? <em>Vamos conversar.</em></h2>
+        <p class="rotulo"><T t={t.rotulo} /></p>
+        <h2><T t={t.titulo} html /></h2>
       </div>
       <div class="rodape__canais">
         <div class="canal canal--email">
-          <span class="canal__tipo">E-mail</span>
+          <span class="canal__tipo"><T t={t.email} /></span>
           <a href={`mailto:${PERFIL.email}`} class="canal__valor">{PERFIL.email}</a>
-          <button type="button" class="canal__copiar" data-copiar={PERFIL.email} aria-label="Copiar e-mail">
+          <button type="button" class="canal__copiar" data-copiar={PERFIL.email} {...atributos({ 'aria-label': t.copiar })}>
             <Icone nome="copiar" class="i-copiar" />
             <Icone nome="ok" class="i-ok" />
             <span class="canal__aviso" role="status" aria-live="polite"></span>
@@ -41,12 +45,12 @@ import { GITHUB, dataLonga } from '../lib/dados';
       <p>
         <span class="sync" data-gh-sync data-estado="base">
           <i aria-hidden="true"></i>
-          <span data-gh-sync-texto>Dados do GitHub de {dataLonga(GITHUB.gerado_em)}</span>
+          <span data-gh-sync-texto><T t={preencher(t.dadosGithub, { data: dataLonga(GITHUB.gerado_em) })} /></span>
         </span>
-        <br />Nada aqui é recomendação de investimento.
+        <br /><T t={t.aviso} />
       </p>
       <p>
-        <a href="/curriculo/">Currículo</a> · <a href="https://github.com/GabrielRicardo1/GabrielRicardo1.github.io" target="_blank" rel="noopener">Código deste site</a>
+        <a href="/curriculo/"><T t={t.curriculo} /></a> · <a href="https://github.com/GabrielRicardo1/GabrielRicardo1.github.io" target="_blank" rel="noopener"><T t={t.codigoSite} /></a>
       </p>
     </div>
   </div>
@@ -72,7 +76,7 @@ import { GITHUB, dataLonga } from '../lib/dados';
     max-width: 14ch;
   }
 
-  .rodape h2 em {
+  .rodape h2 :global(em) {
     color: var(--latao-claro);
   }
 
@@ -216,19 +220,21 @@ import { GITHUB, dataLonga } from '../lib/dados';
 </style>
 
 <script>
+  import { txt } from '../scripts/idioma';
+
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
     b.addEventListener('click', async () => {
       const aviso = b.querySelector('.canal__aviso')!;
       try {
         await navigator.clipboard.writeText(b.dataset.copiar!);
         b.classList.add('copiado');
-        aviso.textContent = 'Copiado';
+        aviso.textContent = txt('copiado');
         setTimeout(() => {
           b.classList.remove('copiado');
           aviso.textContent = '';
         }, 1800);
       } catch {
-        aviso.textContent = 'Não deu para copiar';
+        aviso.textContent = txt('naoCopiou');
       }
     });
   });

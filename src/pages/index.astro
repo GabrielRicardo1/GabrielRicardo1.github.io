@@ -6,7 +6,9 @@ import ProjetoDestaque from '../components/ProjetoDestaque.astro';
 import Grafico from '../components/graficos/Grafico.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
 import Atividade from '../components/Atividade.astro';
-import { projetos, urlProjeto, temPagina } from '../lib/dados';
+import T from '../components/T.astro';
+import { projetos, urlProjeto, temPagina, emIngles } from '../lib/dados';
+import { textos, campo, preencher, comoPar, type Par } from '../i18n';
 import { PERFIL } from '../data/perfil';
 import { CATEGORIAS } from '../data/categorias';
 import linhagem from '../data/series/lastro-linhagem.json';
@@ -19,39 +21,31 @@ const outros = todos
   .filter((p) => p.data.nivel === 'secundario')
   .sort((a, b) => b.data.ano - a.data.ano || b.data.ordem - a.data.ordem);
 const arquivados = todos.filter((p) => p.data.nivel === 'arquivo').length;
+const t = textos('inicio');
 
 const pontos = [
   ...todos
     .filter((p) => p.data.mapa)
     .map((p) => ({
       id: p.id,
-      nome: p.data.titulo,
-      detalhe: p.data.contexto_tipo.toLowerCase() + ' · ' + p.data.ano,
+      nome: { pt: p.data.titulo, en: emIngles(p).titulo } as Par,
+      detalhe: { pt: p.data.contexto_tipo.toLowerCase() + ' · ' + p.data.ano, en: emIngles(p).contexto_tipo.toLowerCase() + ' · ' + p.data.ano } as Par,
       href: urlProjeto(p),
       ...p.data.mapa!,
       tipo: p.data.nivel === 'estrategico' ? ('principal' as const) : ('projeto' as const),
     })),
-  { id: 'eqi', nome: 'EQI Investimentos', detalhe: 'analista de customer experience', href: '/sobre/#eqi', t: 0.38, d: 0.42, m: 0.2, tipo: 'experiencia' as const },
-  { id: 'brf', nome: 'MBRF', detalhe: 'automação de processos financeiros', href: '/sobre/#brf', t: 0.62, d: 0.12, m: 0.26, tipo: 'experiencia' as const },
+  { id: 'eqi', nome: comoPar('EQI Investimentos'), detalhe: t.mapaEqi, href: '/sobre/#eqi', t: 0.38, d: 0.42, m: 0.2, tipo: 'experiencia' as const },
+  { id: 'brf', nome: comoPar('MBRF'), detalhe: t.mapaBrf, href: '/sobre/#brf', t: 0.62, d: 0.12, m: 0.26, tipo: 'experiencia' as const },
 ];
 
-const trabalho = [
-  { n: 'Integração', t: 'Dados de várias fontes, num fluxo só', p: 'Pipelines em Python e SQL, com carga diária, que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos.' },
-  { n: 'Modelagem', t: 'Um indicador, uma definição', p: 'A modelagem por trás dos KPIs, para que cada número seja consistente entre as áreas de Customer Experience e rastreável até a fonte.' },
-  { n: 'Produto', t: 'Uma visão executiva', p: 'Uma aplicação em Django na AWS, com login corporativo e acesso por perfil, que reúne os indicadores para quem decide. As apresentações mensais saem dela prontas. Tira cerca de 15 horas por mês de trabalho manual de cada líder das 5 áreas atendidas.' },
-];
+const trabalho = t.trabalho.itens;
 
-const passos = [
-  { t: 'Buscar na fonte', p: 'Pego o dado de onde ele nasce, sem planilha copiada no caminho.', ex: 'Cotações da B3, balanços da CVM, juros do Banco Central.' },
-  { t: 'Organizar e testar', p: 'Estruturo em camadas e escrevo testes que param o processo se um número não fecha.', ex: `${linhagem.modelos} modelos e ${linhagem.testes} testes no Lastro.` },
-  { t: 'Analisar com desconfiança', p: 'Comparo cada resultado com a referência mais simples antes de acreditar nele.', ex: 'O modelo de 96% contra apostar sempre na alta.' },
-  { t: 'Entregar para quem decide', p: 'O resultado vira tela, apresentação ou automação que alguém de fora da área consegue usar.', ex: 'Dez telas no Lastro, 24 slides gerados dos dados na Olist.' },
-];
+const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.ex, { modelos: linhagem.modelos, testes: linhagem.testes }) } : s));
 ---
 
 <Base
   titulo={PERFIL.nome}
-  descricao="Portfólio de Gabriel Couto Ricardo: projetos de dados, automação e mercado financeiro contados do problema ao resultado, com demonstrações ao vivo e código aberto."
+  descricao={t.descricao}
 >
   <!-- ABERTURA -->
   <section class="hero">
@@ -59,19 +53,19 @@ const passos = [
       <div class="hero__texto">
         <p class="rotulo">Python · SQL · dbt · Power BI</p>
         <h1>
-          Engenharia de dados e analytics <em>para o mercado financeiro.</em>
+          <T t={t.titulo} html />
         </h1>
         <p class="hero__lead">
-          Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde desenvolvo a plataforma interna de indicadores da área. Estudo Sistemas de Informação, tenho a CPA da ANBIMA e levo dados e automação para onde um erro de conta custa caro: o mercado financeiro. Construo pipelines, modelos de dados testados e análises que chegam prontas para quem decide.
+          <T t={t.lead} />
         </p>
         <div class="botoes">
-          <a class="botao" href="/projetos/">Ver os projetos <Icone nome="seta" /></a>
-          <a class="botao botao--linha" href="/mercado/">Mercado financeiro</a>
+          <a class="botao" href="/projetos/"><T t={t.verProjetos} /> <Icone nome="seta" /></a>
+          <a class="botao botao--linha" href="/mercado/"><T t={t.mercado} /></a>
         </div>
         <p class="hero__redes">
           <a href={PERFIL.github} target="_blank" rel="noopener"><Icone nome="github" /> GitHub</a>
           <a href={PERFIL.linkedin} target="_blank" rel="noopener"><Icone nome="linkedin" /> LinkedIn</a>
-          <a href="/curriculo/"><Icone nome="baixar" /> Currículo</a>
+          <a href="/curriculo/"><Icone nome="baixar" /> <T t={t.curriculo} /></a>
           <span>{PERFIL.local}</span>
         </p>
       </div>
@@ -84,15 +78,15 @@ const passos = [
       <ul class="provas">
         <li class="revelar">
           <strong class="numero">{linhagem.testes}</strong>
-          <span>testes automáticos conferindo os dados de mercado do Lastro antes de chegarem à tela</span>
+          <span><T t={t.provas[0]} /></span>
         </li>
         <li class="revelar" style="--atraso:80ms">
-          <strong class="numero">9.863</strong>
-          <span>montagens de operações estruturadas testadas em 79 ações da B3, desde 2015</span>
+          <strong class="numero"><T t={t.provaMontagens} /></strong>
+          <span><T t={t.provas[1]} /></span>
         </li>
         <li class="revelar" style="--atraso:160ms">
-          <strong class="numero">+55 h</strong>
-          <span>de trabalho manual a menos por mês com automação RPA de processos financeiros na MBRF</span>
+          <strong class="numero"><T t={t.provaHoras} /></strong>
+          <span><T t={t.provas[2]} /></span>
         </li>
       </ul>
     </div>
@@ -103,10 +97,10 @@ const passos = [
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo">Projetos em destaque</p>
-          <h2>Três produtos completos, <em>do dado bruto à tela</em></h2>
+          <p class="rotulo"><T t={t.destaques.rotulo} /></p>
+          <h2><T t={t.destaques.titulo} html /></h2>
         </div>
-        <a class="link-seta" href="/projetos/">Todos os projetos <Icone nome="seta" /></a>
+        <a class="link-seta" href="/projetos/"><T t={t.destaques.todos} /> <Icone nome="seta" /></a>
       </header>
       <div class="destaques">
         {principais.map((p, i) => <ProjetoDestaque projeto={p} indice={i + 1} invertido={i % 2 === 1} />)}
@@ -119,18 +113,18 @@ const passos = [
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo">No trabalho</p>
-          <h2 id="trabalho-titulo">Hoje, na EQI Investimentos: <em>os indicadores de uma área inteira numa só plataforma</em></h2>
+          <p class="rotulo"><T t={t.trabalho.rotulo} /></p>
+          <h2 id="trabalho-titulo"><T t={t.trabalho.titulo} html /></h2>
         </div>
-        <a class="link-seta" href="/sobre/#eqi">A experiência completa <Icone nome="seta" /></a>
+        <a class="link-seta" href="/sobre/#eqi"><T t={t.trabalho.link} /> <Icone nome="seta" /></a>
       </header>
       <ol class="trabalho">
         {
           trabalho.map((t, i) => (
             <li class="revelar" style={`--atraso:${i * 80}ms`}>
-              <span class="trabalho__n mono">{t.n}</span>
-              <h3>{t.t}</h3>
-              <p>{t.p}</p>
+              <span class="trabalho__n mono"><T t={t.n} /></span>
+              <h3><T t={t.t} /></h3>
+              <p><T t={t.p} /></p>
             </li>
           ))
         }
@@ -139,7 +133,7 @@ const passos = [
         <span class="etiquetas">
           {['Python', 'SQL', 'Django', 'PostgreSQL', 'AWS', 'Docker'].map((f) => <span class="etiqueta">{f}</span>)}
         </span>
-        <span>Projeto interno: o código e os dados não são públicos.</span>
+        <span><T t={t.trabalho.nota} /></span>
       </p>
     </div>
   </section>
@@ -149,15 +143,15 @@ const passos = [
     <div class="largura">
       <div class="pensar">
         <div class="pensar__texto revelar">
-          <p class="rotulo">Validação antes da conclusão</p>
-          <h2>Um modelo com 96% de acerto. <em>Eu não acreditei.</em></h2>
+          <p class="rotulo"><T t={t.metodo.rotulo} /></p>
+          <h2><T t={t.metodo.titulo} html /></h2>
           <p>
-            Um notebook popular no Kaggle reporta mais de 90% de acurácia na previsão de sinais de compra e venda. Reproduzi o modelo com ações da B3 e avaliei a métrica que importa para uma decisão de investimento: a direção do preço.
+            <T t={t.metodo.p1} />
           </p>
           <p>
-            Na direção de 20 pregões, a acurácia cai para 50%, abaixo dos 54% obtidos apostando sempre na alta. O resultado original vinha de um alvo derivado das próprias variáveis de entrada, um caso de vazamento de informação. Essa verificação faz parte de todo resultado que publico.
+            <T t={t.metodo.p2} />
           </p>
-          <a class="link-seta link-seta--claro" href="/projetos/lastro/#resultados">Ver o laboratório do Lastro <Icone nome="seta" /></a>
+          <a class="link-seta link-seta--claro" href="/projetos/lastro/#resultados"><T t={t.metodo.link} /> <Icone nome="seta" /></a>
         </div>
         <div class="pensar__grafico">
           <Grafico id="lastro-acerto" escuro />
@@ -169,9 +163,9 @@ const passos = [
           passos.map((s, i) => (
             <li class="revelar" style={`--atraso:${i * 90}ms`}>
               <span class="passos__n mono">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.t}</h3>
-              <p>{s.p}</p>
-              <p class="passos__ex">{s.ex}</p>
+              <h3><T t={s.t} /></h3>
+              <p><T t={s.p} /></p>
+              <p class="passos__ex"><T t={s.ex} /></p>
             </li>
           ))
         }
@@ -184,24 +178,26 @@ const passos = [
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo">Mais trabalhos</p>
-          <h2>Estudos, ensino e <em>a base técnica</em></h2>
+          <p class="rotulo"><T t={t.outros.rotulo} /></p>
+          <h2><T t={t.outros.titulo} html /></h2>
         </div>
-        <a class="link-seta" href="/projetos/">Abrir o hub de projetos <Icone nome="seta" /></a>
+        <a class="link-seta" href="/projetos/"><T t={t.outros.link} /> <Icone nome="seta" /></a>
       </header>
       <ul class="lista">
         {
           outros.map((p, i) => {
             const externo = !temPagina(p);
+            const e = emIngles(p);
+            const cat = CATEGORIAS[p.data.categorias[0] as keyof typeof CATEGORIAS];
             return (
               <li class="revelar" style={`--atraso:${Math.min(i, 5) * 50}ms`}>
                 <a href={urlProjeto(p)} target={externo ? '_blank' : undefined} rel={externo ? 'noopener' : undefined}>
                   <span class="lista__ano mono">{p.data.ano}</span>
-                  <span class="lista__titulo">{p.data.titulo}</span>
-                  <span class="lista__resumo">{p.data.subtitulo}</span>
-                  <span class="lista__cat mono">{CATEGORIAS[p.data.categorias[0] as keyof typeof CATEGORIAS].curto}</span>
+                  <span class="lista__titulo"><T t={{ pt: p.data.titulo, en: e.titulo }} /></span>
+                  <span class="lista__resumo"><T t={{ pt: p.data.subtitulo, en: e.subtitulo }} /></span>
+                  <span class="lista__cat mono"><T t={campo(cat, 'curto')} /></span>
                   <span class="lista__ir">
-                    {externo ? <Icone nome="diagonal" titulo="Abre o GitHub" /> : <Icone nome="seta" titulo="Ler a página do projeto" />}
+                    {externo ? <Icone nome="diagonal" titulo={t.outros.abreGithub} /> : <Icone nome="seta" titulo={t.outros.lerPagina} />}
                   </span>
                 </a>
               </li>
@@ -213,7 +209,7 @@ const passos = [
         arquivados > 0 && (
           <p class="lista__mais">
             <a class="link-seta" href="/projetos/#arquivo">
-              Mais {arquivados} trabalhos de faculdade no arquivo <Icone nome="seta" />
+              <T t={preencher(t.outros.arquivo, { n: arquivados })} /> <Icone nome="seta" />
             </a>
           </p>
         )
@@ -221,9 +217,9 @@ const passos = [
 
       <div class="agora">
         <div class="agora__texto revelar">
-          <p class="rotulo">Em andamento</p>
-          <h3>O que mudou nos repositórios</h3>
-          <p>Os últimos commits, lidos da API do GitHub quando você abre a página.</p>
+          <p class="rotulo"><T t={t.agora.rotulo} /></p>
+          <h3><T t={t.agora.titulo} /></h3>
+          <p><T t={t.agora.texto} /></p>
         </div>
         <div class="revelar" style="--atraso:80ms">
           <Atividade />
@@ -237,11 +233,11 @@ const passos = [
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo">Trajetória</p>
-          <h2>Da operação à automação, <em>e da automação aos dados</em></h2>
-          <p>Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros na MBRF e hoje, como analista na EQI Investimentos, construo a plataforma que reúne os indicadores de Customer Experience.</p>
+          <p class="rotulo"><T t={t.trajetoria.rotulo} /></p>
+          <h2><T t={t.trajetoria.titulo} html /></h2>
+          <p><T t={t.trajetoria.texto} /></p>
         </div>
-        <a class="link-seta" href="/sobre/">A trajetória completa <Icone nome="seta" /></a>
+        <a class="link-seta" href="/sobre/"><T t={t.trajetoria.link} /> <Icone nome="seta" /></a>
       </header>
       <div class="revelar">
         <LinhaDoTempo />
@@ -332,7 +328,7 @@ const passos = [
     line-height: 1.02;
   }
 
-  .hero h1 em {
+  .hero h1 :global(em) {
     color: var(--latao-texto);
   }
 
@@ -433,12 +429,12 @@ const passos = [
     gap: clamp(72px, 10vw, 136px);
   }
 
-  .cabeca h2 em {
+  .cabeca h2 :global(em) {
     color: var(--latao-texto);
   }
 
-  .secao--escura .cabeca h2 em,
-  .pensar h2 em {
+  .secao--escura .cabeca h2 :global(em),
+  .pensar h2 :global(em) {
     color: var(--latao-claro);
   }
 

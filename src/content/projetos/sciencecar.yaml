@@ -53,3 +53,53 @@ resultados:
     - lógica de programação: eventos, condições e laços controlando motores de verdade
     - velocidade e aceleração, mudando a potência do motor e cronometrando o carro
     - eletromagnetismo, com o sensor magnético
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: sciencecar
+  subtitulo: A LEGO car controlled by Python, used to teach programming and physics to children.
+  resumo: >-
+    A LEGO SPIKE Prime car driven by a PS4 controller or the keyboard, built in high school and used
+    in in-person workshops to show how code turns into motion.
+  contexto_tipo: Teaching
+
+  stack:
+    - { nome: Python, uso: 'reading the controllers and driving the motors' }
+    - { nome: pygame, uso: 'PS4 controller over Bluetooth: the left stick sets speed and direction' }
+    - { nome: pynput, uso: 'keyboard arrows for forward, reverse and turning; releasing the key stops the car' }
+    - { nome: LEGO SPIKE Prime, uso: 'hub with two motors and a magnetic sensor' }
+
+  cartao:
+    problema: Programming and physics are abstract subjects for children.
+    objetivo: An object they control that shows, right away, the effect of each line of code.
+    valor: In-person workshops on programming logic, speed, acceleration and electromagnetism.
+
+  executivo:
+    problema: >-
+      Concepts like loops, conditions, speed and magnetism are abstract for children.
+    solucao: >-
+      A LEGO car, nicknamed Wall-E Teacher, that responds to a video game controller and to the keyboard.
+      Changing the motor power and timing the car turns into a physics lesson.
+    valor: >-
+      In-person workshops with children and teenagers. For the youngest, the same car was programmed with blocks.
+
+  contexto:
+    texto: |
+      I built the car in high school as a teaching tool and used it in in-person workshops with children and teenagers.
+
+  solucao:
+    texto: |
+      The `controles.py` script reads two inputs at the same time and sends the commands to the two motors, on ports A and B of the hub. With the PS4 controller, the left stick sets speed and direction. On the keyboard, the arrows drive forward, backward and turn in place; releasing the key stops the car.
+
+  visual:
+    galeria:
+      - { titulo: The car, legenda: 'LEGO SPIKE Prime with two motors, built for the workshops.' }
+      - { titulo: Magnetic sensor, legenda: 'Used in the electromagnetism part.' }
+
+  resultados:
+    texto: |
+      What the workshops covered:
+
+      - programming logic: events, conditions and loops controlling real motors
+      - speed and acceleration, by changing the motor power and timing the car
+      - electromagnetism, with the magnetic sensor

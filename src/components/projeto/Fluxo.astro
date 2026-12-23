@@ -1,20 +1,26 @@
 ---
 // Diagrama do caminho dos dados, da fonte à entrega.
+import T from '../T.astro';
+import { textos, atributos } from '../../i18n';
+
+type Etapa = { etapa: string; itens: string[] };
 interface Props {
-  etapas: { etapa: string; itens: string[] }[];
+  etapas: Etapa[];
+  etapasEn: Etapa[]; // as mesmas etapas em inglês
 }
-const { etapas } = Astro.props;
+const { etapas, etapasEn } = Astro.props;
+const t = textos('fluxo');
 ---
 
-<ol class="fluxo revelar" aria-label="Caminho dos dados">
+<ol class="fluxo revelar" {...atributos({ 'aria-label': t.aria })}>
   {
     etapas.map((e, i) => (
       <li class="fluxo__etapa" style={`--i:${i}`}>
         <span class="fluxo__num mono">{String(i + 1).padStart(2, '0')}</span>
-        <p class="fluxo__nome">{e.etapa}</p>
+        <p class="fluxo__nome"><T t={{ pt: e.etapa, en: etapasEn[i].etapa }} /></p>
         <ul>
-          {e.itens.map((it) => (
-            <li>{it}</li>
+          {e.itens.map((it, k) => (
+            <li><T t={{ pt: it, en: etapasEn[i].itens[k] }} /></li>
           ))}
         </ul>
         {i < etapas.length - 1 && (

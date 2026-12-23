@@ -11,3 +11,13 @@ repos: [CRUD-e-POO-para-Gestao-de-Funcionarios]
 stack:
   - { nome: Flask, uso: 'rotas e formulários' }
   - { nome: Jinja e Bootstrap, uso: 'páginas' }
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Employee registry
+  subtitulo: A Flask web application with the four operations of a CRUD.
+  resumo: Creating, listing, editing and deleting employees with name, job title, salary, CPF and hire date, in Flask with Jinja templates and Bootstrap.
+  contexto_tipo: Study
+  stack:
+    - { nome: Flask, uso: 'routes and forms' }
+    - { nome: Jinja and Bootstrap, uso: 'pages' }

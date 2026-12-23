@@ -131,3 +131,129 @@ aprendizados:
 avisos:
   - 'Os prêmios das opções são calculados por modelo, com a vol calibrada pelos prêmios negociados. Não são preços de mercado.'
   - 'Clientes e casos são fictícios. Nada aqui é recomendação de investimento.'
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Trava
+  subtitulo: A workbench for studying structured option trades on B3 stocks, from the worst case to the track record.
+  resumo: >-
+    Builds seven structured option trades on B3 stocks, shows the maximum loss, tests them on the
+    stock's history and explains the result in plain language. Includes ten suitability cases.
+  contexto_tipo: Personal project
+
+  stack:
+    - { nome: Python and NumPy, uso: 'pricing, building the structures and historical testing' }
+    - { nome: SciPy, uso: 'the normal distribution in Black-Scholes' }
+    - { nome: JavaScript, uso: 'the same engine in the browser, with no framework, and SVG charts' }
+    - { nome: pytest and node:test, uso: 'engine tests and parity between the two languages' }
+    - { nome: GitHub Actions, uso: 'tests and publishing to GitHub Pages' }
+
+  cartao:
+    problema: Structured trades are usually presented through their best-case scenario, and the investor finds out about the worst case when it happens.
+    objetivo: Start from an investor's profile and goal and show the maximum loss in reais, the track record and the alternatives on the same screen.
+    valor: Seven structures across 81 assets, 9,863 tested 3-month setups and ten suitability cases.
+
+  destaques:
+    - { valor: '7', rotulo: 'structures, from the covered call to capital protection' }
+    - { valor: '9,863', rotulo: '3-month setups tested on 79 stocks' }
+    - { valor: '630', rotulo: 'combinations cross-checked between Python and JavaScript' }
+    - { valor: '10', rotulo: 'suitability cases' }
+
+  executivo:
+    problema: >-
+      Covered calls, collars and fences solve different problems, but they are usually presented
+      by their maximum gain or by the phrase “zero cost”. The frustration comes later.
+    solucao: >-
+      A workbench that starts from the investor's profile, position and goal, suggests the structure,
+      shows the loss and gain in reais and explains it in plain language, including what is given up in return.
+    valor: >-
+      The study shows when each structure helps and when it hurts. The cases put
+      suitability to the test, including when the right call is to set up nothing at all.
+
+  contexto:
+    texto: |
+      Lastro already covered prices, financial statements, interest rates and risk. Options were missing: how a structure is built, what it costs and how it would have behaved.
+
+      On October 26, 2026 the Ibovespa fell 13.88% in a single session. It is the kind of day that separates those who understood the trade from those who only heard its name.
+
+  problema:
+    texto: |
+      Three questions go unanswered when a trade is presented only through its payoff chart: how much is lost in the worst case, what is given up in return and what would have happened if it had been done every time.
+    tecnico: |
+      The premium comes from a model, and the conclusion depends on the assumptions. That is why the model's vol was calibrated to the premiums traded on B3, the assumptions stay in plain view and the study measures the sensitivity.
+
+  objetivo:
+    texto: |
+      Answer the three questions on one screen, for any of the 81 assets, and handle the part no model solves: who the trade is for.
+
+  solucao:
+    texto: |
+      The screen starts with a sentence, the way an investor would say it: a moderate client with R$ 60 thousand in PETR4 wants protection for 3 months.
+    passos:
+      - { titulo: Build, texto: 'The maximum loss comes first. Then come the structures side by side, the order ticket, the Greeks and the alerts on profile, concentration and liquidity.' }
+      - { titulo: Test, texto: 'The same trade is rebuilt once a month across the asset''s entire history, next to simply holding the stock.' }
+      - { titulo: Explain, texto: 'The result becomes a plain-language text, in reais, with the questions that matter and the most common doubt.' }
+      - { titulo: Suitability, texto: 'Ten cases ask for two answers: what the best decision is and how to explain it.' }
+
+  visual:
+    texto: The site is live and runs entirely in the browser. Clients and cases are fictional.
+    galeria:
+      - { titulo: Build, legenda: 'The client''s sentence, the maximum loss and the result at expiration.' }
+      - { titulo: Study, legenda: 'The worst result of each structure in the 10/26/2026 session.' }
+      - { titulo: Cases, legenda: 'A fictional suitability situation: the decision and the explanation.' }
+
+  engenharia:
+    texto: |
+      Prices come from Lastro, already adjusted for dividends and other payouts. The engine exists twice: in Python, to run the study, and in JavaScript, so the screen responds instantly.
+    fluxo:
+      - { etapa: Data, itens: [adjusted prices from Lastro, CDI, premiums traded in COTAHIST] }
+      - { etapa: Engine, itens: [Black-Scholes, simplified smile, seven structures] }
+      - { etapa: Study, itens: [monthly setups, sensitivity to vol, the October shock] }
+      - { etapa: Delivery, itens: [static JSON, framework-free site] }
+    decisoes:
+      - titulo: Dividends left out of the formula
+        texto: 'On B3 the strike is adjusted for cash payouts. Using the stock''s total return and not discounting dividends is consistent with that rule.'
+      - titulo: One yardstick for all
+        texto: 'The result is measured against the stock''s value at setup, with cash earning CDI. That way a bull spread and a collar can be compared.'
+      - titulo: The same number in both languages
+        texto: 'A test compares Python and JavaScript across 630 combinations and on the history of three assets.'
+    tecnico: |
+      - Volatility: average of realized vol over 3 and 12 months up to the setup date, with no add-on, calibrated on 1.14 million options traded in COTAHIST
+      - Smile: 0.6 of relative vol per unit of ln(S/K)
+      - Cost: 4% of the premium per leg
+      - Zero-cost strikes: bisection on the premium of the sold call
+      - Tests: the example from Hull's book, put-call parity, zero cost, floor and cap, and no future data in the vol
+
+  resultados:
+    texto: |
+      The covered call beat the stock in **67%** of the 3-month setups and still returned less: **3.3%** versus **4.9%** on average. It gives up few rallies, but they are the big ones. The -1.6 percentage point gap is not explained by chance: the 95% interval runs from -3.0 to -0.3. Being right more often turned into a lower return.
+
+      The collar worked as insurance: when the stock fell more than 10%, it lost 5% instead of 21%. On average it returned 2.2%, versus 2.4% for CDI, with no statistical difference. It suits someone with a reason, and a date, to seek protection.
+    metricas:
+      - { valor: '67%', rotulo: 'of the time the covered call beat the stock over 3 months', nota: 'And it returned less on average: 3.3% versus 4.9%' }
+      - { valor: '-5%', rotulo: 'was the worst collar at the 10/26/2026 expiration', nota: 'Worst stock in the same month: -42%' }
+      - { valor: '-32%', rotulo: 'was the worst fence on the same day', nota: 'The protection ends at 85%' }
+
+  aprendizados:
+    texto: |
+      Hit rate and average result tell different stories, and it is common to hear only the first one. An honest study shows both.
+    desafios:
+      - titulo: The assumption that changed the conclusion
+        texto: 'The first version assumed implied vol 10% above realized, and with it the covered call gap was within chance. Across 1.14 million COTAHIST options, from 2015 to 2026, at-the-money implied vol ranged from 2.5% below to 0.5% above realized. With the calibrated model, the covered call started losing to the stock by a measurable margin.'
+      - titulo: A drop that looked like an error
+        texto: 'The audit found stocks falling more than 50% in one day. Checked against the news, it was the 10/26/2026 session, and the data was left as it was.'
+      - titulo: Interest was hiding the loss
+        texto: 'In the bull spread, the CDI earned on cash almost covered the premium, and the screen even showed a positive maximum loss. Now the maximum loss is the full premium, with CDI reported separately.'
+      - titulo: One day that distorted all the others
+        texto: 'The 10/26/2026 session pushed BBAS3 vol from 43% to 68%. In the workbench it is left out of the calculation by default and comes back with one tap. In the study nothing is removed.'
+      - titulo: Nine thousand windows, 46 blocks
+        texto: 'The windows overlap and stocks fall together. The bootstrap draws whole quarters, 46 blocks at the 3-month horizon, and it is what tells when a difference is within chance.'
+      - titulo: Known limits
+        texto: 'The stocks were chosen because they are liquid today, which favors the stock and the short put. The 3- and 6-month windows overlap. There is no rolling and no buyback.'
+    proximos:
+      - Use the smile measured in the market, steeper on the put side than the model's
+      - Use the grid of listed strikes and expirations
+
+  avisos:
+    - 'Option premiums are calculated by a model, with vol calibrated to the traded premiums. They are not market prices.'
+    - 'Clients and cases are fictional. Nothing here is investment advice.'

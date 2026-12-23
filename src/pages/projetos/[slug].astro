@@ -6,10 +6,12 @@ import Fluxo from '../../components/projeto/Fluxo.astro';
 import Galeria from '../../components/projeto/Galeria.astro';
 import DemoAoVivo from '../../components/projeto/DemoAoVivo.astro';
 import Linguagens from '../../components/projeto/Linguagens.astro';
-import { projetos, temPagina, imagem, repo, mesAno, type Projeto } from '../../lib/dados';
+import T from '../../components/T.astro';
+import { projetos, temPagina, imagem, repo, mesAno, emIngles, type Projeto } from '../../lib/dados';
 import { md, inline } from '../../lib/texto';
-import { CATEGORIAS, STATUS } from '../../data/categorias';
+import { CATEGORIAS, STATUS, STATUS_EN } from '../../data/categorias';
 import { PERFIL } from '../../data/perfil';
+import { textos, campo, preencher, atributos, type Par } from '../../i18n';
 
 export async function getStaticPaths() {
   const todos = (await projetos()).filter(temPagina);
@@ -25,26 +27,40 @@ interface Props {
 }
 const { projeto, proximo } = Astro.props;
 const d = projeto.data;
+// a mesma estrutura em inglês: `e` acompanha `d` campo a campo
+const e = emIngles(projeto);
+const proxEn = emIngles(proximo);
+const t = textos('projeto');
+const par = (pt: string, en: string): Par => ({ pt, en });
+const mdPar = (pt: string | undefined, en: string | undefined): Par => ({ pt: md(pt), en: md(en) });
+const inlinePar = (pt: string, en: string): Par => ({ pt: inline(pt), en: inline(en) });
+const titulo = par(d.titulo, e.titulo);
 const capa = d.capa ? imagem(d.capa) : null;
 const repoPrincipal = `https://github.com/GabrielRicardo1/${d.repos[0]}`;
 
 // índice: só as seções que existem neste projeto
 const secoes = [
-  { id: 'contexto', nome: 'Contexto', tem: !!d.contexto },
-  { id: 'problema', nome: 'Problema', tem: !!d.problema },
-  { id: 'objetivo', nome: 'Objetivo', tem: !!d.objetivo },
-  { id: 'solucao', nome: 'Solução', tem: !!d.solucao },
-  { id: 'visual', nome: 'Experiência visual', tem: !!d.visual },
-  { id: 'engenharia', nome: 'Engenharia', tem: !!d.engenharia },
-  { id: 'resultados', nome: 'Resultados', tem: !!d.resultados },
-  { id: 'aprendizados', nome: 'Aprendizados', tem: !!d.aprendizados },
-  { id: 'acesso', nome: 'Acesso ao projeto', tem: true },
-].filter((s) => s.tem);
+  { id: 'contexto', tem: !!d.contexto },
+  { id: 'problema', tem: !!d.problema },
+  { id: 'objetivo', tem: !!d.objetivo },
+  { id: 'solucao', tem: !!d.solucao },
+  { id: 'visual', tem: !!d.visual },
+  { id: 'engenharia', tem: !!d.engenharia },
+  { id: 'resultados', tem: !!d.resultados },
+  { id: 'aprendizados', tem: !!d.aprendizados },
+  { id: 'acesso', tem: true },
+]
+  .filter((s) => s.tem)
+  .map((s) => ({ id: s.id, nome: t.secoes[s.id as keyof typeof t.secoes] }));
 const num = (id: string) => String(secoes.findIndex((s) => s.id === id) + 1).padStart(2, '0');
+// "01 · Contexto": o número fica fora da tradução
+const cabeca = (id: string, nome?: Par) => preencher(par(`${num(id)} · {n}`, `${num(id)} · {n}`), { n: nome ?? t.secoes[id as keyof typeof t.secoes] });
 
+// selo "Técnico" antes de cada resumo da camada técnica (vai para o ::before pelo atributo)
+const selo = atributos({ 'data-selo': t.selo });
 const temTecnico = [d.contexto, d.problema, d.objetivo, d.solucao, d.engenharia, d.resultados].some((b) => b?.tecnico) || !!d.engenharia;
 
-const descricao = `${d.subtitulo} ${d.resumo}`.slice(0, 300);
+const descricao = par(`${d.subtitulo} ${d.resumo}`.slice(0, 300), `${e.subtitulo} ${e.resumo}`.slice(0, 300));
 const og = d.nivel === 'estrategico' ? `/og/${projeto.id}.png` : '/og.png';
 
 const jsonld = {
@@ -62,44 +78,44 @@ const jsonld = {
 };
 ---
 
-<Base titulo={d.titulo} descricao={descricao} imagem={og} tipo="article" jsonld={jsonld}>
+<Base titulo={titulo} descricao={descricao} imagem={og} tipo="article" jsonld={jsonld}>
   <article class="projeto" data-projeto>
     <div class="progresso" aria-hidden="true"></div>
     <!-- ABERTURA -->
     <header class="abertura">
       <div class="largura">
-        <nav class="trilha" aria-label="Você está em">
-          <a href="/projetos/">Projetos</a>
+        <nav class="trilha" {...atributos({ 'aria-label': t.trilha })}>
+          <a href="/projetos/"><T t={t.projetos} /></a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">{d.titulo}</span>
+          <span aria-current="page"><T t={titulo} /></span>
         </nav>
 
         <div class="abertura__grade">
           <div class="abertura__texto">
-            <ul class="etiquetas" aria-label="Sobre o projeto">
-              <li><span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}>{STATUS[d.status]}</span></li>
-              <li><span class="etiqueta">{d.contexto_tipo} · {d.ano}</span></li>
+            <ul class="etiquetas" {...atributos({ 'aria-label': t.sobre })}>
+              <li><span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}><T t={par(STATUS[d.status], STATUS_EN[d.status])} /></span></li>
+              <li><span class="etiqueta"><T t={par(d.contexto_tipo, e.contexto_tipo)} /> · {d.ano}</span></li>
             </ul>
-            <h1 style={`view-transition-name:vt-titulo-${projeto.id}`}>{d.titulo}</h1>
-            <p class="abertura__sub">{d.subtitulo}</p>
+            <h1 style={`view-transition-name:vt-titulo-${projeto.id}`}><T t={titulo} /></h1>
+            <p class="abertura__sub"><T t={par(d.subtitulo, e.subtitulo)} /></p>
             <p class="abertura__cats">
-              {d.categorias.map((c) => <a href={`/projetos/?categoria=${c}`}>{CATEGORIAS[c as keyof typeof CATEGORIAS].nome}</a>)}
+              {d.categorias.map((c) => <a href={`/projetos/?categoria=${c}`}><T t={campo(CATEGORIAS[c as keyof typeof CATEGORIAS], 'nome')} /></a>)}
             </p>
             <div class="botoes">
               {
                 d.demo && (
                   <a class="botao" href={d.demo} target="_blank" rel="noopener">
-                    Abrir o projeto <Icone nome="diagonal" />
+                    <T t={t.abrirProjeto} /> <Icone nome="diagonal" />
                   </a>
                 )
               }
               <a class:list={['botao', { 'botao--linha': !!d.demo }]} href={repoPrincipal} target="_blank" rel="noopener">
-                <Icone nome="github" /> Código no GitHub
+                <Icone nome="github" /> <T t={t.codigoGithub} />
               </a>
               {
                 d.docs && (
                   <a class="botao botao--linha" href={d.docs} target="_blank" rel="noopener">
-                    Documentação <Icone nome="diagonal" />
+                    <T t={t.documentacao} /> <Icone nome="diagonal" />
                   </a>
                 )
               }
@@ -116,7 +132,7 @@ const jsonld = {
                     <i />
                     {d.demo && <span>{d.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
                   </div>
-                  <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} alt={`Tela principal de ${d.titulo}`} fetchpriority="high" style={`view-transition-name:vt-capa-${projeto.id}`} />
+                  <img src={capa.src} srcset={capa.srcset} sizes="(max-width: 960px) 100vw, 50vw" width={capa.width} height={capa.height} {...atributos({ alt: preencher(t.telaPrincipal, { titulo }) })} fetchpriority="high" style={`view-transition-name:vt-capa-${projeto.id}`} />
                 </div>
               </figure>
             )
@@ -129,9 +145,9 @@ const jsonld = {
                     <i />
                     <i />
                     <i />
-                    <span>{d.engenharia!.codigo!.titulo}</span>
+                    <span><T t={par(d.engenharia!.codigo!.titulo, e.engenharia!.codigo!.titulo)} /></span>
                   </div>
-                  <pre class="mono"><code>{d.engenharia!.codigo!.conteudo.trimEnd().split('\n').map((linha) => { const m = linha.match(/^(GET|POST|PUT|PATCH|DELETE)(\s+\S+)(.*)$/); return m ? <span class="rota"><b>{m[1]}</b>{m[2]}<em>{m[3]}</em>{'\n'}</span> : <span>{linha + '\n'}</span>; })}</code></pre>
+                  <pre class="mono"><code>{d.engenharia!.codigo!.conteudo.trimEnd().split('\n').map((linha, n) => { const m = linha.match(/^(GET|POST|PUT|PATCH|DELETE)(\s+\S+)(.*)$/); const outra = e.engenharia!.codigo!.conteudo.trimEnd().split('\n')[n] ?? linha; const me = outra.match(/^(GET|POST|PUT|PATCH|DELETE)(\s+\S+)(.*)$/); return m ? <span class="rota"><b>{m[1]}</b>{m[2]}<em><T t={par(m[3], me?.[3] ?? m[3])} /></em>{'\n'}</span> : <span><T t={par(linha + '\n', outra + '\n')} /></span>; })}</code></pre>
                 </div>
               </figure>
             )
@@ -143,8 +159,8 @@ const jsonld = {
             <ul class="destaques">
               {d.destaques.map((m, i) => (
                 <li class="revelar" style={`--atraso:${i * 70}ms`}>
-                  <strong class="numero">{m.valor}</strong>
-                  <span>{m.rotulo}</span>
+                  <strong class="numero"><T t={par(m.valor, e.destaques[i].valor)} /></strong>
+                  <span><T t={par(m.rotulo, e.destaques[i].rotulo)} /></span>
                 </li>
               ))}
             </ul>
@@ -160,21 +176,21 @@ const jsonld = {
           <div class="largura">
             <div class="resumo__caixa revelar">
               <div class="resumo__cabeca">
-                <p class="rotulo">Em 30 segundos</p>
-                <h2 id="resumo-titulo">Para quem não tem tempo de ler o resto</h2>
+                <p class="rotulo"><T t={t.resumoRotulo} /></p>
+                <h2 id="resumo-titulo"><T t={t.resumoTitulo} /></h2>
               </div>
               <dl class="resumo__grade">
                 <div>
-                  <dt>O problema</dt>
-                  <dd>{d.executivo.problema}</dd>
+                  <dt><T t={t.oProblema} /></dt>
+                  <dd><T t={par(d.executivo.problema, e.executivo!.problema)} /></dd>
                 </div>
                 <div>
-                  <dt>O que construí</dt>
-                  <dd>{d.executivo.solucao}</dd>
+                  <dt><T t={t.oQueConstrui} /></dt>
+                  <dd><T t={par(d.executivo.solucao, e.executivo!.solucao)} /></dd>
                 </div>
                 <div>
-                  <dt>O valor</dt>
-                  <dd>{d.executivo.valor}</dd>
+                  <dt><T t={t.oValor} /></dt>
+                  <dd><T t={par(d.executivo.valor, e.executivo!.valor)} /></dd>
                 </div>
               </dl>
             </div>
@@ -185,21 +201,21 @@ const jsonld = {
 
     <!-- HISTÓRIA -->
     <div class="largura historia">
-      <aside class="indice" aria-label="Seções do projeto">
+      <aside class="indice" {...atributos({ 'aria-label': t.secoesAria })}>
         <div class="indice__fixo">
           {
             temTecnico && (
-              <div class="camadas" role="group" aria-label="Nível de detalhe">
-                <p class="camadas__rotulo mono">Leitura</p>
+              <div class="camadas" role="group" {...atributos({ 'aria-label': t.nivelAria })}>
+                <p class="camadas__rotulo mono"><T t={t.leitura} /></p>
                 <div class="camadas__botoes">
                   <button type="button" data-camada="executiva" aria-pressed="true">
-                    Executiva
+                    <T t={t.executiva} />
                   </button>
                   <button type="button" data-camada="tecnica" aria-pressed="false">
-                    Técnica
+                    <T t={t.tecnica} />
                   </button>
                 </div>
-                <p class="camadas__ajuda">A técnica abre os detalhes de arquitetura, dados e implementação em cada seção.</p>
+                <p class="camadas__ajuda"><T t={t.ajuda} /></p>
               </div>
             )
           }
@@ -209,7 +225,7 @@ const jsonld = {
                 <li>
                   <a href={`#${s.id}`} data-indice={s.id}>
                     <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-                    {s.nome}
+                    <T t={s.nome} />
                   </a>
                 </li>
               ))
@@ -222,12 +238,12 @@ const jsonld = {
         {
           d.contexto && (
             <section id="contexto" class="bloco revelar">
-              <p class="bloco__num mono">{num('contexto')} · Contexto</p>
-              <div class="prosa prosa--abre" set:html={md(d.contexto.texto)} />
+              <p class="bloco__num mono"><T t={cabeca('contexto')} /></p>
+              <div class="prosa prosa--abre"><T t={mdPar(d.contexto.texto, e.contexto!.texto)} html /></div>
               {d.contexto.tecnico && (
                 <details class="tec">
-                  <summary>Fontes e detalhes</summary>
-                  <div class="prosa" set:html={md(d.contexto.tecnico)} />
+                  <summary {...selo}><T t={t.fontes} /></summary>
+                  <div class="prosa"><T t={mdPar(d.contexto.tecnico, e.contexto!.tecnico)} html /></div>
                 </details>
               )}
             </section>
@@ -237,12 +253,12 @@ const jsonld = {
         {
           d.problema && (
             <section id="problema" class="bloco revelar">
-              <p class="bloco__num mono">{num('problema')} · Problema</p>
-              <div class="prosa prosa--abre" set:html={md(d.problema.texto)} />
+              <p class="bloco__num mono"><T t={cabeca('problema')} /></p>
+              <div class="prosa prosa--abre"><T t={mdPar(d.problema.texto, e.problema!.texto)} html /></div>
               {d.problema.tecnico && (
                 <details class="tec">
-                  <summary>Como foi tratado</summary>
-                  <div class="prosa" set:html={md(d.problema.tecnico)} />
+                  <summary {...selo}><T t={t.comoTratado} /></summary>
+                  <div class="prosa"><T t={mdPar(d.problema.tecnico, e.problema!.tecnico)} html /></div>
                 </details>
               )}
             </section>
@@ -252,12 +268,12 @@ const jsonld = {
         {
           d.objetivo && (
             <section id="objetivo" class="bloco revelar">
-              <p class="bloco__num mono">{num('objetivo')} · Objetivo</p>
-              <div class="prosa prosa--abre" set:html={md(d.objetivo.texto)} />
+              <p class="bloco__num mono"><T t={cabeca('objetivo')} /></p>
+              <div class="prosa prosa--abre"><T t={mdPar(d.objetivo.texto, e.objetivo!.texto)} html /></div>
               {d.objetivo.tecnico && (
                 <details class="tec">
-                  <summary>Critérios técnicos</summary>
-                  <div class="prosa" set:html={md(d.objetivo.tecnico)} />
+                  <summary {...selo}><T t={t.criterios} /></summary>
+                  <div class="prosa"><T t={mdPar(d.objetivo.tecnico, e.objetivo!.tecnico)} html /></div>
                 </details>
               )}
             </section>
@@ -267,16 +283,16 @@ const jsonld = {
         {
           d.solucao && (
             <section id="solucao" class="bloco revelar">
-              <p class="bloco__num mono">{num('solucao')} · Solução</p>
-              <div class="prosa prosa--abre" set:html={md(d.solucao.texto)} />
+              <p class="bloco__num mono"><T t={cabeca('solucao')} /></p>
+              <div class="prosa prosa--abre"><T t={mdPar(d.solucao.texto, e.solucao!.texto)} html /></div>
               {d.solucao.passos.length > 0 && (
                 <ol class="passos">
                   {d.solucao.passos.map((p, i) => (
                     <li>
                       <span class="passos__n mono">{i + 1}</span>
                       <div>
-                        <strong>{p.titulo}</strong>
-                        <p>{p.texto}</p>
+                        <strong><T t={par(p.titulo, e.solucao!.passos[i].titulo)} /></strong>
+                        <p><T t={par(p.texto, e.solucao!.passos[i].texto)} /></p>
                       </div>
                     </li>
                   ))}
@@ -284,8 +300,8 @@ const jsonld = {
               )}
               {d.solucao.tecnico && (
                 <details class="tec">
-                  <summary>Como rodar</summary>
-                  <div class="prosa" set:html={md(d.solucao.tecnico)} />
+                  <summary {...selo}><T t={t.comoRodar} /></summary>
+                  <div class="prosa"><T t={mdPar(d.solucao.tecnico, e.solucao!.tecnico)} html /></div>
                 </details>
               )}
             </section>
@@ -295,9 +311,9 @@ const jsonld = {
         {
           d.visual && (
             <section id="visual" class="bloco bloco--largo">
-              <p class="bloco__num mono revelar">{num('visual')} · Experiência visual</p>
-              {d.visual.texto && <div class="prosa prosa--abre revelar" set:html={md(d.visual.texto)} />}
-              {d.visual.demo_embutida && d.demo && d.capa && <DemoAoVivo url={d.demo} capa={d.capa} titulo={d.titulo} />}
+              <p class="bloco__num mono revelar"><T t={cabeca('visual')} /></p>
+              {d.visual.texto && <div class="prosa prosa--abre revelar"><T t={mdPar(d.visual.texto, e.visual!.texto)} html /></div>}
+              {d.visual.demo_embutida && d.demo && d.capa && <DemoAoVivo url={d.demo} capa={d.capa} titulo={titulo} />}
               {d.visual.graficos.map((g) => (
                 <div class="bloco__grafico">
                   <Grafico id={g} />
@@ -305,7 +321,7 @@ const jsonld = {
               ))}
               {d.visual.galeria.length > 0 && (
                 <div class="bloco__galeria">
-                  <Galeria itens={d.visual.galeria} projeto={d.titulo} />
+                  <Galeria itens={d.visual.galeria} itensEn={e.visual!.galeria} projeto={titulo} />
                 </div>
               )}
             </section>
@@ -315,22 +331,22 @@ const jsonld = {
         {
           d.engenharia && (
             <section id="engenharia" class="bloco bloco--largo">
-              <p class="bloco__num mono revelar">{num('engenharia')} · Engenharia</p>
-              <div class="prosa prosa--abre revelar" set:html={md(d.engenharia.texto)} />
+              <p class="bloco__num mono revelar"><T t={cabeca('engenharia')} /></p>
+              <div class="prosa prosa--abre revelar"><T t={mdPar(d.engenharia.texto, e.engenharia!.texto)} html /></div>
               {d.engenharia.fluxo.length > 0 && (
                 <div class="painel-escuro revelar">
-                  <p class="painel-escuro__titulo mono">Caminho dos dados</p>
-                  <Fluxo etapas={d.engenharia.fluxo} />
+                  <p class="painel-escuro__titulo mono"><T t={t.caminhoDados} /></p>
+                  <Fluxo etapas={d.engenharia.fluxo} etapasEn={e.engenharia!.fluxo} />
                 </div>
               )}
               {d.engenharia.decisoes.length > 0 && (
                 <div class="decisoes">
-                  <p class="sub-titulo">Decisões que importam</p>
+                  <p class="sub-titulo"><T t={t.decisoes} /></p>
                   <dl>
                     {d.engenharia.decisoes.map((x, i) => (
                       <div class="revelar" style={`--atraso:${(i % 2) * 80}ms`}>
-                        <dt>{x.titulo}</dt>
-                        <dd set:html={inline(x.texto)} />
+                        <dt><T t={par(x.titulo, e.engenharia!.decisoes[i].titulo)} /></dt>
+                        <dd><T t={inlinePar(x.texto, e.engenharia!.decisoes[i].texto)} html /></dd>
                       </div>
                     ))}
                   </dl>
@@ -338,23 +354,23 @@ const jsonld = {
               )}
               {(d.engenharia.tecnico || d.engenharia.codigo) && (
                 <details class="tec">
-                  <summary>Estrutura, código e qualidade</summary>
-                  {d.engenharia.tecnico && <div class="prosa" set:html={md(d.engenharia.tecnico)} />}
+                  <summary {...selo}><T t={t.estrutura} /></summary>
+                  {d.engenharia.tecnico && <div class="prosa"><T t={mdPar(d.engenharia.tecnico, e.engenharia!.tecnico)} html /></div>}
                   {d.engenharia.codigo && (
                     <figure class="trecho">
-                      <figcaption class="mono">{d.engenharia!.codigo!.titulo}</figcaption>
-                      <pre class="codigo"><code>{d.engenharia!.codigo!.conteudo.trimEnd()}</code></pre>
+                      <figcaption class="mono"><T t={par(d.engenharia!.codigo!.titulo, e.engenharia!.codigo!.titulo)} /></figcaption>
+                      <pre class="codigo"><code><T t={par(d.engenharia!.codigo!.conteudo.trimEnd(), e.engenharia!.codigo!.conteudo.trimEnd())} /></code></pre>
                     </figure>
                   )}
                 </details>
               )}
               <div class="stack">
-                <p class="sub-titulo">Tecnologias e para que serviram</p>
+                <p class="sub-titulo"><T t={t.tecnologias} /></p>
                 <dl>
-                  {d.stack.map((s) => (
+                  {d.stack.map((s, i) => (
                     <div>
-                      <dt>{s.nome}</dt>
-                      <dd>{s.uso}</dd>
+                      <dt><T t={par(s.nome, e.stack[i].nome)} /></dt>
+                      <dd><T t={par(s.uso, e.stack[i].uso)} /></dd>
                     </div>
                   ))}
                 </dl>
@@ -365,14 +381,14 @@ const jsonld = {
 
         {
           !d.engenharia && (
-            <section class="bloco revelar" aria-label="Tecnologias">
+            <section class="bloco revelar" {...atributos({ 'aria-label': t.tecnologiasAria })}>
               <div class="stack">
-                <p class="sub-titulo">Tecnologias e para que serviram</p>
+                <p class="sub-titulo"><T t={t.tecnologias} /></p>
                 <dl>
-                  {d.stack.map((s) => (
+                  {d.stack.map((s, i) => (
                     <div>
-                      <dt>{s.nome}</dt>
-                      <dd>{s.uso}</dd>
+                      <dt><T t={par(s.nome, e.stack[i].nome)} /></dt>
+                      <dd><T t={par(s.uso, e.stack[i].uso)} /></dd>
                     </div>
                   ))}
                 </dl>
@@ -384,15 +400,15 @@ const jsonld = {
         {
           d.resultados && (
             <section id="resultados" class="bloco bloco--largo">
-              <p class="bloco__num mono revelar">{num('resultados')} · Resultados</p>
-              <div class="prosa prosa--abre revelar" set:html={md(d.resultados.texto)} />
+              <p class="bloco__num mono revelar"><T t={cabeca('resultados')} /></p>
+              <div class="prosa prosa--abre revelar"><T t={mdPar(d.resultados.texto, e.resultados!.texto)} html /></div>
               {d.resultados.metricas.length > 0 && (
                 <ul class="metricas">
                   {d.resultados.metricas.map((m, i) => (
                     <li class="revelar" style={`--atraso:${i * 70}ms`}>
-                      <strong class="numero">{m.valor}</strong>
-                      <span>{m.rotulo}</span>
-                      {m.nota && <small>{m.nota}</small>}
+                      <strong class="numero"><T t={par(m.valor, e.resultados!.metricas[i].valor)} /></strong>
+                      <span><T t={par(m.rotulo, e.resultados!.metricas[i].rotulo)} /></span>
+                      {m.nota && <small><T t={par(m.nota, e.resultados!.metricas[i].nota!)} /></small>}
                     </li>
                   ))}
                 </ul>
@@ -404,8 +420,8 @@ const jsonld = {
               ))}
               {d.resultados.tecnico && (
                 <details class="tec">
-                  <summary>Os números completos</summary>
-                  <div class="prosa" set:html={md(d.resultados.tecnico)} />
+                  <summary {...selo}><T t={t.numeros} /></summary>
+                  <div class="prosa"><T t={mdPar(d.resultados.tecnico, e.resultados!.tecnico)} html /></div>
                 </details>
               )}
             </section>
@@ -415,24 +431,24 @@ const jsonld = {
         {
           d.aprendizados && (
             <section id="aprendizados" class="bloco revelar">
-              <p class="bloco__num mono">{num('aprendizados')} · Aprendizados e evolução</p>
-              <div class="prosa prosa--abre" set:html={md(d.aprendizados.texto)} />
+              <p class="bloco__num mono"><T t={cabeca('aprendizados', t.aprendizadosNum)} /></p>
+              <div class="prosa prosa--abre"><T t={mdPar(d.aprendizados.texto, e.aprendizados!.texto)} html /></div>
               {d.aprendizados.desafios.length > 0 && (
                 <div class="desafios">
-                  {d.aprendizados.desafios.map((x) => (
+                  {d.aprendizados.desafios.map((x, i) => (
                     <div>
-                      <h3>{x.titulo}</h3>
-                      <p set:html={inline(x.texto)} />
+                      <h3><T t={par(x.titulo, e.aprendizados!.desafios[i].titulo)} /></h3>
+                      <p><T t={inlinePar(x.texto, e.aprendizados!.desafios[i].texto)} html /></p>
                     </div>
                   ))}
                 </div>
               )}
               {d.aprendizados.proximos.length > 0 && (
                 <div class="proximos">
-                  <p class="sub-titulo">Próximos passos (ainda não implementados)</p>
+                  <p class="sub-titulo"><T t={t.proximos} /></p>
                   <ul>
-                    {d.aprendizados.proximos.map((p) => (
-                      <li>{p}</li>
+                    {d.aprendizados.proximos.map((p, i) => (
+                      <li><T t={par(p, e.aprendizados!.proximos[i])} /></li>
                     ))}
                   </ul>
                 </div>
@@ -442,13 +458,13 @@ const jsonld = {
         }
 
         <section id="acesso" class="bloco revelar">
-          <p class="bloco__num mono">{num('acesso')} · Acesso ao projeto</p>
+          <p class="bloco__num mono"><T t={cabeca('acesso')} /></p>
           <div class="acesso">
             {
               d.demo && (
                 <a class="acesso__item acesso__item--principal" href={d.demo} target="_blank" rel="noopener">
-                  <span class="acesso__tipo mono">Ao vivo</span>
-                  <span class="acesso__nome">Abrir {d.titulo}</span>
+                  <span class="acesso__tipo mono"><T t={t.aoVivo} /></span>
+                  <span class="acesso__nome"><T t={preencher(t.abrirTitulo, { titulo })} /></span>
                   <span class="acesso__url mono">{d.demo.replace(/^https?:\/\//, '')}</span>
                   <Icone nome="diagonal" />
                 </a>
@@ -459,17 +475,18 @@ const jsonld = {
                 const info = repo(r);
                 return (
                   <a class="acesso__item" href={`https://github.com/GabrielRicardo1/${r}`} target="_blank" rel="noopener">
-                    <span class="acesso__tipo mono">Repositório</span>
+                    <span class="acesso__tipo mono"><T t={t.repositorio} /></span>
                     <span class="acesso__nome">{r}</span>
-                    {info?.descricao && <span class="acesso__desc" data-gh-descricao={r}>{info.descricao}</span>}
+                    {/* a descrição vem do GitHub, só em português: na leitura em inglês fica de fora */}
+                    {info?.descricao && <span class="acesso__desc" data-l="pt" data-gh-descricao={r}>{info.descricao}</span>}
                     <Linguagens repos={[r]} />
                     {info && (
                       <span class="acesso__meta mono">
-                        criado em {mesAno(info.criado)} · {info.commits} commits · último push{' '}
+                        <T t={preencher(t.criado, { data: mesAno(info.criado), n: info.commits })} />{' '}
                         <time datetime={info.atualizado} data-gh-push={r} data-relativo>
-                          em {mesAno(info.atualizado)}
+                          <T t={preencher(t.pushEm, { data: mesAno(info.atualizado) })} />
                         </time>
-                        {info.licenca && info.licenca !== 'NOASSERTION' ? ` · licença ${info.licenca}` : ''}
+                        {info.licenca && info.licenca !== 'NOASSERTION' && <T t={preencher(t.licenca, { licenca: info.licenca })} />}
                       </span>
                     )}
                     {info?.ultimo_commit && <span class="acesso__commit">“{info.ultimo_commit.mensagem}”</span>}
@@ -481,8 +498,8 @@ const jsonld = {
             {
               d.docs && (
                 <a class="acesso__item" href={d.docs} target="_blank" rel="noopener">
-                  <span class="acesso__tipo mono">Documentação</span>
-                  <span class="acesso__nome">{d.docs.includes('.pdf') ? 'Apresentação em PDF' : 'Documentos técnicos'}</span>
+                  <span class="acesso__tipo mono"><T t={t.documentacao} /></span>
+                  <span class="acesso__nome"><T t={d.docs.includes('.pdf') ? t.pdf : t.documentos} /></span>
                   <Icone nome="diagonal" />
                 </a>
               )
@@ -491,8 +508,8 @@ const jsonld = {
           {
             d.avisos.length > 0 && (
               <div class="avisos" role="note">
-                {d.avisos.map((a) => (
-                  <p>{a}</p>
+                {d.avisos.map((a, i) => (
+                  <p><T t={par(a, e.avisos[i])} /></p>
                 ))}
               </div>
             )
@@ -502,12 +519,12 @@ const jsonld = {
     </div>
 
     <!-- PRÓXIMO -->
-    <nav class="proximo" aria-label="Próximo projeto">
+    <nav class="proximo" {...atributos({ 'aria-label': t.proximoAria })}>
       <div class="largura">
         <a href={`/projetos/${proximo.id}/`} class="proximo__link">
-          <span class="rotulo">Próximo projeto</span>
-          <span class="proximo__titulo">{proximo.data.titulo}</span>
-          <span class="proximo__sub">{proximo.data.subtitulo}</span>
+          <span class="rotulo"><T t={t.proximo} /></span>
+          <span class="proximo__titulo"><T t={par(proximo.data.titulo, proxEn.titulo)} /></span>
+          <span class="proximo__sub"><T t={par(proximo.data.subtitulo, proxEn.subtitulo)} /></span>
           <Icone nome="seta" />
         </a>
       </div>
@@ -1015,7 +1032,7 @@ const jsonld = {
   }
 
   .tec summary::before {
-    content: 'Técnico';
+    content: attr(data-selo);
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--tinta);

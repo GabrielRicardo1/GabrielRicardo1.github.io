@@ -4,32 +4,27 @@ import Icone from '../components/Icone.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
 import { EXPERIENCIAS, FORMACAO, FORMACAO_LIVRE, CERTIFICACOES, CURSOS, PERFIL } from '../data/perfil';
 import { AREAS, FONTES } from '../data/competencias';
+import T from '../components/T.astro';
+import { textos, preencher, atributos, juntar, type Texto } from '../i18n';
+
+const t = textos('sobre');
+// campo de um item do perfil nas duas línguas; sem versão em inglês (nomes próprios), fica o original
+const c = <I extends object>(item: I, k: keyof I & string): Texto => {
+  const pt = item[k] as unknown as string;
+  const en = ((item as { en?: Record<string, string | undefined> }).en)?.[k];
+  return en ? { pt, en } : pt;
+};
 ---
 
-<Base
-  titulo="Trajetória e competências"
-  descricao="Trajetória de Gabriel Couto Ricardo: da operação logística à automação RPA de processos financeiros e a Data Analytics numa empresa de investimentos. Competências por área, com os projetos que comprovam cada uma."
-  tipo="profile"
->
+<Base titulo={t.titulo} descricao={t.descricao} tipo="profile">
   <section class="abre">
     <div class="largura abre__grade">
       <div>
-        <p class="rotulo">Trajetória</p>
-        <h1>Da operação à automação, <em>e da automação aos dados.</em></h1>
+        <p class="rotulo"><T t={t.rotulo} /></p>
+        <h1><T t={t.h1} html /></h1>
       </div>
       <div class="abre__texto prosa">
-        <p>
-          A base veio do técnico em informática no Instituto Federal Catarinense, de 2022 a 2024. Nesse período montei um carrinho de LEGO programado em Python para oficinas com crianças e escrevi tutoriais para alunos do técnico colocarem a primeira aplicação web no ar.
-        </p>
-        <p>
-          Em 2025 fui trabalhar como assistente operacional na Navcom Logistics, acompanhando importação e exportação. Foi ali que começou o interesse por automação e dados, e em agosto comecei Sistemas de Informação na Uniavan.
-        </p>
-        <p>
-          Na MBRF, como estagiário de desenvolvimento RPA, automatizei processos financeiros com C#, SQL Server e SAP, tirando mais de 55 horas de trabalho manual por mês. Em maio de 2026 entrei na EQI Investimentos como estagiário de dados e automação e, em agosto, fui efetivado como analista de Customer Experience. Hoje desenvolvo a plataforma interna que reúne os indicadores da área.
-        </p>
-        <p>
-          Nos projetos pessoais levo isso para o mercado financeiro, com dados públicos e o mesmo cuidado que um profissional de investimentos exigiria. Em dezembro de 2026 tirei a certificação CPA da ANBIMA, e sigo estudando machine learning aplicado ao mercado.
-        </p>
+        {t.texto.map((p) => <p><T t={p} /></p>)}
       </div>
     </div>
   </section>
@@ -44,33 +39,33 @@ import { AREAS, FONTES } from '../data/competencias';
   <section class="secao secao--clara" aria-labelledby="exp-titulo">
     <div class="largura">
       <header class="cabeca">
-        <p class="rotulo">Experiência</p>
-        <h2 id="exp-titulo">Experiência profissional</h2>
+        <p class="rotulo"><T t={t.expRotulo} /></p>
+        <h2 id="exp-titulo"><T t={t.expTitulo} /></h2>
       </header>
       <ol class="exps">
         {
           EXPERIENCIAS.map((e, i) => (
             <li id={e.id} class="exp revelar" style={`--atraso:${i * 80}ms`}>
-              <p class="exp__periodo mono">{e.periodo}</p>
+              <p class="exp__periodo mono"><T t={c(e, 'periodo')} /></p>
               <div class="exp__corpo">
                 <h3>{e.empresa}</h3>
-                <p class="exp__cargo">{e.cargo}</p>
-                <p>{e.texto}</p>
+                <p class="exp__cargo"><T t={c(e, 'cargo')} /></p>
+                <p><T t={c(e, 'texto')} /></p>
                 {e.etapas && (
-                  <ol class="etapas" aria-label={`Cargos na ${e.empresa}`}>
-                    {e.etapas.map((t, j) => (
-                      <li class:list={{ 'etapa--atual': j === 0 && !t.fim }}>
-                        <span class="mono">{t.periodo}</span>
-                        <strong>{t.cargo}</strong>
-                        <span>{t.texto}</span>
+                  <ol class="etapas" {...atributos({ 'aria-label': preencher(t.cargosNa, { empresa: e.empresa }) })}>
+                    {e.etapas.map((x, j) => (
+                      <li class:list={{ 'etapa--atual': j === 0 && !x.fim }}>
+                        <span class="mono"><T t={c(x, 'periodo')} /></span>
+                        <strong><T t={c(x, 'cargo')} /></strong>
+                        <span><T t={c(x, 'texto')} /></span>
                       </li>
                     ))}
                   </ol>
                 )}
                 {e.resultado && (
                   <p class="exp__resultado">
-                    <span class="mono">Resultado</span>
-                    {e.resultado}
+                    <span class="mono"><T t={t.resultado} /></span>
+                    <T t={c(e, 'resultado')} />
                   </p>
                 )}
                 {e.ferramentas.length > 0 && (
@@ -94,56 +89,56 @@ import { AREAS, FONTES } from '../data/competencias';
   <section class="secao" id="formacao" aria-labelledby="form-titulo">
     <div class="largura formacao">
       <header class="cabeca">
-        <p class="rotulo">Formação</p>
-        <h2 id="form-titulo">Faculdade, certificações e cursos</h2>
+        <p class="rotulo"><T t={t.formRotulo} /></p>
+        <h2 id="form-titulo"><T t={t.formTitulo} /></h2>
       </header>
       <div class="formacao__listas">
         <ul class="form">
           {
             FORMACAO.map((f) => (
               <li class="revelar">
-                <span class="form__periodo mono">{f.periodo}</span>
-                <strong>{f.titulo}</strong>
+                <span class="form__periodo mono"><T t={c(f, 'periodo')} /></span>
+                <strong><T t={c(f, 'titulo')} /></strong>
                 <span>
                   {f.lugar}
-                  {f.andamento && <em class="etiqueta etiqueta--viva">em andamento</em>}
+                  {f.andamento && <em class="etiqueta etiqueta--viva"><T t={t.emAndamento} /></em>}
                 </span>
               </li>
             ))
           }
           <li class="revelar">
-            <span class="form__periodo mono">Formação livre</span>
+            <span class="form__periodo mono"><T t={t.formacaoLivre} /></span>
             <strong>{FORMACAO_LIVRE.titulo}</strong>
             <span>
               {FORMACAO_LIVRE.lugar}
-              <em class="etiqueta etiqueta--viva">em andamento</em>
+              <em class="etiqueta etiqueta--viva"><T t={t.emAndamento} /></em>
             </span>
-            <p class="form__detalhe">{FORMACAO_LIVRE.detalhe}</p>
+            <p class="form__detalhe"><T t={c(FORMACAO_LIVRE, 'detalhe')} /></p>
           </li>
           {
-            CERTIFICACOES.map((c) => (
+            CERTIFICACOES.map((x) => (
               <li class="revelar">
-                <span class="form__periodo mono">Certificação · {c.periodo}</span>
-                <strong>{c.titulo}</strong>
-                <span class="form__lugar">{c.lugar}</span>
-                <p class="form__detalhe">{c.detalhe}</p>
+                <span class="form__periodo mono"><T t={juntar([t.certificacao, c(x, 'periodo')], ' · ')} /></span>
+                <strong>{x.titulo}</strong>
+                <span class="form__lugar">{x.lugar}</span>
+                <p class="form__detalhe"><T t={c(x, 'detalhe')} /></p>
               </li>
             ))
           }
           {
-            CURSOS.map((c) => (
+            CURSOS.map((x) => (
               <li class="revelar">
-                <span class="form__periodo mono">Curso{c.periodo && ` · ${c.periodo}`}</span>
-                <strong>{c.titulo}</strong>
-                <span class="form__lugar">{c.lugar}</span>
-                {c.detalhe && (
+                <span class="form__periodo mono"><T t={x.periodo ? juntar([t.curso, c(x, 'periodo')], ' · ') : t.curso} /></span>
+                <strong>{x.titulo}</strong>
+                <span class="form__lugar">{x.lugar}</span>
+                {x.detalhe && (
                   <p class="form__detalhe">
-                    {c.detalhe}
-                    {c.verificar && (
+                    <T t={c(x, 'detalhe')} />
+                    {x.verificar && (
                       <>
                         {' '}
-                        <a href={c.verificar} target="_blank" rel="noopener">
-                          Verificar certificado
+                        <a href={x.verificar} target="_blank" rel="noopener">
+                          <T t={t.verificar} />
                         </a>
                       </>
                     )}
@@ -161,21 +156,21 @@ import { AREAS, FONTES } from '../data/competencias';
   <section class="secao secao--escura" id="competencias" aria-labelledby="comp-titulo">
     <div class="largura">
       <header class="cabeca">
-        <p class="rotulo">Competências</p>
-        <h2 id="comp-titulo">O que eu sei fazer, <em>e onde dá para conferir</em></h2>
-        <p>Cada área aponta para onde foi usada: um projeto com código aberto ou uma experiência profissional.</p>
+        <p class="rotulo"><T t={t.compRotulo} /></p>
+        <h2 id="comp-titulo"><T t={t.compTitulo} html /></h2>
+        <p><T t={t.compTexto} /></p>
       </header>
 
       <div class="matriz-rolagem revelar" tabindex="0">
         <table class="matriz">
-          <caption class="sr-only">Onde cada competência foi aplicada</caption>
+          <caption class="sr-only"><T t={t.matriz} /></caption>
           <thead>
             <tr>
-              <th scope="col"><span class="sr-only">Área</span></th>
+              <th scope="col"><span class="sr-only"><T t={t.area} /></span></th>
               {
                 FONTES.map((f) => (
                   <th scope="col">
-                    <a href={f.href}>{f.nome}</a>
+                    <a href={f.href}><T t={c(f, 'nome')} /></a>
                   </th>
                 ))
               }
@@ -186,10 +181,10 @@ import { AREAS, FONTES } from '../data/competencias';
               AREAS.map((a, i) => (
                 <tr style={`--i:${i}`}>
                   <th scope="row">
-                    <a href={`#area-${a.id}`}>{a.nome}</a>
+                    <a href={`#area-${a.id}`}><T t={c(a, 'nome')} /></a>
                   </th>
                   {FONTES.map((f, j) => (
-                    <td style={`--j:${j}`}>{a.onde.includes(f.id) ? <span class="ponto" role="img" aria-label="sim" /> : <span class="sr-only">não</span>}</td>
+                    <td style={`--j:${j}`}>{a.onde.includes(f.id) ? <span class="ponto" role="img" {...atributos({ 'aria-label': t.sim })} /> : <span class="sr-only"><T t={t.nao} /></span>}</td>
                   ))}
                 </tr>
               ))
@@ -203,21 +198,21 @@ import { AREAS, FONTES } from '../data/competencias';
           AREAS.map((a, i) => (
             <article class="area revelar" id={`area-${a.id}`} style={`--atraso:${(i % 2) * 80}ms`}>
               <p class="area__num mono">{String(i + 1).padStart(2, '0')}</p>
-              <h3>{a.nome}</h3>
-              <p class="area__frase">{a.frase}</p>
+              <h3><T t={c(a, 'nome')} /></h3>
+              <p class="area__frase"><T t={c(a, 'frase')} /></p>
               <dl>
                 {a.ferramentas.map((f) => (
                   <div>
-                    <dt>{f.nome}</dt>
-                    <dd>{f.como}</dd>
+                    <dt><T t={c(f, 'nome')} /></dt>
+                    <dd><T t={c(f, 'como')} /></dd>
                   </div>
                 ))}
               </dl>
               <p class="area__provas">
-                <span class="mono">Onde ver</span>
+                <span class="mono"><T t={t.ondeVer} /></span>
                 {a.provas.map((p) => (
                   <a href={p.href}>
-                    {p.rotulo} <Icone nome="seta" />
+                    <T t={c(p, 'rotulo')} /> <Icone nome="seta" />
                   </a>
                 ))}
               </p>
@@ -230,9 +225,9 @@ import { AREAS, FONTES } from '../data/competencias';
 
   <section class="secao fim">
     <div class="largura fim__grade">
-      <h2>O resto da história está <em>nos projetos.</em></h2>
+      <h2><T t={t.fim} html /></h2>
       <div class="botoes">
-        <a class="botao" href="/projetos/">Ver os projetos <Icone nome="seta" /></a>
+        <a class="botao" href="/projetos/"><T t={t.verProjetos} /> <Icone nome="seta" /></a>
         <a class="botao botao--linha" href={PERFIL.linkedin} target="_blank" rel="noopener"><Icone nome="linkedin" /> LinkedIn</a>
       </div>
     </div>
@@ -256,13 +251,13 @@ import { AREAS, FONTES } from '../data/competencias';
     line-height: 1;
   }
 
-  .abre h1 em,
-  .cabeca h2 em,
-  .fim h2 em {
+  .abre h1 :global(em),
+  .cabeca h2 :global(em),
+  .fim h2 :global(em) {
     color: var(--latao-texto);
   }
 
-  .secao--escura .cabeca h2 em {
+  .secao--escura .cabeca h2 :global(em) {
     color: var(--latao-claro);
   }
 

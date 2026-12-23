@@ -2,16 +2,26 @@
 import Base from '../../layouts/Base.astro';
 import Icone from '../../components/Icone.astro';
 import Linguagens from '../../components/projeto/Linguagens.astro';
-import { projetos, imagem, urlProjeto, repo, mesAno, GITHUB } from '../../lib/dados';
-import { CATEGORIAS, STATUS, type ChaveCategoria } from '../../data/categorias';
+import T from '../../components/T.astro';
+import { projetos, imagem, urlProjeto, repo, mesAno, emIngles, GITHUB, type Projeto } from '../../lib/dados';
+import { CATEGORIAS, STATUS, STATUS_EN, type ChaveCategoria } from '../../data/categorias';
+import { textos, campo, preencher, atributos, type Par } from '../../i18n';
 
 const todos = await projetos();
+const t = textos('hub');
+const c = textos('cartao');
 const grupos = [
-  { id: 'principais', titulo: 'Projetos principais', sub: 'Produtos completos, com página de história, demonstração ao vivo e camada técnica.', itens: todos.filter((p) => p.data.nivel === 'estrategico') },
-  { id: 'estudos', titulo: 'Estudos', sub: 'Projetos de curso refeitos além do roteiro, com testes e dados reais.', itens: todos.filter((p) => p.data.nivel === 'secundario' && !p.data.categorias.includes('ensino')) },
-  { id: 'ensino', titulo: 'Ensino', sub: 'Material que construí para ensinar programação.', itens: todos.filter((p) => p.data.nivel === 'secundario' && p.data.categorias.includes('ensino')) },
-  { id: 'arquivo', titulo: 'Arquivo', sub: 'Exercícios e trabalhos de faculdade e cursos. Mostram de onde veio a base; os links abrem o GitHub.', itens: todos.filter((p) => p.data.nivel === 'arquivo').sort((a, b) => b.data.ano - a.data.ano || a.data.ordem - b.data.ordem) },
+  { id: 'principais', ...t.grupos.principais, itens: todos.filter((p) => p.data.nivel === 'estrategico') },
+  { id: 'estudos', ...t.grupos.estudos, itens: todos.filter((p) => p.data.nivel === 'secundario' && !p.data.categorias.includes('ensino')) },
+  { id: 'ensino', ...t.grupos.ensino, itens: todos.filter((p) => p.data.nivel === 'secundario' && p.data.categorias.includes('ensino')) },
+  { id: 'arquivo', ...t.grupos.arquivo, itens: todos.filter((p) => p.data.nivel === 'arquivo').sort((a, b) => b.data.ano - a.data.ano || a.data.ordem - b.data.ordem) },
 ];
+
+// um campo de texto do projeto nas duas línguas
+const em = (p: Projeto, f: (d: Projeto['data']) => string): Par => ({ pt: f(p.data), en: f(emIngles(p)) });
+const status = (p: Projeto): Par => ({ pt: STATUS[p.data.status], en: STATUS_EN[p.data.status] });
+const curto = (k: string) => campo(CATEGORIAS[k as ChaveCategoria], 'curto');
+const pilha = (p: Projeto, n?: number) => em(p, (d) => d.stack.slice(0, n).map((s) => s.nome).join(' · '));
 
 const contagem = Object.keys(CATEGORIAS)
   .map((c) => ({ id: c as ChaveCategoria, n: todos.filter((p) => p.data.categorias.includes(c)).length }))
@@ -19,26 +29,23 @@ const contagem = Object.keys(CATEGORIAS)
 const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
 ---
 
-<Base
-  titulo="Projetos"
-  descricao="Project hub de Gabriel Couto Ricardo: projetos de engenharia de dados, análise, machine learning e mercado financeiro, com filtros por área, demonstrações ao vivo e links para o código."
->
+<Base titulo={t.titulo} descricao={t.descricao}>
   <section class="topo-hub">
     <div class="largura">
-      <p class="rotulo">Project hub</p>
+      <p class="rotulo"><T t={t.rotulo} /></p>
       <div class="topo-hub__grade">
-        <h1>Projetos</h1>
+        <h1><T t={t.titulo} /></h1>
         <div>
           <p class="topo-hub__lead">
-            Cada projeto contado do problema ao resultado. Os principais têm página própria, com uma leitura para quem decide e outra para quem avalia o código.
+            <T t={t.lead} />
           </p>
           <p class="topo-hub__github mono">
-            {todos.length} projetos aqui · <span data-gh-publicos>{GITHUB.usuario.repos_publicos}</span> repositórios públicos no{' '}
+            <T t={preencher(t.aqui, { n: todos.length })} /> · <span data-gh-publicos>{GITHUB.usuario.repos_publicos}</span> <T t={t.publicos} />{' '}
             <a href={GITHUB.usuario.url} target="_blank" rel="noopener">GitHub</a>
           </p>
           <p class="sync" data-gh-sync data-estado="base">
             <i aria-hidden="true"></i>
-            <span data-gh-sync-texto>Dados do GitHub de {mesAno(GITHUB.gerado_em)}</span>
+            <span data-gh-sync-texto><T t={preencher(textos('rodape').dadosGithub, { data: mesAno(GITHUB.gerado_em) })} /></span>
           </p>
         </div>
       </div>
@@ -47,14 +54,14 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
 
   <div class="filtros" data-filtros>
     <div class="largura filtros__linha">
-      <div class="filtros__chips" role="group" aria-label="Filtrar por área">
+      <div class="filtros__chips" role="group" {...atributos({ 'aria-label': t.filtrar })}>
         <button type="button" class="chip" data-cat="todas" aria-pressed="true">
-          Todos <span>{todos.length}</span>
+          <T t={t.todos} /> <span>{todos.length}</span>
         </button>
         {
           contagem.map((c) => (
-            <button type="button" class="chip" data-cat={c.id} aria-pressed="false" title={CATEGORIAS[c.id].nome}>
-              {CATEGORIAS[c.id].curto} <span>{c.n}</span>
+            <button type="button" class="chip" data-cat={c.id} aria-pressed="false" {...atributos({ title: campo(CATEGORIAS[c.id], 'nome') })}>
+              <T t={curto(c.id)} /> <span>{c.n}</span>
             </button>
           ))
         }
@@ -62,7 +69,7 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
       <label class="filtros__vivo">
         <input type="checkbox" data-so-no-ar />
         <span class="filtros__chave" aria-hidden="true"></span>
-        Só os que estão no ar <span class="mono">({noAr})</span>
+        <T t={t.soNoAr} /> <span class="mono">({noAr})</span>
       </label>
     </div>
   </div>
@@ -74,8 +81,8 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
       grupos.map((g) => (
         <section class="grupo" id={g.id} data-grupo>
           <header class="grupo__cabeca">
-            <h2>{g.titulo}</h2>
-            <p>{g.sub}</p>
+            <h2><T t={g.titulo} /></h2>
+            <p><T t={g.sub} /></p>
           </header>
 
           {g.id === 'principais' && (
@@ -90,47 +97,47 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
                     <div class="card-p__texto">
                       <ul class="etiquetas">
                         <li>
-                          <span class:list={['etiqueta', { 'etiqueta--viva': p.data.status === 'no-ar' }]}>{STATUS[p.data.status]}</span>
+                          <span class:list={['etiqueta', { 'etiqueta--viva': p.data.status === 'no-ar' }]}><T t={status(p)} /></span>
                         </li>
-                        {p.data.categorias.slice(0, 3).map((c) => (
+                        {p.data.categorias.slice(0, 3).map((k) => (
                           <li>
-                            <span class="etiqueta">{CATEGORIAS[c as ChaveCategoria].curto}</span>
+                            <span class="etiqueta"><T t={curto(k)} /></span>
                           </li>
                         ))}
                       </ul>
                       <h3 style={`view-transition-name:vt-titulo-${p.id}`}>
-                        <a href={urlProjeto(p)}>{p.data.titulo}</a>
+                        <a href={urlProjeto(p)}><T t={em(p, (d) => d.titulo)} /></a>
                       </h3>
-                      <p class="card-p__resumo">{p.data.resumo}</p>
+                      <p class="card-p__resumo"><T t={em(p, (d) => d.resumo)} /></p>
                       {p.data.cartao && (
                         <dl class="card-p__pov">
                           <div>
-                            <dt>Problema</dt>
-                            <dd>{p.data.cartao.problema}</dd>
+                            <dt><T t={c.problema} /></dt>
+                            <dd><T t={em(p, (d) => d.cartao!.problema)} /></dd>
                           </div>
                           <div>
-                            <dt>Objetivo</dt>
-                            <dd>{p.data.cartao.objetivo}</dd>
+                            <dt><T t={c.objetivo} /></dt>
+                            <dd><T t={em(p, (d) => d.cartao!.objetivo)} /></dd>
                           </div>
                           <div>
-                            <dt>Resultado</dt>
-                            <dd>{p.data.cartao.valor}</dd>
+                            <dt><T t={c.resultado} /></dt>
+                            <dd><T t={em(p, (d) => d.cartao!.valor)} /></dd>
                           </div>
                         </dl>
                       )}
-                      <p class="card-p__stack mono">{p.data.stack.slice(0, 6).map((s) => s.nome).join(' · ')}</p>
+                      <p class="card-p__stack mono"><T t={pilha(p, 6)} /></p>
                       <Linguagens repos={p.data.repos} />
                       <div class="card-p__acoes">
                         <a class="botao botao--peq" href={urlProjeto(p)}>
-                          Ler a história <Icone nome="seta" />
+                          <T t={c.lerHistoria} /> <Icone nome="seta" />
                         </a>
                         {p.data.demo && (
                           <a class="link-seta" href={p.data.demo} target="_blank" rel="noopener">
-                            Abrir <Icone nome="diagonal" />
+                            <T t={c.abrir} /> <Icone nome="diagonal" />
                           </a>
                         )}
                         <a class="link-seta" href={`https://github.com/GabrielRicardo1/${p.data.repos[0]}`} target="_blank" rel="noopener">
-                          Código <Icone nome="diagonal" />
+                          <T t={c.codigo} /> <Icone nome="diagonal" />
                         </a>
                       </div>
                     </div>
@@ -153,16 +160,16 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
                     )}
                     <div class="card-s__texto">
                       <p class="card-s__meta mono">
-                        {p.data.contexto_tipo} · {p.data.ano}
+                        <T t={em(p, (d) => d.contexto_tipo)} /> · {p.data.ano}
                       </p>
                       <h3 style={`view-transition-name:vt-titulo-${p.id}`}>
-                        <a href={urlProjeto(p)}>{p.data.titulo}</a>
+                        <a href={urlProjeto(p)}><T t={em(p, (d) => d.titulo)} /></a>
                       </h3>
-                      <p>{p.data.subtitulo}</p>
-                      {p.data.cartao && <p class="card-s__valor">{p.data.cartao.valor}</p>}
-                      <p class="card-p__stack mono">{p.data.stack.map((s) => s.nome).join(' · ')}</p>
+                      <p><T t={em(p, (d) => d.subtitulo)} /></p>
+                      {p.data.cartao && <p class="card-s__valor"><T t={em(p, (d) => d.cartao!.valor)} /></p>}
+                      <p class="card-p__stack mono"><T t={pilha(p)} /></p>
                       <a class="link-seta" href={urlProjeto(p)}>
-                        Ver o projeto <Icone nome="seta" />
+                        <T t={c.verProjeto} /> <Icone nome="seta" />
                       </a>
                     </div>
                   </article>
@@ -180,20 +187,20 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
                     <a href={urlProjeto(p)} target="_blank" rel="noopener">
                       <span class="arquivo__ano mono">{p.data.ano}</span>
                       <span class="arquivo__titulo">
-                        {p.data.titulo}
-                        <small>{p.data.contexto_tipo}</small>
+                        <T t={em(p, (d) => d.titulo)} />
+                        <small><T t={em(p, (d) => d.contexto_tipo)} /></small>
                       </span>
-                      <span class="arquivo__resumo">{p.data.resumo}</span>
+                      <span class="arquivo__resumo"><T t={em(p, (d) => d.resumo)} /></span>
                       <span class="arquivo__ling">
                         <Linguagens repos={p.data.repos} legenda={false} />
-                        <small class="mono">{p.data.stack.map((s) => s.nome).join(' · ')}</small>
+                        <small class="mono"><T t={pilha(p)} /></small>
                         {info && (
                           <small class="mono">
-                            {info.commits} commits · <time datetime={info.atualizado} data-gh-push={p.data.repos[0]} data-relativo>{mesAno(info.atualizado)}</time>
+                            {info.commits} commits · <time datetime={info.atualizado} data-gh-push={p.data.repos[0]} data-relativo><T t={mesAno(info.atualizado)} /></time>
                           </small>
                         )}
                       </span>
-                      <Icone nome="diagonal" titulo="Abre no GitHub" />
+                      <Icone nome="diagonal" titulo={t.abreGithub} />
                     </a>
                   </li>
                 );
@@ -205,8 +212,8 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
     }
 
     <div class="vazio" data-vazio hidden>
-      <p>Nenhum projeto com esse filtro.</p>
-      <button type="button" class="botao botao--linha" data-limpar>Mostrar todos</button>
+      <p><T t={t.vazio} /></p>
+      <button type="button" class="botao botao--linha" data-limpar><T t={t.mostrarTodos} /></button>
     </div>
   </div>
 </Base>
@@ -775,6 +782,8 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
 </style>
 
 <script>
+  import { txt } from '../../scripts/idioma';
+
   const raiz = document.querySelector<HTMLElement>('[data-filtros]');
   if (raiz) {
     const chips = raiz.querySelectorAll<HTMLButtonElement>('[data-cat]');
@@ -798,7 +807,7 @@ const noAr = todos.filter((p) => p.data.status === 'no-ar').length;
       grupos.forEach((g) => (g.hidden = !g.querySelector('[data-item]:not([hidden])')));
       vazio.hidden = visiveis > 0;
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
-      status.textContent = `${visiveis} ${visiveis === 1 ? 'projeto' : 'projetos'}`;
+      status.textContent = txt(visiveis === 1 ? 'umProjeto' : 'variosProjetos', { n: visiveis });
       if (salvar) {
         const url = new URL(location.href);
         if (cat === 'todas') url.searchParams.delete('categoria');
