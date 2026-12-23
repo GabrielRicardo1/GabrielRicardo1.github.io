@@ -1,8 +1,8 @@
 titulo: Data science na nuvem com SageMaker e Fabric
-subtitulo: Orçamento de arquitetura com preços reais da AWS, busca de hiperparâmetros do XGBoost e um job de limpeza no SageMaker Processing, refeitos para rodar e ser testados sem conta na nuvem.
+subtitulo: Orçamento de arquitetura com preços reais da AWS, busca de hiperparâmetros, limpeza no SageMaker Processing, AutoML com o Autopilot, feature store com Iceberg, o LightGBM do JumpStart, um Dataflow do Fabric com painel no lugar do Power BI e o MLflow do Fabric, refeitos para rodar e ser testados sem conta na nuvem.
 resumo: >-
   Projetos do curso de Cloud Computing para data science da Data Science Academy, em andamento. O que o curso
-  roda no SageMaker tem aqui uma versão local, com o código de nuvem ao lado e testado contra uma AWS simulada.
+  roda no SageMaker e no Fabric tem aqui uma versão local, com o código de nuvem ao lado e testado sem conta.
 categorias: [engenharia, ml]
 nivel: secundario
 ordem: 7
@@ -17,33 +17,36 @@ mapa: { t: 0.55, d: 0.4, m: 0.05 }
 stack:
   - { nome: AWS Price List API, uso: 'preços de lista de S3, Glue, Athena, QuickSight, Kinesis, SageMaker, Redshift, EMR, OpenSearch e Bedrock, sem conta' }
   - { nome: JavaScript, uso: 'calculadora de custo no navegador, conferida num teste contra a conta em Python' }
-  - { nome: XGBoost e Optuna, uso: 'a busca bayesiana do SageMaker refeita local, no mesmo espaço de hiperparâmetros' }
-  - { nome: boto3, uso: 'role, bucket e Processing Job criados pela API, sem o SDK do SageMaker' }
-  - { nome: moto, uso: 'AWS simulada para testar IAM, S3 e a submissão do job' }
+  - { nome: 'XGBoost, LightGBM e Optuna', uso: 'as buscas de hiperparâmetros do SageMaker refeitas local, nos mesmos espaços' }
+  - { nome: boto3, uso: 'role, bucket, Processing Job e feature store pela API; pedidos conferidos com o moto e o Stubber do botocore' }
+  - { nome: pyiceberg e DuckDB, uso: 'loja offline numa tabela Iceberg de verdade e a junção no tempo em SQL, a mesma consulta que iria para o Athena' }
+  - { nome: MLflow, uso: 'experimentos e modelos registrados como no Fabric, com o tracking local' }
+  - { nome: Power Query M e DAX, uso: 'a consulta do Dataflow Gen2 e as medidas do modelo escritas, com a mesma transformação rodando em pandas' }
   - { nome: Docker, uso: 'ambiente de trabalho com AWS CLI e o script de limpeza rodando com as pastas do SageMaker' }
-  - { nome: GitHub Actions, uso: '45 testes a cada push e um job que constrói a imagem e roda a limpeza em Python 3.9 e pandas 1.1.3, as versões da imagem da AWS' }
+  - { nome: GitHub Actions, uso: 'testes a cada push e um job que constrói a imagem e roda a limpeza em Python 3.9 e pandas 1.1.3, as versões da imagem da AWS' }
 
 cartao:
   problema: O curso treina, ajusta e limpa dados no SageMaker, e sem conta na AWS nada disso dá para conferir.
   objetivo: Rodar cada projeto sem nuvem, com o código de nuvem escrito ao lado e testado contra uma AWS simulada.
-  valor: Três projetos rodando de ponta a ponta, uma calculadora de custo publicada e o vazamento na busca de hiperparâmetros do curso medido.
+  valor: Oito projetos rodando de ponta a ponta, uma calculadora de custo publicada, e vazamentos e dados trocados no material do curso medidos.
 
 executivo:
   problema: >-
     Nuvem para data science custa dinheiro e esconde o que acontece: o job sobe, roda e devolve um número. Sem
     conta, não dá para repetir; com conta, cada tentativa custa e demora alguns minutos.
   solucao: >-
-    Cada projeto tem uma versão que roda na máquina e no GitHub Actions. Os preços vêm da API pública da AWS, a
-    busca de hiperparâmetros roda no Optuna e o job de limpeza roda com o mesmo arranjo de pastas do container do
-    SageMaker. O código que iria para a AWS está ao lado, testado contra o moto.
+    Cada projeto tem uma versão que roda na máquina e no GitHub Actions. Os preços vêm da API pública da AWS, as
+    buscas de hiperparâmetros rodam no Optuna, o job de limpeza roda com o arranjo de pastas do container do
+    SageMaker e a feature store usa Iceberg e DuckDB. O código que iria para a AWS está ao lado, testado sem conta.
   valor: >-
     No orçamento, a arquitetura grande custa US$ 37,2 mil por mês e 80% disso é o endpoint de GPU; o mesmo modelo
     pelo Bedrock sai 24 vezes mais barato nesse volume. Na busca do XGBoost, 26% do teste do curso tinha cópia
-    exata no treino, e com essas cópias a validação mostrava RMSE de 0,62 quando o real era 0,71.
+    exata no treino, e com essas cópias a validação mostrava RMSE de 0,62 quando o real era 0,71. No projeto de
+    portfólio, os "retornos dos ativos" eram o MNIST; com retornos reais da B3, uma regressão linear ganha do LightGBM.
 
 contexto:
   texto: |
-    O curso Cloud Computing Data Science, com Amazon SageMaker e Microsoft Fabric, é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Ele está em andamento; esta página cresce a cada projeto. Decidi não abrir conta na AWS para o curso, então cada projeto diz o que rodou local e o que é só código de nuvem.
+    O curso Cloud Computing Data Science, com Amazon SageMaker e Microsoft Fabric, é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Ele está em andamento; esta página cresce a cada projeto. Decidi não abrir conta na AWS nem usar um tenant do Fabric para o curso, então cada projeto diz o que rodou local e o que é só código de nuvem.
 
 solucao:
   texto: |
@@ -52,14 +55,29 @@ solucao:
     **Busca de hiperparâmetros do XGBoost.** A nota de 6.497 vinhos da UCI, com a busca bayesiana do SageMaker refeita no Optuna. 1.177 linhas (18%) são repetidas, e 26% do teste do curso tem cópia exata no treino: nelas o modelo acerta a nota 95% das vezes, contra 54% nas outras. Com as cópias, a busca escolhe `max_depth` 7 em 7 de 8 sementes; sem elas, 4 ou 5 em 7 de 8. Em validação cruzada aninhada sem as repetidas, a busca nova ganha do XGBoost padrão nas 10 dobras, por pouco (RMSE de 0,697 contra 0,726).
 
     **Limpeza no SageMaker Processing.** O job do curso refeito pela API do boto3, com o script rodando local e no CI com as pastas que o SageMaker monta no container. Testando contra o moto, o script de configuração do curso falha em us-east-1 (o bucket não é criado) e deixa a role sem permissão se a execução cair no meio. O job custaria menos de meio centavo de dólar; o que pesa é esperar a instância subir.
+
+    **AutoML para churn.** O Autopilot do curso rodou 34 minutos e chegou a F1 de 0,933 no teste; um XGBoost sem ajuste, treinado em segundos na mesma divisão, dá 0,941, e o intervalo de 95% por bootstrap (0,925 a 0,955) mostra que os dois empatam. A base não é a Telco do Kaggle que a página do curso cita: é o `churn.txt` sintético dos exemplos da AWS, com 50% de churn e um telefone que é praticamente um identificador. O notebook do curso termina com um endpoint `ml.m5.2xlarge` ligado, US$ 336 por mês.
+
+    **Feature store com Iceberg.** A Feature Store do SageMaker refeita com as regras da API: loja online em SQLite (fica o registro mais recente por `event_time`), loja offline numa tabela Iceberg e a junção no tempo em SQL no DuckDB. O rótulo do curso não tem sinal: toda coluna dá AUC de 0,50. Uma feature de histórico por cliente dá 0,69 lida da loja online e 0,81 numa junção com `<=`, que deixa o pedido ver o próprio rótulo; com `<` estrito, volta a 0,50. Os mesmos 100 mil registros gravados em 300 lotes deixam a leitura dezenas de vezes mais lenta e geram 38 MB de metadados para 1,5 MB de dados.
+
+    **LightGBM do JumpStart para um portfólio.** Os CSVs de "retornos dos ativos" são o MNIST: reconstruí os dois a partir do MNIST público, com o mesmo SHA-256 dos arquivos do curso. O "modelo pré-treinado" do JumpStart é um JSON de 240 bytes, e o treino começa do zero. A busca do curso deixa no máximo 30 rodadas e fica entre 95,0% e 96,3% de acurácia; sem busca, o padrão do próprio curso dá 97,2%. Com retornos diários de 58 ações da B3, o retorno de uma carteira de pesos conhecidos é uma conta que a regressão linear acerta exatamente; o LightGBM não prevê nada fora da faixa que viu no treino e erra 9 p.p. no Ibovespa de 12/03/2020.
+
+    **Dataflow Gen2 e Power BI.** A planilha de vendas do curso passa por um Dataflow do Fabric e vira um relatório do Power BI. Aqui a consulta M e as medidas DAX estão escritas, a mesma transformação roda em pandas e o relatório virou um [painel](https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projetos/09-dataflow-powerbi/painel/) com filtro cruzado. As 100 vendas são sorteio: o preço por unidade é uniforme entre R$ 10 e R$ 1.000, sem relação com o produto (a mesma calça sai de R$ 21,56 a R$ 994,11). Roupas leva 26,5% do valor vendido, e em planilhas sorteadas com as cinco categorias com a mesma chance a líder chega a essa fatia em 51% das vezes.
+
+    **MLflow no Fabric.** O curso compara uma regressão linear e uma árvore de profundidade 5 na base de diabetes do scikit-learn, registrando os dois no MLflow do Fabric. Em 500 divisões 70/30, a árvore não ganha da linear no teste nenhuma vez. A divisão da aula (`random_state=0`) está entre as 5% piores para a linear: R² de teste de 0,39, contra 0,48 na média. A árvore sem `random_state` muda de resultado a cada execução, de 0,08 a 0,14 de R².
   tecnico: |
     - preços por SKU e data de publicação, com faixas de preço e Savings Plans do SageMaker; a mesma conta em Python e JavaScript a partir de um `cenarios.json`
     - análise de sensibilidade por premissa e ponto de equilíbrio entre endpoint próprio e cobrança por token
     - validação cruzada aninhada (5 dobras x 2) com a busca refeita dentro de cada dobra, na base sem repetidas
-    - o modelo que veio no material lido sem `pickle.load`: opcodes com `pickletools` e conversão num ambiente separado com XGBoost 1.7
+    - o modelo que veio no material do projeto 2 lido sem `pickle.load`: opcodes com `pickletools` e conversão num ambiente separado com XGBoost 1.7
     - `create_processing_job` montado como função pura, conferido contra os caminhos que o script lê e grava
     - política de IAM só com o que o job usa, gravada em toda execução; nome do bucket com conta e região tirados do STS
     - script do container validado com a gramática do Python 3.9 e rodado no CI na combinação de pandas e numpy da imagem `sagemaker-scikit-learn:1.2-1`
+    - loja online e offline com as regras de `PutRecord`; junção no tempo com `<` estrito; compactação e expiração de snapshots no Iceberg
+    - script de treino do JumpStart (`transfer_learning.py`) lido no bucket público e repetido na máquina: mesma divisão de validação (20%, semente 200), mesmos parâmetros e parada antecipada
+    - refresh e agenda do Dataflow pela API REST do Fabric, testados contra um servidor falso; as contas do painel em JavaScript conferidas contra o Python
+    - 500 divisões de treino e teste e validação cruzada 5 x 20 para escolher a profundidade da árvore; o código do Fabric traduzido e não executado
+    - regressão linear reestimada a cada trimestre com os 250 pregões anteriores contra LightGBM, com treino até 2019 e teste de 2020 a 2026
 
 visual:
   galeria:
@@ -69,56 +87,71 @@ visual:
     - { src: cloud-sagemaker-fabric/vies-da-busca, titulo: O que as cópias fazem com a busca, legenda: 'Com as repetidas, a busca prefere árvores fundas e a validação promete um erro menor do que o modelo entrega.' }
     - { src: cloud-sagemaker-fabric/validacao-aninhada, titulo: Validação aninhada, legenda: 'Sem vazamento, a busca nova ganha do XGBoost padrão nas 10 dobras, por 0,03 de RMSE.' }
     - { src: cloud-sagemaker-fabric/idade-imputada, titulo: Imputação pela mediana, legenda: 'As 6 idades faltantes viram 44 e o desvio padrão cai de 14,2 para 13,7.', simulado: true }
+    - { src: cloud-sagemaker-fabric/automl-x-padrao, titulo: AutoML contra o padrão, legenda: 'Um XGBoost sem ajuste empata com os 34 minutos do Autopilot; a diferença cabe no intervalo do bootstrap.' }
+    - { src: cloud-sagemaker-fabric/juncao-no-tempo, titulo: Junção no tempo, legenda: 'O rótulo não tem sinal; a feature só parece boa quando vê o próprio pedido.' }
+    - { src: cloud-sagemaker-fabric/arquivos-pequenos, titulo: Arquivos pequenos no Iceberg, legenda: 'Os mesmos 100 mil registros gravados em mais lotes: leitura mais lenta e metadados maiores que os dados.' }
+    - { src: cloud-sagemaker-fabric/portfolio-do-curso, titulo: O portfólio do curso, legenda: 'As primeiras linhas do teste, com os 784 "retornos dos ativos" em 28 x 28 e o "retorno do portfólio" em cima.' }
+    - { src: cloud-sagemaker-fabric/busca-do-curso, titulo: A busca contra o padrão, legenda: 'Com no máximo 30 rodadas, a busca do curso fica abaixo do treino padrão sem busca.' }
+    - { src: cloud-sagemaker-fabric/ibov-previsto, titulo: Retorno do Ibovespa, legenda: 'De 2020 a 2026, a regressão acompanha o índice e o LightGBM fica preso à faixa do treino.' }
+    - { src: cloud-sagemaker-fabric/fatias-e-sorteio, titulo: O ranking do painel, legenda: 'Todas as categorias ficam dentro da faixa do sorteio; a Loja B fica logo abaixo, mas o último lugar de cinco lojas cai tão baixo em 18% dos sorteios.', simulado: true }
+    - { src: cloud-sagemaker-fabric/painel-vendas, titulo: Painel de vendas, legenda: 'O relatório do curso refeito em HTML, com a região Nordeste e a Loja A selecionadas.', simulado: true }
+    - { src: cloud-sagemaker-fabric/r2-por-divisao, titulo: Uma divisão entre 500, legenda: 'R² de teste da árvore e da regressão linear em 500 divisões 70/30; a da aula está na cauda ruim da linear.' }
 
 resultados:
   texto: |
     - Orçamento: US$ 331, US$ 1.550 e US$ 37,2 mil por mês nos três cenários; São Paulo sai 7% mais cara no pequeno e 70% no grande.
-    - Busca do XGBoost: com as cópias, a validação mostra RMSE de 0,62 e o modelo entrega 0,71 em vinhos fora do treino. Arredondar a previsão, como faz o curso, piora o MSE de 0,392 para 0,452.
-    - A busca leva uns 20 segundos local; no SageMaker, o curso levou 7 minutos e meio.
+    - Busca do XGBoost: com as cópias, a validação mostra RMSE de 0,62 e o modelo entrega 0,71 em vinhos fora do treino. Arredondar a previsão, como faz o curso, piora o MSE de 0,392 para 0,452. A busca leva uns 20 segundos local; no SageMaker, o curso levou 7 minutos e meio.
     - Limpeza: duas falhas do script de configuração do curso reproduzidas e cobertas por teste.
+    - AutoML: uma busca nas faixas do Autopilot (20 tentativas, 5 dobras) ganha do XGBoost padrão por 0,0015 de F1, em 15 de 25 dobras; a regressão logística fica em 0,878.
+    - Feature store: um XGBoost treinado com o valor da loja online valida em 0,69 de AUC e entrega 0,50 com o que a loja serviria na hora da previsão. A célula de limpeza do curso apaga todos os feature groups da conta.
+    - Portfólio: no Ibovespa de 2020 a 2026, a regressão reestimada a cada trimestre tem RMSE de 0,20 p.p. e R² de 0,98; o LightGBM, 0,62 p.p. e 0,84. O endpoint do curso custa US$ 0,23 por hora e só é apagado na última célula.
+    - Dataflow e Power BI: a Loja A fatura 2,2 vezes a B, e o sorteio produz essa distância em 33% das planilhas; reamostrando as linhas, Roupas fica em primeiro em 59% das vezes. A dispersão do relatório do curso desenha um ponto só, porque recebe soma contra soma sem campo de detalhe.
+    - MLflow: a melhor profundidade da árvore é 2 (R² de 0,33 em validação cruzada), ainda abaixo da linear (0,48). A partir do MLflow 3.14, fora do Databricks, o scikit-learn é gravado em skops e o `log_model` do curso quebra na árvore.
   metricas:
     - { valor: '24x', rotulo: 'mais barato o mesmo Llama 70B pelo Bedrock no volume do cenário grande' }
-    - { valor: '26%', rotulo: 'do teste do curso tinha cópia exata no treino' }
-    - { valor: '0,62 x 0,71', rotulo: 'RMSE que a validação mostra e o que o modelo entrega' }
-    - { valor: '45', rotulo: 'testes no GitHub Actions, os de AWS contra o moto' }
+    - { valor: '0,62 x 0,71', rotulo: 'RMSE que a validação mostra e o que o modelo entrega, na busca do XGBoost' }
+    - { valor: '0,50', rotulo: 'de AUC em toda coluna do rótulo do projeto de feature store' }
+    - { valor: '97,2%', rotulo: 'de acurácia do LightGBM sem busca, contra 95,3% com a busca do curso' }
 
 aprendizados:
   texto: |
-    Rodar sem conta obrigou a abrir cada caixa preta: o que o `ScriptProcessor` manda para a API, de onde vem cada preço, o que o tuner realmente compara. Para os tamanhos de dado do curso, a nuvem acrescenta mais espera do que capacidade.
+    Rodar sem conta obrigou a abrir cada caixa preta: o que o `ScriptProcessor` manda para a API, de onde vem cada preço, o que o tuner realmente compara, o que o "modelo pré-treinado" contém. Para os tamanhos de dado do curso, a nuvem acrescenta mais espera do que capacidade.
   desafios:
     - titulo: Testar código de nuvem sem nuvem
-      texto: 'O moto confere a forma dos pedidos e o comportamento de S3 e IAM, mas não sobe container nem avalia permissão. O que ele não cobre ficou listado nos limites de cada projeto.'
+      texto: 'O moto e o Stubber conferem a forma dos pedidos e o comportamento de S3 e IAM, mas não sobem container nem avaliam permissão. O que eles não cobrem ficou listado nos limites de cada projeto.'
     - titulo: SDK que muda de versão
-      texto: 'A versão 3 do SDK do SageMaker trocou a API que o curso usa. No projeto 3, a chamada direta ao boto3 tirou essa dependência.'
-    - titulo: Linhas repetidas na validação
-      texto: 'Na base de vinhos, as cópias entre treino e teste mudaram a profundidade que a busca escolhe, além do erro reportado.'
+      texto: 'A versão 3 do SDK do SageMaker trocou a API que o curso usa. No projeto 3, a chamada direta ao boto3 tirou essa dependência; nos outros, o código segue o SDK 2.'
+    - titulo: Olhar o dado antes do modelo
+      texto: 'Cópias entre treino e teste nos vinhos, um rótulo sem sinal na feature store, churn sintético no lugar da base citada, imagens de dígitos no lugar de retornos, vendas sorteadas por trás de um ranking, uma divisão de teste azarada: em seis projetos, a conclusão mudou antes de qualquer hiperparâmetro.'
 
 avisos:
   - 'Projetos de estudo. Nada rodou numa conta da AWS; o que é só código de nuvem está indicado em cada projeto.'
-  - 'O dado do projeto de limpeza é sintético, gerado como no curso; a imagem marcada vem dele.'
+  - 'Os dados dos projetos de limpeza, AutoML, feature store e Dataflow são sintéticos (gerados pelo curso ou tirados dos exemplos da AWS).'
 
 # versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
 en:
   titulo: Data science in the cloud with SageMaker and Fabric
-  subtitulo: An architecture budget with real AWS prices, an XGBoost hyperparameter search and a cleaning job in SageMaker Processing, rebuilt to run and be tested without a cloud account.
+  subtitulo: An architecture budget with real AWS prices, hyperparameter search, cleaning in SageMaker Processing, AutoML with Autopilot, a feature store on Iceberg, JumpStart's LightGBM, a Fabric Dataflow with a dashboard in place of Power BI and Fabric's MLflow, rebuilt to run and be tested without a cloud account.
   resumo: >-
     Projects from the Data Science Academy course on Cloud Computing for data science, in progress. What the course
-    runs in SageMaker has a local version here, with the cloud code alongside it and tested against a simulated AWS.
+    runs in SageMaker and Fabric has a local version here, with the cloud code alongside it and tested without an account.
   contexto_tipo: Course
 
   stack:
     - { nome: AWS Price List API, uso: 'list prices for S3, Glue, Athena, QuickSight, Kinesis, SageMaker, Redshift, EMR, OpenSearch and Bedrock, with no account' }
     - { nome: JavaScript, uso: 'cost calculator in the browser, checked in a test against the Python calculation' }
-    - { nome: XGBoost and Optuna, uso: 'the SageMaker Bayesian search redone locally, over the same hyperparameter space' }
-    - { nome: boto3, uso: 'role, bucket and Processing Job created through the API, without the SageMaker SDK' }
-    - { nome: moto, uso: 'simulated AWS for testing IAM, S3 and the job submission' }
+    - { nome: 'XGBoost, LightGBM and Optuna', uso: 'the SageMaker hyperparameter searches redone locally, over the same spaces' }
+    - { nome: boto3, uso: 'role, bucket, Processing Job and feature store through the API; requests checked with moto and the botocore Stubber' }
+    - { nome: pyiceberg and DuckDB, uso: 'offline store in a real Iceberg table and the point-in-time join in SQL, the same query that would go to Athena' }
+    - { nome: MLflow, uso: 'experiments and models registered as in Fabric, with local tracking' }
+    - { nome: Power Query M and DAX, uso: 'the Dataflow Gen2 query and the model measures written out, with the same transformation running in pandas' }
     - { nome: Docker, uso: 'work environment with the AWS CLI and the cleaning script running with the SageMaker folders' }
-    - { nome: GitHub Actions, uso: '45 tests on every push and a job that builds the image and runs the cleaning in Python 3.9 and pandas 1.1.3, the versions in the AWS image' }
+    - { nome: GitHub Actions, uso: 'tests on every push and a job that builds the image and runs the cleaning in Python 3.9 and pandas 1.1.3, the versions in the AWS image' }
 
   cartao:
     problema: The course trains, tunes and cleans data in SageMaker, and without an AWS account none of it can be checked.
     objetivo: Run each project without the cloud, with the cloud code written alongside it and tested against a simulated AWS.
-    valor: Three projects running end to end, a published cost calculator and a measurement of the leakage in the course's hyperparameter search.
+    valor: Eight projects running end to end, a published cost calculator, and leaks and swapped data in the course material measured.
 
   executivo:
     problema: >-
@@ -126,16 +159,17 @@ en:
       an account, it cannot be repeated; with one, each attempt costs money and takes a few minutes.
     solucao: >-
       Each project has a version that runs on the local machine and on GitHub Actions. Prices come from the public AWS API, the
-      hyperparameter search runs in Optuna and the cleaning job runs with the same folder layout as the SageMaker
-      container. The code that would go to AWS sits alongside it, tested against moto.
+      hyperparameter searches run in Optuna, the cleaning job runs with the folder layout of the SageMaker container
+      and the feature store uses Iceberg and DuckDB. The code that would go to AWS sits alongside it, tested without an account.
     valor: >-
       In the budget, the large architecture costs US$ 37.2 thousand per month and 80% of that is the GPU endpoint; the same model
       through Bedrock comes out 24 times cheaper at that volume. In the XGBoost search, 26% of the course's test set had an
-      exact copy in the training set, and with those copies the validation showed an RMSE of 0.62 when the real one was 0.71.
+      exact copy in the training set, and with those copies the validation showed an RMSE of 0.62 when the real one was 0.71. In the
+      portfolio project, the "asset returns" were MNIST; with real B3 returns, a linear regression beats LightGBM.
 
   contexto:
     texto: |
-      The Cloud Computing Data Science course, with Amazon SageMaker and Microsoft Fabric, is one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program. It is in progress; this page grows with each project. I decided not to open an AWS account for the course, so each project states what ran locally and what is cloud code only.
+      The Cloud Computing Data Science course, with Amazon SageMaker and Microsoft Fabric, is one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program. It is in progress; this page grows with each project. I decided not to open an AWS account or use a Fabric tenant for the course, so each project states what ran locally and what is cloud code only.
 
   solucao:
     texto: |
@@ -144,14 +178,29 @@ en:
       **XGBoost hyperparameter search.** The quality score of 6,497 wines from UCI, with the SageMaker Bayesian search redone in Optuna. 1,177 rows (18%) are duplicates, and 26% of the course's test set has an exact copy in the training set: on those rows the model gets the score right 95% of the time, versus 54% on the others. With the copies, the search picks `max_depth` 7 in 7 of 8 seeds; without them, 4 or 5 in 7 of 8. In nested cross-validation without the duplicates, the new search beats default XGBoost in all 10 folds, by a small margin (RMSE of 0.697 versus 0.726).
 
       **Cleaning in SageMaker Processing.** The course's job redone through the boto3 API, with the script running locally and in CI with the folders SageMaker mounts in the container. Tested against moto, the course's setup script fails in us-east-1 (the bucket is not created) and leaves the role without permissions if the run stops halfway. The job would cost less than half a US cent; what weighs is waiting for the instance to start.
+
+      **AutoML for churn.** The course's Autopilot ran for 34 minutes and reached an F1 of 0.933 on the test set; an untuned XGBoost, trained in seconds on the same split, gets 0.941, and the 95% bootstrap interval (0.925 to 0.955) shows the two are tied. The dataset is not the Kaggle Telco one the course page cites: it is the synthetic `churn.txt` from the AWS examples, with 50% churn and a phone number that is practically an identifier. The course notebook ends with an `ml.m5.2xlarge` endpoint left running, US$ 336 per month.
+
+      **Feature store on Iceberg.** The SageMaker Feature Store rebuilt with the API's rules: online store in SQLite (the latest record by `event_time` wins), offline store in an Iceberg table and the point-in-time join in SQL on DuckDB. The course's label carries no signal: every column gives an AUC of 0.50. A per-customer history feature gives 0.69 when read from the online store and 0.81 in a join with `<=`, which lets the order see its own label; with a strict `<`, it goes back to 0.50. The same 100 thousand records written in 300 batches make reads dozens of times slower and produce 38 MB of metadata for 1.5 MB of data.
+
+      **JumpStart's LightGBM for a portfolio.** The "asset returns" CSVs are MNIST: I rebuilt both from the public MNIST and they come out with the same SHA-256 as the course files. JumpStart's "pretrained model" is a 240-byte JSON, and training starts from scratch. The course's search allows at most 30 rounds and lands between 95.0% and 96.3% accuracy; with no search, the course's own default gives 97.2%. With daily returns of 58 B3 stocks, the return of a portfolio with known weights is a calculation that linear regression gets exactly right; LightGBM predicts nothing outside the range it saw in training and misses the Ibovespa by 9 p.p. on March 12, 2020.
+
+      **Dataflow Gen2 and Power BI.** The course's sales spreadsheet goes through a Fabric Dataflow and becomes a Power BI report. Here the M query and the DAX measures are written out, the same transformation runs in pandas and the report became a [dashboard](https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projetos/09-dataflow-powerbi/painel/) with cross-filtering. The 100 sales are random draws: the unit price is uniform between R$ 10 and R$ 1,000, unrelated to the product (the same pair of pants goes from R$ 21.56 to R$ 994.11). Clothing takes 26.5% of the sales value, and in spreadsheets drawn with all five categories equally likely the leader reaches that share 51% of the time.
+
+      **MLflow in Fabric.** The course compares a linear regression and a depth-5 tree on scikit-learn's diabetes dataset, logging both to Fabric's MLflow. Across 500 70/30 splits, the tree never beats the linear model on the test set. The lesson's split (`random_state=0`) is among the worst 5% for the linear model: a test R² of 0.39, versus 0.48 on average. The tree without `random_state` gives a different result on each run, from 0.08 to 0.14 R².
     tecnico: |
       - prices by SKU and publication date, with price tiers and SageMaker Savings Plans; the same calculation in Python and JavaScript from a `cenarios.json`
       - sensitivity analysis by assumption and break-even point between a self-hosted endpoint and per-token pricing
       - nested cross-validation (5 folds x 2) with the search redone inside each fold, on the dataset without duplicates
-      - the model that came with the course material read without `pickle.load`: opcodes with `pickletools` and conversion in a separate environment with XGBoost 1.7
+      - the model that came with the project 2 material read without `pickle.load`: opcodes with `pickletools` and conversion in a separate environment with XGBoost 1.7
       - `create_processing_job` built as a pure function, checked against the paths the script reads and writes
       - IAM policy with only what the job uses, written on every run; bucket name with the account and region taken from STS
       - container script validated against the Python 3.9 grammar and run in CI with the pandas and numpy combination of the `sagemaker-scikit-learn:1.2-1` image
+      - online and offline stores with the `PutRecord` rules; point-in-time join with a strict `<`; compaction and snapshot expiration in Iceberg
+      - JumpStart's training script (`transfer_learning.py`) read from the public bucket and repeated locally: same validation split (20%, seed 200), same parameters and early stopping
+      - Dataflow refresh and schedule through the Fabric REST API, tested against a fake server; the dashboard's JavaScript calculations checked against Python
+      - 500 train/test splits and 5 x 20 cross-validation to pick the tree depth; the Fabric code translated and not executed
+      - linear regression re-fit every quarter on the previous 250 trading days against LightGBM, trained through 2019 and tested from 2020 to 2026
 
   visual:
     galeria:
@@ -161,30 +210,43 @@ en:
       - { titulo: What the copies do to the search, legenda: 'With the duplicates, the search prefers deep trees and the validation promises a smaller error than the model delivers.' }
       - { titulo: Nested validation, legenda: 'Without leakage, the new search beats default XGBoost in all 10 folds, by 0.03 RMSE.' }
       - { titulo: Median imputation, legenda: 'The 6 missing ages become 44 and the standard deviation drops from 14.2 to 13.7.' }
+      - { titulo: AutoML versus the default, legenda: 'An untuned XGBoost ties with 34 minutes of Autopilot; the difference fits inside the bootstrap interval.' }
+      - { titulo: Point-in-time join, legenda: 'The label carries no signal; the feature only looks good when it sees its own order.' }
+      - { titulo: Small files in Iceberg, legenda: 'The same 100 thousand records written in more batches: slower reads and metadata larger than the data.' }
+      - { titulo: The course portfolio, legenda: 'The first test rows, with the 784 "asset returns" as 28 x 28 and the "portfolio return" on top.' }
+      - { titulo: The search versus the default, legenda: 'With at most 30 rounds, the course search ends up below the default training with no search.' }
+      - { titulo: Ibovespa return, legenda: 'From 2020 to 2026, the regression follows the index and LightGBM stays stuck in the training range.' }
+      - { titulo: The dashboard ranking, legenda: 'Every category falls inside the range of the random draws; Store B sits just below it, but the last of five stores drops that low in 18% of the draws.' }
+      - { titulo: Sales dashboard, legenda: 'The course report rebuilt in HTML, with the Northeast region and Store A selected.' }
+      - { titulo: One split out of 500, legenda: 'Test R² of the tree and the linear regression across 500 70/30 splits; the lesson''s split is in the bad tail for the linear model.' }
 
   resultados:
     texto: |
       - Budget: US$ 331, US$ 1,550 and US$ 37.2 thousand per month in the three scenarios; São Paulo is 7% more expensive in the small one and 70% in the large one.
-      - XGBoost search: with the copies, the validation shows an RMSE of 0.62 and the model delivers 0.71 on wines outside the training set. Rounding the prediction, as the course does, worsens the MSE from 0.392 to 0.452.
-      - The search takes about 20 seconds locally; in SageMaker, it took the course 7 and a half minutes.
+      - XGBoost search: with the copies, the validation shows an RMSE of 0.62 and the model delivers 0.71 on wines outside the training set. Rounding the prediction, as the course does, worsens the MSE from 0.392 to 0.452. The search takes about 20 seconds locally; in SageMaker, it took the course 7 and a half minutes.
       - Cleaning: two failures in the course's setup script reproduced and covered by tests.
+      - AutoML: a search over Autopilot's ranges (20 trials, 5 folds) beats default XGBoost by 0.0015 F1, in 15 of 25 folds; logistic regression gets 0.878.
+      - Feature store: an XGBoost trained on the online store value validates at 0.69 AUC and delivers 0.50 with what the store would serve at prediction time. The course's cleanup cell deletes every feature group in the account.
+      - Portfolio: on the Ibovespa from 2020 to 2026, the regression re-fit every quarter has an RMSE of 0.20 p.p. and an R² of 0.98; LightGBM, 0.62 p.p. and 0.84. The course endpoint costs US$ 0.23 per hour and is only deleted in the last cell.
+      - Dataflow and Power BI: Store A bills 2.2 times as much as Store B, and the random draws produce that gap in 33% of the spreadsheets; resampling the rows, Clothing comes first 59% of the time. The scatter plot in the course report draws a single point, because it gets sum against sum with no detail field.
+      - MLflow: the best tree depth is 2 (R² of 0.33 in cross-validation), still below the linear model (0.48). From MLflow 3.14 on, outside Databricks, scikit-learn models are saved with skops and the course's `log_model` breaks on the tree.
     metricas:
       - { valor: '24x', rotulo: 'cheaper for the same Llama 70B through Bedrock at the large scenario''s volume' }
-      - { valor: '26%', rotulo: 'of the course''s test set had an exact copy in the training set' }
-      - { valor: '0.62 x 0.71', rotulo: 'the RMSE the validation shows and the one the model delivers' }
-      - { valor: '45', rotulo: 'tests on GitHub Actions, the AWS ones against moto' }
+      - { valor: '0.62 x 0.71', rotulo: 'the RMSE the validation shows and the one the model delivers, in the XGBoost search' }
+      - { valor: '0.50', rotulo: 'AUC for every column against the label in the feature store project' }
+      - { valor: '97.2%', rotulo: 'accuracy of LightGBM with no search, versus 95.3% with the course search' }
 
   aprendizados:
     texto: |
-      Running without an account meant opening every black box: what `ScriptProcessor` sends to the API, where each price comes from, what the tuner actually compares. For the course's data sizes, the cloud adds more waiting than capacity.
+      Running without an account meant opening every black box: what `ScriptProcessor` sends to the API, where each price comes from, what the tuner actually compares, what the "pretrained model" contains. For the course's data sizes, the cloud adds more waiting than capacity.
     desafios:
       - titulo: Testing cloud code without the cloud
-        texto: 'moto checks the shape of the requests and the behavior of S3 and IAM, but it does not start containers or evaluate permissions. What it does not cover is listed in the limits of each project.'
+        texto: 'moto and the Stubber check the shape of the requests and the behavior of S3 and IAM, but they do not start containers or evaluate permissions. What they do not cover is listed in the limits of each project.'
       - titulo: An SDK that changes versions
-        texto: 'Version 3 of the SageMaker SDK replaced the API the course uses. In project 3, calling boto3 directly removed that dependency.'
-      - titulo: Duplicate rows in validation
-        texto: 'In the wine dataset, the copies between the training and test sets changed the depth the search picks, on top of the reported error.'
+        texto: 'Version 3 of the SageMaker SDK replaced the API the course uses. In project 3, calling boto3 directly removed that dependency; in the others, the code follows SDK 2.'
+      - titulo: Looking at the data before the model
+        texto: 'Copies between training and test in the wines, a label with no signal in the feature store, synthetic churn in place of the cited dataset, digit images in place of returns, random sales behind a ranking, an unlucky test split: in six projects, the conclusion changed before any hyperparameter did.'
 
   avisos:
     - 'Study projects. Nothing ran in an AWS account; what is cloud code only is marked in each project.'
-    - 'The data in the cleaning project is synthetic, generated as in the course; the marked image comes from it.'
+    - 'The data in the cleaning, AutoML, feature store and Dataflow projects is synthetic (generated by the course or taken from the AWS examples).'

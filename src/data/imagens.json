@@ -51,6 +51,18 @@
   "w": 1600,
   "h": 563
  },
+ "cloud-sagemaker-fabric/arquivos-pequenos": {
+  "w": 1344,
+  "h": 463
+ },
+ "cloud-sagemaker-fabric/automl-x-padrao": {
+  "w": 1196,
+  "h": 448
+ },
+ "cloud-sagemaker-fabric/busca-do-curso": {
+  "w": 1406,
+  "h": 448
+ },
  "cloud-sagemaker-fabric/custo-por-camada": {
   "w": 1433,
   "h": 506
@@ -59,9 +71,33 @@
   "w": 1264,
   "h": 611
  },
+ "cloud-sagemaker-fabric/fatias-e-sorteio": {
+  "w": 1335,
+  "h": 420
+ },
+ "cloud-sagemaker-fabric/ibov-previsto": {
+  "w": 1334,
+  "h": 610
+ },
  "cloud-sagemaker-fabric/idade-imputada": {
   "w": 1101,
   "h": 539
+ },
+ "cloud-sagemaker-fabric/juncao-no-tempo": {
+  "w": 1302,
+  "h": 425
+ },
+ "cloud-sagemaker-fabric/painel-vendas": {
+  "w": 1280,
+  "h": 980
+ },
+ "cloud-sagemaker-fabric/portfolio-do-curso": {
+  "w": 1315,
+  "h": 387
+ },
+ "cloud-sagemaker-fabric/r2-por-divisao": {
+  "w": 1100,
+  "h": 555
  },
  "cloud-sagemaker-fabric/validacao-aninhada": {
   "w": 1295,
