@@ -1,0 +1,133 @@
+titulo: Trava
+subtitulo: Bancada para estudar operações estruturadas com ações da B3, do pior caso ao histórico.
+resumo: >-
+  Monta sete operações estruturadas com ações da B3, mostra a perda máxima, testa no histórico do
+  ativo e explica o resultado em linguagem simples. Inclui dez casos sobre adequação ao perfil.
+categorias: [investimentos, financeira, software]
+nivel: estrategico
+ordem: 2
+ano: 2026
+contexto_tipo: Projeto pessoal
+status: no-ar
+repos: [trava]
+demo: https://gabrielricardo1.github.io/trava/
+capa: trava/montar
+mapa: { t: 0.2, d: 0.24, m: 0.56 }
+
+stack:
+  - { nome: Python e NumPy, uso: 'precificação, montagem das estruturas e teste histórico' }
+  - { nome: SciPy, uso: 'distribuição normal do Black-Scholes' }
+  - { nome: JavaScript, uso: 'o mesmo motor no navegador, sem framework, e gráficos em SVG' }
+  - { nome: pytest e node:test, uso: 'testes do motor e paridade entre as duas linguagens' }
+  - { nome: GitHub Actions, uso: 'testes e publicação no GitHub Pages' }
+
+cartao:
+  problema: Operação estruturada costuma ser apresentada pelo melhor cenário, e o investidor descobre o pior quando ele acontece.
+  objetivo: Partir do perfil e do objetivo de um investidor e mostrar a perda máxima em reais, o histórico e as alternativas na mesma tela.
+  valor: Sete estruturas em 81 ativos, 9.863 montagens de 3 meses testadas e dez casos sobre adequação.
+
+destaques:
+  - { valor: '7', rotulo: 'estruturas, da venda coberta ao capital protegido' }
+  - { valor: '9.863', rotulo: 'montagens de 3 meses testadas em 79 ações' }
+  - { valor: '630', rotulo: 'combinações conferidas entre Python e JavaScript' }
+  - { valor: '10', rotulo: 'casos sobre adequação ao perfil' }
+
+executivo:
+  problema: >-
+    Venda coberta, collar e fence resolvem problemas diferentes, mas costumam ser apresentados
+    pelo ganho máximo ou pela frase “custo zero”. A frustração aparece depois.
+  solucao: >-
+    Uma bancada que parte do perfil, da posição e do objetivo, sugere a estrutura, mostra perda e
+    ganho em reais e explica em linguagem simples, incluindo o que se entrega em troca.
+  valor: >-
+    O estudo mostra quando cada estrutura ajuda e quando atrapalha. Os casos põem a
+    adequação à prova, inclusive quando o certo é não montar nada.
+
+contexto:
+  texto: |
+    O Lastro já cobria preços, balanços, juros e risco. Faltavam as opções: como uma estrutura é montada, quanto custa e como teria se comportado.
+
+    Em 26 de outubro de 2026 o Ibovespa caiu 13,88% num pregão. É o tipo de dia que separa quem entendeu a operação de quem só ouviu o nome dela.
+
+problema:
+  texto: |
+    Três perguntas ficam sem resposta quando a operação é apresentada só pelo gráfico: quanto se perde no pior caso, o que se entrega em troca e o que teria acontecido se ela fosse feita sempre.
+  tecnico: |
+    Nesta versão o prêmio vem de um modelo, e a conclusão depende das suposições. Por isso elas ficam expostas e o estudo mede a sensibilidade.
+
+objetivo:
+  texto: |
+    Responder às três perguntas numa tela, para qualquer um dos 81 ativos, e tratar a parte que nenhum modelo resolve: para quem a operação serve.
+
+solucao:
+  texto: |
+    A tela começa por uma frase, como um investidor falaria: cliente moderado, com R$ 60 mil em PETR4, quer se proteger por 3 meses.
+  passos:
+    - { titulo: Montar, texto: 'A perda máxima aparece antes de tudo. Depois vêm as estruturas lado a lado, a boleta, as gregas e os alertas de perfil, concentração e liquidez.' }
+    - { titulo: Testar, texto: 'A mesma operação é refeita uma vez por mês em todo o histórico do ativo, ao lado de só carregar a ação.' }
+    - { titulo: Explicar, texto: 'O resultado vira um texto simples, em reais, com as perguntas que importam e a dúvida mais comum.' }
+    - { titulo: Adequar, texto: 'Dez casos pedem duas respostas: qual é a melhor decisão e como explicá-la.' }
+
+visual:
+  texto: O site está no ar e roda inteiro no navegador. Clientes e casos são fictícios.
+  demo_embutida: true
+  galeria:
+    - { src: trava/montar, titulo: Montar, legenda: 'A frase do cliente, a perda máxima e o resultado no vencimento.' }
+    - { src: trava/estudo, titulo: Estudo, legenda: 'O pior resultado de cada estrutura no pregão de 26/10/2026.' }
+    - { src: trava/treino, titulo: Casos, legenda: 'Situação fictícia sobre adequação: a decisão e a explicação.', simulado: true }
+
+engenharia:
+  texto: |
+    Os preços vêm do Lastro, já ajustados por proventos. O motor existe duas vezes: em Python, para rodar o estudo, e em JavaScript, para a tela responder na hora.
+  fluxo:
+    - { etapa: Dados, itens: [preços ajustados do Lastro, CDI] }
+    - { etapa: Motor, itens: [Black-Scholes, sorriso simplificado, sete estruturas] }
+    - { etapa: Estudo, itens: [montagem mensal, sensibilidade à vol, choque de outubro] }
+    - { etapa: Entrega, itens: [JSON estático, site sem framework] }
+  decisoes:
+    - titulo: Dividendo fora da fórmula
+      texto: 'Na B3 o strike é ajustado pelo provento em dinheiro. Usar o retorno total da ação e não descontar dividendos é coerente com essa regra.'
+    - titulo: Uma régua para todas
+      texto: 'O resultado é medido sobre o valor da ação na montagem, com o caixa rendendo CDI. Assim uma trava de alta e um collar podem ser comparados.'
+    - titulo: Mesmo número nas duas linguagens
+      texto: 'Um teste compara Python e JavaScript em 630 combinações e no histórico de três ativos.'
+  tecnico: |
+    - Volatilidade: média da realizada em 3 e 12 meses até a data da montagem, mais 10%
+    - Sorriso: 0,6 de vol relativa por unidade de ln(S/K)
+    - Custo: 4% do prêmio por perna
+    - Strikes de custo zero: bisseção sobre o prêmio da call vendida
+    - Testes: exemplo do livro do Hull, paridade put-call, custo zero, piso e teto, e ausência de dado futuro na vol
+
+resultados:
+  texto: |
+    A venda coberta bateu a ação em **68%** das montagens de 3 meses e, mesmo assim, não rendeu mais: **4,0%** contra **4,9%** na média. Ela entrega poucas altas, mas são as grandes. A diferença entre as médias cabe no acaso, com intervalo de 95% de -2,3 a +0,4 ponto percentual. O que se sustenta é que acertar mais vezes não virou retorno maior.
+
+    O collar fez o papel de seguro: quando a ação caiu mais de 10%, perdeu 5% em vez de 21%. Na média rendeu 2,1%, contra 2,4% do CDI, também sem diferença estatística. Serve para quem tem um motivo com data, não como estratégia permanente.
+  metricas:
+    - { valor: '68%', rotulo: 'das vezes a venda coberta bateu a ação em 3 meses', nota: 'Sem render mais na média: 4,0% contra 4,9%' }
+    - { valor: '-5%', rotulo: 'foi o pior collar no vencimento de 26/10/2026', nota: 'Pior ação no mesmo mês: -42%' }
+    - { valor: '-32%', rotulo: 'foi o pior fence no mesmo dia', nota: 'A proteção acaba nos 85%' }
+
+aprendizados:
+  texto: |
+    Frequência de acerto e resultado médio contam histórias diferentes, e é comum ouvir só a primeira. Um estudo honesto mostra as duas.
+  desafios:
+    - titulo: Prêmio de modelo
+      texto: 'Com prêmio calculado, a conclusão sobre a venda coberta muda com a vol suposta. O estudo mostra a conta de -10% a +30% em vez de escolher o número mais bonito.'
+    - titulo: Uma queda que parecia erro
+      texto: 'A auditoria achou ações caindo mais de 50% em um dia. Conferido com o noticiário, não era erro: era o pregão de 26/10/2026.'
+    - titulo: O juro escondia a perda
+      texto: 'Na trava de alta, o CDI do caixa quase cobria o prêmio, e a tela chegava a mostrar perda máxima positiva. Agora a perda máxima é o prêmio inteiro, com o CDI informado à parte.'
+    - titulo: Um dia que distorcia todos os outros
+      texto: 'O pregão de 26/10/2026 levava a vol de BBAS3 de 43% para 68%. Na bancada ele sai da conta por padrão e volta com um toque. No estudo nada é retirado.'
+    - titulo: Nove mil janelas não são nove mil provas
+      texto: 'As janelas se sobrepõem e as ações caem juntas. O bootstrap por blocos de trimestre mostrou que a diferença entre a venda coberta e a ação cabe no acaso, e a conclusão foi reescrita.'
+    - titulo: Limites assumidos
+      texto: 'As ações foram escolhidas por serem líquidas hoje, o que favorece a ação e a venda de put. As janelas de 3 e 6 meses se sobrepõem. Não há rolagem nem recompra.'
+  proximos:
+    - Publicar a conferência do modelo contra os prêmios negociados no COTAHIST da B3 (o código já existe)
+    - Usar a grade de strikes e vencimentos listados
+
+avisos:
+  - 'Os prêmios das opções são calculados por modelo. Não são preços de mercado.'
+  - 'Clientes e casos são fictícios. Nada aqui é recomendação de investimento.'

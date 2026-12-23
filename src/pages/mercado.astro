@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import imagens from '../data/imagens.json';
+
+const lastro = 'https://gabrielricardo1.github.io/lastro/';
+const trava = 'https://gabrielricardo1.github.io/trava/';
+
+// pior resultado entre 79 ações, operação de um mês vencendo em 26/10/2026 (trava/site/dados/estudo.json)
+const piores = [{"n": "Só a ação", "v": -41.9}, {"n": "Venda coberta", "v": -38.0}, {"n": "Put protetora", "v": -14.5}, {"n": "Collar", "v": -5.0}, {"n": "Fence", "v": -31.9}, {"n": "Trava de alta", "v": -4.3}, {"n": "Venda de put", "v": -32.6}, {"n": "Capital protegido", "v": 0.0}];
+const maior = Math.max(...piores.map((x) => -x.v));
+const pct = (v: number) => (v === 0 ? '0%' : v.toLocaleString('pt-BR', { minimumFractionDigits: 1 }).replace('-', '−') + '%');
+
+const achados = [
+  {
+    t: 'A venda coberta ganhou da ação em 68% das vezes e não rendeu mais',
+    p: 'São 9.863 montagens de 3 meses desde 2015. Média de 4,0%, contra 4,9% de quem só carregou a ação. A diferença cabe no acaso.',
+    href: trava + '#estudo', r: 'Estudo do Trava',
+  },
+  {
+    t: 'Um modelo com 96% de acerto não previa o preço',
+    p: 'O alvo era quase uma cópia dos dados de entrada. Na direção do preço em 20 pregões, o acerto caiu para 50%, abaixo de apostar sempre na alta.',
+    href: '/projetos/lastro/#resultados', r: 'Laboratório do Lastro',
+  },
+];
+
+const temas = [
+  { t: 'Ações', p: 'Balanços trimestrais, múltiplos históricos, proventos e filtros sobre 81 empresas', href: lastro + '#/mercado', r: 'Lastro' },
+  { t: 'Juros e inflação', p: 'Curva nominal e real, inflação implícita, Focus e juro real', href: lastro + '#/macro', r: 'Lastro' },
+  { t: 'Risco', p: 'VaR histórico, EWMA e FHS com teste de Kupiec, drawdown, beta e correlação', href: '/projetos/lastro/#resultados', r: 'Lastro' },
+  { t: 'Opções', p: 'Preço, gregas e teste histórico de sete estruturas com ações', href: trava, r: 'Trava' },
+  { t: 'Carteiras', p: 'Contribuição de cada ativo para o risco, concentração e fatores no estilo do NEFIN', href: lastro + '#/carteira', r: 'Lastro' },
+  { t: 'Varejo', p: 'A operação de um e-commerce e as ações do setor na bolsa', href: '/projetos/olist/', r: 'Olist' },
+];
+---
+
+<Base titulo="Mercado financeiro" descricao="O mercado financeiro nos projetos de Gabriel Couto Ricardo: ações, juros, risco, opções e carteiras, com dados públicos e resultados que dá para conferir.">
+  <section class="abre">
+    <div class="largura abre__grade">
+      <div>
+        <h1>Mercado financeiro</h1>
+        <p class="abre__lead">
+          É o tema dos meus projetos pessoais. Trabalho com dados da B3, da CVM, do Banco Central e do Tesouro para estudar ações, juros, risco e opções. Tenho a certificação CPA, da ANBIMA.
+        </p>
+      </div>
+      <div class="abre__telas">
+        <a href="/projetos/lastro/"><img src="/img/projetos/lastro/visao-800.webp" width={imagens['lastro/visao'].w} height={imagens['lastro/visao'].h} alt="Tela do Lastro com Ibovespa, juros, classes de ativos e maiores variações do dia" /></a>
+        <a href="/projetos/trava/"><img src="/img/projetos/trava/montar-800.webp" width={imagens['trava/montar'].w} height={imagens['trava/montar'].h} alt="Tela do Trava com o resultado de um collar em PETR4 no vencimento" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao--escura">
+    <div class="largura choque">
+      <div>
+        <h2>O dia em que o Ibovespa caiu 13,88%</h2>
+        <p>Refiz oito posições em 79 ações, montadas um mês antes e vencendo em 26/10/2026. O gráfico mostra o pior resultado de cada uma.</p>
+        <p>Collar e fence são duas formas de proteção. O collar parou em 5% de perda. O fence só protege até 85% do preço, e dali para baixo a queda volta a ser do investidor.</p>
+        <p class="choque__nota">Prêmios calculados por modelo, não de mercado.</p>
+        <a class="link-seta" href={trava + '#estudo'}>Ver o estudo <Icone nome="diagonal" /></a>
+      </div>
+      <dl class="piores">
+        {piores.map((x) => (
+          <div class:list={{ destaque: x.n === 'Collar' || x.n === 'Fence' }}>
+            <dt>{x.n}</dt>
+            <dd><i style={`width:${(-x.v / maior) * 100}%`}></i><span>{pct(x.v)}</span></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao secao--clara">
+    <div class="largura achados">
+      {achados.map((a) => (
+        <article>
+          <h2>{a.t}</h2>
+          <p>{a.p}</p>
+          <a class="link-seta" href={a.href}>{a.r} <Icone nome={a.href.startsWith('http') ? 'diagonal' : 'seta'} /></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="largura">
+      <h2>O que já dá para abrir e usar</h2>
+      <ul class="temas">
+        {temas.map((t) => (
+          <li><a href={t.href}><strong>{t.t}</strong><span>{t.p}</span><em>{t.r}</em></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .abre { padding-block: clamp(48px, 7vw, 96px); }
+  .abre__grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
+  .abre h1 { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.6rem); line-height: 1; }
+  .abre__lead { margin-top: 26px; max-width: 32em; font-size: var(--t-media); line-height: 1.5; color: var(--tinta-3); }
+  .abre__telas { display: grid; }
+  .abre__telas a { display: block; width: 84%; }
+  .abre__telas a + a { width: 68%; margin: -17% 0 0 auto; }
+  .abre__telas img { width: 100%; border: 1px solid var(--linha); border-radius: var(--raio-g); box-shadow: var(--sombra); }
+  .choque { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
+  .choque h2, .secao h2 { font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.7rem); }
+  .choque h2 { margin-bottom: 22px; }
+  .choque__nota { font-size: var(--t-peq); }
+  .choque .link-seta { color: var(--noite-texto); }
+  .piores { margin: 0; }
+  .piores div { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; min-height: 44px; border-bottom: 1px solid var(--noite-linha); }
+  .piores dt { font-size: 0.9375rem; }
+  .piores dd { display: flex; align-items: center; gap: 10px; margin: 0; padding-right: 64px; }
+  .piores i { height: 14px; flex: none; background: #5b6575; }
+  .piores span { margin-right: -64px; font: 500 0.875rem var(--mono); color: var(--noite-texto); white-space: nowrap; }
+  .piores .destaque dt { color: var(--noite-texto); }
+  .piores .destaque i { background: var(--latao-claro); }
+  .achados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 96px); }
+  .achados article h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); margin-bottom: 16px; }
+  .achados article { display: flex; flex-direction: column; align-items: flex-start; }
+  .achados .link-seta { margin-top: auto; }
+  .temas { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--tinta); }
+  .temas li { margin: 0; max-width: none; border-bottom: 1px solid var(--linha); }
+  .temas a { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 4px 28px; align-items: baseline; padding: 18px 0; text-decoration: none; }
+  .temas strong { font: 420 1.375rem/1.2 var(--serif); }
+  .temas span { color: var(--tinta-3); }
+  .temas em { font-style: normal; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.22em; }
+  .temas a:hover strong, .temas a:hover em { color: var(--latao-texto); }
+  @media (max-width: 900px) { .abre__grade, .choque, .achados { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .temas a { grid-template-columns: minmax(0, 1fr); } .piores div { grid-template-columns: 128px minmax(0, 1fr); } }
+</style>

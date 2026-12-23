@@ -210,5 +210,17 @@
  "sciencecar/sensor": {
   "w": 1600,
   "h": 1600
+ },
+ "trava/estudo": {
+  "w": 1600,
+  "h": 1000
+ },
+ "trava/montar": {
+  "w": 1600,
+  "h": 1000
+ },
+ "trava/treino": {
+  "w": 1600,
+  "h": 1000
  }
 }

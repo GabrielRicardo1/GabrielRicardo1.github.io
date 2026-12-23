@@ -5,6 +5,7 @@ import { PERFIL } from '../data/perfil';
 const caminho = Astro.url.pathname;
 const itens = [
   { href: '/projetos/', rotulo: 'Projetos', ativo: caminho.startsWith('/projetos') },
+  { href: '/mercado/', rotulo: 'Mercado', ativo: caminho.startsWith('/mercado') },
   { href: '/sobre/', rotulo: 'Trajetória', ativo: caminho.startsWith('/sobre') },
   { href: '/sobre/#competencias', rotulo: 'Competências', ativo: false },
   { href: '/curriculo/', rotulo: 'Currículo', ativo: caminho.startsWith('/curriculo') },
@@ -220,7 +221,7 @@ const itens = [
     height: 24px;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
     .marca__nome {
       font-size: 0.875rem;
     }
@@ -282,6 +283,11 @@ const itens = [
     .nav__externos .botao {
       margin-left: auto;
     }
+  }
+
+  .nav a,
+  .marca__nome {
+    white-space: nowrap;
   }
 </style>
 

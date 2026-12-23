@@ -6,7 +6,7 @@ No ar em https://gabrielricardo1.github.io/
 
 ## O que tem aqui
 
-- **Início**: apresentação, os dois projetos principais e um resumo da trajetória.
+- **Início**: apresentação, os três projetos principais e um resumo da trajetória.
 - **Projetos**: o hub com todos os trabalhos, com filtro por área e por "está no ar". Os principais têm página própria, contada em nove partes (contexto, problema, objetivo, solução, visual, engenharia, resultados, aprendizados e acesso). Cada página tem duas leituras: a executiva, para quem decide, e a técnica, que abre os detalhes de código e arquitetura.
 - **Trajetória**: formação, experiência profissional, certificações e competências, cada uma apontando para onde dá para conferir.
 - **Currículo**: uma página pronta para impressão, com o mesmo conteúdo em PDF para baixar.

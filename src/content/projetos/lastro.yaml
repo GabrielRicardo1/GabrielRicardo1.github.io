@@ -56,12 +56,12 @@ contexto:
 
     O acesso não é o problema. O trabalho está em juntar.
   tecnico: |
-    - **B3, arquivos COTAHIST**: cotações diárias de ações, FIIs e ETFs desde 2014
-    - **B3, proventos e eventos**: dividendos, JCP, desdobramentos e grupamentos
-    - **CVM, DFP e ITR**: demonstrações trimestrais e composição do capital
-    - **Banco Central, SGS e Focus**: CDI, Selic, IPCA, dólar e expectativas
-    - **Tesouro Transparente**: taxas de LTN, NTN-F e NTN-B para montar a curva
-    - **Yahoo Finance**: nível do Ibovespa, índices globais e conciliação
+    - B3, arquivos COTAHIST: cotações diárias de ações, FIIs e ETFs desde 2014
+    - B3, proventos e eventos: dividendos, JCP, desdobramentos e grupamentos
+    - CVM, DFP e ITR: demonstrações trimestrais e composição do capital
+    - Banco Central, SGS e Focus: CDI, Selic, IPCA, dólar e expectativas
+    - Tesouro Transparente: taxas de LTN, NTN-F e NTN-B para montar a curva
+    - Yahoo Finance: nível do Ibovespa, índices globais e conciliação
 
 problema:
   texto: |
@@ -151,11 +151,11 @@ engenharia:
         and volume_medio_21d >= 20e6   -- R$ 20 mi por dia
       order by dy_12m desc;
   tecnico: |
-    - **pipeline/**: ingestão (`lastro/fontes`), simulação (`lastro/simulacao`), laboratório (`lastro/quant`), consultas e export
-    - **warehouse/**: projeto dbt com staging, intermediate, core e consumo
-    - **api/**: FastAPI servindo os mesmos pacotes do export
-    - **web/**: Vite, React 19, TypeScript, React Router e Lightweight Charts
-    - **Qualidade**: pytest, Ruff, pre-commit e CI com lint e testes do pipeline, `dbt parse`, build do front e deploy no GitHub Pages
+    - pipeline/: ingestão (`lastro/fontes`), simulação (`lastro/simulacao`), laboratório (`lastro/quant`), consultas e export
+    - warehouse/: projeto dbt com staging, intermediate, core e consumo
+    - api/: FastAPI servindo os mesmos pacotes do export
+    - web/: Vite, React 19, TypeScript, React Router e Lightweight Charts
+    - Qualidade: pytest, Ruff, pre-commit e CI com lint e testes do pipeline, `dbt parse`, build do front e deploy no GitHub Pages
 
 resultados:
   texto: |

@@ -21,6 +21,8 @@ interface Props {
 }
 
 const { titulo, descricao, imagem = '/og.png', tipo = 'website', jsonld, semIndice = false } = Astro.props;
+// buscadores cortam perto de 160 caracteres: termina numa frase ou palavra inteira
+const resumo = descricao.length <= 160 ? descricao : descricao.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(imagem, Astro.site).href;
 const tituloCompleto = titulo === PERFIL.nome ? `${PERFIL.nome} · ${PERFIL.cargo}` : `${titulo} · ${PERFIL.nome}`;
@@ -39,7 +41,7 @@ const pessoa = {
     { '@type': 'CollegeOrUniversity', name: 'Instituto Federal Catarinense' },
     { '@type': 'CollegeOrUniversity', name: 'Uniavan' },
   ],
-  knowsAbout: ['Engenharia de dados', 'Análise de dados', 'Automação de processos', 'Mercado financeiro', 'Python', 'SQL', 'dbt', 'Power BI'],
+  knowsAbout: ['Engenharia de dados', 'Análise de dados', 'Automação de processos', 'Mercado financeiro', 'Renda variável', 'Opções', 'Python', 'SQL', 'dbt', 'Power BI'],
   sameAs: [PERFIL.github, PERFIL.linkedin],
 };
 ---
@@ -52,7 +54,7 @@ const pessoa = {
     <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
     <title>{tituloCompleto}</title>
-    <meta name="description" content={descricao} />
+    <meta name="description" content={resumo} />
     {!semIndice && <link rel="canonical" href={canonica} />}
     {semIndice && <meta name="robots" content="noindex" />}
     <meta name="author" content={PERFIL.nome} />

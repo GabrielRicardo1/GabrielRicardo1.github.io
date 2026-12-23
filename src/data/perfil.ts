@@ -37,6 +37,7 @@ export const EXPERIENCIAS: Experiencia[] = [
     periodo: 'mai/2026 até hoje',
     texto:
       'Desenvolvo o CX Analytics, plataforma web interna que reúne os indicadores de Customer Experience numa única visão executiva. Construo os pipelines em Python e SQL, com carga diária, que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos, e modelo os dados por trás dos KPIs para que cada número seja consistente e rastreável até a fonte. A aplicação, em Django e PostgreSQL, roda na AWS com deploy por Docker e GitHub Actions, login corporativo pelo Microsoft Entra ID e acesso por perfil. As apresentações executivas mensais saem dos dados automaticamente, com python-pptx.',
+    resultado: 'Perto de 75 horas de trabalho manual a menos por mês, cerca de 15 para cada líder das 5 áreas atendidas.',
     ferramentas: ['Python', 'SQL', 'Django', 'PostgreSQL', 'AWS', 'Docker', 'GitHub Actions', 'APIs REST', 'python-pptx', 'Power BI'],
     etapas: [
       {
@@ -57,7 +58,7 @@ export const EXPERIENCIAS: Experiencia[] = [
   },
   {
     id: 'brf',
-    empresa: 'BRF',
+    empresa: 'MBRF',
     cargo: 'Estágio em Desenvolvimento RPA',
     inicio: '2025-08',
     fim: '2026-05',

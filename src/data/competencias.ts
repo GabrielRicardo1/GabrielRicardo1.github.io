@@ -6,9 +6,10 @@ export type Prova = { rotulo: string; href: string };
 // colunas da matriz de evidências: onde cada área foi aplicada
 export const FONTES = [
   { id: 'lastro', nome: 'Lastro', href: '/projetos/lastro/' },
+  { id: 'trava', nome: 'Trava', href: '/projetos/trava/' },
   { id: 'olist', nome: 'Olist', href: '/projetos/olist/' },
   { id: 'eqi', nome: 'EQI', href: '/sobre/#eqi' },
-  { id: 'brf', nome: 'BRF', href: '/sobre/#brf' },
+  { id: 'brf', nome: 'MBRF', href: '/sobre/#brf' },
   { id: 'ensino', nome: 'Ensino', href: '/projetos/tutoriais-web/' },
   { id: 'faculdade', nome: 'Formação e certificações', href: '/sobre/#formacao' },
 ] as const;
@@ -29,7 +30,7 @@ export const AREAS: Area[] = [
     frase: 'Buscar o dado na fonte, organizar em camadas e travar o processo quando um número não fecha.',
     onde: ['lastro', 'eqi', 'brf'],
     ferramentas: [
-      { nome: 'ETL e integração de sistemas', como: 'na EQI, pipelines em Python e APIs REST com Jira, Salesforce e Marketing Cloud; na BRF, ETL em C# e SQL Server ligado ao SAP' },
+      { nome: 'ETL e integração de sistemas', como: 'na EQI, pipelines em Python e APIs REST com Jira, Salesforce e Marketing Cloud; na MBRF, ETL em C# e SQL Server ligado ao SAP' },
       { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro no Lastro, com cache e registro de cada execução' },
       { nome: 'SQL e modelagem', como: 'warehouse do Lastro em PostgreSQL; na EQI, a modelagem por trás dos KPIs executivos' },
       { nome: 'dbt e qualidade de dados', como: '60 modelos em staging, intermediate, core e consumo, com 99 testes que travam o pipeline' },
@@ -38,7 +39,7 @@ export const AREAS: Area[] = [
     provas: [
       { rotulo: 'Lastro', href: '/projetos/lastro/' },
       { rotulo: 'EQI Investimentos', href: '/sobre/#eqi' },
-      { rotulo: 'BRF', href: '/sobre/#brf' },
+      { rotulo: 'MBRF', href: '/sobre/#brf' },
     ],
   },
   {
@@ -64,13 +65,13 @@ export const AREAS: Area[] = [
     frase: 'Tirar trabalho manual e repetitivo de processos, com integração entre sistemas.',
     onde: ['brf', 'eqi'],
     ferramentas: [
-      { nome: 'C#, SQL Server e SAP ECC/GRC', como: 'automação de processos financeiros na BRF, com ETL, VBScript e SAP Script' },
+      { nome: 'C#, SQL Server e SAP ECC/GRC', como: 'automação de processos financeiros na MBRF, com ETL, VBScript e SAP Script' },
       { nome: 'Python e Playwright', como: 'automação de processos internos na EQI' },
       { nome: 'APIs REST', como: 'integrações com Jira, Salesforce e Marketing Cloud' },
-      { nome: 'BPMN e Power Automate', como: 'mapeamento de processos em BPMN na BRF; certificação Microsoft em Power Automate for Desktop' },
+      { nome: 'BPMN e Power Automate', como: 'mapeamento de processos em BPMN na MBRF; certificação Microsoft em Power Automate for Desktop' },
     ],
     provas: [
-      { rotulo: 'BRF', href: '/sobre/#brf' },
+      { rotulo: 'MBRF', href: '/sobre/#brf' },
       { rotulo: 'EQI Investimentos', href: '/sobre/#eqi' },
     ],
   },
@@ -78,9 +79,10 @@ export const AREAS: Area[] = [
     id: 'mercado',
     nome: 'Mercado financeiro',
     frase: 'Renda variável, risco e gestão de patrimônio, medidos com o cuidado que um gestor exigiria.',
-    onde: ['lastro', 'olist', 'faculdade'],
+    onde: ['lastro', 'trava', 'olist', 'faculdade'],
     ferramentas: [
       { nome: 'Certificação CPA', como: 'ANBIMA, dez/2026: produtos de investimento, perfil do investidor e suitability' },
+      { nome: 'Opções e estruturadas', como: 'no Trava, sete estruturas com ações da B3, do collar à venda coberta, com preço, gregas, teste histórico e adequação ao perfil' },
       { nome: 'Risco', como: 'VaR histórico, EWMA e FHS com backtest de Kupiec, drawdown, beta e correlação' },
       { nome: 'Carteiras e fatores', como: 'carteiras rebalanceadas fora da amostra e fatores no estilo do NEFIN' },
       { nome: 'Renda fixa e macro', como: 'curva de juros nominal e real, inflação implícita e expectativas do Focus' },
@@ -88,6 +90,7 @@ export const AREAS: Area[] = [
     ],
     provas: [
       { rotulo: 'Lastro', href: '/projetos/lastro/' },
+      { rotulo: 'Trava', href: '/projetos/trava/' },
       { rotulo: 'Olist, parte 2', href: '/projetos/olist/#solucao' },
       { rotulo: 'Certificação CPA', href: '/sobre/#formacao' },
     ],

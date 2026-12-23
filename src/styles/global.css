@@ -480,7 +480,7 @@ li::marker {
   border: 1px solid var(--linha-forte);
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--tinta-3);
@@ -580,7 +580,7 @@ li::marker {
   margin-left: 10px;
   overflow: hidden;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #8b93a1;
   white-space: nowrap;
   text-overflow: ellipsis;

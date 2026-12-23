@@ -23,7 +23,7 @@ stack:
   - { nome: pandas, uso: 'limpeza das bases do curso e das séries do SGS do Banco Central' }
   - { nome: Keras e Flask, uso: 'rede densa avaliada em janelas no tempo e servida por uma API com validação de entrada' }
   - { nome: matplotlib, uso: 'as figuras dos notebooks, com o mesmo estilo nos dez projetos' }
-  - { nome: pytest, uso: '85 testes cobrindo as anotações e os dez projetos' }
+  - { nome: pytest, uso: '85 testes cobrindo as anotações e os dez projetos, rodando no GitHub Actions a cada push' }
 
 cartao:
   problema: Os projetos do curso rodam de ponta a ponta e dão números bonitos, mas vários dos números não se sustentam.
@@ -41,7 +41,7 @@ executivo:
     inflação, atividade e câmbio do Banco Central e a uma base pública de sensores de uma fábrica de semicondutores.
   valor: >-
     Na fraude em Ethereum, o modelo do curso aprendia a forma de coleta: com um campo vazio, 1.204 de 1.335 contas
-    legítimas viravam fraude. Na expectativa de vida, sortear linhas escondia 44% do erro, e o erro para países novos
+    legítimas viravam fraude. Na expectativa de vida, sortear linhas fazia o erro parecer 30% menor (2,04 contra 2,93 anos), e o erro para países novos
     caiu de 5,07 para 2,91 anos. Com dados do Banco Central, só a inflação é previsível um mês à frente, e modelar os
     indicadores juntos não ganha de modelar cada um sozinho.
 
@@ -93,24 +93,24 @@ visual:
     - { src: analise-multivariada/correlacao-total-e-intra, titulo: Correlação de grupos, legenda: 'A correlação de 0,9 entre as variáveis some dentro dos três grupos de clientes.', simulado: true }
     - { src: analise-multivariada/tres-grupos, titulo: Três grupos de 33, legenda: 'Os grupos aparecem nos componentes principais e em blocos contínuos de linhas do arquivo.', simulado: true }
     - { src: analise-multivariada/escores-do-fator, titulo: Um fator só, legenda: 'O único fator que passa do acaso separa os clientes em dois blocos de 250.', simulado: true }
-    - { src: analise-multivariada/media-e-desvio, titulo: 'Variância, não média', legenda: 'Nas 178 colunas anonimizadas, as médias das classes são iguais e o desvio da classe positiva é cerca de seis vezes maior.' }
-    - { src: analise-multivariada/erro-acima-do-oraculo, titulo: O erro mínimo, legenda: 'Na base do curso, a regressão linear chega no piso do ruído e o Random Forest fica 44% acima no PIB.', simulado: true }
+    - { src: analise-multivariada/media-e-desvio, titulo: 'Mesma média, desvio cinco vezes maior', legenda: 'Nas 178 colunas anonimizadas, as médias das classes são iguais e o desvio da classe positiva é cerca de cinco vezes maior em cada coluna (341 contra 69).' }
+    - { src: analise-multivariada/erro-acima-do-oraculo, titulo: O erro mínimo, legenda: 'Na base do curso, a regressão linear chega no piso do ruído e a Random Forest fica 44% acima no PIB.', simulado: true }
     - { src: analise-multivariada/avaliacao-no-tempo, titulo: A estação ganha da rede, legenda: 'Em 5 janelas de 12 meses, repetir o mesmo mês do ano anterior erra menos que a rede corrigida; a da aula erra 25,24.' }
     - { src: analise-multivariada/efeito-do-desenho, titulo: Desenho amostral, legenda: 'Variância da média de cada desenho contra a amostra aleatória simples, nos 17.500 jogadores do FIFA 18.' }
 
 resultados:
   graficos: [multivariada-bcb, multivariada-umidade]
   texto: |
-    - **Fraude em Ethereum:** sem o atalho e avaliando por grupo, AUC de 0,992; para pegar 96,7% das fraudes, precisão de 84,8%. A "AUC de 97%" da aula tinha sido calculada com as classes previstas.
-    - **Expectativa de vida:** erro de 2,91 anos para 37 países fora do treino, contra 5,07 do modelo do curso.
-    - **Seleção de modelos:** Random Forest com cinco atributos, AUC de 0,994 no teste.
-    - **PCA em sensores:** qualquer número de componentes fica em AUC de 0,67, contra 0,76 do Random Forest sem PCA; treinando no passado, todos caem para 0,53 a 0,59.
-    - **Banco Central:** o VAR com mês do ano erra 17% menos que a média histórica no IPCA; atividade e câmbio não ganham da média.
-    - **Segmentação:** o cancelamento, tirado do agrupamento, valida os grupos: 3%, 55% e 91%.
-    - **API da rede:** na versão da aula, os mesmos valores em outra ordem de campos davam umidade de 2,16 em vez de 72,15, com resposta 200.
+    - Fraude em Ethereum: sem o atalho e avaliando por grupo, AUC de 0,992; para pegar 96,7% das fraudes, precisão de 84,8%. A "AUC de 0,9728" da aula tinha sido calculada com as classes previstas.
+    - Expectativa de vida: erro de 2,91 anos para 37 países fora do treino, contra 5,07 do modelo do curso.
+    - Seleção de modelos: Random Forest com cinco atributos, AUC de 0,994 no teste.
+    - PCA em sensores: de 2 a 200 componentes, a AUC fica entre 0,62 e 0,67 (0,53 com um só), contra 0,76 da Random Forest sem PCA; treinando no passado, todos caem para 0,53 a 0,59.
+    - Banco Central: o VAR com mês do ano erra 17% menos que a média histórica no IPCA; atividade e câmbio não ganham da média.
+    - Segmentação: o cancelamento, tirado do agrupamento, valida os grupos: 3%, 55% e 91%.
+    - API da rede: na versão da aula, os mesmos valores em outra ordem de campos davam umidade de 2,16 em vez de 72,15, com resposta 200.
   metricas:
     - { valor: '1.204', rotulo: 'de 1.335 contas legítimas viravam fraude pelo atalho do modelo do curso' }
-    - { valor: '44%', rotulo: 'do erro da Random Forest escondido por sortear linhas do mesmo país' }
+    - { valor: '30%', rotulo: 'menor parece o erro da Random Forest quando linhas do mesmo país caem no treino e no teste' }
     - { valor: '41%', rotulo: 'das datas de cadastro estavam com mês e dia trocados' }
     - { valor: '0,99', rotulo: 'de AUC com um único número, o desvio de cada trecho do sinal' }
 

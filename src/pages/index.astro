@@ -32,13 +32,13 @@ const pontos = [
       tipo: p.data.nivel === 'estrategico' ? ('principal' as const) : ('projeto' as const),
     })),
   { id: 'eqi', nome: 'EQI Investimentos', detalhe: 'analista de customer experience', href: '/sobre/#eqi', t: 0.38, d: 0.42, m: 0.2, tipo: 'experiencia' as const },
-  { id: 'brf', nome: 'BRF', detalhe: 'automação de processos financeiros', href: '/sobre/#brf', t: 0.62, d: 0.12, m: 0.26, tipo: 'experiencia' as const },
+  { id: 'brf', nome: 'MBRF', detalhe: 'automação de processos financeiros', href: '/sobre/#brf', t: 0.62, d: 0.12, m: 0.26, tipo: 'experiencia' as const },
 ];
 
 const trabalho = [
   { n: 'Integração', t: 'Dados de várias fontes, num fluxo só', p: 'Pipelines em Python e SQL, com carga diária, que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos.' },
   { n: 'Modelagem', t: 'Um indicador, uma definição', p: 'A modelagem por trás dos KPIs, para que cada número seja consistente entre as áreas de Customer Experience e rastreável até a fonte.' },
-  { n: 'Produto', t: 'Uma visão executiva', p: 'Uma aplicação em Django na AWS, com login corporativo e acesso por perfil, que reúne os indicadores para quem decide. As apresentações mensais saem dela prontas.' },
+  { n: 'Produto', t: 'Uma visão executiva', p: 'Uma aplicação em Django na AWS, com login corporativo e acesso por perfil, que reúne os indicadores para quem decide. As apresentações mensais saem dela prontas. Tira cerca de 15 horas por mês de trabalho manual de cada líder das 5 áreas atendidas.' },
 ];
 
 const passos = [
@@ -66,7 +66,7 @@ const passos = [
         </p>
         <div class="botoes">
           <a class="botao" href="/projetos/">Ver os projetos <Icone nome="seta" /></a>
-          <a class="botao botao--linha" href="/sobre/">Minha trajetória</a>
+          <a class="botao botao--linha" href="/mercado/">Mercado financeiro</a>
         </div>
         <p class="hero__redes">
           <a href={PERFIL.github} target="_blank" rel="noopener"><Icone nome="github" /> GitHub</a>
@@ -87,12 +87,12 @@ const passos = [
           <span>testes automáticos conferindo os dados de mercado do Lastro antes de chegarem à tela</span>
         </li>
         <li class="revelar" style="--atraso:80ms">
-          <strong class="numero">97 mil</strong>
-          <span>pedidos de e-commerce analisados para responder onde o negócio deve agir</span>
+          <strong class="numero">9.863</strong>
+          <span>montagens de operações estruturadas testadas em 79 ações da B3, desde 2015</span>
         </li>
         <li class="revelar" style="--atraso:160ms">
           <strong class="numero">+55 h</strong>
-          <span>de trabalho manual a menos por mês com automação RPA de processos financeiros na BRF</span>
+          <span>de trabalho manual a menos por mês com automação RPA de processos financeiros na MBRF</span>
         </li>
       </ul>
     </div>
@@ -104,7 +104,7 @@ const passos = [
       <header class="cabeca cabeca--lado">
         <div>
           <p class="rotulo">Projetos em destaque</p>
-          <h2>Dois produtos completos, <em>do dado bruto à tela</em></h2>
+          <h2>Três produtos completos, <em>do dado bruto à tela</em></h2>
         </div>
         <a class="link-seta" href="/projetos/">Todos os projetos <Icone nome="seta" /></a>
       </header>
@@ -239,7 +239,7 @@ const passos = [
         <div>
           <p class="rotulo">Trajetória</p>
           <h2>Da operação à automação, <em>e da automação aos dados</em></h2>
-          <p>Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros na BRF e hoje, como analista na EQI Investimentos, construo a plataforma que reúne os indicadores de Customer Experience.</p>
+          <p>Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros na MBRF e hoje, como analista na EQI Investimentos, construo a plataforma que reúne os indicadores de Customer Experience.</p>
         </div>
         <a class="link-seta" href="/sobre/">A trajetória completa <Icone nome="seta" /></a>
       </header>

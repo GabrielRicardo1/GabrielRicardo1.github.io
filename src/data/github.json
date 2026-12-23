@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-20T21:25:50.834Z",
+ "gerado_em": "2026-12-23T14:45:36.719Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
-  "repos_publicos": 14,
+  "repos_publicos": 15,
   "desde": "2022-06-03T09:45:47Z"
  },
  "repos": {
@@ -40,6 +40,34 @@
     "data": "2026-12-17T18:18:34Z",
     "sha": "57953f0",
     "url": "https://github.com/GabrielRicardo1/lastro/commit/57953f0900ccd0cdc5f6ca73c2b629d285fa7c78"
+   }
+  },
+  "trava": {
+   "url": "https://github.com/GabrielRicardo1/trava",
+   "descricao": "Operações estruturadas com ações da B3: montagem, teste histórico e adequação ao perfil",
+   "homepage": "https://gabrielricardo1.github.io/trava/",
+   "criado": "2026-12-23T14:41:54Z",
+   "atualizado": "2026-12-23T14:42:19Z",
+   "estrelas": 0,
+   "topicos": [
+    "b3",
+    "finance",
+    "javascript",
+    "options",
+    "python"
+   ],
+   "licenca": "MIT",
+   "linguagens": {
+    "JavaScript": 60708,
+    "Python": 28936,
+    "HTML": 7072
+   },
+   "commits": 1,
+   "ultimo_commit": {
+    "mensagem": "Trava: bancada de operações estruturadas com teste histórico e casos de adequação",
+    "data": "2026-12-23T14:41:31Z",
+    "sha": "80229e0",
+    "url": "https://github.com/GabrielRicardo1/trava/commit/80229e0874478272803ac6d1c5d2e975e6922a5f"
    }
   },
   "olist-storytelling": {
@@ -83,7 +111,7 @@
    "descricao": "LEGO SPIKE Prime car driven by a PS4 controller or keyboard, used to teach programming and physics to kids",
    "homepage": "https://gabrielricardo1.github.io/projetos/sciencecar/",
    "criado": "2024-09-16T22:41:14Z",
-   "atualizado": "2026-12-16T13:52:01Z",
+   "atualizado": "2026-12-22T01:34:11Z",
    "estrelas": 1,
    "topicos": [
     "education",
@@ -92,16 +120,16 @@
     "python",
     "robotics"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "Python": 1930
    },
-   "commits": 4,
+   "commits": 5,
    "ultimo_commit": {
-    "mensagem": "Rewrite README and give the photos descriptive names",
-    "data": "2026-12-16T13:46:34Z",
-    "sha": "d01fcbb",
-    "url": "https://github.com/GabrielRicardo1/sciencecar/commit/d01fcbb4f35be70c3dba2749ebffe83a8a9fc85b"
+    "mensagem": "Licença MIT",
+    "data": "2026-12-22T01:34:09Z",
+    "sha": "ae55285",
+    "url": "https://github.com/GabrielRicardo1/sciencecar/commit/ae5528553f912806c75a717df6041b34a034225b"
    }
   },
   "tutorial-primeira-aplicacao-web": {
@@ -109,7 +137,7 @@
    "descricao": "Tutorial para alunos do técnico em informática: primeira API com TypeScript, Express e SQLite no GitHub Codespaces",
    "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-07-12T11:37:38Z",
-   "atualizado": "2026-12-17T12:50:09Z",
+   "atualizado": "2026-12-22T01:34:28Z",
    "estrelas": 0,
    "topicos": [
     "beginners",
@@ -119,17 +147,17 @@
     "tutorial",
     "typescript"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "HTML": 4369,
     "TypeScript": 2320
    },
-   "commits": 42,
+   "commits": 43,
    "ultimo_commit": {
-    "mensagem": "Usa endereços de exemplo e nomes neutros nos exemplos do tutorial",
-    "data": "2026-12-17T12:50:06Z",
-    "sha": "994d39d",
-    "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
+    "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
+    "data": "2026-12-22T01:34:26Z",
+    "sha": "04cfb69",
+    "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/04cfb6904ca71581820820b0867f78e6d42f72c9"
    }
   },
   "tutorial-autenticacao-crud": {
@@ -137,7 +165,7 @@
    "descricao": "Tutorial para alunos do técnico em informática: autenticação com token, autorização e CRUD com Express e SQLite",
    "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-08-29T12:30:45Z",
-   "atualizado": "2026-12-17T12:46:31Z",
+   "atualizado": "2026-12-22T01:34:24Z",
    "estrelas": 0,
    "topicos": [
     "authentication",
@@ -147,19 +175,19 @@
     "tutorial",
     "typescript"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "CSS": 7261,
     "TypeScript": 5149,
     "HTML": 3537,
     "JavaScript": 3348
    },
-   "commits": 22,
+   "commits": 23,
    "ultimo_commit": {
-    "mensagem": "Usa endereços de exemplo nos usuários de teste",
-    "data": "2026-12-17T12:44:24Z",
-    "sha": "1b24acd",
-    "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
+    "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
+    "data": "2026-12-22T01:34:22Z",
+    "sha": "cce301a",
+    "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/cce301afab17778dc36ead85417e3a3ecaade1b3"
    }
   },
   "applied-math-statistics": {
@@ -167,7 +195,7 @@
    "descricao": "Matemática e estatística para data science em Python: recomendação com vetores, rede neural do zero, PCA na curva de juros, exercícios e anotações (curso da Data Science Academy)",
    "homepage": null,
    "criado": "2026-03-08T22:15:29Z",
-   "atualizado": "2026-12-17T17:26:13Z",
+   "atualizado": "2026-12-22T01:34:40Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -179,17 +207,17 @@
     "python",
     "statistics"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "Jupyter Notebook": 5002894,
     "Python": 89964
    },
-   "commits": 28,
+   "commits": 30,
    "ultimo_commit": {
-    "mensagem": "README com os projetos 7 a 10",
-    "data": "2026-12-17T17:26:09Z",
-    "sha": "49f346e",
-    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+    "mensagem": "Testes no GitHub Actions e licença MIT",
+    "data": "2026-12-22T01:34:38Z",
+    "sha": "c1ae096",
+    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/c1ae0968b452961d2723a8a34a03e6bdd947becf"
    }
   },
   "analise-multivariada": {
@@ -197,7 +225,7 @@
    "descricao": "Análise multivariada em Python: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering e regressão multi-target, com os erros do material documentados e dados reais de mercado e do Banco Central",
    "homepage": null,
    "criado": "2026-12-20T19:16:01Z",
-   "atualizado": "2026-12-20T21:07:46Z",
+   "atualizado": "2026-12-22T01:34:44Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -208,17 +236,17 @@
     "python",
     "statistics"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
-    "Jupyter Notebook": 6475009,
-    "Python": 71926
+    "Jupyter Notebook": 6682239,
+    "Python": 88338
    },
-   "commits": 15,
+   "commits": 18,
    "ultimo_commit": {
-    "mensagem": "Projetos 9 e 10: rede neural para a umidade e API para servir a rede",
-    "data": "2026-12-20T21:07:42Z",
-    "sha": "1c24f29",
-    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/1c24f29d3b4c63fbbe06180122edd16580ced3ed"
+    "mensagem": "Testes no GitHub Actions, licença MIT e links para o novo nome do repositório de matemática",
+    "data": "2026-12-22T01:34:42Z",
+    "sha": "ffc4728",
+    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/ffc4728c4a9add11257144e0af34c2e93b82ea44"
    }
   },
   "truck-tire-control-c": {
@@ -226,23 +254,23 @@
    "descricao": "Sistema em C para cadastro e rodízio de pneus de caminhões, com validação e desenho dos eixos em ASCII (trabalho de Algoritmos II)",
    "homepage": null,
    "criado": "2026-06-10T22:36:45Z",
-   "atualizado": "2026-12-16T13:51:54Z",
+   "atualizado": "2026-12-22T01:34:19Z",
    "estrelas": 0,
    "topicos": [
     "algorithms",
     "c",
     "matrix"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "C": 24069
    },
-   "commits": 2,
+   "commits": 3,
    "ultimo_commit": {
-    "mensagem": "Adiciona README",
-    "data": "2026-12-16T13:46:33Z",
-    "sha": "7f7866b",
-    "url": "https://github.com/GabrielRicardo1/truck-tire-control-c/commit/7f7866bbb053e20f6491049399b27e152045c709"
+    "mensagem": "Licença MIT",
+    "data": "2026-12-22T01:34:17Z",
+    "sha": "e890188",
+    "url": "https://github.com/GabrielRicardo1/truck-tire-control-c/commit/e890188d19de649bcc5d48479fa3891dc65f2b0b"
    }
   },
   "terminal-maze-c": {
@@ -250,7 +278,7 @@
    "descricao": "Jogo de labirinto no terminal em C, com bombas, pontuação e cores ANSI (trabalho de Algoritmos II)",
    "homepage": null,
    "criado": "2026-04-10T13:22:07Z",
-   "atualizado": "2026-12-16T13:51:50Z",
+   "atualizado": "2026-12-22T01:34:15Z",
    "estrelas": 0,
    "topicos": [
     "algorithms",
@@ -258,16 +286,16 @@
     "game",
     "terminal-game"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "C": 9881
    },
-   "commits": 9,
+   "commits": 10,
    "ultimo_commit": {
-    "mensagem": "Move o código para a raiz e adiciona README",
-    "data": "2026-12-16T13:46:33Z",
-    "sha": "e11d9a9",
-    "url": "https://github.com/GabrielRicardo1/terminal-maze-c/commit/e11d9a9f728026db315192db6130aff0e265ba00"
+    "mensagem": "Licença MIT",
+    "data": "2026-12-22T01:34:13Z",
+    "sha": "6b25f75",
+    "url": "https://github.com/GabrielRicardo1/terminal-maze-c/commit/6b25f75c4f7d53c02fae1205c497000f03879ea5"
    }
   },
   "CRUD-e-POO-para-Gestao-de-Funcionarios": {
@@ -275,7 +303,7 @@
    "descricao": "Cadastro de funcionários em Flask com as operações de CRUD",
    "homepage": null,
    "criado": "2024-11-25T20:44:12Z",
-   "atualizado": "2026-12-16T13:51:32Z",
+   "atualizado": "2026-12-22T01:33:58Z",
    "estrelas": 0,
    "topicos": [
     "bootstrap",
@@ -283,18 +311,18 @@
     "flask",
     "python"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "HTML": 5824,
     "Python": 2523,
     "CSS": 168
    },
-   "commits": 7,
+   "commits": 8,
    "ultimo_commit": {
-    "mensagem": "Remove cache do Python, adiciona requirements e instruções de execução",
-    "data": "2026-12-16T13:46:31Z",
-    "sha": "63cbeb5",
-    "url": "https://github.com/GabrielRicardo1/CRUD-e-POO-para-Gestao-de-Funcionarios/commit/63cbeb5e88a96fced835e2a54f318aa7a58bca9a"
+    "mensagem": "Licença MIT",
+    "data": "2026-12-22T01:33:56Z",
+    "sha": "388ffbf",
+    "url": "https://github.com/GabrielRicardo1/CRUD-e-POO-para-Gestao-de-Funcionarios/commit/388ffbf41d943cfcda08a67042b710a2c9a9fb13"
    }
   },
   "CryptoAndChallenges-python": {
@@ -302,7 +330,7 @@
    "descricao": "Python scripts for classic ciphers, algorithms and small programming challenges",
    "homepage": null,
    "criado": "2024-07-11T21:48:37Z",
-   "atualizado": "2026-12-16T13:51:35Z",
+   "atualizado": "2026-12-22T01:34:02Z",
    "estrelas": 0,
    "topicos": [
     "algorithms",
@@ -312,16 +340,16 @@
     "python",
     "vigenere-cipher"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "Python": 16123
    },
-   "commits": 17,
+   "commits": 18,
    "ultimo_commit": {
-    "mensagem": "Rewrite README as an index of the scripts",
-    "data": "2026-12-16T13:46:32Z",
-    "sha": "001b136",
-    "url": "https://github.com/GabrielRicardo1/CryptoAndChallenges-python/commit/001b13676f06ba84205359160810c30c5ce10cf0"
+    "mensagem": "Licença MIT",
+    "data": "2026-12-22T01:34:00Z",
+    "sha": "efd52c7",
+    "url": "https://github.com/GabrielRicardo1/CryptoAndChallenges-python/commit/efd52c72e95a0ceae58c6ff4185439127be0fa38"
    }
   },
   "ExerciciosAlgoritmos": {
@@ -329,74 +357,74 @@
    "descricao": "Exercícios de algoritmos em C da faculdade, organizados por assunto",
    "homepage": null,
    "criado": "2025-08-27T20:23:19Z",
-   "atualizado": "2026-12-16T13:51:39Z",
+   "atualizado": "2026-12-22T01:34:07Z",
    "estrelas": 0,
    "topicos": [
     "algorithms",
     "c",
     "exercises"
    ],
-   "licenca": null,
+   "licenca": "MIT",
    "linguagens": {
     "C": 36500
    },
-   "commits": 12,
+   "commits": 13,
    "ultimo_commit": {
-    "mensagem": "Organiza os exercícios por assunto e adiciona README",
-    "data": "2026-12-16T13:46:32Z",
-    "sha": "e4d4110",
-    "url": "https://github.com/GabrielRicardo1/ExerciciosAlgoritmos/commit/e4d41101e2454c09591fa671f9549350e839bdea"
+    "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
+    "data": "2026-12-22T01:34:05Z",
+    "sha": "e61f54f",
+    "url": "https://github.com/GabrielRicardo1/ExerciciosAlgoritmos/commit/e61f54f73e8659b0ce17767e01c389cb132eff2a"
    }
   }
  },
  "atividade": [
   {
-   "repo": "analise-multivariada",
-   "push": "2026-12-20T21:07:46Z",
-   "mensagem": "Projetos 9 e 10: rede neural para a umidade e API para servir a rede",
-   "data": "2026-12-20T21:07:42Z",
-   "sha": "1c24f29",
-   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/1c24f29d3b4c63fbbe06180122edd16580ced3ed"
+   "repo": "trava",
+   "push": "2026-12-23T14:42:19Z",
+   "mensagem": "Trava: bancada de operações estruturadas com teste histórico e casos de adequação",
+   "data": "2026-12-23T14:41:31Z",
+   "sha": "80229e0",
+   "url": "https://github.com/GabrielRicardo1/trava/commit/80229e0874478272803ac6d1c5d2e975e6922a5f"
   },
   {
    "repo": "GabrielRicardo1.github.io",
-   "push": "2026-12-20T20:19:09Z",
-   "mensagem": "Análise multivariada: página do curso com os oito projetos, linha do tempo e competências",
-   "data": "2026-12-20T20:19:03Z",
-   "sha": "f20144c",
-   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/f20144c9a7709f9aad8f27ae23af32eaded39f35"
+   "push": "2026-12-22T01:38:07Z",
+   "mensagem": "Repositórios com os novos nomes, CX Analytics na AWS, página inicial só com os trabalhos principais e licença MIT",
+   "data": "2026-12-22T01:38:05Z",
+   "sha": "769d969",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/769d969879f6951f560637366dc0018222404a1e"
   },
   {
-   "repo": "lastro",
-   "push": "2026-12-17T18:18:37Z",
-   "mensagem": "Gaveta do celular não fecha sozinha quando a tela termina de carregar",
-   "data": "2026-12-17T18:18:34Z",
-   "sha": "57953f0",
-   "url": "https://github.com/GabrielRicardo1/lastro/commit/57953f0900ccd0cdc5f6ca73c2b629d285fa7c78"
+   "repo": "analise-multivariada",
+   "push": "2026-12-22T01:34:44Z",
+   "mensagem": "Testes no GitHub Actions, licença MIT e links para o novo nome do repositório de matemática",
+   "data": "2026-12-22T01:34:42Z",
+   "sha": "ffc4728",
+   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/ffc4728c4a9add11257144e0af34c2e93b82ea44"
   },
   {
    "repo": "applied-math-statistics",
-   "push": "2026-12-17T17:26:13Z",
-   "mensagem": "README com os projetos 7 a 10",
-   "data": "2026-12-17T17:26:09Z",
-   "sha": "49f346e",
-   "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/49f346e1e1ae41f41f7fd07fb5ab80ac18dc0d52"
+   "push": "2026-12-22T01:34:40Z",
+   "mensagem": "Testes no GitHub Actions e licença MIT",
+   "data": "2026-12-22T01:34:38Z",
+   "sha": "c1ae096",
+   "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/c1ae0968b452961d2723a8a34a03e6bdd947becf"
   },
   {
    "repo": "tutorial-primeira-aplicacao-web",
-   "push": "2026-12-17T12:50:09Z",
-   "mensagem": "Usa endereços de exemplo e nomes neutros nos exemplos do tutorial",
-   "data": "2026-12-17T12:50:06Z",
-   "sha": "994d39d",
-   "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/994d39d6c050bfccb0f2b840f2e2ec05dda8ccc1"
+   "push": "2026-12-22T01:34:28Z",
+   "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
+   "data": "2026-12-22T01:34:26Z",
+   "sha": "04cfb69",
+   "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/04cfb6904ca71581820820b0867f78e6d42f72c9"
   },
   {
    "repo": "tutorial-autenticacao-crud",
-   "push": "2026-12-17T12:46:31Z",
-   "mensagem": "Usa endereços de exemplo nos usuários de teste",
-   "data": "2026-12-17T12:44:24Z",
-   "sha": "1b24acd",
-   "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/1b24acd3936f2da68c1a21bf8d1a765b7aa9b5c8"
+   "push": "2026-12-22T01:34:24Z",
+   "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
+   "data": "2026-12-22T01:34:22Z",
+   "sha": "cce301a",
+   "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/cce301afab17778dc36ead85417e3a3ecaade1b3"
   }
  ]
 }
