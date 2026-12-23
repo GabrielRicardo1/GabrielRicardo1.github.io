@@ -7,14 +7,14 @@ const lastro = 'https://gabrielricardo1.github.io/lastro/';
 const trava = 'https://gabrielricardo1.github.io/trava/';
 
 // pior resultado entre 79 ações, operação de um mês vencendo em 26/10/2026 (trava/site/dados/estudo.json)
-const piores = [{"n": "Só a ação", "v": -41.9}, {"n": "Venda coberta", "v": -38.0}, {"n": "Put protetora", "v": -14.5}, {"n": "Collar", "v": -5.0}, {"n": "Fence", "v": -31.9}, {"n": "Trava de alta", "v": -4.3}, {"n": "Venda de put", "v": -32.6}, {"n": "Capital protegido", "v": 0.0}];
+const piores = [{"n": "Só a ação", "v": -41.9}, {"n": "Venda coberta", "v": -38.5}, {"n": "Put protetora", "v": -13.4}, {"n": "Collar", "v": -5.0}, {"n": "Fence", "v": -31.9}, {"n": "Trava de alta", "v": -4.2}, {"n": "Venda de put", "v": -33.1}, {"n": "Capital protegido", "v": 0.0}];
 const maior = Math.max(...piores.map((x) => -x.v));
 const pct = (v: number) => (v === 0 ? '0%' : v.toLocaleString('pt-BR', { minimumFractionDigits: 1 }).replace('-', '−') + '%');
 
 const achados = [
   {
-    t: 'A venda coberta ganhou da ação em 68% das vezes e não rendeu mais',
-    p: 'São 9.863 montagens de 3 meses desde 2015. Média de 4,0%, contra 4,9% de quem só carregou a ação. A diferença cabe no acaso.',
+    t: 'A venda coberta ganhou da ação em 67% das vezes e rendeu menos',
+    p: 'São 9.863 montagens de 3 meses desde 2015. Média de 3,3%, contra 4,9% de quem só carregou a ação, com a vol calibrada por 1,14 milhão de opções negociadas.',
     href: trava + '#estudo', r: 'Estudo do Trava',
   },
   {
@@ -56,7 +56,7 @@ const temas = [
         <h2>O dia em que o Ibovespa caiu 13,88%</h2>
         <p>Refiz oito posições em 79 ações, montadas um mês antes e vencendo em 26/10/2026. O gráfico mostra o pior resultado de cada uma.</p>
         <p>Collar e fence são duas formas de proteção. O collar parou em 5% de perda. O fence só protege até 85% do preço, e dali para baixo a queda volta a ser do investidor.</p>
-        <p class="choque__nota">Prêmios calculados por modelo, não de mercado.</p>
+        <p class="choque__nota">Prêmios calculados por modelo, com a vol calibrada pelos prêmios negociados na B3.</p>
         <a class="link-seta" href={trava + '#estudo'}>Ver o estudo <Icone nome="diagonal" /></a>
       </div>
       <dl class="piores">

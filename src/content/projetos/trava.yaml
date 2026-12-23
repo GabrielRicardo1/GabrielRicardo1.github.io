@@ -53,7 +53,7 @@ problema:
   texto: |
     Três perguntas ficam sem resposta quando a operação é apresentada só pelo gráfico: quanto se perde no pior caso, o que se entrega em troca e o que teria acontecido se ela fosse feita sempre.
   tecnico: |
-    Nesta versão o prêmio vem de um modelo, e a conclusão depende das suposições. Por isso elas ficam expostas e o estudo mede a sensibilidade.
+    O prêmio vem de um modelo, e a conclusão depende das suposições. Por isso a vol do modelo foi calibrada pelos prêmios negociados na B3, as suposições ficam expostas e o estudo mede a sensibilidade.
 
 objetivo:
   texto: |
@@ -80,7 +80,7 @@ engenharia:
   texto: |
     Os preços vêm do Lastro, já ajustados por proventos. O motor existe duas vezes: em Python, para rodar o estudo, e em JavaScript, para a tela responder na hora.
   fluxo:
-    - { etapa: Dados, itens: [preços ajustados do Lastro, CDI] }
+    - { etapa: Dados, itens: [preços ajustados do Lastro, CDI, prêmios negociados no COTAHIST] }
     - { etapa: Motor, itens: [Black-Scholes, sorriso simplificado, sete estruturas] }
     - { etapa: Estudo, itens: [montagem mensal, sensibilidade à vol, choque de outubro] }
     - { etapa: Entrega, itens: [JSON estático, site sem framework] }
@@ -92,7 +92,7 @@ engenharia:
     - titulo: Mesmo número nas duas linguagens
       texto: 'Um teste compara Python e JavaScript em 630 combinações e no histórico de três ativos.'
   tecnico: |
-    - Volatilidade: média da realizada em 3 e 12 meses até a data da montagem, mais 10%
+    - Volatilidade: média da realizada em 3 e 12 meses até a data da montagem, sem adicional, calibrada em 1,14 milhão de opções negociadas no COTAHIST
     - Sorriso: 0,6 de vol relativa por unidade de ln(S/K)
     - Custo: 4% do prêmio por perna
     - Strikes de custo zero: bisseção sobre o prêmio da call vendida
@@ -100,11 +100,11 @@ engenharia:
 
 resultados:
   texto: |
-    A venda coberta bateu a ação em **68%** das montagens de 3 meses e, mesmo assim, não rendeu mais: **4,0%** contra **4,9%** na média. Ela entrega poucas altas, mas são as grandes. A diferença entre as médias cabe no acaso, com intervalo de 95% de -2,3 a +0,4 ponto percentual. O que se sustenta é que acertar mais vezes não virou retorno maior.
+    A venda coberta bateu a ação em **67%** das montagens de 3 meses e, mesmo assim, rendeu menos: **3,3%** contra **4,9%** na média. Ela entrega poucas altas, mas são as grandes. A diferença de -1,6 ponto percentual não se explica pelo acaso: o intervalo de 95% vai de -3,0 a -0,3. Acertar mais vezes virou retorno menor.
 
-    O collar fez o papel de seguro: quando a ação caiu mais de 10%, perdeu 5% em vez de 21%. Na média rendeu 2,1%, contra 2,4% do CDI, também sem diferença estatística. Serve para quem tem um motivo com data, não como estratégia permanente.
+    O collar fez o papel de seguro: quando a ação caiu mais de 10%, perdeu 5% em vez de 21%. Na média rendeu 2,2%, contra 2,4% do CDI, sem diferença estatística. Serve para quem tem um motivo com data para se proteger.
   metricas:
-    - { valor: '68%', rotulo: 'das vezes a venda coberta bateu a ação em 3 meses', nota: 'Sem render mais na média: 4,0% contra 4,9%' }
+    - { valor: '67%', rotulo: 'das vezes a venda coberta bateu a ação em 3 meses', nota: 'E rendeu menos na média: 3,3% contra 4,9%' }
     - { valor: '-5%', rotulo: 'foi o pior collar no vencimento de 26/10/2026', nota: 'Pior ação no mesmo mês: -42%' }
     - { valor: '-32%', rotulo: 'foi o pior fence no mesmo dia', nota: 'A proteção acaba nos 85%' }
 
@@ -112,22 +112,22 @@ aprendizados:
   texto: |
     Frequência de acerto e resultado médio contam histórias diferentes, e é comum ouvir só a primeira. Um estudo honesto mostra as duas.
   desafios:
-    - titulo: Prêmio de modelo
-      texto: 'Com prêmio calculado, a conclusão sobre a venda coberta muda com a vol suposta. O estudo mostra a conta de -10% a +30% em vez de escolher o número mais bonito.'
+    - titulo: A suposição que mudava a conclusão
+      texto: 'A primeira versão supunha a vol implícita 10% acima da realizada, e com ela a diferença da venda coberta cabia no acaso. Em 1,14 milhão de opções do COTAHIST, de 2015 a 2026, a implícita no dinheiro ficou entre 2,5% abaixo e 0,5% acima da realizada. Com o modelo calibrado, a venda coberta passou a perder da ação de forma mensurável.'
     - titulo: Uma queda que parecia erro
-      texto: 'A auditoria achou ações caindo mais de 50% em um dia. Conferido com o noticiário, não era erro: era o pregão de 26/10/2026.'
+      texto: 'A auditoria achou ações caindo mais de 50% em um dia. Conferido com o noticiário, era o pregão de 26/10/2026, e os dados ficaram como estavam.'
     - titulo: O juro escondia a perda
       texto: 'Na trava de alta, o CDI do caixa quase cobria o prêmio, e a tela chegava a mostrar perda máxima positiva. Agora a perda máxima é o prêmio inteiro, com o CDI informado à parte.'
     - titulo: Um dia que distorcia todos os outros
       texto: 'O pregão de 26/10/2026 levava a vol de BBAS3 de 43% para 68%. Na bancada ele sai da conta por padrão e volta com um toque. No estudo nada é retirado.'
-    - titulo: Nove mil janelas não são nove mil provas
-      texto: 'As janelas se sobrepõem e as ações caem juntas. O bootstrap por blocos de trimestre mostrou que a diferença entre a venda coberta e a ação cabe no acaso, e a conclusão foi reescrita.'
+    - titulo: Nove mil janelas, 46 blocos
+      texto: 'As janelas se sobrepõem e as ações caem juntas. O bootstrap sorteia trimestres inteiros, 46 blocos no prazo de 3 meses, e é ele que diz quando uma diferença cabe no acaso.'
     - titulo: Limites assumidos
       texto: 'As ações foram escolhidas por serem líquidas hoje, o que favorece a ação e a venda de put. As janelas de 3 e 6 meses se sobrepõem. Não há rolagem nem recompra.'
   proximos:
-    - Publicar a conferência do modelo contra os prêmios negociados no COTAHIST da B3 (o código já existe)
+    - Usar o sorriso medido no mercado, mais inclinado do lado das puts que o do modelo
     - Usar a grade de strikes e vencimentos listados
 
 avisos:
-  - 'Os prêmios das opções são calculados por modelo. Não são preços de mercado.'
+  - 'Os prêmios das opções são calculados por modelo, com a vol calibrada pelos prêmios negociados. Não são preços de mercado.'
   - 'Clientes e casos são fictícios. Nada aqui é recomendação de investimento.'
