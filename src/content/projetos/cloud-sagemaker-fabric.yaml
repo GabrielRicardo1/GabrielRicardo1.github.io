@@ -1,7 +1,7 @@
 titulo: Data science na nuvem com SageMaker e Fabric
-subtitulo: Orçamento de arquitetura com preços reais da AWS, busca de hiperparâmetros, limpeza no SageMaker Processing, AutoML com o Autopilot, feature store com Iceberg, o LightGBM do JumpStart, um Dataflow do Fabric com painel no lugar do Power BI e o MLflow do Fabric, refeitos para rodar e ser testados sem conta na nuvem.
+subtitulo: Orçamento de arquitetura com preços reais da AWS, busca de hiperparâmetros, limpeza no SageMaker Processing, AutoML com o Autopilot, feature store com Iceberg, o LightGBM do JumpStart, um pipeline medalhão no Fabric, um Dataflow do Fabric com painel no lugar do Power BI e o MLflow do Fabric, refeitos para rodar e ser testados sem conta na nuvem.
 resumo: >-
-  Projetos do curso de Cloud Computing para data science da Data Science Academy, em andamento. O que o curso
+  Projetos do curso de Cloud Computing para data science da Data Science Academy. O que o curso
   roda no SageMaker e no Fabric tem aqui uma versão local, com o código de nuvem ao lado e testado sem conta.
 categorias: [engenharia, ml]
 nivel: secundario
@@ -20,6 +20,7 @@ stack:
   - { nome: 'XGBoost, LightGBM e Optuna', uso: 'as buscas de hiperparâmetros do SageMaker refeitas local, nos mesmos espaços' }
   - { nome: boto3, uso: 'role, bucket, Processing Job e feature store pela API; pedidos conferidos com o moto e o Stubber do botocore' }
   - { nome: pyiceberg e DuckDB, uso: 'loja offline numa tabela Iceberg de verdade e a junção no tempo em SQL, a mesma consulta que iria para o Athena' }
+  - { nome: Delta Lake, uso: 'bronze, silver e gold em Delta com o delta-rs, e o MERGE da versão incremental do pipeline' }
   - { nome: MLflow, uso: 'experimentos e modelos registrados como no Fabric, com o tracking local' }
   - { nome: Power Query M e DAX, uso: 'a consulta do Dataflow Gen2 e as medidas do modelo escritas, com a mesma transformação rodando em pandas' }
   - { nome: Docker, uso: 'ambiente de trabalho com AWS CLI e o script de limpeza rodando com as pastas do SageMaker' }
@@ -28,7 +29,7 @@ stack:
 cartao:
   problema: O curso treina, ajusta e limpa dados no SageMaker, e sem conta na AWS nada disso dá para conferir.
   objetivo: Rodar cada projeto sem nuvem, com o código de nuvem escrito ao lado e testado contra uma AWS simulada.
-  valor: Oito projetos rodando de ponta a ponta, uma calculadora de custo publicada, e vazamentos e dados trocados no material do curso medidos.
+  valor: Nove projetos rodando de ponta a ponta, uma calculadora de custo publicada, e vazamentos e dados trocados no material do curso medidos.
 
 executivo:
   problema: >-
@@ -46,7 +47,7 @@ executivo:
 
 contexto:
   texto: |
-    O curso Cloud Computing Data Science, com Amazon SageMaker e Microsoft Fabric, é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Ele está em andamento; esta página cresce a cada projeto. Decidi não abrir conta na AWS nem usar um tenant do Fabric para o curso, então cada projeto diz o que rodou local e o que é só código de nuvem.
+    O curso Cloud Computing Data Science, com Amazon SageMaker e Microsoft Fabric, é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Estão aqui nove dos dez projetos do curso. Decidi não abrir conta na AWS nem usar um tenant do Fabric para o curso, então cada projeto diz o que rodou local e o que é só código de nuvem.
 
 solucao:
   texto: |
@@ -62,6 +63,8 @@ solucao:
 
     **LightGBM do JumpStart para um portfólio.** Os CSVs de "retornos dos ativos" são o MNIST: reconstruí os dois a partir do MNIST público, com o mesmo SHA-256 dos arquivos do curso. O "modelo pré-treinado" do JumpStart é um JSON de 240 bytes, e o treino começa do zero. A busca do curso deixa no máximo 30 rodadas e fica entre 95,0% e 96,3% de acurácia; sem busca, o padrão do próprio curso dá 97,2%. Com retornos diários de 58 ações da B3, o retorno de uma carteira de pesos conhecidos é uma conta que a regressão linear acerta exatamente; o LightGBM não prevê nada fora da faixa que viu no treino e erra 9 p.p. no Ibovespa de 12/03/2020.
 
+    **Pipeline medalhão no Fabric.** O curso leva os terremotos do USGS da API até uma camada gold, com notebooks PySpark e um pipeline do Data Factory agendado. Agendado como está, o pipeline acrescenta os mesmos eventos a cada execução: em 7 execuções diárias, a gold fica com 13.426 linhas para 1.918 terremotos. Gravei duas horas de chamadas reais à API a cada 15 minutos, e a janela de 24 horas virou 2.300 linhas para 265 eventos; a versão incremental com MERGE em Delta bate com a conferência, 265 eventos sem repetição e sem versão velha. Durante a gravação o USGS juntou dois ids do mesmo tremor perto de Adak, no Alasca, e a gold do curso contou os dois.
+
     **Dataflow Gen2 e Power BI.** A planilha de vendas do curso passa por um Dataflow do Fabric e vira um relatório do Power BI. Aqui a consulta M e as medidas DAX estão escritas, a mesma transformação roda em pandas e o relatório virou um [painel](https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projetos/09-dataflow-powerbi/painel/) com filtro cruzado. As 100 vendas são sorteio: o preço por unidade é uniforme entre R$ 10 e R$ 1.000, sem relação com o produto (a mesma calça sai de R$ 21,56 a R$ 994,11). Roupas leva 26,5% do valor vendido, e em planilhas sorteadas com as cinco categorias com a mesma chance a líder chega a essa fatia em 51% das vezes.
 
     **MLflow no Fabric.** O curso compara uma regressão linear e uma árvore de profundidade 5 na base de diabetes do scikit-learn, registrando os dois no MLflow do Fabric. Em 500 divisões 70/30, a árvore não ganha da linear no teste nenhuma vez. A divisão da aula (`random_state=0`) está entre as 5% piores para a linear: R² de teste de 0,39, contra 0,48 na média. A árvore sem `random_state` muda de resultado a cada execução, de 0,08 a 0,14 de R².
@@ -75,6 +78,7 @@ solucao:
     - script do container validado com a gramática do Python 3.9 e rodado no CI na combinação de pandas e numpy da imagem `sagemaker-scikit-learn:1.2-1`
     - loja online e offline com as regras de `PutRecord`; junção no tempo com `<` estrito; compactação e expiração de snapshots no Iceberg
     - script de treino do JumpStart (`transfer_learning.py`) lido no bucket público e repetido na máquina: mesma divisão de validação (20%, semente 200), mesmos parâmetros e parada antecipada
+    - camadas bronze, silver e gold em Delta com delta-rs e DuckDB; notebooks PySpark e o pipeline do Data Factory escritos e não executados
     - refresh e agenda do Dataflow pela API REST do Fabric, testados contra um servidor falso; as contas do painel em JavaScript conferidas contra o Python
     - 500 divisões de treino e teste e validação cruzada 5 x 20 para escolher a profundidade da árvore; o código do Fabric traduzido e não executado
     - regressão linear reestimada a cada trimestre com os 250 pregões anteriores contra LightGBM, com treino até 2019 e teste de 2020 a 2026
@@ -93,6 +97,8 @@ visual:
     - { src: cloud-sagemaker-fabric/portfolio-do-curso, titulo: O portfólio do curso, legenda: 'As primeiras linhas do teste, com os 784 "retornos dos ativos" em 28 x 28 e o "retorno do portfólio" em cima.' }
     - { src: cloud-sagemaker-fabric/busca-do-curso, titulo: A busca contra o padrão, legenda: 'Com no máximo 30 rodadas, a busca do curso fica abaixo do treino padrão sem busca.' }
     - { src: cloud-sagemaker-fabric/ibov-previsto, titulo: Retorno do Ibovespa, legenda: 'De 2020 a 2026, a regressão acompanha o índice e o LightGBM fica preso à faixa do treino.' }
+    - { src: cloud-sagemaker-fabric/agendamento, titulo: O pipeline agendado, legenda: 'Janela de 24 horas a cada 15 minutos, com a API de verdade: a gold do curso acrescenta o dia inteiro a cada rodada e os eventos continuam os mesmos.' }
+    - { src: cloud-sagemaker-fabric/revisoes, titulo: Quanto tempo um terremoto ainda é revisado, legenda: 'Eventos de 1 a 7 de novembro de 2026: 27% ainda receberam atualização depois de 30 dias; 600 deles, quase todos do Alasca, exatamente com 31 dias.' }
     - { src: cloud-sagemaker-fabric/fatias-e-sorteio, titulo: O ranking do painel, legenda: 'Todas as categorias ficam dentro da faixa do sorteio; a Loja B fica logo abaixo, mas o último lugar de cinco lojas cai tão baixo em 18% dos sorteios.', simulado: true }
     - { src: cloud-sagemaker-fabric/painel-vendas, titulo: Painel de vendas, legenda: 'O relatório do curso refeito em HTML, com a região Nordeste e a Loja A selecionadas.', simulado: true }
     - { src: cloud-sagemaker-fabric/r2-por-divisao, titulo: Uma divisão entre 500, legenda: 'R² de teste da árvore e da regressão linear em 500 divisões 70/30; a da aula está na cauda ruim da linear.' }
@@ -105,6 +111,7 @@ resultados:
     - AutoML: uma busca nas faixas do Autopilot (20 tentativas, 5 dobras) ganha do XGBoost padrão por 0,0015 de F1, em 15 de 25 dobras; a regressão logística fica em 0,878.
     - Feature store: um XGBoost treinado com o valor da loja online valida em 0,69 de AUC e entrega 0,50 com o que a loja serviria na hora da previsão. A célula de limpeza do curso apaga todos os feature groups da conta.
     - Portfólio: no Ibovespa de 2020 a 2026, a regressão reestimada a cada trimestre tem RMSE de 0,20 p.p. e R² de 0,98; o LightGBM, 0,62 p.p. e 0,84. O endpoint do curso custa US$ 0,23 por hora e só é apagado na última célula.
+    - Pipeline medalhão: dos eventos da primeira semana de novembro de 2026, 27% ainda receberam atualização depois de 30 dias (600 deles, quase todos do Alasca, exatamente com 31 dias). Uma janela fixa de reprocessamento perde essas revisões; pedir pela data de atualização pega.
     - Dataflow e Power BI: a Loja A fatura 2,2 vezes a B, e o sorteio produz essa distância em 33% das planilhas; reamostrando as linhas, Roupas fica em primeiro em 59% das vezes. A dispersão do relatório do curso desenha um ponto só, porque recebe soma contra soma sem campo de detalhe.
     - MLflow: a melhor profundidade da árvore é 2 (R² de 0,33 em validação cruzada), ainda abaixo da linear (0,48). A partir do MLflow 3.14, fora do Databricks, o scikit-learn é gravado em skops e o `log_model` do curso quebra na árvore.
   metricas:
@@ -131,9 +138,9 @@ avisos:
 # versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
 en:
   titulo: Data science in the cloud with SageMaker and Fabric
-  subtitulo: An architecture budget with real AWS prices, hyperparameter search, cleaning in SageMaker Processing, AutoML with Autopilot, a feature store on Iceberg, JumpStart's LightGBM, a Fabric Dataflow with a dashboard in place of Power BI and Fabric's MLflow, rebuilt to run and be tested without a cloud account.
+  subtitulo: An architecture budget with real AWS prices, hyperparameter search, cleaning in SageMaker Processing, AutoML with Autopilot, a feature store on Iceberg, JumpStart's LightGBM, a medallion pipeline in Fabric, a Fabric Dataflow with a dashboard in place of Power BI and Fabric's MLflow, rebuilt to run and be tested without a cloud account.
   resumo: >-
-    Projects from the Data Science Academy course on Cloud Computing for data science, in progress. What the course
+    Projects from the Data Science Academy course on Cloud Computing for data science. What the course
     runs in SageMaker and Fabric has a local version here, with the cloud code alongside it and tested without an account.
   contexto_tipo: Course
 
@@ -143,6 +150,7 @@ en:
     - { nome: 'XGBoost, LightGBM and Optuna', uso: 'the SageMaker hyperparameter searches redone locally, over the same spaces' }
     - { nome: boto3, uso: 'role, bucket, Processing Job and feature store through the API; requests checked with moto and the botocore Stubber' }
     - { nome: pyiceberg and DuckDB, uso: 'offline store in a real Iceberg table and the point-in-time join in SQL, the same query that would go to Athena' }
+    - { nome: Delta Lake, uso: 'bronze, silver and gold in Delta with delta-rs, and the MERGE in the incremental version of the pipeline' }
     - { nome: MLflow, uso: 'experiments and models registered as in Fabric, with local tracking' }
     - { nome: Power Query M and DAX, uso: 'the Dataflow Gen2 query and the model measures written out, with the same transformation running in pandas' }
     - { nome: Docker, uso: 'work environment with the AWS CLI and the cleaning script running with the SageMaker folders' }
@@ -151,7 +159,7 @@ en:
   cartao:
     problema: The course trains, tunes and cleans data in SageMaker, and without an AWS account none of it can be checked.
     objetivo: Run each project without the cloud, with the cloud code written alongside it and tested against a simulated AWS.
-    valor: Eight projects running end to end, a published cost calculator, and leaks and swapped data in the course material measured.
+    valor: Nine projects running end to end, a published cost calculator, and leaks and swapped data in the course material measured.
 
   executivo:
     problema: >-
@@ -169,7 +177,7 @@ en:
 
   contexto:
     texto: |
-      The Cloud Computing Data Science course, with Amazon SageMaker and Microsoft Fabric, is one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program. It is in progress; this page grows with each project. I decided not to open an AWS account or use a Fabric tenant for the course, so each project states what ran locally and what is cloud code only.
+      The Cloud Computing Data Science course, with Amazon SageMaker and Microsoft Fabric, is one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program. Nine of the course's ten projects are here. I decided not to open an AWS account or use a Fabric tenant for the course, so each project states what ran locally and what is cloud code only.
 
   solucao:
     texto: |
@@ -185,6 +193,8 @@ en:
 
       **JumpStart's LightGBM for a portfolio.** The "asset returns" CSVs are MNIST: I rebuilt both from the public MNIST and they come out with the same SHA-256 as the course files. JumpStart's "pretrained model" is a 240-byte JSON, and training starts from scratch. The course's search allows at most 30 rounds and lands between 95.0% and 96.3% accuracy; with no search, the course's own default gives 97.2%. With daily returns of 58 B3 stocks, the return of a portfolio with known weights is a calculation that linear regression gets exactly right; LightGBM predicts nothing outside the range it saw in training and misses the Ibovespa by 9 p.p. on March 12, 2020.
 
+      **Medallion pipeline in Fabric.** The course takes USGS earthquakes from the API to a gold layer, with PySpark notebooks and a scheduled Data Factory pipeline. Scheduled as it is, the pipeline appends the same events on every run: after 7 daily runs, the gold layer has 13,426 rows for 1,918 earthquakes. I recorded two hours of real API calls every 15 minutes, and the 24-hour window became 2,300 rows for 265 events; the incremental version with a Delta MERGE matches the check, 265 events with no repeats and no stale versions. During the recording, USGS merged two ids of the same quake near Adak, Alaska, and the course's gold layer counted both.
+
       **Dataflow Gen2 and Power BI.** The course's sales spreadsheet goes through a Fabric Dataflow and becomes a Power BI report. Here the M query and the DAX measures are written out, the same transformation runs in pandas and the report became a [dashboard](https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projetos/09-dataflow-powerbi/painel/) with cross-filtering. The 100 sales are random draws: the unit price is uniform between R$ 10 and R$ 1,000, unrelated to the product (the same pair of pants goes from R$ 21.56 to R$ 994.11). Clothing takes 26.5% of the sales value, and in spreadsheets drawn with all five categories equally likely the leader reaches that share 51% of the time.
 
       **MLflow in Fabric.** The course compares a linear regression and a depth-5 tree on scikit-learn's diabetes dataset, logging both to Fabric's MLflow. Across 500 70/30 splits, the tree never beats the linear model on the test set. The lesson's split (`random_state=0`) is among the worst 5% for the linear model: a test R² of 0.39, versus 0.48 on average. The tree without `random_state` gives a different result on each run, from 0.08 to 0.14 R².
@@ -198,6 +208,7 @@ en:
       - container script validated against the Python 3.9 grammar and run in CI with the pandas and numpy combination of the `sagemaker-scikit-learn:1.2-1` image
       - online and offline stores with the `PutRecord` rules; point-in-time join with a strict `<`; compaction and snapshot expiration in Iceberg
       - JumpStart's training script (`transfer_learning.py`) read from the public bucket and repeated locally: same validation split (20%, seed 200), same parameters and early stopping
+      - bronze, silver and gold layers in Delta with delta-rs and DuckDB; PySpark notebooks and the Data Factory pipeline written and not executed
       - Dataflow refresh and schedule through the Fabric REST API, tested against a fake server; the dashboard's JavaScript calculations checked against Python
       - 500 train/test splits and 5 x 20 cross-validation to pick the tree depth; the Fabric code translated and not executed
       - linear regression re-fit every quarter on the previous 250 trading days against LightGBM, trained through 2019 and tested from 2020 to 2026
@@ -216,6 +227,8 @@ en:
       - { titulo: The course portfolio, legenda: 'The first test rows, with the 784 "asset returns" as 28 x 28 and the "portfolio return" on top.' }
       - { titulo: The search versus the default, legenda: 'With at most 30 rounds, the course search ends up below the default training with no search.' }
       - { titulo: Ibovespa return, legenda: 'From 2020 to 2026, the regression follows the index and LightGBM stays stuck in the training range.' }
+      - { titulo: The scheduled pipeline, legenda: 'A 24-hour window every 15 minutes, with the real API: the course''s gold layer appends the whole day on every run while the events stay the same.' }
+      - { titulo: How long an earthquake keeps being revised, legenda: 'Events from November 1 to 7, 2026: 27% still received an update after 30 days; 600 of them, almost all in Alaska, at exactly 31 days.' }
       - { titulo: The dashboard ranking, legenda: 'Every category falls inside the range of the random draws; Store B sits just below it, but the last of five stores drops that low in 18% of the draws.' }
       - { titulo: Sales dashboard, legenda: 'The course report rebuilt in HTML, with the Northeast region and Store A selected.' }
       - { titulo: One split out of 500, legenda: 'Test R² of the tree and the linear regression across 500 70/30 splits; the lesson''s split is in the bad tail for the linear model.' }
@@ -228,6 +241,7 @@ en:
       - AutoML: a search over Autopilot's ranges (20 trials, 5 folds) beats default XGBoost by 0.0015 F1, in 15 of 25 folds; logistic regression gets 0.878.
       - Feature store: an XGBoost trained on the online store value validates at 0.69 AUC and delivers 0.50 with what the store would serve at prediction time. The course's cleanup cell deletes every feature group in the account.
       - Portfolio: on the Ibovespa from 2020 to 2026, the regression re-fit every quarter has an RMSE of 0.20 p.p. and an R² of 0.98; LightGBM, 0.62 p.p. and 0.84. The course endpoint costs US$ 0.23 per hour and is only deleted in the last cell.
+      - Medallion pipeline: of the events from the first week of November 2026, 27% still received an update after 30 days (600 of them, almost all in Alaska, at exactly 31 days). A fixed reprocessing window misses those revisions; querying by update time catches them.
       - Dataflow and Power BI: Store A bills 2.2 times as much as Store B, and the random draws produce that gap in 33% of the spreadsheets; resampling the rows, Clothing comes first 59% of the time. The scatter plot in the course report draws a single point, because it gets sum against sum with no detail field.
       - MLflow: the best tree depth is 2 (R² of 0.33 in cross-validation), still below the linear model (0.48). From MLflow 3.14 on, outside Databricks, scikit-learn models are saved with skops and the course's `log_model` breaks on the tree.
     metricas:

@@ -51,6 +51,10 @@
   "w": 1600,
   "h": 563
  },
+ "cloud-sagemaker-fabric/agendamento": {
+  "w": 1239,
+  "h": 505
+ },
  "cloud-sagemaker-fabric/arquivos-pequenos": {
   "w": 1344,
   "h": 463
@@ -98,6 +102,10 @@
  "cloud-sagemaker-fabric/r2-por-divisao": {
   "w": 1100,
   "h": 555
+ },
+ "cloud-sagemaker-fabric/revisoes": {
+  "w": 1182,
+  "h": 517
  },
  "cloud-sagemaker-fabric/validacao-aninhada": {
   "w": 1295,
