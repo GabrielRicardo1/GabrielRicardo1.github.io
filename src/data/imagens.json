@@ -55,6 +55,54 @@
   "w": 1600,
   "h": 563
  },
+ "business-analytics-ml/acerto-da-busca": {
+  "w": 1168,
+  "h": 508
+ },
+ "business-analytics-ml/alarmes-falsos": {
+  "w": 1036,
+  "h": 533
+ },
+ "business-analytics-ml/capa": {
+  "w": 1600,
+  "h": 900
+ },
+ "business-analytics-ml/cobertura-estoque": {
+  "w": 1267,
+  "h": 915
+ },
+ "business-analytics-ml/conversao-continente": {
+  "w": 1244,
+  "h": 614
+ },
+ "business-analytics-ml/copias-deslocadas": {
+  "w": 1498,
+  "h": 692
+ },
+ "business-analytics-ml/indices": {
+  "w": 1600,
+  "h": 516
+ },
+ "business-analytics-ml/limiar-encaminhamento": {
+  "w": 1202,
+  "h": 498
+ },
+ "business-analytics-ml/precisao-brasil": {
+  "w": 1240,
+  "h": 896
+ },
+ "business-analytics-ml/preco-cobrado": {
+  "w": 1278,
+  "h": 586
+ },
+ "business-analytics-ml/recompra-por-segmento": {
+  "w": 1188,
+  "h": 513
+ },
+ "business-analytics-ml/view-materializada": {
+  "w": 913,
+  "h": 518
+ },
  "cloud-sagemaker-fabric/agendamento": {
   "w": 1239,
   "h": 505
