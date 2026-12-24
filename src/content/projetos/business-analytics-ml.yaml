@@ -1,5 +1,5 @@
 titulo: Business analytics e machine learning
-subtitulo: Data warehouse de e-commerce no PostgreSQL, segmentação RFM com backtest de recompra, detecção de crises em EEG, prédios do Google e da Microsoft no DuckDB, teste A/B geográfico, demanda sazonal com SQL e um chatbot de suporte medido com perguntas reescritas, cada um conferido contra o material do curso.
+subtitulo: Data warehouse de e-commerce no PostgreSQL, segmentação RFM com backtest de recompra, detecção de crises em EEG, prédios do Google e da Microsoft no DuckDB, teste A/B geográfico, demanda sazonal com SQL, um chatbot de suporte medido com perguntas reescritas e sentimento de notícias com BERT, cada um conferido contra o material do curso.
 resumo: >-
   Estudos de caso e projetos do curso de business analytics e machine learning da Data Science Academy. Cada projeto
   parte de uma pergunta de negócio, e o modelo é comparado com a referência mais simples e avaliado do jeito que seria usado.
@@ -19,7 +19,8 @@ stack:
   - { nome: DuckDB, uso: 'GeoParquet lido direto do S3 com a extensão espacial, e o banco do projeto de demanda com as chaves do curso' }
   - { nome: 'scikit-learn e XGBoost', uso: 'modelos do EEG com validação cruzada por gravação e bootstrap por gravação' }
   - { nome: sentence-transformers, uso: 'embeddings multilíngues (e5-small) na busca do chatbot, comparados com o modelo do curso e com TF-IDF' }
-  - { nome: Streamlit, uso: 'app do chatbot de suporte, sem LLM' }
+  - { nome: 'PyTorch e transformers', uso: 'ajuste fino de BERT em torch puro e modelos de sentimento prontos, em validação cruzada' }
+  - { nome: Streamlit, uso: 'apps do chatbot de suporte, sem LLM, e do sentimento de notícias' }
   - { nome: JavaScript, uso: 'dashboard estático do RFM em português e inglês, com testes no node' }
   - { nome: GitHub Actions, uso: 'testes a cada push, com um PostgreSQL de serviço para os testes do warehouse' }
 
@@ -46,7 +47,7 @@ executivo:
 
 contexto:
   texto: |
-    O curso Business Analytics e Machine Learning Para Projetos de Data Science é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Estão aqui os dois estudos de caso, que viraram um data warehouse só, e seis projetos do curso. O texto dos notebooks e os gráficos estão em português; o código, em inglês.
+    O curso Business Analytics e Machine Learning Para Projetos de Data Science é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Estão aqui os dois estudos de caso, que viraram um data warehouse só, e sete projetos do curso. O texto dos notebooks e os gráficos estão em português; o código, em inglês.
 
 solucao:
   texto: |
@@ -63,6 +64,8 @@ solucao:
     **Demanda sazonal com SQL e LLM.** O curso manda ao Llama 3 uma frase por produto, sem datas e com unidades formatadas como dólar. Das dez respostas salvas, nove tratam unidade como dinheiro e sete têm números que não estavam no prompt. A previsão é cópia do estoque, e nenhum produto dura menos de 250 dias no ritmo de venda observado. Refiz em DuckDB, com os fatos calculados em SQL e um redator que só escreve números que conferem com esses fatos.
 
     **Chatbot de suporte com recomendação.** No app do curso, cada .docx do FAQ vira um pedaço só e a busca devolve os dois, então toda pergunta recebe o FAQ inteiro. Indexando por par de pergunta e resposta e medindo com 60 reescritas e 20 perguntas fora do FAQ, o modelo de embeddings do curso acerta o par em 52% a 67% das reescritas e o e5-small multilíngue em 87% a 90%. Embrulhar a pergunta no prompt do curso derruba todas as buscas. O app em Streamlit responde direto do FAQ e passa para o atendente abaixo de um limiar escolhido em validação cruzada.
+
+    **Sentimento de notícias sobre cripto.** O curso afina o `bert-base-uncased`, em inglês, em 138 frases curtas em português e chega a 46,2% em 26 frases de teste, um intervalo de 29% a 65% que inclui chutar sempre a classe mais comum. Em validação cruzada de 5 folds, a receita do curso fica em 44% e não se separa do chute. A mesma receita partindo do BERTimbau dá 70%; dois modelos de sentimento prontos, sem treino, dão 70% e 73%; e o FinBERT-PT-BR afinado nas frases do curso chega a 78% (71% a 84%). Parte do teto vem dos rótulos: 11 dos 20 pares de frases mais parecidas têm rótulos diferentes.
   tecnico: |
     - carga sintética em lote com semente fixa, `TRUNCATE ... RESTART IDENTITY`, restrições `CHECK` no faturamento e view materializada com índice único para `REFRESH CONCURRENTLY`
     - auditoria em jsonb por trigger, disparada só quando a linha muda de fato
@@ -73,6 +76,7 @@ solucao:
     - teste z de duas proporções, intervalo de Newcombe, qui-quadrado por permutação e poder por tamanho de amostra
     - checagem de cada número e data do texto gerado contra os fatos do SQL
     - limiar de encaminhamento do chatbot escolhido em validação cruzada, com sugestões de perguntas relacionadas
+    - acurácia de sentimento com intervalo de Wilson, bootstrap pareado entre modelos nos mesmos folds e frases de sonda fora do estilo do dataset
 
 visual:
   galeria:
@@ -87,6 +91,7 @@ visual:
     - { src: business-analytics-ml/cobertura-estoque, titulo: Cobertura de estoque, legenda: 'Dias que o estoque de cada produto dura no ritmo de venda observado; o que menos dura chega a 250 dias.', simulado: true }
     - { src: business-analytics-ml/acerto-da-busca, titulo: Acerto da busca do chatbot, legenda: 'Par certo em primeiro lugar nas 60 reescritas, com a pergunta pura e dentro do prompt do curso.' }
     - { src: business-analytics-ml/limiar-encaminhamento, titulo: Quando passar para o atendente, legenda: 'Similaridade do melhor par por tipo de pergunta, com o limiar abaixo do qual o bot encaminha.' }
+    - { src: business-analytics-ml/sentimento-modelos, titulo: Modelos de sentimento, legenda: 'Acurácia fora da amostra de cada modelo nas 138 frases do curso, com o intervalo de 95%.', simulado: true }
 
 resultados:
   texto: |
@@ -97,6 +102,7 @@ resultados:
     - Teste A/B: detectar 5 pontos de diferença pediria 1.377 usuários por grupo.
     - Demanda: R$ 207,6 mil dos R$ 233,7 mil em estoque (89%) estão em produtos com mais de 60 dias de venda.
     - Chatbot: com o limiar, o e5 responde certo 51% das perguntas, erra 9% e encaminha 20% que tinham resposta; o par certo aparece na tela em 53 das 60 perguntas com resposta.
+    - Sentimento: em 14 frases de sonda, o BERTimbau afinado chama "Bitcoin cai 20% em uma semana" de positiva; os dois FinBERT acertam 12 de 14.
   metricas:
     - { valor: '5,4x', rotulo: 'mais recompra nos recorrentes ativos do que na média da base, em seis meses' }
     - { valor: '60 por hora', rotulo: 'alarmes falsos com 98% de especificidade por janela de EEG', nota: 'Decidindo por gravação: 1 em 60 gravações' }
@@ -117,11 +123,12 @@ aprendizados:
 avisos:
   - 'Projetos de estudo. O warehouse usa dados sintéticos, e as coordenadas do teste A/B e as vendas do projeto de demanda vêm do curso, sem relação com clientes reais.'
   - 'Os projetos de demanda e do chatbot não chamam modelo de linguagem: o código deixa o ponto de ligar um LLM, que não foi rodado.'
+  - 'As 138 frases do projeto de sentimento foram escritas para o curso, todas com a mesma data; elas não dizem nada sobre o sentimento mexer no preço.'
 
 # versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
 en:
   titulo: Business analytics and machine learning
-  subtitulo: An e-commerce data warehouse in PostgreSQL, RFM segmentation with a repurchase backtest, seizure detection in EEG, Google and Microsoft building footprints in DuckDB, a geographic A/B test, seasonal demand with SQL and a support chatbot measured with reworded questions, each one checked against the course material.
+  subtitulo: An e-commerce data warehouse in PostgreSQL, RFM segmentation with a repurchase backtest, seizure detection in EEG, Google and Microsoft building footprints in DuckDB, a geographic A/B test, seasonal demand with SQL, a support chatbot measured with reworded questions and news sentiment with BERT, each one checked against the course material.
   resumo: >-
     Case studies and projects from the Data Science Academy course on business analytics and machine learning. Each project
     starts from a business question, and the model is compared with the simplest baseline and evaluated the way it would be used.
@@ -132,7 +139,8 @@ en:
     - { nome: DuckDB, uso: 'GeoParquet read straight from S3 with the spatial extension, and the demand project database with the course keys' }
     - { nome: 'scikit-learn and XGBoost', uso: 'EEG models with cross-validation and bootstrap by recording' }
     - { nome: sentence-transformers, uso: 'multilingual embeddings (e5-small) in the chatbot retrieval, compared with the course model and with TF-IDF' }
-    - { nome: Streamlit, uso: 'the support chatbot app, without an LLM' }
+    - { nome: 'PyTorch and transformers', uso: 'BERT fine-tuning in plain torch and off-the-shelf sentiment models, under cross-validation' }
+    - { nome: Streamlit, uso: 'apps for the support chatbot, without an LLM, and for news sentiment' }
     - { nome: JavaScript, uso: 'static RFM dashboard in Portuguese and English, with tests in node' }
     - { nome: GitHub Actions, uso: 'tests on every push, with a PostgreSQL service for the warehouse tests' }
 
@@ -159,7 +167,7 @@ en:
 
   contexto:
     texto: |
-      The course Business Analytics and Machine Learning for Data Science Projects is one of the six in the Data Science Academy's Data Scientist 4.0 program. This page covers the two case studies, which became a single data warehouse, and six of the course projects. Notebook text and charts are in Portuguese; the code is in English.
+      The course Business Analytics and Machine Learning for Data Science Projects is one of the six in the Data Science Academy's Data Scientist 4.0 program. This page covers the two case studies, which became a single data warehouse, and seven of the course projects. Notebook text and charts are in Portuguese; the code is in English.
 
   solucao:
     texto: |
@@ -176,6 +184,8 @@ en:
       **Seasonal demand with SQL and an LLM.** The course sends Llama 3 one sentence per product, with no dates and units formatted as dollars. Of the ten saved answers, nine read units as money and seven contain numbers that were not in the prompt. The forecast is a copy of stock, and no product lasts less than 250 days at the observed sales pace. I redid it in DuckDB, with the facts computed in SQL and a writer that only writes numbers that match those facts.
 
       **Support chatbot with recommendations.** In the course app, each FAQ .docx becomes a single chunk and retrieval returns both, so every question gets the whole FAQ. Indexing by question and answer pair and measuring with 60 rewordings and 20 questions outside the FAQ, the course embedding model finds the right pair for 52% to 67% of the rewordings and the multilingual e5-small for 87% to 90%. Wrapping the question in the course prompt drops every retriever. The Streamlit app answers straight from the FAQ and hands off to a human below a threshold chosen by cross-validation.
+
+      **Crypto news sentiment.** The course fine-tunes the English `bert-base-uncased` on 138 short Portuguese sentences and reaches 46.2% on 26 test sentences, an interval from 29% to 65% that includes always guessing the most common class. Under 5-fold cross-validation, the course recipe sits at 44% and cannot be told apart from guessing. The same recipe starting from BERTimbau gives 70%; two off-the-shelf sentiment models, with no training, give 70% and 73%; and FinBERT-PT-BR fine-tuned on the course sentences reaches 78% (71% to 84%). Part of the ceiling comes from the labels: 11 of the 20 most similar sentence pairs have different labels.
     tecnico: |
       - synthetic batch load with a fixed seed, `TRUNCATE ... RESTART IDENTITY`, `CHECK` constraints on revenue and a materialized view with a unique index for `REFRESH CONCURRENTLY`
       - jsonb audit by trigger, fired only when the row actually changes
@@ -186,6 +196,7 @@ en:
       - two-proportion z test, Newcombe interval, permutation chi-square and power by sample size
       - a check of every number and date in the generated text against the SQL facts
       - chatbot handoff threshold chosen by cross-validation, with related-question suggestions
+      - sentiment accuracy with a Wilson interval, paired bootstrap between models on the same folds and probe sentences outside the dataset style
 
   visual:
     galeria:
@@ -200,6 +211,7 @@ en:
       - { titulo: Stock cover, legenda: 'Days each product stock lasts at the observed sales pace; the shortest reaches 250 days.' }
       - { titulo: Chatbot retrieval accuracy, legenda: 'Right pair in first place across the 60 rewordings, with the plain question and inside the course prompt.' }
       - { titulo: When to hand off, legenda: 'Best-pair similarity by question type, with the threshold below which the bot hands off.' }
+      - { titulo: Sentiment models, legenda: 'Out-of-sample accuracy of each model on the 138 course sentences, with the 95% interval.' }
 
   resultados:
     texto: |
@@ -210,6 +222,7 @@ en:
       - A/B test: detecting a 5-point difference would take 1,377 users per group.
       - Demand: R$ 207.6 thousand of the R$ 233.7 thousand in stock (89%) sits in products with more than 60 days of sales.
       - Chatbot: with the threshold, e5 answers 51% of questions correctly, gets 9% wrong and hands off 20% that had an answer; the right pair shows on screen for 53 of the 60 answerable questions.
+      - Sentiment: on 14 probe sentences, the fine-tuned BERTimbau calls "Bitcoin cai 20% em uma semana" (Bitcoin falls 20% in a week) positive; both FinBERT models get 12 of 14 right.
     metricas:
       - { valor: '5.4x', rotulo: 'more repurchase among repeat buyers than the base average, over six months' }
       - { valor: '60 an hour', rotulo: 'false alarms with a 98% per-window EEG specificity', nota: 'Deciding per recording: 1 in 60 recordings' }
@@ -230,3 +243,4 @@ en:
   avisos:
     - 'Study projects. The warehouse uses synthetic data, and the A/B test coordinates and the demand project sales come from the course, with no relation to real customers.'
     - 'The demand and chatbot projects do not call a language model: the code leaves the point to plug in an LLM, which was not run.'
+    - 'The 138 sentences in the sentiment project were written for the course, all with the same date; they say nothing about sentiment moving prices.'
