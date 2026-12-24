@@ -128,19 +128,28 @@ export const FORMACAO_LIVRE: Curso = {
   titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
   periodo: 'em andamento',
-  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Os três primeiros estão concluídos, com os certificados abaixo.',
+  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Quatro deles estão concluídos, com os certificados abaixo.',
   andamento: true,
   en: {
     periodo: 'in progress',
     detalhe:
-      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. The first three are complete, with the certificates below.',
+      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. Four of them are complete, with the certificates below.',
   },
 };
 
 export const CURSOS: Curso[] = [
   {
+    titulo: 'Cloud Computing Data Science com Amazon SageMaker e Microsoft Fabric',
+    curto: 'Cloud com SageMaker e Fabric',
+    lugar: 'Data Science Academy',
+    periodo: 'dez/2026',
+    detalhe: '84 horas, com 92% de aproveitamento.',
+    en: { periodo: 'Dec 2026', detalhe: '84 hours, with a 92% score.' },
+    verificar: 'https://mycourse.app/wt2veeQUgnErI2dDp',
+  },
+  {
     titulo: 'Data Science para Análise Multivariada de Dados',
-    curto: 'Análise Multivariada de Dados',
+    curto: 'Análise Multivariada',
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '80 horas, com 94% de aproveitamento.',
@@ -149,7 +158,7 @@ export const CURSOS: Curso[] = [
   },
   {
     titulo: 'Matemática e Estatística Aplicada para Data Science, Machine Learning e IA',
-    curto: 'Matemática e Estatística Aplicada',
+    curto: 'Matemática e Estatística',
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '84 horas, com 92% de aproveitamento.',
