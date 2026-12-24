@@ -57,8 +57,8 @@ export const ptBR = {
   inicio: {
     descricao:
       'Portfólio de Gabriel Couto Ricardo: projetos de dados, automação e mercado financeiro contados do problema ao resultado, com demonstrações ao vivo e código aberto.',
-    titulo: 'Engenharia de dados e analytics <em>para o mercado financeiro.</em>',
-    lead: 'Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde desenvolvo a plataforma interna de indicadores da área. Estudo Sistemas de Informação, tenho a CPA da ANBIMA e levo dados e automação para onde um erro de conta custa caro: o mercado financeiro. Construo pipelines, modelos de dados testados e análises que chegam prontas para quem decide.',
+    titulo: 'Engenharia de dados e analytics <em>para decisões estratégicas.</em>',
+    lead: 'Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde desenvolvo a plataforma interna de indicadores da área. Estudo Sistemas de Informação e tenho a CPA da ANBIMA. Construo pipelines, modelos de dados testados e análises que chegam prontas para quem decide.',
     verProjetos: 'Ver os projetos',
     mercado: 'Mercado financeiro',
     curriculo: 'Currículo',

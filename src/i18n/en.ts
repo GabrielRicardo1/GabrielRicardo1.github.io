@@ -55,8 +55,8 @@ export const en: Dicionario = {
   inicio: {
     descricao:
       'Portfolio of Gabriel Couto Ricardo: data, automation and financial market projects told from the problem to the result, with live demos and open source code.',
-    titulo: 'Data engineering and analytics <em>for financial markets.</em>',
-    lead: 'I am Gabriel Couto Ricardo, a Customer Experience analyst at EQI Investimentos, where I build the team’s internal metrics platform. I study Information Systems, hold the ANBIMA CPA certification and bring data and automation to where a calculation error is expensive: financial markets. I build pipelines, tested data models and analyses that arrive ready for decision makers.',
+    titulo: 'Data engineering and analytics <em>for strategic decisions.</em>',
+    lead: 'I am Gabriel Couto Ricardo, a Customer Experience analyst at EQI Investimentos, where I build the team’s internal metrics platform. I study Information Systems and hold the ANBIMA CPA certification. I build pipelines, tested data models and analyses that arrive ready for decision makers.',
     verProjetos: 'See the projects',
     mercado: 'Financial markets',
     curriculo: 'Resume',
