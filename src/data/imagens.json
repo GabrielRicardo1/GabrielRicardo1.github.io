@@ -7,6 +7,10 @@
   "w": 1304,
   "h": 572
  },
+ "analise-multivariada/capa": {
+  "w": 1600,
+  "h": 900
+ },
  "analise-multivariada/correlacao-acoes": {
   "w": 1595,
   "h": 1405
@@ -66,6 +70,10 @@
  "cloud-sagemaker-fabric/busca-do-curso": {
   "w": 1406,
   "h": 448
+ },
+ "cloud-sagemaker-fabric/capa": {
+  "w": 1600,
+  "h": 900
  },
  "cloud-sagemaker-fabric/custo-por-camada": {
   "w": 1433,
@@ -158,6 +166,10 @@
  "matematica-estatistica/avaliacao-generos": {
   "w": 1469,
   "h": 565
+ },
+ "matematica-estatistica/capa": {
+  "w": 1600,
+  "h": 900
  },
  "matematica-estatistica/caudas-ibovespa": {
   "w": 1413,

@@ -11,7 +11,7 @@ contexto_tipo: Curso
 status: estudo
 repos: [cloud-sagemaker-fabric]
 demo: https://gabrielricardo1.github.io/cloud-sagemaker-fabric/projects/01-architecture-budget/calculator/
-capa: cloud-sagemaker-fabric/custo-por-camada
+capa: cloud-sagemaker-fabric/capa
 mapa: { t: 0.55, d: 0.4, m: 0.05 }
 
 stack:

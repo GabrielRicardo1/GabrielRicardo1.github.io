@@ -11,7 +11,7 @@ ano: 2026
 contexto_tipo: Curso
 status: estudo
 repos: [analise-multivariada]
-capa: analise-multivariada/correlacao-total-e-intra
+capa: analise-multivariada/capa
 mapa: { t: 0.25, d: 0.55, m: 0.2 }
 
 stack:
