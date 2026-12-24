@@ -102,7 +102,7 @@ solucao:
     python -m lastro carregar | transformar | simular | quant | exportar | tudo
     ```
 
-    A FastAPI chama a mesma função do exportador (`lastro.exportar.pacote`), então o site estático e a API nunca divergem. A simulação usa semente fixa, e cada linha simulada carrega `origem = 'SIMULADO'`.
+    A FastAPI chama a mesma função do exportador (`lastro.export.package`), então o site estático e a API nunca divergem. A simulação usa semente fixa, e cada linha simulada carrega `origem = 'SIMULADO'`.
 
 visual:
   texto: >-
@@ -151,7 +151,7 @@ engenharia:
         and volume_medio_21d >= 20e6   -- R$ 20 mi por dia
       order by dy_12m desc;
   tecnico: |
-    - pipeline/: ingestão (`lastro/fontes`), simulação (`lastro/simulacao`), laboratório (`lastro/quant`), consultas e export
+    - pipeline/: ingestão (`lastro/sources`), simulação (`lastro/simulation`), laboratório (`lastro/quant`), consultas e export
     - warehouse/: projeto dbt com staging, intermediate, core e consumo
     - api/: FastAPI servindo os mesmos pacotes do export
     - web/: Vite, React 19, TypeScript, React Router e Lightweight Charts
@@ -294,7 +294,7 @@ en:
       python -m lastro carregar | transformar | simular | quant | exportar | tudo
       ```
 
-      FastAPI calls the same function as the exporter (`lastro.exportar.pacote`), so the static site and the API never diverge. The simulation uses a fixed seed, and every simulated row carries `origem = 'SIMULADO'`.
+      FastAPI calls the same function as the exporter (`lastro.export.package`), so the static site and the API never diverge. The simulation uses a fixed seed, and every simulated row carries `origem = 'SIMULADO'`.
 
   visual:
     texto: >-
@@ -341,7 +341,7 @@ en:
           and volume_medio_21d >= 20e6   -- R$ 20 million per day
         order by dy_12m desc;
     tecnico: |
-      - pipeline/: ingestion (`lastro/fontes`), simulation (`lastro/simulacao`), lab (`lastro/quant`), queries and export
+      - pipeline/: ingestion (`lastro/sources`), simulation (`lastro/simulation`), lab (`lastro/quant`), queries and export
       - warehouse/: dbt project with staging, intermediate, core and consumo
       - api/: FastAPI serving the same packages as the export
       - web/: Vite, React 19, TypeScript, React Router and Lightweight Charts
