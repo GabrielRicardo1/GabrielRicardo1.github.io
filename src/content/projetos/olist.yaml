@@ -12,7 +12,7 @@ contexto_tipo: Projeto de estudo
 status: no-ar
 repos: [olist-storytelling]
 demo: https://gabrielricardo1.github.io/olist-storytelling/
-docs: https://github.com/GabrielRicardo1/olist-storytelling/blob/main/apresentacao/olist-storytelling.pdf
+docs: https://github.com/GabrielRicardo1/olist-storytelling/blob/main/presentation/olist-storytelling.pdf
 capa: olist/site
 mapa: { t: 0.14, d: 0.56, m: 0.3 }
 

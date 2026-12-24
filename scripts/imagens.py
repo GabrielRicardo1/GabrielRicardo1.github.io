@@ -18,10 +18,10 @@ LARGURAS = (800, 1600)
 
 LASTRO = ['visao', 'mercado', 'ativo', 'comparar', 'carteira', 'wealth', 'lab', 'macro', 'linhagem']
 OLIST = {
-    'figuras': ['c1-5-linha-do-tempo', 'c2-4-prazo-estimado', 'c4-1-atraso-nota', 'c3-2-parcelas',
+    'figures': ['c1-5-linha-do-tempo', 'c2-4-prazo-estimado', 'c4-1-atraso-nota', 'c3-2-parcelas',
                 'c6-1-desdobramento', 'c7-1-alvo', 'c7-10-backtest', 'c8-2-caudas', 'c8-8-carteiras',
                 'c5-1-metricas-horizontais'],
-    'apresentacao/slides': ['slide-01', 'slide-05', 'slide-12'],
+    'presentation/slides': ['slide-01', 'slide-05', 'slide-12'],
 }
 
 

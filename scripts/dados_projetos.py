@@ -92,7 +92,7 @@ def lastro(raiz):
 def olist(raiz):
     raiz = Path(raiz)
     datas = ['order_purchase_timestamp', 'order_delivered_customer_date', 'order_estimated_delivery_date']
-    df = pd.read_csv(raiz / 'dados' / 'dataset1.csv', parse_dates=datas,
+    df = pd.read_csv(raiz / 'data' / 'dataset1.csv', parse_dates=datas,
                      usecols=['order_id', 'order_status', 'payment_sequential', 'payment_value',
                               'review_score', *datas])
     df = df[~df['order_status'].isin(['canceled', 'unavailable'])]
