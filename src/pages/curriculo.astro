@@ -31,7 +31,7 @@ const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/,
 const cursosDaFormacao = CURSOS.filter((c) => c.lugar === FORMACAO_LIVRE.lugar);
 const outrosCursos = CURSOS.filter((c) => c.lugar !== FORMACAO_LIVRE.lugar);
 const horas = (c: (typeof CURSOS)[number]) => c.detalhe?.match(/^(\d+) horas/)?.[1];
-const concluidos = cursosDaFormacao.map((c) => `${c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)} h)` : ''}`).join('; ');
+const concluidos = cursosDaFormacao.map((c) => `${c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)}\u00a0h)` : ''}`).join('; ');
 
 // as competências ficam no dicionário (curriculo.itens)
 const COMPETENCIAS = t.itens;
