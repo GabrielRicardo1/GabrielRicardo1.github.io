@@ -128,19 +128,28 @@ export const FORMACAO_LIVRE: Curso = {
   titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
   periodo: 'em andamento',
-  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Quatro deles estão concluídos, com os certificados abaixo.',
+  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Cinco deles estão concluídos, com os certificados abaixo.',
   andamento: true,
   en: {
     periodo: 'in progress',
     detalhe:
-      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. Four of them are complete, with the certificates below.',
+      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. Five of them are complete, with the certificates below.',
   },
 };
 
 export const CURSOS: Curso[] = [
   {
+    titulo: 'Business Analytics e Machine Learning Para Projetos de Data Science',
+    curto: 'Business Analytics e ML',
+    lugar: 'Data Science Academy',
+    periodo: 'dez/2026',
+    detalhe: '144 horas, com 94% de aproveitamento.',
+    en: { periodo: 'Dec 2026', detalhe: '144 hours, with a 94% score.' },
+    verificar: 'https://mycourse.app/OlGbGnyVZU5hIBFUx',
+  },
+  {
     titulo: 'Cloud Computing Data Science com Amazon SageMaker e Microsoft Fabric',
-    curto: 'Cloud com SageMaker e Fabric',
+    curto: 'SageMaker e Fabric',
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '84 horas, com 92% de aproveitamento.',
@@ -167,7 +176,7 @@ export const CURSOS: Curso[] = [
   },
   {
     titulo: 'Storytelling, Dashboards e Técnicas de Apresentação para Cientistas de Dados',
-    curto: 'Storytelling e Dashboards',
+    curto: 'Storytelling',
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '72 horas, com 98% de aproveitamento.',
