@@ -90,7 +90,7 @@ solucao:
     - { titulo: Marketing, texto: 'Recompra, categorias que crescem, horários e o funil do pedido à boa avaliação.' }
     - { titulo: O setor na bolsa, texto: 'Ações de e-commerce na B3 e nos EUA, juros e dólar no período.' }
     - { titulo: Trading com machine learning, texto: 'Um notebook famoso do Kaggle reproduzido com Magazine Luiza no lugar do bitcoin.' }
-    - { titulo: Renda variável na B3, texto: 'Risco, beta, correlação, fatores, carteiras fora da amostra e VaR em 64 ações.' }
+    - { titulo: Ações na B3, texto: 'Risco, beta, correlação, fatores, carteiras fora da amostra e VaR em 64 ações.' }
   tecnico: |
     `reproduce.py` roda as oito cenas em ordem e monta a apresentação. As cenas de mercado (6 a 8) rodam sozinhas, sem o dataset da Olist:
 
