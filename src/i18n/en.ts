@@ -354,8 +354,8 @@ export const en: Dicionario = {
     altTrava: 'Trava screen with the result of a collar on PETR4 at expiration',
     choque: {
       titulo: 'The day the Ibovespa fell 13.88%',
-      p1: 'I rebuilt eight positions on 79 stocks, set up one month earlier and expiring on 10/26/2026. The chart shows the worst result of each one.',
-      p2: 'Collar and fence are two forms of protection. The collar stopped at a 5% loss. The fence only protects down to 85% of the price, and below that the fall is the investor’s again.',
+      p1: 'I rebuilt eight positions on 79 stocks, opened on 09/24 for the 11/19 expiration and marked at the 10/26/2026 close. The chart shows the worst result of each one.',
+      p2: 'Collar and fence are two forms of protection. The worst collar was down 5.7%. The fence only protects down to 85% of the price, and below that the fall is the investor’s again.',
       nota: 'Premiums calculated by a model, with vol calibrated to the premiums traded on B3.',
       link: 'See the study',
     },

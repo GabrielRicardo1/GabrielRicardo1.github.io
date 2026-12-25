@@ -100,20 +100,20 @@ engenharia:
 
 resultados:
   texto: |
-    A venda coberta bateu a ação em **67%** das montagens de 3 meses e, mesmo assim, rendeu menos: **3,3%** contra **4,9%** na média. Ela entrega poucas altas, mas são as grandes. A diferença de -1,6 ponto percentual não se explica pelo acaso: o intervalo de 95% vai de -3,0 a -0,3. Acertar mais vezes virou retorno menor.
+    A venda coberta bateu a ação em **67%** das montagens de 3 meses e, mesmo assim, rendeu menos: **3,3%** contra **4,9%** na média. Ela entrega poucas altas, mas são as grandes. A diferença de -1,6 ponto percentual não parece acaso, mas a margem é curta: o intervalo de 95% vai de -3,0 a -0,3 e, sorteando anos inteiros, de -3,2 a -0,1. Acertar mais vezes virou retorno menor. Só entram ações líquidas hoje, o que favorece a ação nesta comparação.
 
     O collar fez o papel de seguro: quando a ação caiu mais de 10%, perdeu 5% em vez de 21%. Na média rendeu 2,2%, contra 2,4% do CDI, sem diferença estatística. Serve para quem tem um motivo com data para se proteger.
   metricas:
     - { valor: '67%', rotulo: 'das vezes a venda coberta bateu a ação em 3 meses', nota: 'E rendeu menos na média: 3,3% contra 4,9%' }
-    - { valor: '-5%', rotulo: 'foi o pior collar no vencimento de 26/10/2026', nota: 'Pior ação no mesmo mês: -42%' }
-    - { valor: '-32%', rotulo: 'foi o pior fence no mesmo dia', nota: 'A proteção acaba nos 85%' }
+    - { valor: '-5,7%', rotulo: 'foi o pior collar marcado no fechamento de 26/10/2026', nota: 'Pior ação no mesmo dia: -41,9%' }
+    - { valor: '-32,9%', rotulo: 'foi o pior fence no mesmo dia', nota: 'A proteção acaba nos 85%' }
 
 aprendizados:
   texto: |
     Frequência de acerto e resultado médio contam histórias diferentes, e é comum ouvir só a primeira. Um estudo honesto mostra as duas.
   desafios:
     - titulo: A suposição que mudava a conclusão
-      texto: 'A primeira versão supunha a vol implícita 10% acima da realizada, e com ela a diferença da venda coberta cabia no acaso. Em 1,14 milhão de opções do COTAHIST, de 2015 a 2026, a implícita no dinheiro ficou entre 2,5% abaixo e 0,5% acima da realizada. Com o modelo calibrado, a venda coberta passou a perder da ação de forma mensurável.'
+      texto: 'A primeira versão supunha a vol implícita 10% acima da realizada, e com ela a diferença da venda coberta cabia no acaso. Em 1,14 milhão de opções do COTAHIST, de 2015 a 2026, a razão entre a implícita no dinheiro e a realizada ficou entre 0,975 e 1,005. Com o modelo calibrado, a venda coberta passou a perder da ação de forma mensurável.'
     - titulo: Uma queda que parecia erro
       texto: 'A auditoria achou ações caindo mais de 50% em um dia. Conferido com o noticiário, era o pregão de 26/10/2026, e os dados ficaram como estavam.'
     - titulo: O juro escondia a perda
@@ -226,20 +226,20 @@ en:
 
   resultados:
     texto: |
-      The covered call beat the stock in **67%** of the 3-month setups and still returned less: **3.3%** versus **4.9%** on average. It gives up few rallies, but they are the big ones. The -1.6 percentage point gap is not explained by chance: the 95% interval runs from -3.0 to -0.3. Being right more often turned into a lower return.
+      The covered call beat the stock in **67%** of the 3-month setups and still returned less: **3.3%** versus **4.9%** on average. It gives up few rallies, but they are the big ones. The -1.6 percentage point gap does not look like chance, but the margin is thin: the 95% interval runs from -3.0 to -0.3 and, resampling whole years, from -3.2 to -0.1. Being right more often turned into a lower return. Only stocks that are liquid today are included, which favors the stock in this comparison.
 
       The collar worked as insurance: when the stock fell more than 10%, it lost 5% instead of 21%. On average it returned 2.2%, versus 2.4% for CDI, with no statistical difference. It suits someone with a reason, and a date, to seek protection.
     metricas:
       - { valor: '67%', rotulo: 'of the time the covered call beat the stock over 3 months', nota: 'And it returned less on average: 3.3% versus 4.9%' }
-      - { valor: '-5%', rotulo: 'was the worst collar at the 10/26/2026 expiration', nota: 'Worst stock in the same month: -42%' }
-      - { valor: '-32%', rotulo: 'was the worst fence on the same day', nota: 'The protection ends at 85%' }
+      - { valor: '-5.7%', rotulo: 'was the worst collar marked at the 10/26/2026 close', nota: 'Worst stock on the same day: -41.9%' }
+      - { valor: '-32.9%', rotulo: 'was the worst put-spread collar (fence) on the same day', nota: 'The protection ends at 85%' }
 
   aprendizados:
     texto: |
       Hit rate and average result tell different stories, and it is common to hear only the first one. An honest study shows both.
     desafios:
       - titulo: The assumption that changed the conclusion
-        texto: 'The first version assumed implied vol 10% above realized, and with it the covered call gap was within chance. Across 1.14 million COTAHIST options, from 2015 to 2026, at-the-money implied vol ranged from 2.5% below to 0.5% above realized. With the calibrated model, the covered call started losing to the stock by a measurable margin.'
+        texto: 'The first version assumed implied vol 10% above realized, and with it the covered call gap was within chance. Across 1.14 million COTAHIST options, from 2015 to 2026, the ratio of at-the-money implied to realized vol ranged from 0.975 to 1.005. With the calibrated model, the covered call started losing to the stock by a measurable margin.'
       - titulo: A drop that looked like an error
         texto: 'The audit found stocks falling more than 50% in one day. Checked against the news, it was the 10/26/2026 session, and the data was left as it was.'
       - titulo: Interest was hiding the loss

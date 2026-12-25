@@ -10,9 +10,9 @@ const t = textos('mercado');
 const lastro = 'https://gabrielricardo1.github.io/lastro/';
 const trava = 'https://gabrielricardo1.github.io/trava/';
 
-// pior resultado entre 79 ações, operação de um mês vencendo em 26/10/2026 (trava/site/dados/estudo.json)
+// pior resultado entre 79 ações, posição montada em 24/09/2026 para o vencimento de 19/11/2026 e marcada no fechamento de 26/10/2026 (trava/site/data/estudo.json)
 // os nomes ficam no dicionário (mercado.piores), na mesma ordem; collar e fence (3 e 4) em destaque
-const piores = [-41.9, -38.5, -13.4, -5.0, -31.9, -4.2, -33.1, 0.0].map((v, i) => ({ n: t.piores[i], v, destaque: i === 3 || i === 4 }));
+const piores = [-41.9, -36.6, -16.8, -5.7, -32.9, -4.5, -31.3, -0.9].map((v, i) => ({ n: t.piores[i], v, destaque: i === 3 || i === 4 }));
 const maior = Math.max(...piores.map((x) => -x.v));
 const umPct = (v: number, locale: string) => (v === 0 ? '0%' : v.toLocaleString(locale, { minimumFractionDigits: 1 }).replace('-', '−') + '%');
 const pct = (v: number): Par => ({ pt: umPct(v, 'pt-BR'), en: umPct(v, 'en-US') });

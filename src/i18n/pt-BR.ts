@@ -357,8 +357,8 @@ export const ptBR = {
     altTrava: 'Tela do Trava com o resultado de um collar em PETR4 no vencimento',
     choque: {
       titulo: 'O dia em que o Ibovespa caiu 13,88%',
-      p1: 'Refiz oito posições em 79 ações, montadas um mês antes e vencendo em 26/10/2026. O gráfico mostra o pior resultado de cada uma.',
-      p2: 'Collar e fence são duas formas de proteção. O collar parou em 5% de perda. O fence só protege até 85% do preço, e dali para baixo a queda volta a ser do investidor.',
+      p1: 'Refiz oito posições em 79 ações, montadas em 24/09 para o vencimento de 19/11 e marcadas no fechamento de 26/10/2026. O gráfico mostra o pior resultado de cada uma.',
+      p2: 'Collar e fence são duas formas de proteção. O pior collar perdia 5,7%. O fence só protege até 85% do preço, e dali para baixo a queda volta a ser do investidor.',
       nota: 'Prêmios calculados por modelo, com a vol calibrada pelos prêmios negociados na B3.',
       link: 'Ver o estudo',
     },
