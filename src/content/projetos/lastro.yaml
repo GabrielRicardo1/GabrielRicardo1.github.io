@@ -116,7 +116,7 @@ visual:
     - { src: lastro/comparar, titulo: Comparador, legenda: 'Até cinco ativos lado a lado em datas alinhadas: retorno, risco, correlação e fundamentos.' }
     - { src: lastro/carteira, titulo: Carteira, legenda: 'O usuário monta ou importa a própria carteira e vê risco, concentração e proventos. Fica só no navegador.' }
     - { src: lastro/wealth, titulo: Wealth, legenda: 'Patrimônio sob custódia, captação líquida e efeito mercado por equipe.', simulado: true }
-    - { src: lastro/lab, titulo: Laboratório, legenda: 'O notebook do Kaggle reproduzido e criticado, backtest fora da amostra e teste de sorte.' }
+    - { src: lastro/lab, titulo: Laboratório, legenda: 'O notebook do Kaggle reproduzido e criticado, backtest walk-forward com retreino anual e teste de sorte.' }
     - { src: lastro/macro, titulo: Macro e juros, legenda: 'Curva nominal e real, inflação implícita, Focus e juro real.' }
     - { src: lastro/linhagem, titulo: Método, legenda: 'Linhagem interativa dos modelos do dbt, dicionário de métricas e limitações.' }
 
@@ -152,7 +152,7 @@ engenharia:
       order by dy_12m desc;
   tecnico: |
     - pipeline/: ingestão (`lastro/sources`), simulação (`lastro/simulation`), laboratório (`lastro/quant`), consultas e export
-    - warehouse/: projeto dbt com staging, intermediate, core e consumo; a camada core segue modelagem dimensional, com 3 dimensões (`dim_ativo`, `dim_empresa`, `dim_calendario`) e 8 tabelas fato
+    - warehouse/: projeto dbt com staging, intermediate, core e consumo; a camada core segue modelagem dimensional: na parte de mercado, 3 dimensões (`dim_ativo`, `dim_empresa`, `dim_calendario`) e 8 tabelas fato; a assessoria simulada tem as suas próprias
     - api/: FastAPI servindo os mesmos pacotes do export
     - web/: Vite, React 19, TypeScript, React Router e Lightweight Charts
     - Qualidade: pytest, Ruff, pre-commit e CI com lint e testes do pipeline, `dbt parse`, build do front e deploy no GitHub Pages
@@ -307,7 +307,7 @@ en:
       - { titulo: Comparison, legenda: 'Up to five assets side by side on aligned dates: return, risk, correlation and fundamentals.' }
       - { titulo: Portfolio, legenda: 'Users build or import their own portfolio and see risk, concentration and payouts. It stays in the browser only.' }
       - { titulo: Wealth, legenda: 'Assets under custody, net inflows and market effect by team.' }
-      - { titulo: Lab, legenda: 'The Kaggle notebook reproduced and critiqued, an out-of-sample backtest and a luck test.' }
+      - { titulo: Lab, legenda: 'The Kaggle notebook reproduced and critiqued, a walk-forward backtest with yearly retraining and a luck test.' }
       - { titulo: Macro and rates, legenda: 'Nominal and real curve, implied inflation, Focus and the real interest rate.' }
       - { titulo: Methodology, legenda: 'Interactive lineage of the dbt models, metrics dictionary and limitations.' }
 
@@ -342,7 +342,7 @@ en:
         order by dy_12m desc;
     tecnico: |
       - pipeline/: ingestion (`lastro/sources`), simulation (`lastro/simulation`), lab (`lastro/quant`), queries and export
-      - warehouse/: dbt project with staging, intermediate, core and consumo; the core layer follows dimensional modeling, with 3 dimensions (`dim_ativo`, `dim_empresa`, `dim_calendario`) and 8 fact tables
+      - warehouse/: dbt project with staging, intermediate, core and consumo; the core layer follows dimensional modeling: on the market side, 3 dimensions (`dim_ativo`, `dim_empresa`, `dim_calendario`) and 8 fact tables; the simulated advisory business has its own
       - api/: FastAPI serving the same packages as the export
       - web/: Vite, React 19, TypeScript, React Router and Lightweight Charts
       - Quality: pytest, Ruff, pre-commit and CI with pipeline lint and tests, `dbt parse`, front-end build and deploy to GitHub Pages

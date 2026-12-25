@@ -279,7 +279,7 @@ export const ptBR = {
     },
     backtest: {
       titulo: 'Menos queda que o Ibovespa, mas não melhor que a regra simples do notebook',
-      subtitulo: 'Backtest fora da amostra desde 2018, retreino anual, até 20 posições, caixa a CDI e 0,10% de custo por lado',
+      subtitulo: 'Backtest walk-forward desde 2018, retreino anual, até 20 posições, caixa a CDI e 0,10% de custo por lado',
       crescimento: 'R$ 1 investido',
       queda: 'Queda desde o pico',
       meta: 'Meta-modelo',
@@ -437,7 +437,7 @@ export const ptBR = {
     formacao: 'Formação',
     emAndamento: ' (em andamento)',
     andamento: 'em andamento',
-    concluidos: 'Concluídos: {lista}',
+    concluidos: 'Concluídos ({horas} h): {lista}',
     certificacao: 'Certificação {titulo}',
     competencias: 'Competências',
     itens: [

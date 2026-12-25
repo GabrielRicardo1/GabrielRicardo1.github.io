@@ -1,8 +1,8 @@
 ---
 // Currículo de uma página, montado com os mesmos dados do resto do site.
 // Na tela aparece como uma folha; na impressão (e no PDF gerado por
-// `npm run curriculo`) sai só a folha, em A4. A leitura em inglês traduz a tela;
-// a impressão e o PDF saem sempre em português (regra @media print no fim).
+// `npm run curriculo`) sai só a folha, em A4. A impressão segue a língua da tela,
+// e há um PDF para cada língua.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
@@ -18,7 +18,7 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
   return en ? { pt, en } : pt;
 };
 
-const PDF = '/curriculo-gabriel-couto-ricardo.pdf';
+const PDF = { pt: '/curriculo-gabriel-couto-ricardo.pdf', en: '/resume-gabriel-couto-ricardo.pdf' };
 
 const principais = (await getCollection('projetos'))
   .filter((p) => p.data.nivel === 'estrategico')
@@ -27,12 +27,12 @@ const principais = (await getCollection('projetos'))
 
 const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-// no currículo, os cursos da mesma escola da formação livre entram numa linha só, para caber em uma página
+// no currículo, os cursos da mesma escola da formação livre entram numa linha só, com o total de horas, para caber em uma página
 const cursosDaFormacao = CURSOS.filter((c) => c.lugar === FORMACAO_LIVRE.lugar);
 const outrosCursos = CURSOS.filter((c) => c.lugar !== FORMACAO_LIVRE.lugar);
 const horas = (c: (typeof CURSOS)[number]) => c.detalhe?.match(/^(\d+) horas/)?.[1];
-const listaCursos = (l: 'pt' | 'en') =>
-  cursosDaFormacao.map((c) => `${(l === 'en' ? c.en.curto : undefined) ?? c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)}\u00a0h)` : ''}`).join('; ');
+const listaCursos = (l: 'pt' | 'en') => cursosDaFormacao.map((c) => (l === 'en' ? c.en.curto : undefined) ?? c.curto ?? c.titulo).join('; ');
+const horasTotais = cursosDaFormacao.reduce((s, c) => s + Number(horas(c) ?? 0), 0);
 const concluidos = { pt: listaCursos('pt'), en: listaCursos('en') };
 
 // as competências ficam no dicionário (curriculo.itens)
@@ -44,7 +44,10 @@ const COMPETENCIAS = t.itens;
     <div class="cv-acoes largura">
       <p class="rotulo"><T t={t.rotulo} /></p>
       <div class="botoes">
-        <a class="botao" href={PDF} download>
+        <a class="botao" href={PDF.pt} download data-l="pt">
+          <T t={t.baixar} /> <Icone nome="baixar" />
+        </a>
+        <a class="botao" href={PDF.en} download data-l="en" lang="en">
           <T t={t.baixar} /> <Icone nome="baixar" />
         </a>
         <button class="botao botao--linha" type="button" data-imprimir><T t={t.imprimir} /></button>
@@ -146,7 +149,7 @@ const COMPETENCIAS = t.itens;
             <strong><T t={c(FORMACAO_LIVRE, 'titulo')} /></strong>
             <span>{FORMACAO_LIVRE.lugar} · <T t={t.andamento} /></span>
             {cursosDaFormacao.length > 0 && (
-              <span><T t={preencher(t.concluidos, { lista: concluidos })} /></span>
+              <span><T t={preencher(t.concluidos, { lista: concluidos, horas: horasTotais })} /></span>
             )}
           </div>
           {
@@ -409,6 +412,11 @@ const COMPETENCIAS = t.itens;
       line-height: 1.29;
     }
 
+    /* o texto em inglês sai umas linhas mais longo; a entrelinha um pouco menor mantém uma página */
+    :global(html[lang='en']) .folha {
+      line-height: 1.25;
+    }
+
     .cv-topo {
       padding-bottom: 12px;
     }
@@ -466,15 +474,6 @@ const COMPETENCIAS = t.itens;
 
     .folha a {
       text-decoration: none;
-    }
-
-    /* o currículo impresso sai sempre em português, mesmo com a tela em inglês */
-    :global(html[lang='en']) .folha :global(t-pt) {
-      display: contents !important;
-    }
-
-    :global(html[lang='en']) .folha :global(t-en) {
-      display: none !important;
     }
   }
 </style>

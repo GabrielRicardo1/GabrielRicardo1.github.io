@@ -277,7 +277,7 @@ export const en: Dicionario = {
     },
     backtest: {
       titulo: 'A smaller drawdown than the Ibovespa, but no better than the notebook\'s simple rule',
-      subtitulo: 'Out-of-sample backtest since 2018, yearly retraining, up to 20 positions, cash at CDI and 0.10% cost per side',
+      subtitulo: 'Walk-forward backtest since 2018, yearly retraining, up to 20 positions, cash at CDI and 0.10% cost per side',
       crescimento: 'R$ 1 invested',
       queda: 'Drawdown from the peak',
       meta: 'Meta-model',
@@ -422,8 +422,8 @@ export const en: Dicionario = {
     titulo: 'Resume',
     descricao: 'Resume of {nome}: data, automation and financial markets. Experience, projects, education and certifications.',
     rotulo: 'Resume',
-    baixar: 'Download PDF (in Portuguese)',
-    imprimir: 'Print (in Portuguese)',
+    baixar: 'Download PDF',
+    imprimir: 'Print',
     folha: 'Resume of {nome}',
     resumo:
       'I work in data engineering and automation: Python and SQL pipelines, systems integration, metrics modeling and web applications that deliver data ready for decision makers. I am a Customer Experience analyst at EQI Investimentos and before that automated financial processes at MBRF with RPA. In my personal projects I take the method to financial markets, with data from B3, CVM and the Central Bank, dbt, tests and machine learning. I hold the ANBIMA CPA.',
@@ -433,7 +433,7 @@ export const en: Dicionario = {
     formacao: 'Education',
     emAndamento: ' (in progress)',
     andamento: 'in progress',
-    concluidos: 'Completed: {lista}',
+    concluidos: 'Completed ({horas} h): {lista}',
     certificacao: '{titulo} certification',
     competencias: 'Skills',
     itens: [
@@ -441,7 +441,7 @@ export const en: Dicionario = {
       { area: 'BI and analysis', itens: 'Power BI, executive KPIs, exploratory analysis, data visualization' },
       { area: 'Automation', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
       { area: 'Development', itens: 'Django, FastAPI, React, TypeScript, REST APIs, AWS, Docker, GitHub Actions' },
-      { area: 'ML and finance', itens: 'scikit-learn, XGBoost, SHAP, backtesting, VaR, fixed income and equities, options' },
+      { area: 'ML and finance', itens: 'scikit-learn, XGBoost, SHAP, backtesting, VaR, fixed income, equities, options' },
     ],
     rodape: 'Projects told in detail, with live demos, at',
   },

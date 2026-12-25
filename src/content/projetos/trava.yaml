@@ -47,7 +47,7 @@ contexto:
   texto: |
     O Lastro já cobria preços, balanços, juros e risco. Faltavam as opções: como uma estrutura é montada, quanto custa e como teria se comportado.
 
-    Em 26 de outubro de 2026 o Ibovespa caiu 13,88% num pregão. É o tipo de dia que separa quem entendeu a operação de quem só ouviu o nome dela.
+    Em 26 de outubro de 2026 o Ibovespa caiu 13,88% num pregão. Num dia assim, a perda de cada estrutura depende do que o cliente montou, e não do nome da operação.
 
 problema:
   texto: |
@@ -174,7 +174,7 @@ en:
     texto: |
       Lastro already covered prices, financial statements, interest rates and risk. Options were missing: how a structure is built, what it costs and how it would have behaved.
 
-      On October 26, 2026 the Ibovespa fell 13.88% in a single session. It is the kind of day that separates those who understood the trade from those who only heard its name.
+      On October 26, 2026 the Ibovespa fell 13.88% in a single session. On a day like that, each structure's loss depends on what the client actually set up, not on the trade's name.
 
   problema:
     texto: |

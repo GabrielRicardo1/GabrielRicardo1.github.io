@@ -1,9 +1,9 @@
-// Gera o currículo em PDF a partir da página /curriculo/ já construída.
+// Gera o currículo em PDF, em português e em inglês, a partir da página /curriculo/ já construída.
 //
 //   npm run build && npm run curriculo
 //
 // Sobe um servidor estático em dist/, abre a página no Edge ou no Chrome
-// (playwright-core) e imprime em A4. O PDF vai para public/, para entrar nos
+// (playwright-core) e imprime em A4 nas duas línguas (?lang=pt e ?lang=en). Os PDFs vão para public/, para entrar nos
 // próximos builds, e também para dist/, para o build atual.
 // Rode de novo sempre que mudar experiência, formação ou projetos principais.
 
@@ -14,7 +14,10 @@ import { chromium } from 'playwright-core';
 
 const raiz = resolve(import.meta.dirname, '..');
 const dist = join(raiz, 'dist');
-const NOME = 'curriculo-gabriel-couto-ricardo.pdf';
+const VERSOES = [
+  { lang: 'pt', nome: 'curriculo-gabriel-couto-ricardo.pdf' },
+  { lang: 'en', nome: 'resume-gabriel-couto-ricardo.pdf' },
+];
 
 if (!existsSync(join(dist, 'curriculo', 'index.html'))) {
   console.error('dist/curriculo/ não existe. Rode "npm run build" antes.');
@@ -47,17 +50,23 @@ if (!navegador) {
   process.exit(1);
 }
 
-const pagina = await navegador.newPage();
-await pagina.goto(`http://127.0.0.1:${porta}/curriculo/`, { waitUntil: 'networkidle' });
-await pagina.evaluate(() => document.fonts.ready);
-await pagina.emulateMedia({ media: 'print' });
-const pdf = await pagina.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
-const paginas = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-
-writeFileSync(join(raiz, 'public', NOME), pdf);
-writeFileSync(join(dist, NOME), pdf);
+let passou = false;
+for (const { lang, nome } of VERSOES) {
+  // contexto novo a cada língua, para a escolha guardada no localStorage não vazar de uma para a outra
+  const contexto = await navegador.newContext();
+  const pagina = await contexto.newPage();
+  await pagina.goto(`http://127.0.0.1:${porta}/curriculo/?lang=${lang}`, { waitUntil: 'networkidle' });
+  await pagina.evaluate(() => document.fonts.ready);
+  await pagina.emulateMedia({ media: 'print' });
+  const pdf = await pagina.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+  const paginas = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+  writeFileSync(join(raiz, 'public', nome), pdf);
+  writeFileSync(join(dist, nome), pdf);
+  await contexto.close();
+  console.log(`${nome}: ${(pdf.length / 1024).toFixed(0)} KB, ${paginas} página(s)`);
+  if (paginas > 1) passou = true;
+}
 await navegador.close();
 servidor.close();
 
-console.log(`${NOME}: ${(pdf.length / 1024).toFixed(0)} KB, ${paginas} página(s)`);
-if (paginas > 1) console.warn('Aviso: passou de uma página. Enxugue o texto ou ajuste o CSS de impressão.');
+if (passou) console.warn('Aviso: passou de uma página. Enxugue o texto ou ajuste o CSS de impressão.');

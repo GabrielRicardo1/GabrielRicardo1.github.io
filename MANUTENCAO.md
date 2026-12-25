@@ -91,7 +91,7 @@ npm run build
 npm run curriculo
 ```
 
-A página `/curriculo/` é montada com os mesmos dados de `src/data/perfil.ts` e dos projetos principais. O comando imprime essa página em A4 e grava `public/curriculo-gabriel-couto-ricardo.pdf`, que vai junto no próximo deploy. O PDF não é gerado no deploy: rode de novo e faça commit sempre que mudar experiência, formação, certificações ou os projetos principais. Se passar de uma página, o comando avisa.
+A página `/curriculo/` é montada com os mesmos dados de `src/data/perfil.ts` e dos projetos principais. O comando imprime essa página em A4 nas duas línguas e grava `public/curriculo-gabriel-couto-ricardo.pdf` e `public/resume-gabriel-couto-ricardo.pdf`, que vão juntos no próximo deploy. Os PDFs não são gerados no deploy: rode de novo e faça commit sempre que mudar experiência, formação, certificações ou os projetos principais. Se passar de uma página, o comando avisa.
 
 ## Perfil, experiência e competências
 

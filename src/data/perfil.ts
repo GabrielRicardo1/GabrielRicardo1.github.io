@@ -47,7 +47,7 @@ export const EXPERIENCIAS: Experiencia[] = [
       cargo: 'Customer Experience Analyst',
       periodo: 'Aug 2026 to present',
       texto:
-        'I build CX Analytics, an internal web platform that brings the Customer Experience metrics together in a single executive view. I build the daily-loaded Python and SQL pipelines that bring in data from Jira, Salesforce, Marketing Cloud and the corporate databases, and I model the data behind the KPIs so every number is consistent and traceable to its source. The application, in Django and PostgreSQL, runs on AWS with deployment through Docker and GitHub Actions, corporate login through Microsoft Entra ID and role-based access. The monthly executive presentations are generated from the data automatically, with python-pptx.',
+        'I develop CX Analytics, an internal web platform that brings the Customer Experience metrics into one executive view. I build its daily Python and SQL pipelines from Jira, Salesforce, Marketing Cloud and the corporate databases, and model the data behind the KPIs so every number is consistent and traceable to its source. The app, in Django and PostgreSQL, runs on AWS with Docker and GitHub Actions deploys, Microsoft Entra ID login and role-based access. The monthly executive presentations are generated from the data with python-pptx.',
       resultado: 'Close to 75 fewer hours of manual work per month, about 15 for each leader of the 5 teams served.',
     },
     etapas: [
