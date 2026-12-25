@@ -343,6 +343,58 @@
   "w": 1600,
   "h": 1600
  },
+ "series-temporais-spark/alarmes-maquina": {
+  "w": 1600,
+  "h": 679
+ },
+ "series-temporais-spark/ano-copiado": {
+  "w": 1392,
+  "h": 488
+ },
+ "series-temporais-spark/capa": {
+  "w": 1600,
+  "h": 900
+ },
+ "series-temporais-spark/chuva-soja": {
+  "w": 1296,
+  "h": 614
+ },
+ "series-temporais-spark/energia-horizonte": {
+  "w": 1134,
+  "h": 565
+ },
+ "series-temporais-spark/erro-distancia": {
+  "w": 1031,
+  "h": 583
+ },
+ "series-temporais-spark/erro-validacao-semanal": {
+  "w": 1296,
+  "h": 565
+ },
+ "series-temporais-spark/faturamento-produto": {
+  "w": 1200,
+  "h": 630
+ },
+ "series-temporais-spark/granger-pares": {
+  "w": 1471,
+  "h": 540
+ },
+ "series-temporais-spark/granger-versoes": {
+  "w": 1471,
+  "h": 609
+ },
+ "series-temporais-spark/indice-por-tipo": {
+  "w": 1600,
+  "h": 514
+ },
+ "series-temporais-spark/pico-em-dezembro": {
+  "w": 1285,
+  "h": 511
+ },
+ "series-temporais-spark/varejo-por-ano": {
+  "w": 1250,
+  "h": 534
+ },
  "trava/estudo": {
   "w": 1600,
   "h": 1000

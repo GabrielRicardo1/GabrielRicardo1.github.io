@@ -128,12 +128,12 @@ export const FORMACAO_LIVRE: Curso = {
   titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
   periodo: 'em andamento',
-  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Cinco deles estão concluídos, com os certificados abaixo.',
+  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Cinco deles estão concluídos, com os certificados abaixo, e os projetos do sexto, de séries temporais, já estão publicados.',
   andamento: true,
   en: {
     periodo: 'in progress',
     detalhe:
-      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. Five of them are complete, with the certificates below.',
+      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. Five of them are complete, with the certificates below, and the projects from the sixth, on time series, are already published.',
   },
 };
 

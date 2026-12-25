@@ -1,0 +1,241 @@
+titulo: Séries temporais e real-time analytics com Spark
+subtitulo: Usuários ativos de um site, vendas mensais com Spark ML, testes estatísticos no Dow 30, consumo de energia da indústria de alimentos, preço de imóveis em datas irregulares, anomalias de sensores em streaming, safras com um LLM aberto e um pipeline do PostgreSQL ao Databricks, cada modelo comparado com a previsão ingênua.
+resumo: >-
+  Projetos do curso de séries temporais e real-time analytics com Apache Spark e Databricks da Data Science Academy.
+  Todo modelo é avaliado só em dados posteriores à origem da previsão e comparado com a ingênua e a ingênua sazonal.
+categorias: [ml, engenharia]
+nivel: secundario
+ordem: 9
+ano: 2026
+contexto_tipo: Curso
+status: estudo
+repos: [series-temporais-spark]
+capa: series-temporais-spark/capa
+mapa: { t: 0.4, d: 0.5, m: 0.1 }
+
+stack:
+  - { nome: PySpark, uso: 'Spark ML, backtests por série com applyInPandas e mapInPandas, e Structured Streaming com foreachBatch' }
+  - { nome: 'statsmodels, pmdarima e arch', uso: 'ARIMA, SARIMAX, Holt-Winters, testes de raiz unitária, Granger com erros robustos e GARCH' }
+  - { nome: TensorFlow, uso: 'autoencoder LSTM do projeto de sensores' }
+  - { nome: Docker Compose, uso: 'cluster standalone com master, dois workers e history server, que roda os jobs dos projetos no CI' }
+  - { nome: PostgreSQL, uso: 'origem do pipeline do estudo de caso, lida pelo Spark via JDBC' }
+  - { nome: transformers, uso: 'Qwen2.5 rodado localmente dentro das tarefas do Spark, sem API paga' }
+  - { nome: GitHub Actions, uso: 'testes a cada push, incluindo os que gravam arquivos e o streaming, e um job que sobe o cluster' }
+
+cartao:
+  problema: Os modelos do curso são avaliados com linhas sorteadas ou contra nenhuma referência, e várias bases são ruído ou cópia de outra série.
+  objetivo: Refazer cada projeto avaliando só no futuro, contra a previsão ingênua, e repetir a pergunta numa série pública.
+  valor: Erros do material medidos, modelos que ganham ou empatam com a ingênua dito com números, e jobs que rodam num cluster de verdade.
+
+executivo:
+  problema: >-
+    Em série temporal, sortear linhas para o teste deixa o modelo ver o futuro, e um modelo sem referência pode
+    parecer bom mesmo perdendo para "repetir o mesmo mês do ano passado". Nos notebooks do curso as duas coisas
+    acontecem, e boa parte das bases é sintética.
+  solucao: >-
+    Refiz cada projeto seguindo as aulas e avaliei com janela expansiva, contra a ingênua e a ingênua sazonal, com
+    MASE. Quando a base do curso era ruído ou uma série conhecida com outras datas, repeti a pergunta em dados
+    públicos: ONS, EPE, IBGE, B3 pelo Yahoo, Wikimedia, NAB e NASA POWER. Os jobs de Spark rodam também num cluster
+    multinó em Docker, no CI.
+  valor: >-
+    Testado no futuro, o R² do modelo de vendas do curso cai de 0,84 para 0,18. A causalidade de Granger entre
+    Microsoft e Apple some no retorno com o mercado como controle. No consumo de energia de São Paulo, um SARIMA lido
+    na ACF erra 4,3% ao mês contra 5,4% da ingênua sazonal; numa máquina com quatro falhas rotuladas, um limite
+    tirado da semana de treino pega as quatro com cinco alarmes falsos.
+
+contexto:
+  texto: |
+    O curso Modelagem de Séries Temporais e Real-Time Analytics com Apache Spark e Databricks é um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy. Estão aqui sete dos dez projetos, o cluster Spark multinó do capítulo 8 e a primeira parte do estudo de caso com Databricks; os projetos 3, 7 e 10 e a segunda parte do estudo de caso ficaram de fora. O texto dos notebooks e os gráficos estão em português; o código, em inglês.
+
+solucao:
+  texto: |
+    **Usuários ativos em um site.** A base horária do curso é o JetRail com as datas deslocadas 9 anos, e a mensal é a AirPassengers com datas de 2013 a 2024. O curso compara RMSE em log com RMSE em usuários; na mesma escala, o ARIMA empata com a ingênua e a ingênua sazonal de 24 horas ganha dos cinco modelos do curso. Em 13 semanas de validação, um modelo de hora da semana com tendência erra 67 usuários por hora, contra 85 da ingênua sazonal semanal e 139 do SARIMAX do curso, e também ganha nas visualizações horárias da Wikipédia.
+
+    **Vendas mensais com PySpark.** As "vendas" são de novo a AirPassengers. Com `randomSplit`, o modelo do curso tem R² de 0,75 a 0,88 conforme a semente; treinado até 2021 e testado de 2022 a 2024, 0,18. O mês entra como número de 1 a 12, então o pico do ano tem que cair em dezembro, e a série tem pico em julho. Um pipeline do Spark ML com log, tendência e mês em one-hot erra 56% menos que a ingênua sazonal. Nas vendas do varejo da PMC do IBGE, a mesma regressão vence até 2014 e empata com a ingênua sazonal de 2015 a 2026.
+
+    **Testes estatísticos em ações.** O curso testa Granger nos preços de Microsoft e Apple e acha p abaixo de 0,001. Preço tem raiz unitária; no retorno, com erros robustos e o SPY como controle, o p vai a 0,48, e a Microsoft não melhora a previsão da Apple fora da amostra. Nos 870 pares do Dow 30, rodados em paralelo com `mapInPandas`, 203 testes dão p abaixo de 0,05 quando o acaso daria uns 43; com o SPY, 98; depois da correção de Benjamini-Hochberg, sobra um par.
+
+    **Demanda de energia na indústria de alimentos.** Os arquivos do curso são ruído branco, sem autocorrelação, sazonalidade, tendência nem efeito da temperatura. Com o consumo faturado da indústria de alimentos por estado, da EPE, o SARIMA(0,1,1)(0,1,1) lido na ACF erra 4,3% ao mês em São Paulo contra 5,4% da ingênua sazonal, e o auto_arima refeito a cada origem erra 4,8%. A temperatura não ajuda nem quando o valor futuro é conhecido. Nos 22 estados, distribuídos no Spark com `applyInPandas`, o erro pesado pelo consumo fica em 4,2% contra 5,4%.
+
+    **Preço de imóveis em datas irregulares.** O último ano do arquivo do curso é cópia do anterior: 2.859 de 2.863 vendas repetem o mesmo dia um ano antes. Com as vendas reais, de 2013 a 2022 as casas subiram 40% e os apartamentos 13%, e a média do curso esconde 7 pontos da alta porque a fatia de apartamentos dobrou. Venda a venda, a regressão do curso erra 19,4% na mediana, contra 14,2% da mediana recente do mesmo tipo e número de quartos.
+
+    **Anomalias em sensores IoT em tempo real.** Os dados do curso são 100 sorteios normais escritos em 2 ms, e com sequências de um passo o erro do autoencoder LSTM só mede a distância ao centro do treino. Na temperatura de uma máquina do NAB, com 4 falhas rotuladas e treino na primeira semana, o pipeline do curso pega 2; a rede com janelas de 3 horas pega as 4 com 30 a 44 alarmes falsos em dez semanas; um limite inferior tirado da mesma semana pega as 4 com 5. O streaming lê de um socket e decide a cada lote com `foreachBatch`.
+
+    **Safras com PySpark e LLM.** Na base do curso o crescimento não depende de nada: R² abaixo de 1% por cultura, e a melhor faixa fica dentro do que 500 embaralhamentos produzem. Mesmo assim, com o prompt do curso, dois modelos Qwen chamam as médias de julho de "ideais". Com os rendimentos municipais do IBGE e o clima da NASA POWER, a chuva de dezembro a fevereiro move a soja gaúcha em 18% por mm/dia, e somada à tendência reduz o erro da estimativa estadual durante a safra de 28% para 17%. O Qwen2.5-0.5B, rodado dentro das tarefas do Spark, errou o sentido de algum número em 17 das 18 notas.
+
+    **Pipeline PostgreSQL, Airbyte e Databricks.** O Airbyte grava NUMERIC(10,2) como decimal(38,10) e o curso converte o faturamento para float. O pipeline devolve os tipos da origem e confere a integridade referencial que o lakehouse não garante: as duas tabelas vieram de sincronizações com 31 minutos de diferença, e as seis vendas são anteriores ao cadastro do cliente, porque a data de cadastro assume a data da carga.
+
+    **Cluster Spark local.** O cluster standalone do capítulo 8, com master, workers e history server em Docker Compose, roda no CI os jobs de treino e deploy dos projetos em dois contêineres. Uma versão em PowerShell sobe a mesma topologia direto no Windows.
+  tecnico: |
+    - `tslib` compartilhado: MAE, RMSE, sMAPE e MASE, ingênua, ingênua sazonal e drift, e o laço de backtest com janela expansiva
+    - modelos de hora da semana e de mês em one-hot com tendência, comparados por origem com os modelos do curso
+    - Granger com erros HC3 e controle de mercado, Benjamini-Hochberg nos 870 pares e previsão fora da amostra
+    - consumo faturado tratado como ciclo de leitura (fevereiro sai acima da média) e cobertura dos intervalos medida no backtest
+    - índice hedônico com dummies de tempo e cesta fixa, para separar preço de composição da amostra
+    - avaliação de anomalias por evento rotulado, com alarmes falsos contados no tempo
+    - teste de permutação rodado no Spark e checagem de cada número do texto gerado contra os dados
+    - jobs carregados por caminho nos testes, porque vários projetos têm `jobs/train.py`, e funções do projeto enviadas aos executores com `cloudpickle.register_pickle_by_value`
+    - teste de higiene que falha com caminho local ou atribuição em arquivo versionado
+
+visual:
+  galeria:
+    - { src: series-temporais-spark/erro-validacao-semanal, titulo: Treze semanas de validação, legenda: 'Erro absoluto médio prevendo 168 horas a cada semana: o modelo de hora da semana erra 67 usuários por hora, o SARIMAX do curso 139.' }
+    - { src: series-temporais-spark/pico-em-dezembro, titulo: O pico no mês errado, legenda: 'Com o mês como número de 1 a 12, a regressão do curso só pode pôr o pico em dezembro; as vendas têm pico em julho.' }
+    - { src: series-temporais-spark/varejo-por-ano, titulo: Vendas do varejo, legenda: 'Erro de 1 a 6 meses à frente na PMC do IBGE: a regressão vence a ingênua sazonal até 2014 e empata com ela depois.' }
+    - { src: series-temporais-spark/granger-versoes, titulo: Quatro versões do teste de Granger, legenda: 'Microsoft para Apple: no preço, como no curso, p abaixo de 0,001; no retorno, com erros robustos e o SPY como controle, 0,48 com uma defasagem.' }
+    - { src: series-temporais-spark/granger-pares, titulo: Os 870 pares do Dow 30, legenda: '203 pares com p abaixo de 0,05 sem controle, onde o acaso daria uns 43, e 98 com o SPY; depois de Benjamini-Hochberg, sobra um.' }
+    - { src: series-temporais-spark/energia-horizonte, titulo: Energia em São Paulo, legenda: 'Erro por horizonte em 28 origens de 2018 a 2025: o SARIMA de ordem fixa e o Holt-Winters ficam abaixo da ingênua sazonal em quase todos os horizontes.' }
+    - { src: series-temporais-spark/ano-copiado, titulo: O ano copiado, legenda: 'O corte do curso deixa 33 meses de teste, e o último ano do arquivo é cópia do anterior.' }
+    - { src: series-temporais-spark/indice-por-tipo, titulo: Casas e apartamentos, legenda: 'Índice por tipo de imóvel, e a média do curso contra uma cesta fixa: a média esconde parte da alta porque a fatia de apartamentos dobrou.' }
+    - { src: series-temporais-spark/alarmes-maquina, titulo: Alarmes na temperatura da máquina, legenda: 'Com as 4 falhas rotuladas em laranja, o pipeline do curso pega 2; o limite inferior tirado da semana de treino pega as 4 com 5 alarmes falsos.' }
+    - { src: series-temporais-spark/erro-distancia, titulo: O que o autoencoder mede, legenda: 'Em leituras simuladas, o erro de reconstrução cresce com a distância ao centro do treino; o limiar 0,8 do curso fica entre 4,5 e 6,5 desvios padrão.', simulado: true }
+    - { src: series-temporais-spark/chuva-soja, titulo: Chuva de verão e soja, legenda: 'Um ponto por safra, de 2000 a 2024: chuva de dezembro a fevereiro contra o rendimento, com r de 0,75 no Rio Grande do Sul e 0,70 no Paraná.' }
+    - { src: series-temporais-spark/faturamento-produto, titulo: Faturamento por produto, legenda: 'As seis vendas da base do estudo de caso, com o corte de R$ 130 usado no curso.', simulado: true }
+
+resultados:
+  texto: |
+    - Usuários ativos: o modelo de hora da semana tem MAE 14% menor que a ingênua sazonal semanal também nas visualizações horárias da Wikipédia.
+    - Vendas: no backtest de 55 origens, o pipeline novo tem MASE de 0,64, a ingênua sazonal 1,44 e o modelo do curso 1,96.
+    - Ações: dos 870 pares do Dow 30, um sobrevive a uma taxa de falsas descobertas de 5%.
+    - Energia: nos 22 estados, 4,2% de erro mensal contra 5,4% da ingênua sazonal, pesando pelo consumo.
+    - Imóveis: a mediana recente do segmento erra 14,2% por venda, contra 19,4% da regressão do curso.
+    - Sensores: o limite inferior pega as 4 falhas com 5 alarmes falsos em dez semanas.
+    - Safras: com a chuva de verão, o erro da estimativa da soja gaúcha durante a safra cai de 28% para 17% (2013 a 2024).
+  metricas:
+    - { valor: '0,18', rotulo: 'R² do modelo de vendas do curso testado de 2022 a 2024', nota: 'Com linhas sorteadas: 0,84 na mediana' }
+    - { valor: '1 de 870', rotulo: 'pares do Dow 30 com causalidade de Granger depois da correção para muitos testes' }
+    - { valor: '4,3%', rotulo: 'erro mensal do SARIMA no consumo de energia da indústria de alimentos em São Paulo', nota: 'Ingênua sazonal: 5,4%' }
+    - { valor: '4 de 4', rotulo: 'falhas da máquina detectadas pelo limite tirado da semana de treino, com 5 alarmes falsos' }
+
+aprendizados:
+  texto: |
+    Na maioria dos projetos, a primeira pergunta foi se o modelo ganhava da previsão ingênua, e a resposta mudou a leitura do resto. Avaliar só no futuro e repetir a análise numa série pública mostrou mais do que trocar de modelo.
+  desafios:
+    - titulo: Spark sem winutils no Windows
+      texto: 'Na máquina de trabalho, o Spark não grava parquet nem roda streaming sem o winutils. Os testes que gravam ficaram marcados e rodam no CI, em Linux, e cada README diz o que rodou onde.'
+    - titulo: Um cluster de verdade no CI
+      texto: 'Sem motor Docker na máquina, o cluster do capítulo 8 é testado no GitHub Actions: sobe master, dois workers e history server, confere que as tarefas caem em contêineres diferentes e roda os jobs dos projetos.'
+    - titulo: Código do projeto nos executores
+      texto: 'Funções dos módulos de cada projeto não chegavam aos workers Python. Elas passaram a ir por valor com o cloudpickle, e os jobs com o mesmo nome em projetos diferentes são carregados por caminho nos testes.'
+
+avisos:
+  - 'Projetos de estudo. Várias bases do curso são sintéticas ou séries conhecidas com outras datas; os resultados sobre dados reais usam fontes públicas citadas em cada projeto.'
+  - 'O LLM do projeto de safras é um modelo aberto pequeno rodado localmente; as notas geradas servem para medir erros, não como análise agronômica.'
+
+# versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
+en:
+  titulo: Time series and real-time analytics with Spark
+  subtitulo: Active users on a website, monthly sales with Spark ML, statistical tests on the Dow 30, electricity use in the food industry, house prices at irregular dates, streaming sensor anomalies, crop yields with an open LLM and a pipeline from PostgreSQL to Databricks, each model compared with the naive forecast.
+  resumo: >-
+    Projects from the Data Science Academy course on time series and real-time analytics with Apache Spark and Databricks.
+    Every model is evaluated only on data after the forecast origin and compared with the naive and seasonal naive forecasts.
+  contexto_tipo: Course
+
+  stack:
+    - { nome: PySpark, uso: 'Spark ML, per-series backtests with applyInPandas and mapInPandas, and Structured Streaming with foreachBatch' }
+    - { nome: 'statsmodels, pmdarima and arch', uso: 'ARIMA, SARIMAX, Holt-Winters, unit root tests, Granger with robust errors and GARCH' }
+    - { nome: TensorFlow, uso: 'LSTM autoencoder in the sensor project' }
+    - { nome: Docker Compose, uso: 'standalone cluster with a master, two workers and a history server, which runs the project jobs in CI' }
+    - { nome: PostgreSQL, uso: 'source of the case study pipeline, read by Spark over JDBC' }
+    - { nome: transformers, uso: 'Qwen2.5 run locally inside Spark tasks, with no paid API' }
+    - { nome: GitHub Actions, uso: 'tests on every push, including the ones that write files and the streaming ones, and a job that starts the cluster' }
+
+  cartao:
+    problema: The course models are evaluated on shuffled rows or against no baseline, and several datasets are noise or a copy of another series.
+    objetivo: Redo each project evaluating only on the future, against the naive forecast, and repeat the question on a public series.
+    valor: Errors in the material measured, models that beat or tie the naive forecast stated in numbers, and jobs that run on a real cluster.
+
+  executivo:
+    problema: >-
+      In time series, shuffling rows into the test set lets the model see the future, and a model with no baseline can
+      look good while losing to "repeat the same month last year". Both happen in the course notebooks, and much of the
+      data is synthetic.
+    solucao: >-
+      I redid each project following the classes and evaluated with an expanding window, against the naive and seasonal
+      naive forecasts, with MASE. When the course data was noise or a well-known series with new dates, I repeated the
+      question on public data: ONS, EPE, IBGE, B3 through Yahoo, Wikimedia, NAB and NASA POWER. The Spark jobs also run on
+      a multi-node Docker cluster in CI.
+    valor: >-
+      Tested on the future, the R² of the course sales model drops from 0.84 to 0.18. The Granger causality from
+      Microsoft to Apple disappears on returns once the market is a control. On São Paulo electricity use, a SARIMA read
+      off the ACF errs 4.3% a month against 5.4% for the seasonal naive; on a machine with four labeled failures, a limit
+      taken from the training week catches all four with five false alarms.
+
+  contexto:
+    texto: |
+      The course Time Series Modeling and Real-Time Analytics with Apache Spark and Databricks is one of the six in the Data Science Academy's Data Scientist 4.0 program. This page covers seven of the ten projects, the multi-node Spark cluster from chapter 8 and the first part of the Databricks case study; projects 3, 7 and 10 and the second part of the case study were left out. Notebook text and charts are in Portuguese; the code is in English.
+
+  solucao:
+    texto: |
+      **Active users on a website.** The course's hourly data is JetRail with the dates moved 9 years, and the monthly data is AirPassengers dated 2013 to 2024. The course compares RMSE in log with RMSE in users; on one scale, its ARIMA ties with the naive forecast and the 24-hour seasonal naive beats all five course models. Over 13 validation weeks, an hour-of-week model with trend errs by 67 users an hour, against 85 for the weekly seasonal naive and 139 for the course SARIMAX, and it also wins on hourly Wikipedia pageviews.
+
+      **Monthly sales with PySpark.** The "sales" are AirPassengers again. With `randomSplit`, the course model has an R² from 0.75 to 0.88 depending on the seed; trained up to 2021 and tested on 2022 to 2024, 0.18. The month enters as a number from 1 to 12, so the yearly peak has to fall in December, and the series peaks in July. A Spark ML pipeline with log sales, trend and one-hot months errs 56% less than the seasonal naive. On IBGE's retail survey, the same regression wins until 2014 and ties with the seasonal naive from 2015 to 2026.
+
+      **Statistical tests on stocks.** The course runs Granger on Microsoft and Apple prices and finds p below 0.001. Prices have a unit root; on returns, with robust errors and SPY as a control, p goes to 0.48, and Microsoft does not improve the out-of-sample forecast for Apple. Across the 870 Dow 30 pairs, run in parallel with `mapInPandas`, 203 tests give p below 0.05 where chance would give about 43; with SPY, 98; after the Benjamini-Hochberg correction, one pair is left.
+
+      **Electricity demand in the food industry.** The course files are white noise, with no autocorrelation, season, trend or temperature effect. On EPE's billed consumption of the food industry by state, SARIMA(0,1,1)(0,1,1) read off the ACF errs 4.3% a month in São Paulo against 5.4% for the seasonal naive, and auto_arima re-run at each origin errs 4.8%. Temperature does not help even when its future value is known. Across 22 states, spread over Spark with `applyInPandas`, the consumption-weighted error is 4.2% against 5.4%.
+
+      **House prices at irregular dates.** The last year of the course file is a copy of the year before: 2,859 of 2,863 sales repeat the same day one year earlier. With the real sales, from 2013 to 2022 houses rose 40% and apartments 13%, and the course average hides 7 points of the rise because the apartment share doubled. Sale by sale, the course regression has a 19.4% median error, against 14.2% for the recent median of the same type and bedroom count.
+
+      **IoT sensor anomalies in real time.** The course data is 100 normal draws written within 2 ms, and with one-step sequences the LSTM autoencoder error only measures distance from the training center. On an NAB machine temperature series, with 4 labeled failures and training on the first week, the course pipeline catches 2; the network fed 3-hour windows catches all 4 with 30 to 44 false alarms in ten weeks; a lower limit taken from the same week catches all 4 with 5. The stream reads from a socket and decides on each batch with `foreachBatch`.
+
+      **Crop yields with PySpark and an LLM.** In the course data growth depends on nothing: R² under 1% per crop, and the best band sits within what 500 shuffles produce. Even so, given the course prompt, two Qwen models call the July averages "ideal". With IBGE municipal yields and NASA POWER climate, December to February rain moves Rio Grande do Sul soybean 18% per mm/day, and adding it to the trend cuts the in-season state yield error from 28% to 17%. Qwen2.5-0.5B, run inside Spark tasks, misread a number in 17 of its 18 notes.
+
+      **PostgreSQL, Airbyte and Databricks pipeline.** Airbyte lands NUMERIC(10,2) as decimal(38,10) and the course casts revenue to float. The pipeline restores the source types and checks the referential integrity the lakehouse does not enforce: the two tables came from syncs 31 minutes apart, and all six sales predate the customer's signup, because the signup date defaults to the load date.
+
+      **Local Spark cluster.** The standalone cluster from chapter 8, with a master, workers and a history server in Docker Compose, runs the project train and deploy jobs in CI across two containers. A PowerShell version starts the same topology natively on Windows.
+    tecnico: |
+      - shared `tslib`: MAE, RMSE, sMAPE and MASE, naive, seasonal naive and drift, and the expanding-window backtest loop
+      - hour-of-week and one-hot month models with trend, compared origin by origin with the course models
+      - Granger with HC3 errors and a market control, Benjamini-Hochberg over 870 pairs and out-of-sample forecasts
+      - billed consumption treated as a meter-reading cycle (February comes out above average) and interval coverage measured in the backtest
+      - hedonic index with time dummies and a fixed basket, to separate price from sample mix
+      - anomaly evaluation by labeled event, with false alarms counted over time
+      - a permutation test run in Spark and a check of every number in the generated text against the data
+      - jobs loaded by path in the tests, because several projects have `jobs/train.py`, and project functions shipped to executors with `cloudpickle.register_pickle_by_value`
+      - a hygiene test that fails on a local path or an attribution line in a tracked file
+
+  visual:
+    galeria:
+      - { titulo: Thirteen validation weeks, legenda: 'Mean absolute error forecasting 168 hours each week: the hour-of-week model errs by 67 users an hour, the course SARIMAX by 139.' }
+      - { titulo: The peak in the wrong month, legenda: 'With the month as a number from 1 to 12, the course regression can only put the peak in December; sales peak in July.' }
+      - { titulo: Retail sales, legenda: 'Error 1 to 6 months ahead on the IBGE retail survey: the regression beats the seasonal naive until 2014 and ties with it afterwards.' }
+      - { titulo: Four versions of the Granger test, legenda: 'Microsoft to Apple: on prices, as in the course, p below 0.001; on returns, with robust errors and SPY as a control, 0.48 at one lag.' }
+      - { titulo: The 870 Dow 30 pairs, legenda: '203 pairs with p below 0.05 with no control, where chance would give about 43, and 98 with SPY; after Benjamini-Hochberg, one is left.' }
+      - { titulo: Electricity in São Paulo, legenda: 'Error by horizon over 28 origins from 2018 to 2025: the fixed-order SARIMA and Holt-Winters stay below the seasonal naive at almost every horizon.' }
+      - { titulo: The copied year, legenda: 'The course split leaves 33 test months, and the last year of the file is a copy of the year before.' }
+      - { titulo: Houses and apartments, legenda: 'Index by property type, and the course average against a fixed basket: the average hides part of the rise because the apartment share doubled.' }
+      - { titulo: Alarms on the machine temperature, legenda: 'With the 4 labeled failures in orange, the course pipeline catches 2; the lower limit taken from the training week catches all 4 with 5 false alarms.' }
+      - { titulo: What the autoencoder measures, legenda: 'On simulated readings, the reconstruction error grows with distance from the training center; the course threshold of 0.8 sits at 4.5 to 6.5 standard deviations.' }
+      - { titulo: Summer rain and soybean, legenda: 'One point per season, 2000 to 2024: December to February rain against yield, with r of 0.75 in Rio Grande do Sul and 0.70 in Paraná.' }
+      - { titulo: Revenue by product, legenda: 'The six sales in the case study data, with the R$ 130 cutoff used in the course.' }
+
+  resultados:
+    texto: |
+      - Active users: the hour-of-week model has a 14% lower MAE than the weekly seasonal naive on hourly Wikipedia pageviews too.
+      - Sales: over 55 backtest origins, the new pipeline has a MASE of 0.64, the seasonal naive 1.44 and the course model 1.96.
+      - Stocks: of the 870 Dow 30 pairs, one survives a 5% false discovery rate.
+      - Electricity: across 22 states, a 4.2% monthly error against 5.4% for the seasonal naive, weighted by consumption.
+      - Houses: the recent segment median errs 14.2% per sale, against 19.4% for the course regression.
+      - Sensors: the lower limit catches all 4 failures with 5 false alarms in ten weeks.
+      - Crops: with summer rain, the in-season error of the Rio Grande do Sul soybean estimate drops from 28% to 17% (2013 to 2024).
+    metricas:
+      - { valor: '0.18', rotulo: 'R² of the course sales model tested on 2022 to 2024', nota: 'On shuffled rows: 0.84 median' }
+      - { valor: '1 of 870', rotulo: 'Dow 30 pairs with Granger causality after correcting for many tests' }
+      - { valor: '4.3%', rotulo: 'monthly SARIMA error on food industry electricity use in São Paulo', nota: 'Seasonal naive: 5.4%' }
+      - { valor: '4 of 4', rotulo: 'machine failures caught by the limit taken from the training week, with 5 false alarms' }
+
+  aprendizados:
+    texto: |
+      In most projects, the first question was whether the model beat the naive forecast, and the answer changed how the rest read. Evaluating only on the future and repeating the analysis on a public series showed more than switching models.
+    desafios:
+      - titulo: Spark without winutils on Windows
+        texto: 'On the work machine, Spark cannot write parquet or run streaming without winutils. The tests that write are marked and run in CI on Linux, and each README says what ran where.'
+      - titulo: A real cluster in CI
+        texto: 'With no Docker engine on the machine, the chapter 8 cluster is tested in GitHub Actions: it starts a master, two workers and a history server, checks that tasks land on different containers and runs the project jobs.'
+      - titulo: Project code on the executors
+        texto: 'Functions from each project module did not reach the Python workers. They now ship by value with cloudpickle, and jobs with the same name in different projects are loaded by path in the tests.'
+
+  avisos:
+    - 'Study projects. Several course datasets are synthetic or well-known series with new dates; the results on real data use the public sources cited in each project.'
+    - 'The LLM in the crop project is a small open model run locally; the generated notes are there to measure errors, not as agronomic analysis.'

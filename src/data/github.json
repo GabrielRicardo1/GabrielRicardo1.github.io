@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-23T21:07:43.231Z",
+ "gerado_em": "2026-12-25T04:23:38.073Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
-  "repos_publicos": 16,
+  "repos_publicos": 18,
   "desde": "2022-06-03T09:45:47Z"
  },
  "repos": {
@@ -12,7 +12,7 @@
    "descricao": "Plataforma de análise de investimentos para profissionais: dados públicos da B3, CVM e BCB, dbt, laboratório quant e front em React",
    "homepage": "https://gabrielricardo1.github.io/lastro/",
    "criado": "2026-12-16T13:49:34Z",
-   "atualizado": "2026-12-23T16:12:48Z",
+   "atualizado": "2026-12-24T14:55:51Z",
    "estrelas": 1,
    "topicos": [
     "b3",
@@ -28,18 +28,18 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "TypeScript": 256458,
-    "Python": 129752,
-    "CSS": 18709,
-    "Dockerfile": 1364,
-    "HTML": 660
+    "TypeScript": 362982,
+    "Python": 131220,
+    "CSS": 19372,
+    "Dockerfile": 1352,
+    "HTML": 1158
    },
-   "commits": 15,
+   "commits": 18,
    "ultimo_commit": {
-    "mensagem": "Simulação: texto do mercado real sem negrito",
-    "data": "2026-12-23T15:05:42Z",
-    "sha": "4aab576",
-    "url": "https://github.com/GabrielRicardo1/lastro/commit/4aab576ad2f96724b3494098424db248aa80949e"
+    "mensagem": "Translate code, comments and docs references to English",
+    "data": "2026-12-24T14:55:21Z",
+    "sha": "c05a84f",
+    "url": "https://github.com/GabrielRicardo1/lastro/commit/c05a84f956b8d68851d4fec4c6e63c79547ce43d"
    }
   },
   "trava": {
@@ -47,7 +47,7 @@
    "descricao": "Operações estruturadas com ações da B3: montagem, teste histórico e adequação ao perfil",
    "homepage": "https://gabrielricardo1.github.io/trava/",
    "criado": "2026-12-23T14:41:54Z",
-   "atualizado": "2026-12-23T21:05:11Z",
+   "atualizado": "2026-12-23T22:23:38Z",
    "estrelas": 0,
    "topicos": [
     "b3",
@@ -58,16 +58,16 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "JavaScript": 60708,
-    "Python": 28936,
-    "HTML": 7072
+    "JavaScript": 121583,
+    "Python": 29132,
+    "HTML": 9458
    },
-   "commits": 2,
+   "commits": 3,
    "ultimo_commit": {
-    "mensagem": "Modelo calibrado pelos prêmios negociados no COTAHIST",
-    "data": "2026-12-23T21:04:59Z",
-    "sha": "cd1a2c7",
-    "url": "https://github.com/GabrielRicardo1/trava/commit/cd1a2c750c59d7182825271f3a461189ea4bc3c4"
+    "mensagem": "Add English version of the site with a PT-BR | EN toggle",
+    "data": "2026-12-23T22:23:32Z",
+    "sha": "5f56b61",
+    "url": "https://github.com/GabrielRicardo1/trava/commit/5f56b61e7bfa73be8f5c0288726adca626dfbb6d"
    }
   },
   "olist-storytelling": {
@@ -75,7 +75,7 @@
    "descricao": "Storytelling com dados: a operação do e-commerce Olist e o mesmo setor na bolsa, com notebooks, site e apresentação",
    "homepage": "https://gabrielricardo1.github.io/olist-storytelling/",
    "criado": "2026-12-16T13:49:55Z",
-   "atualizado": "2026-12-23T16:12:42Z",
+   "atualizado": "2026-12-24T00:14:26Z",
    "estrelas": 0,
    "topicos": [
     "data-analysis",
@@ -91,19 +91,19 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "Jupyter Notebook": 8004606,
-    "Python": 68991,
-    "HTML": 28128,
-    "CSS": 6547,
-    "JavaScript": 2384,
-    "PowerShell": 836
+    "Jupyter Notebook": 8004204,
+    "Python": 76799,
+    "JavaScript": 59776,
+    "HTML": 37013,
+    "CSS": 7505,
+    "PowerShell": 813
    },
-   "commits": 3,
+   "commits": 7,
    "ultimo_commit": {
-    "mensagem": "Site e apresentação sem cartões de número, títulos que dizem a conclusão e gráfico de nota por estado em pontos",
-    "data": "2026-12-23T14:59:43Z",
-    "sha": "32b690c",
-    "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/32b690c4900cbf04430c8bbce84df14aa292de7f"
+    "mensagem": "Point the CI site check at the test file",
+    "data": "2026-12-24T00:14:19Z",
+    "sha": "853a03b",
+    "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/853a03b8f382e886203311619e1991bcc6c4d45d"
    }
   },
   "sciencecar": {
@@ -149,8 +149,10 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "HTML": 4369,
-    "TypeScript": 2320
+    "JavaScript": 10294,
+    "HTML": 5436,
+    "TypeScript": 2320,
+    "CSS": 1084
    },
    "commits": 44,
    "ultimo_commit": {
@@ -165,7 +167,7 @@
    "descricao": "Tutorial para alunos do técnico em informática: autenticação com token, autorização e CRUD com Express e SQLite",
    "homepage": "https://gabrielricardo1.github.io/projetos/tutoriais-web/",
    "criado": "2024-08-29T12:30:45Z",
-   "atualizado": "2026-12-22T01:34:24Z",
+   "atualizado": "2026-12-23T21:18:33Z",
    "estrelas": 0,
    "topicos": [
     "authentication",
@@ -177,17 +179,17 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "CSS": 7261,
-    "TypeScript": 5149,
-    "HTML": 3537,
-    "JavaScript": 3348
+    "JavaScript": 16491,
+    "CSS": 8345,
+    "HTML": 5591,
+    "TypeScript": 5149
    },
-   "commits": 23,
+   "commits": 24,
    "ultimo_commit": {
-    "mensagem": "Licença MIT e links com os novos nomes dos repositórios",
-    "data": "2026-12-22T01:34:22Z",
-    "sha": "cce301a",
-    "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/cce301afab17778dc36ead85417e3a3ecaade1b3"
+    "mensagem": "Add PT-BR/EN language toggle to both pages",
+    "data": "2026-12-23T21:18:24Z",
+    "sha": "5edc1e1",
+    "url": "https://github.com/GabrielRicardo1/tutorial-autenticacao-crud/commit/5edc1e14a86a24449547954112ad3971557eae26"
    }
   },
   "applied-math-statistics": {
@@ -195,7 +197,7 @@
    "descricao": "Matemática e estatística para data science em Python: recomendação com vetores, rede neural do zero, PCA na curva de juros, exercícios e anotações (curso da Data Science Academy)",
    "homepage": null,
    "criado": "2026-03-08T22:15:29Z",
-   "atualizado": "2026-12-23T16:21:03Z",
+   "atualizado": "2026-12-23T22:15:18Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -209,15 +211,15 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "Jupyter Notebook": 5001761,
-    "Python": 85640
+    "Jupyter Notebook": 5001567,
+    "Python": 85512
    },
-   "commits": 32,
+   "commits": 34,
    "ultimo_commit": {
-    "mensagem": "Rename chapter 3 and 4 exercises to snake_case and make them runnable",
-    "data": "2026-12-23T16:20:59Z",
-    "sha": "6b3f7a3",
-    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/6b3f7a39af288d74cb94f0bc93d4407f7988db34"
+    "mensagem": "Translate code, tests and READMEs to English",
+    "data": "2026-12-23T22:15:03Z",
+    "sha": "a6b48c9",
+    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/a6b48c986c44459ec4f8849eb7801091a79c44e6"
    }
   },
   "analise-multivariada": {
@@ -225,7 +227,7 @@
    "descricao": "Análise multivariada em Python: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering e regressão multi-target, com os erros do material documentados e dados reais de mercado e do Banco Central",
    "homepage": null,
    "criado": "2026-12-20T19:16:01Z",
-   "atualizado": "2026-12-23T16:12:59Z",
+   "atualizado": "2026-12-23T22:33:46Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -238,15 +240,15 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "Jupyter Notebook": 6679119,
-    "Python": 88338
+    "Jupyter Notebook": 6678932,
+    "Python": 89349
    },
-   "commits": 19,
+   "commits": 21,
    "ultimo_commit": {
-    "mensagem": "READMEs e notebooks: números conferidos com as saídas, achados antes dos erros do material e texto sem fórmulas repetidas",
-    "data": "2026-12-23T15:17:06Z",
-    "sha": "e640cbe",
-    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/e640cbeed61eef9029f9c3cc14662edebe70f3eb"
+    "mensagem": "Translate code, tests, READMEs and CI to English",
+    "data": "2026-12-23T22:33:31Z",
+    "sha": "4d086cd",
+    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/4d086cd0da6bc42fb060bb22d7659c99b564196e"
    }
   },
   "truck-tire-control-c": {
@@ -381,74 +383,106 @@
    "descricao": "Projetos do curso de Cloud Computing para Data Science (SageMaker e Fabric): orçamento de arquitetura, HPO do XGBoost e limpeza com Processing, tudo verificável sem conta na nuvem",
    "homepage": null,
    "criado": "2026-12-23T15:57:04Z",
-   "atualizado": "2026-12-23T21:06:59Z",
+   "atualizado": "2026-12-24T15:54:47Z",
    "estrelas": 0,
    "topicos": [],
    "licenca": "MIT",
    "linguagens": {
-    "Jupyter Notebook": 620911,
-    "HTML": 69443,
-    "Python": 64668,
-    "JavaScript": 1971,
-    "Dockerfile": 909
+    "Jupyter Notebook": 1626623,
+    "Python": 206573,
+    "HTML": 118094,
+    "JavaScript": 52418,
+    "Power Query": 1881,
+    "DAX": 1297,
+    "Dockerfile": 912
    },
-   "commits": 7,
+   "commits": 16,
    "ultimo_commit": {
-    "mensagem": "Projeto 4: feature store com loja offline em Apache Iceberg",
-    "data": "2026-12-23T21:06:34Z",
-    "sha": "aa75bb0",
-    "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/aa75bb044806614e9c10b339790ec04fc26d0ce2"
+    "mensagem": "Translate code, tests, READMEs and CI to English",
+    "data": "2026-12-24T15:54:30Z",
+    "sha": "7a9ccd4",
+    "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/7a9ccd4a143c3a5506192036ffb85f957058f1df"
+   }
+  },
+  "series-temporais-spark": {
+   "url": "https://github.com/GabrielRicardo1/series-temporais-spark",
+   "descricao": "Time series and real-time analytics with Spark: course projects from the Data Science Academy's Data Scientist 4.0 program",
+   "homepage": null,
+   "criado": "2026-12-24T17:40:38Z",
+   "atualizado": "2026-12-25T04:16:03Z",
+   "estrelas": 0,
+   "topicos": [
+    "apache-spark",
+    "docker-compose",
+    "forecasting",
+    "pyspark",
+    "time-series"
+   ],
+   "licenca": "MIT",
+   "linguagens": {
+    "Jupyter Notebook": 4862714,
+    "Python": 242491,
+    "PowerShell": 3176,
+    "Dockerfile": 1079,
+    "Shell": 338
+   },
+   "commits": 12,
+   "ultimo_commit": {
+    "mensagem": "Close the course: note the projects left out",
+    "data": "2026-12-25T04:16:01Z",
+    "sha": "b5a142b",
+    "url": "https://github.com/GabrielRicardo1/series-temporais-spark/commit/b5a142b63da9b1ef7335d88ef0320c6d707cacbc"
    }
   }
  },
  "atividade": [
   {
+   "repo": "series-temporais-spark",
+   "push": "2026-12-25T04:16:03Z",
+   "mensagem": "Close the course: note the projects left out",
+   "data": "2026-12-25T04:16:01Z",
+   "sha": "b5a142b",
+   "url": "https://github.com/GabrielRicardo1/series-temporais-spark/commit/b5a142b63da9b1ef7335d88ef0320c6d707cacbc"
+  },
+  {
+   "repo": "GabrielRicardo1.github.io",
+   "push": "2026-12-24T17:26:07Z",
+   "mensagem": "Add project 12 to the business analytics course page",
+   "data": "2026-12-24T17:26:02Z",
+   "sha": "2545baf",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/2545baff6ee629069d6c9adee24f69103fd71ec3"
+  },
+  {
+   "repo": "business-analytics-ml",
+   "push": "2026-12-24T17:24:46Z",
+   "mensagem": "Projeto 12: sentimento de notícias sobre cripto",
+   "data": "2026-12-24T17:24:43Z",
+   "sha": "6c9c0b9",
+   "url": "https://github.com/GabrielRicardo1/business-analytics-ml/commit/6c9c0b989dd58d83e4997d28620adaa96890d108"
+  },
+  {
    "repo": "cloud-sagemaker-fabric",
-   "push": "2026-12-23T21:06:59Z",
-   "mensagem": "Projeto 4: feature store com loja offline em Apache Iceberg",
-   "data": "2026-12-23T21:06:34Z",
-   "sha": "aa75bb0",
-   "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/aa75bb044806614e9c10b339790ec04fc26d0ce2"
-  },
-  {
-   "repo": "tutorial-primeira-aplicacao-web",
-   "push": "2026-12-23T21:05:37Z",
-   "mensagem": "Add PT-BR/EN language toggle to the page",
-   "data": "2026-12-23T21:04:51Z",
-   "sha": "25c3798",
-   "url": "https://github.com/GabrielRicardo1/tutorial-primeira-aplicacao-web/commit/25c379866bd9b3edfbe5f9d27d7da714cfa37524"
-  },
-  {
-   "repo": "trava",
-   "push": "2026-12-23T21:05:11Z",
-   "mensagem": "Modelo calibrado pelos prêmios negociados no COTAHIST",
-   "data": "2026-12-23T21:04:59Z",
-   "sha": "cd1a2c7",
-   "url": "https://github.com/GabrielRicardo1/trava/commit/cd1a2c750c59d7182825271f3a461189ea4bc3c4"
-  },
-  {
-   "repo": "applied-math-statistics",
-   "push": "2026-12-23T16:21:03Z",
-   "mensagem": "Rename chapter 3 and 4 exercises to snake_case and make them runnable",
-   "data": "2026-12-23T16:20:59Z",
-   "sha": "6b3f7a3",
-   "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/6b3f7a39af288d74cb94f0bc93d4407f7988db34"
-  },
-  {
-   "repo": "analise-multivariada",
-   "push": "2026-12-23T16:12:59Z",
-   "mensagem": "READMEs e notebooks: números conferidos com as saídas, achados antes dos erros do material e texto sem fórmulas repetidas",
-   "data": "2026-12-23T15:17:06Z",
-   "sha": "e640cbe",
-   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/e640cbeed61eef9029f9c3cc14662edebe70f3eb"
+   "push": "2026-12-24T15:54:47Z",
+   "mensagem": "Translate code, tests, READMEs and CI to English",
+   "data": "2026-12-24T15:54:30Z",
+   "sha": "7a9ccd4",
+   "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/7a9ccd4a143c3a5506192036ffb85f957058f1df"
   },
   {
    "repo": "lastro",
-   "push": "2026-12-23T16:12:48Z",
-   "mensagem": "Simulação: texto do mercado real sem negrito",
-   "data": "2026-12-23T15:05:42Z",
-   "sha": "4aab576",
-   "url": "https://github.com/GabrielRicardo1/lastro/commit/4aab576ad2f96724b3494098424db248aa80949e"
+   "push": "2026-12-24T14:55:51Z",
+   "mensagem": "Translate code, comments and docs references to English",
+   "data": "2026-12-24T14:55:21Z",
+   "sha": "c05a84f",
+   "url": "https://github.com/GabrielRicardo1/lastro/commit/c05a84f956b8d68851d4fec4c6e63c79547ce43d"
+  },
+  {
+   "repo": "olist-storytelling",
+   "push": "2026-12-24T00:14:26Z",
+   "mensagem": "Point the CI site check at the test file",
+   "data": "2026-12-24T00:14:19Z",
+   "sha": "853a03b",
+   "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/853a03b8f382e886203311619e1991bcc6c4d45d"
   }
  ]
 }
