@@ -15,7 +15,7 @@ mapa: { t: 0.4, d: 0.5, m: 0.1 }
 
 stack:
   - { nome: PySpark, uso: 'Spark ML, backtests por série com applyInPandas e mapInPandas, e Structured Streaming com foreachBatch' }
-  - { nome: 'statsmodels, pmdarima e arch', uso: 'ARIMA, SARIMAX, Holt-Winters, testes de raiz unitária, Granger com erros robustos e GARCH' }
+  - { nome: 'statsmodels, pmdarima e arch', uso: 'ARIMA, SARIMAX, Holt-Winters, testes de raiz unitária, Granger com erros HC3 e GARCH' }
   - { nome: TensorFlow, uso: 'autoencoder LSTM do projeto de sensores' }
   - { nome: Docker Compose, uso: 'cluster standalone com master, dois workers e history server, que roda os jobs dos projetos no CI' }
   - { nome: PostgreSQL, uso: 'origem do pipeline do estudo de caso, lida pelo Spark via JDBC' }
@@ -53,7 +53,7 @@ solucao:
 
     **Vendas mensais com PySpark.** As "vendas" são de novo a AirPassengers. Com `randomSplit`, o modelo do curso tem R² de 0,75 a 0,88 conforme a semente; treinado até 2021 e testado de 2022 a 2024, 0,18. O mês entra como número de 1 a 12, então o pico do ano tem que cair em dezembro, e a série tem pico em julho. Um pipeline do Spark ML com log, tendência e mês em one-hot erra 56% menos que a ingênua sazonal. Nas vendas do varejo da PMC do IBGE, a mesma regressão vence até 2014 e empata com a ingênua sazonal de 2015 a 2026.
 
-    **Testes estatísticos em ações.** O curso testa Granger nos preços de Microsoft e Apple e acha p abaixo de 0,001. Preço tem raiz unitária; no retorno, com erros robustos e o SPY como controle, o p vai a 0,48, e a Microsoft não melhora a previsão da Apple fora da amostra. Nos 870 pares do Dow 30, rodados em paralelo com `mapInPandas`, 203 testes dão p abaixo de 0,05 quando o acaso daria uns 43; com o SPY, 98; depois da correção de Benjamini-Hochberg, sobra um par.
+    **Testes estatísticos em ações.** O curso testa Granger nos preços de Microsoft e Apple e acha p abaixo de 0,001. Preço tem raiz unitária; no retorno, com erros HC3 e o SPY como controle, o p vai a 0,48, e a Microsoft não melhora a previsão da Apple fora da amostra. Nos 870 pares do Dow 30, rodados em paralelo com `mapInPandas`, 203 testes dão p abaixo de 0,05 quando o acaso daria uns 43; com o SPY, 98; depois da correção de Benjamini-Hochberg, sobra um par.
 
     **Demanda de energia na indústria de alimentos.** Os arquivos do curso são ruído branco, sem autocorrelação, sazonalidade, tendência nem efeito da temperatura. Com o consumo faturado da indústria de alimentos por estado, da EPE, o SARIMA(0,1,1)(0,1,1) lido na ACF erra 4,3% ao mês em São Paulo contra 5,4% da ingênua sazonal, e o auto_arima refeito a cada origem erra 4,8%. A temperatura não ajuda nem quando o valor futuro é conhecido. Nos 22 estados, distribuídos no Spark com `applyInPandas`, o erro pesado pelo consumo fica em 4,2% contra 5,4%.
 
@@ -82,7 +82,7 @@ visual:
     - { src: series-temporais-spark/erro-validacao-semanal, titulo: Treze semanas de validação, legenda: 'Erro absoluto médio prevendo 168 horas a cada semana: o modelo de hora da semana erra 67 usuários por hora, o SARIMAX do curso 139.' }
     - { src: series-temporais-spark/pico-em-dezembro, titulo: O pico no mês errado, legenda: 'Com o mês como número de 1 a 12, a regressão do curso só pode pôr o pico em dezembro; as vendas têm pico em julho.' }
     - { src: series-temporais-spark/varejo-por-ano, titulo: Vendas do varejo, legenda: 'Erro de 1 a 6 meses à frente na PMC do IBGE: a regressão vence a ingênua sazonal até 2014 e empata com ela depois.' }
-    - { src: series-temporais-spark/granger-versoes, titulo: Quatro versões do teste de Granger, legenda: 'Microsoft para Apple: no preço, como no curso, p abaixo de 0,001; no retorno, com erros robustos e o SPY como controle, 0,48 com uma defasagem.' }
+    - { src: series-temporais-spark/granger-versoes, titulo: Quatro versões do teste de Granger, legenda: 'Microsoft para Apple: no preço, como no curso, p abaixo de 0,001; no retorno, com erros HC3 e o SPY como controle, 0,48 com uma defasagem.' }
     - { src: series-temporais-spark/granger-pares, titulo: Os 870 pares do Dow 30, legenda: '203 pares com p abaixo de 0,05 sem controle, onde o acaso daria uns 43, e 98 com o SPY; depois de Benjamini-Hochberg, sobra um.' }
     - { src: series-temporais-spark/energia-horizonte, titulo: Energia em São Paulo, legenda: 'Erro por horizonte em 28 origens de 2018 a 2025: o SARIMA de ordem fixa e o Holt-Winters ficam abaixo da ingênua sazonal em quase todos os horizontes.' }
     - { src: series-temporais-spark/ano-copiado, titulo: O ano copiado, legenda: 'O corte do curso deixa 33 meses de teste, e o último ano do arquivo é cópia do anterior.' }
@@ -133,7 +133,7 @@ en:
 
   stack:
     - { nome: PySpark, uso: 'Spark ML, per-series backtests with applyInPandas and mapInPandas, and Structured Streaming with foreachBatch' }
-    - { nome: 'statsmodels, pmdarima and arch', uso: 'ARIMA, SARIMAX, Holt-Winters, unit root tests, Granger with robust errors and GARCH' }
+    - { nome: 'statsmodels, pmdarima and arch', uso: 'ARIMA, SARIMAX, Holt-Winters, unit root tests, Granger with HC3 errors and GARCH' }
     - { nome: TensorFlow, uso: 'LSTM autoencoder in the sensor project' }
     - { nome: Docker Compose, uso: 'standalone cluster with a master, two workers and a history server, which runs the project jobs in CI' }
     - { nome: PostgreSQL, uso: 'source of the case study pipeline, read by Spark over JDBC' }
@@ -171,7 +171,7 @@ en:
 
       **Monthly sales with PySpark.** The "sales" are AirPassengers again. With `randomSplit`, the course model has an R² from 0.75 to 0.88 depending on the seed; trained up to 2021 and tested on 2022 to 2024, 0.18. The month enters as a number from 1 to 12, so the yearly peak has to fall in December, and the series peaks in July. A Spark ML pipeline with log sales, trend and one-hot months errs 56% less than the seasonal naive. On IBGE's retail survey, the same regression wins until 2014 and ties with the seasonal naive from 2015 to 2026.
 
-      **Statistical tests on stocks.** The course runs Granger on Microsoft and Apple prices and finds p below 0.001. Prices have a unit root; on returns, with robust errors and SPY as a control, p goes to 0.48, and Microsoft does not improve the out-of-sample forecast for Apple. Across the 870 Dow 30 pairs, run in parallel with `mapInPandas`, 203 tests give p below 0.05 where chance would give about 43; with SPY, 98; after the Benjamini-Hochberg correction, one pair is left.
+      **Statistical tests on stocks.** The course runs Granger on Microsoft and Apple prices and finds p below 0.001. Prices have a unit root; on returns, with HC3 errors and SPY as a control, p goes to 0.48, and Microsoft does not improve the out-of-sample forecast for Apple. Across the 870 Dow 30 pairs, run in parallel with `mapInPandas`, 203 tests give p below 0.05 where chance would give about 43; with SPY, 98; after the Benjamini-Hochberg correction, one pair is left.
 
       **Electricity demand in the food industry.** The course files are white noise, with no autocorrelation, season, trend or temperature effect. On EPE's billed consumption of the food industry by state, SARIMA(0,1,1)(0,1,1) read off the ACF errs 4.3% a month in São Paulo against 5.4% for the seasonal naive, and auto_arima re-run at each origin errs 4.8%. Temperature does not help even when its future value is known. Across 22 states, spread over Spark with `applyInPandas`, the consumption-weighted error is 4.2% against 5.4%.
 
@@ -200,7 +200,7 @@ en:
       - { titulo: Thirteen validation weeks, legenda: 'Mean absolute error forecasting 168 hours each week: the hour-of-week model errs by 67 users an hour, the course SARIMAX by 139.' }
       - { titulo: The peak in the wrong month, legenda: 'With the month as a number from 1 to 12, the course regression can only put the peak in December; sales peak in July.' }
       - { titulo: Retail sales, legenda: 'Error 1 to 6 months ahead on the IBGE retail survey: the regression beats the seasonal naive until 2014 and ties with it afterwards.' }
-      - { titulo: Four versions of the Granger test, legenda: 'Microsoft to Apple: on prices, as in the course, p below 0.001; on returns, with robust errors and SPY as a control, 0.48 at one lag.' }
+      - { titulo: Four versions of the Granger test, legenda: 'Microsoft to Apple: on prices, as in the course, p below 0.001; on returns, with HC3 errors and SPY as a control, 0.48 at one lag.' }
       - { titulo: The 870 Dow 30 pairs, legenda: '203 pairs with p below 0.05 with no control, where chance would give about 43, and 98 with SPY; after Benjamini-Hochberg, one is left.' }
       - { titulo: Electricity in São Paulo, legenda: 'Error by horizon over 28 origins from 2018 to 2025: the fixed-order SARIMA and Holt-Winters stay below the seasonal naive at almost every horizon.' }
       - { titulo: The copied year, legenda: 'The course split leaves 33 test months, and the last year of the file is a copy of the year before.' }
