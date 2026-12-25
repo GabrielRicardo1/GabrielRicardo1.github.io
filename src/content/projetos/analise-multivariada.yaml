@@ -28,7 +28,7 @@ stack:
 cartao:
   problema: Os projetos do curso rodam de ponta a ponta e dão números bonitos, mas vários dos números não se sustentam.
   objetivo: Refazer cada análise conferindo o que os dados são e o que cada etapa faz com eles, e aplicar a mesma técnica a dados reais.
-  valor: Atalhos nos dados e erros do material documentados com evidência, e as técnicas testadas em ações da B3, séries do Banco Central e sensores de fábrica.
+  valor: MANOVA no BOVA11, PCA em sensores de fábrica, regressão com séries do Banco Central e um modelo de fraude que acusava 1.204 contas legítimas por um atalho nos dados.
 
 executivo:
   problema: >-
@@ -157,7 +157,7 @@ en:
   cartao:
     problema: The course projects run end to end and produce nice-looking numbers, but several of those numbers do not hold up.
     objetivo: Redo each analysis checking what the data is and what each step does to it, and apply the same technique to real data.
-    valor: Data shortcuts and errors in the material documented with evidence, and the techniques tested on B3 stocks, Central Bank series and factory sensors.
+    valor: MANOVA on BOVA11, PCA on factory sensors, regression with Central Bank series and a fraud model that flagged 1,204 legitimate accounts because of a shortcut in the data.
 
   executivo:
     problema: >-

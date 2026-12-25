@@ -27,7 +27,7 @@ stack:
 cartao:
   problema: Os projetos do curso rodam de ponta a ponta, mas vários resultados dependem de um erro no código ou de um dado que não é o que parece.
   objetivo: Refazer cada projeto conferindo os números e avaliar o modelo do jeito que ele seria usado no negócio.
-  valor: Erros do material medidos, uma segmentação testada no tempo e modelos avaliados por gravação, por célula do mapa e por pergunta.
+  valor: Um data warehouse no PostgreSQL, uma segmentação RFM testada no tempo e modelos avaliados por gravação, por célula do mapa e por pergunta.
 
 executivo:
   problema: >-
@@ -147,7 +147,7 @@ en:
   cartao:
     problema: The course projects run end to end, but several results depend on a bug in the code or on data that is not what it seems.
     objetivo: Redo each project checking the numbers, and evaluate the model the way it would be used in the business.
-    valor: Errors in the material measured, a segmentation tested over time and models evaluated by recording, by map cell and by question.
+    valor: A data warehouse in PostgreSQL, an RFM segmentation tested over time and models evaluated by recording, by map cell and by question.
 
   executivo:
     problema: >-

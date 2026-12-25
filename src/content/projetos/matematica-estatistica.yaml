@@ -28,7 +28,7 @@ stack:
 cartao:
   problema: Em curso, é fácil rodar o código da aula e seguir em frente sem saber se a conta está certa.
   objetivo: Implementar cada técnica do zero, conferir contra uma biblioteca de referência e testar em dados reais.
-  valor: Erros do material encontrados e corrigidos, e aplicações em crédito, juros, volatilidade, câmbio e risco de cauda.
+  valor: Rede neural do zero aplicada a crédito, PCA na curva de juros do Tesouro, a cauda do Ibovespa contra a normal e um teste A/B com o poder calculado.
 
 executivo:
   problema: >-
@@ -164,7 +164,7 @@ en:
   cartao:
     problema: In a course, it is easy to run the class code and move on without knowing whether the math is right.
     objetivo: Implement each technique from scratch, check it against a reference library and test it on real data.
-    valor: Errors in the course material found and fixed, and applications in credit, interest rates, volatility, FX and tail risk.
+    valor: A neural network from scratch applied to credit, PCA on the Treasury yield curve, the Ibovespa tail against the normal and an A/B test with its power computed.
 
   executivo:
     problema: >-
