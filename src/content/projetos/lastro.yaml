@@ -19,7 +19,7 @@ mapa: { t: 0.34, d: 0.3, m: 0.36 }
 stack:
   - { nome: Python, uso: 'ingestão das fontes, simulação da assessoria e laboratório quant' }
   - { nome: PostgreSQL, uso: 'banco com os schemas raw, staging, intermediate, core, consumo, simulado e quant' }
-  - { nome: dbt, uso: '60 modelos em camadas e 99 testes de dados' }
+  - { nome: dbt, uso: '60 modelos em camadas, modelagem dimensional e 99 testes de dados' }
   - { nome: FastAPI, uso: 'API que serve os mesmos pacotes do site' }
   - { nome: React e TypeScript, uso: 'front com 10 telas, Vite e React Router' }
   - { nome: Lightweight Charts, uso: 'gráficos de candle; os demais são SVG próprio' }
@@ -33,7 +33,7 @@ cartao:
 
 destaques:
   - { valor: '98', rotulo: 'ativos acompanhados: 81 ações, 12 fundos imobiliários e 5 ETFs' }
-  - { valor: '60', rotulo: 'tabelas modeladas e documentadas no dbt' }
+  - { valor: '60', rotulo: 'modelos dbt entre a fonte e as telas' }
   - { valor: '99', rotulo: 'testes automáticos conferindo os dados antes da tela' }
   - { valor: '10', rotulo: 'telas no site, uma para cada pergunta' }
 
@@ -44,7 +44,7 @@ executivo:
     um número errado na frente do cliente.
   solucao: >-
     Um sistema que busca os dados direto das fontes oficiais, organiza num banco de dados, confere
-    cada número com testes automáticos e publica um site com dez telas, do monitor de mercado à
+    os dados com 99 testes automáticos e publica um site com dez telas, do monitor de mercado à
     carteira do cliente.
   valor: >-
     Um lugar só para responder perguntas de mercado com números rastreáveis até a fonte. E um
@@ -95,7 +95,7 @@ solucao:
     - { titulo: Carregar, texto: 'Baixa cada fonte, guarda o arquivo original e registra início, fim e número de linhas de cada tarefa.' }
     - { titulo: Transformar, texto: 'Organiza os dados em camadas e roda os testes. Se um número não fecha, o processo para.' }
     - { titulo: Simular, texto: 'Gera uma operação de assessoria fictícia, com clientes, assessores e fluxos, rendendo o que o mercado rendeu de verdade em cada mês.' }
-    - { titulo: Testar estratégias, texto: 'Treina e avalia modelos de sinal, de risco e de fatores, sempre fora da amostra.' }
+    - { titulo: Testar estratégias, texto: 'Treina e avalia modelos de sinal, de risco e de fatores em ordem cronológica, com retreino anual.' }
     - { titulo: Exportar, texto: 'Grava um pacote de dados por tela e um por ativo. O site lê esses arquivos.' }
   tecnico: |
     ```
@@ -136,8 +136,8 @@ engenharia:
       texto: '99 testes no dbt, incluindo a identidade contábil da simulação, a ausência de look-ahead nos múltiplos e a conciliação com uma fonte externa.'
     - titulo: Simulado identificado linha a linha
       texto: 'Clientes, assessores e fluxos são gerados por regras explícitas com semente fixa. O que é real é o mercado: CDI, Tesouro, ações e fundos rendem o que renderam de fato.'
-    - titulo: Validação que não deixa o futuro vazar
-      texto: 'Os modelos são avaliados em walk-forward e em k-fold purgado com embargo, e comparados ao k-fold embaralhado para medir quanto ele infla o resultado.'
+    - titulo: Validação em ordem cronológica
+      texto: 'Os modelos são avaliados em walk-forward e em k-fold purgado com embargo, e comparados ao k-fold embaralhado para medir quanto ele infla o resultado. A escolha das variantes e o universo ainda olham o período inteiro, e o Deflated Sharpe desconta parte disso.'
   codigo:
     linguagem: sql
     titulo: Screener de dividendos com qualidade e liquidez, direto no schema de consumo
@@ -152,7 +152,7 @@ engenharia:
       order by dy_12m desc;
   tecnico: |
     - pipeline/: ingestão (`lastro/sources`), simulação (`lastro/simulation`), laboratório (`lastro/quant`), consultas e export
-    - warehouse/: projeto dbt com staging, intermediate, core e consumo
+    - warehouse/: projeto dbt com staging, intermediate, core e consumo; a camada core segue modelagem dimensional, com 3 dimensões (`dim_ativo`, `dim_empresa`, `dim_calendario`) e 8 tabelas fato
     - api/: FastAPI servindo os mesmos pacotes do export
     - web/: Vite, React 19, TypeScript, React Router e Lightweight Charts
     - Qualidade: pytest, Ruff, pre-commit e CI com lint e testes do pipeline, `dbt parse`, build do front e deploy no GitHub Pages
@@ -179,9 +179,9 @@ resultados:
 
 aprendizados:
   texto: |
-    A maior lição foi sobre medir. Um número alto não quer dizer nada sem a pergunta certa e uma referência simples ao lado. Desde então, todo resultado que mostro vem com a comparação contra o jeito mais ingênuo de resolver o mesmo problema.
+    A maior lição foi sobre medir. Um número alto não quer dizer nada sem a pergunta certa e uma referência simples ao lado. Desde então, procuro mostrar cada resultado ao lado do jeito mais ingênuo de resolver o mesmo problema.
   desafios:
-    - titulo: Preço oficial não é preço pronto
+    - titulo: Eventos corporativos quebravam as séries de preço
       texto: 'Eventos corporativos e troca de ticker quebram as séries. Resolvi com uma ordem de prioridade entre fontes e ajustes manuais documentados num seed versionado do dbt (`ajustes_eventos.csv`).'
     - titulo: Bancos não cabem no mesmo molde
       texto: 'Bancos e seguradoras não seguem o plano de contas das demais empresas. Margens e dívida sobre EBITDA não se aplicam a eles, e a documentação deixa isso explícito em vez de mostrar um número sem sentido.'
@@ -211,7 +211,7 @@ en:
   stack:
     - { nome: Python, uso: 'source ingestion, the advisory simulation and the quant lab' }
     - { nome: PostgreSQL, uso: 'database with the raw, staging, intermediate, core, consumo, simulado and quant schemas' }
-    - { nome: dbt, uso: '60 layered models and 99 data tests' }
+    - { nome: dbt, uso: '60 layered models, dimensional modeling and 99 data tests' }
     - { nome: FastAPI, uso: 'API that serves the same packages as the site' }
     - { nome: React and TypeScript, uso: 'front end with 10 screens, Vite and React Router' }
     - { nome: Lightweight Charts, uso: 'candlestick charts; the others are custom SVG' }
@@ -225,7 +225,7 @@ en:
 
   destaques:
     - { valor: '98', rotulo: 'assets tracked: 81 stocks, 12 real estate funds and 5 ETFs' }
-    - { valor: '60', rotulo: 'tables modeled and documented in dbt' }
+    - { valor: '60', rotulo: 'dbt models between the sources and the screens' }
     - { valor: '99', rotulo: 'automated tests checking the data before it reaches the screen' }
     - { valor: '10', rotulo: 'screens on the site, one for each question' }
 
@@ -236,7 +236,7 @@ en:
       forgotten adjustment turns into a wrong number in front of the client.
     solucao: >-
       A system that pulls data straight from the official sources, organizes it in a database, checks
-      every number with automated tests and publishes a site with ten screens, from the market monitor
+      the data with 99 automated tests and publishes a site with ten screens, from the market monitor
       to the client's portfolio.
     valor: >-
       One place to answer market questions with numbers traceable back to the source. And a lab that
@@ -287,7 +287,7 @@ en:
       - { titulo: Load, texto: 'Downloads each source, keeps the original file and logs the start, end and row count of each task.' }
       - { titulo: Transform, texto: 'Organizes the data in layers and runs the tests. If a number does not add up, the process stops.' }
       - { titulo: Simulate, texto: 'Generates a fictional advisory operation, with clients, advisors and flows, earning what the market actually earned each month.' }
-      - { titulo: Test strategies, texto: 'Trains and evaluates signal, risk and factor models, always out of sample.' }
+      - { titulo: Test strategies, texto: 'Trains and evaluates signal, risk and factor models in time order, retrained every year.' }
       - { titulo: Export, texto: 'Writes one data package per screen and one per asset. The site reads these files.' }
     tecnico: |
       ```
@@ -327,8 +327,8 @@ en:
         texto: '99 tests in dbt, including the simulation''s accounting identity, the absence of look-ahead in the multiples and the reconciliation against an external source.'
       - titulo: Simulated data flagged row by row
         texto: 'Clients, advisors and flows are generated by explicit rules with a fixed seed. What is real is the market: CDI, Treasury bonds, stocks and funds earn what they actually earned.'
-      - titulo: Validation that keeps the future from leaking
-        texto: 'Models are evaluated with walk-forward and with purged k-fold with embargo, and compared with shuffled k-fold to measure how much it inflates the result.'
+      - titulo: Validation in time order
+        texto: 'Models are evaluated with walk-forward and with purged k-fold with embargo, and compared with shuffled k-fold to measure how much it inflates the result. The choice of variants and the universe still look at the whole period, and the Deflated Sharpe discounts part of that.'
     codigo:
       titulo: Dividend screener with quality and liquidity, straight from the consumo schema
       conteudo: |
@@ -342,7 +342,7 @@ en:
         order by dy_12m desc;
     tecnico: |
       - pipeline/: ingestion (`lastro/sources`), simulation (`lastro/simulation`), lab (`lastro/quant`), queries and export
-      - warehouse/: dbt project with staging, intermediate, core and consumo
+      - warehouse/: dbt project with staging, intermediate, core and consumo; the core layer follows dimensional modeling, with 3 dimensions (`dim_ativo`, `dim_empresa`, `dim_calendario`) and 8 fact tables
       - api/: FastAPI serving the same packages as the export
       - web/: Vite, React 19, TypeScript, React Router and Lightweight Charts
       - Quality: pytest, Ruff, pre-commit and CI with pipeline lint and tests, `dbt parse`, front-end build and deploy to GitHub Pages
@@ -368,9 +368,9 @@ en:
 
   aprendizados:
     texto: |
-      The biggest lesson was about measurement. A high number means nothing without the right question and a simple benchmark next to it. Since then, every result I show comes with a comparison against the most naive way of solving the same problem.
+      The biggest lesson was about measurement. A high number means nothing without the right question and a simple benchmark next to it. Since then, I try to show each result next to the most naive way of solving the same problem.
     desafios:
-      - titulo: An official price is not a ready-to-use price
+      - titulo: Corporate events broke the price series
         texto: 'Corporate events and ticker changes break the series. I solved it with a priority order between sources and manual adjustments documented in a versioned dbt seed (`ajustes_eventos.csv`).'
       - titulo: Banks do not fit the same mold
         texto: 'Banks and insurers do not follow the chart of accounts of other companies. Margins and debt to EBITDA do not apply to them, and the documentation makes this explicit instead of showing a meaningless number.'

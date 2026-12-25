@@ -45,7 +45,7 @@ function resumoCommit(c) {
 const ATIVIDADE = 6;
 
 // no feed de atividade, commits de manutenção (tradução, CI, dependências) dão lugar ao último commit de conteúdo
-const MANUTENCAO = /^(translate|ci\b|ci:|bump|merge|chore|build\(deps|update dependabot)/i;
+const MANUTENCAO = /^(translate|ci\b|ci:|bump|merge|chore|build\(deps)|dependabot|actions versions|permissions/i;
 async function commitDeConteudo(repo) {
   const lista = await (await api(`repos/${USUARIO}/${repo}/commits?per_page=15`)).json();
   return resumoCommit(lista.find((c) => !MANUTENCAO.test(c.commit.message)) ?? lista[0]);

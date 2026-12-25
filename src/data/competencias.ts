@@ -37,7 +37,7 @@ export const AREAS: Area[] = [
       { nome: 'ETL e integração de sistemas', como: 'na EQI, pipelines em Python e APIs REST com Jira, Salesforce e Marketing Cloud; na MBRF, ETL em C# e SQL Server ligado ao SAP', en: { nome: 'ETL and systems integration', como: 'at EQI, pipelines in Python and REST APIs with Jira, Salesforce and Marketing Cloud; at MBRF, ETL in C# and SQL Server connected to SAP' } },
       { nome: 'Python', como: 'ingestão de arquivos da B3, CVM, Banco Central e Tesouro no Lastro, com cache e registro de cada execução', en: { como: 'ingestion of B3, CVM, Central Bank and National Treasury files in Lastro, with caching and a log of every run' } },
       { nome: 'SQL e modelagem', como: 'warehouse do Lastro em PostgreSQL; na EQI, a modelagem por trás dos KPIs executivos', en: { nome: 'SQL and modeling', como: 'the Lastro warehouse in PostgreSQL; at EQI, the modeling behind the executive KPIs' } },
-      { nome: 'dbt e qualidade de dados', como: '60 modelos em staging, intermediate, core e consumo, com 99 testes que travam o pipeline', en: { nome: 'dbt and data quality', como: '60 models in staging, intermediate, core and consumption, with 99 tests that stop the pipeline' } },
+      { nome: 'dbt e qualidade de dados', como: '60 modelos em staging, intermediate, core e consumo, com modelagem dimensional (fatos e dimensões) e 99 testes que travam o pipeline', en: { nome: 'dbt and data quality', como: '60 models in staging, intermediate, core and consumption, with dimensional modeling (facts and dimensions) and 99 tests that stop the pipeline' } },
       { nome: 'Spark', como: 'PySpark com applyInPandas e mapInPandas para rodar em paralelo as 22 séries de energia por estado e os 870 pares de ações do Dow 30, Structured Streaming com foreachBatch e jobs num cluster Docker com dois workers no CI', en: { como: 'PySpark with applyInPandas and mapInPandas to run the 22 state energy series and the 870 Dow 30 stock pairs in parallel, Structured Streaming with foreachBatch, and jobs on a two-worker Docker cluster in CI' } },
       { nome: 'Lakehouse e formatos abertos', como: 'feature store com Iceberg e junção no tempo em DuckDB, e um pipeline medalhão com MERGE em Delta que não repete dados a cada execução', en: { nome: 'Lakehouse and open table formats', como: 'a feature store on Iceberg with point-in-time joins in DuckDB, and a medallion pipeline with Delta MERGE that does not duplicate data on every run' } },
       { nome: 'AWS, Docker e GitHub Actions', como: 'na EQI, a plataforma de indicadores roda na AWS com deploy automatizado; no Lastro, ambiente reproduzível e CI com lint, testes, dbt parse e deploy', en: { nome: 'AWS, Docker and GitHub Actions', como: 'at EQI, the metrics platform runs on AWS with automated deployment; in Lastro, a reproducible environment and CI with lint, tests, dbt parse and deploy' } },
@@ -117,8 +117,8 @@ export const AREAS: Area[] = [
   {
     id: 'ml',
     nome: 'Machine learning e estatística',
-    frase: 'Modelos testados contra uma referência simples, com validação que não deixa o futuro vazar.',
-    en: { nome: 'Machine learning and statistics', frase: 'Models tested against a simple baseline, with validation that does not let the future leak in.' },
+    frase: 'Modelos testados contra uma referência simples, com validação em ordem cronológica.',
+    en: { nome: 'Machine learning and statistics', frase: 'Models tested against a simple baseline, with validation in time order.' },
     onde: ['lastro', 'olist', 'estudos', 'faculdade'],
     ferramentas: [
       { nome: 'scikit-learn e XGBoost', como: 'random forest nos sinais de mercado do Lastro; XGBoost na fraude em Ethereum e na busca de hiperparâmetros do curso de nuvem', en: { nome: 'scikit-learn and XGBoost', como: 'random forest on the Lastro market signals; XGBoost on Ethereum fraud and in the hyperparameter search of the cloud course' } },

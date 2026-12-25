@@ -112,7 +112,7 @@ visual:
     - { src: olist/c2-4-prazo-estimado, titulo: Prazo prometido, legenda: 'O prazo mostrado na compra é 2,3 vezes o tempo real de entrega.' }
     - { src: olist/c4-1-atraso-nota, titulo: Atraso e nota, legenda: 'Com 4 dias ou mais de atraso, a nota média fica abaixo de 2,5.' }
     - { src: olist/c3-2-parcelas, titulo: Parcelamento, legenda: 'Em 10 vezes, a compra média é 4,3 vezes a compra à vista.' }
-    - { src: olist/c6-1-desdobramento, titulo: Dado oficial não é dado pronto, legenda: 'O desdobramento da MGLU3 aparece no arquivo da B3 como uma queda de 87%.' }
+    - { src: olist/c6-1-desdobramento, titulo: Desdobramento no arquivo da B3, legenda: 'O desdobramento da MGLU3 aparece no arquivo da B3 como uma queda de 87%.' }
     - { src: olist/c7-1-alvo, titulo: O sinal de cruzamento, legenda: 'Na MGLU3, o sinal troca 9 vezes em dois anos, sempre depois que a tendência já mudou.' }
     - { src: olist/c8-8-carteiras, titulo: Carteiras fora da amostra, legenda: 'Regras de montagem de carteira contra o BOVA11, com rebalanceamento mensal e custos.' }
 
@@ -282,7 +282,7 @@ en:
       - { titulo: Promised delivery deadline, legenda: 'The delivery deadline shown at checkout is 2.3 times the actual delivery time.' }
       - { titulo: Late delivery and review score, legenda: 'With a delay of 4 days or more, the average score falls below 2.5.' }
       - { titulo: Installments, legenda: 'In 10 installments, the average purchase is 4.3 times a single-payment purchase.' }
-      - { titulo: Official data is not ready-made data, legenda: 'The MGLU3 split shows up in the B3 file as an 87% drop.' }
+      - { titulo: A split in the B3 file, legenda: 'The MGLU3 split shows up in the B3 file as an 87% drop.' }
       - { titulo: The crossover signal, legenda: 'In MGLU3, the signal flips 9 times in two years, always after the trend has already changed.' }
       - { titulo: Out-of-sample portfolios, legenda: 'Portfolio construction rules against BOVA11, with monthly rebalancing and costs.' }
 

@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-25T05:15:11.468Z",
+ "gerado_em": "2026-12-25T15:14:45.840Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
@@ -12,7 +12,7 @@
    "descricao": "Investment analytics platform built on public data from B3, CVM, the Central Bank and the Treasury: Python ingestion, dbt models in PostgreSQL, a quant lab and a React front end",
    "homepage": "https://gabrielricardo1.github.io/lastro/",
    "criado": "2026-12-16T13:49:34Z",
-   "atualizado": "2026-12-24T14:55:51Z",
+   "atualizado": "2026-12-25T14:51:10Z",
    "estrelas": 1,
    "topicos": [
     "b3",
@@ -28,18 +28,18 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "TypeScript": 362982,
-    "Python": 131220,
-    "CSS": 19372,
-    "Dockerfile": 1352,
-    "HTML": 1158
+    "TypeScript": 368935,
+    "Python": 142514,
+    "CSS": 20354,
+    "HTML": 2393,
+    "Dockerfile": 1305
    },
-   "commits": 18,
+   "commits": 20,
    "ultimo_commit": {
-    "mensagem": "Translate code, comments and docs references to English",
-    "data": "2026-12-24T14:55:21Z",
-    "sha": "c05a84f",
-    "url": "https://github.com/GabrielRicardo1/lastro/commit/c05a84f956b8d68851d4fec4c6e63c79547ce43d"
+    "mensagem": "Group Dependabot updates per ecosystem and skip major versions",
+    "data": "2026-12-25T14:46:23Z",
+    "sha": "da33468",
+    "url": "https://github.com/GabrielRicardo1/lastro/commit/da33468368ee37aa2bdbad717f202a7304b599f8"
    }
   },
   "trava": {
@@ -47,7 +47,7 @@
    "descricao": "Workbench for studying structured option trades on B3 stocks: the worst case first, a historical backtest since 2015 and investor suitability cases",
    "homepage": "https://gabrielricardo1.github.io/trava/",
    "criado": "2026-12-23T14:41:54Z",
-   "atualizado": "2026-12-23T22:23:38Z",
+   "atualizado": "2026-12-25T15:01:08Z",
    "estrelas": 0,
    "topicos": [
     "b3",
@@ -62,12 +62,12 @@
     "Python": 29132,
     "HTML": 9458
    },
-   "commits": 3,
+   "commits": 4,
    "ultimo_commit": {
-    "mensagem": "Add English version of the site with a PT-BR | EN toggle",
-    "data": "2026-12-23T22:23:32Z",
-    "sha": "5f56b61",
-    "url": "https://github.com/GabrielRicardo1/trava/commit/5f56b61e7bfa73be8f5c0288726adca626dfbb6d"
+    "mensagem": "Mark the crash study before expiry, translate the code and add risk-adjusted returns",
+    "data": "2026-12-25T14:59:40Z",
+    "sha": "873d807",
+    "url": "https://github.com/GabrielRicardo1/trava/commit/873d807270763ca4596a8aadb3acd2470e2fcea0"
    }
   },
   "olist-storytelling": {
@@ -75,7 +75,7 @@
    "descricao": "Data storytelling on 97,000 Olist e-commerce orders and the same sector on the stock market, with notebooks, a site and a deck generated from the data",
    "homepage": "https://gabrielricardo1.github.io/olist-storytelling/",
    "criado": "2026-12-16T13:49:55Z",
-   "atualizado": "2026-12-24T00:14:26Z",
+   "atualizado": "2026-12-25T15:06:01Z",
    "estrelas": 0,
    "topicos": [
     "data-analysis",
@@ -98,12 +98,12 @@
     "CSS": 7505,
     "PowerShell": 813
    },
-   "commits": 7,
+   "commits": 8,
    "ultimo_commit": {
-    "mensagem": "Point the CI site check at the test file",
-    "data": "2026-12-24T00:14:19Z",
-    "sha": "853a03b",
-    "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/853a03b8f382e886203311619e1991bcc6c4d45d"
+    "mensagem": "Count delays by calendar date, add English figures and portfolio links",
+    "data": "2026-12-25T15:04:38Z",
+    "sha": "d87a3be",
+    "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/d87a3bee13fdc408206ebc460908152f5117641d"
    }
   },
   "sciencecar": {
@@ -197,7 +197,7 @@
    "descricao": "Applied math and statistics for data science in Python: a neural network from scratch, PCA on the yield curve, Transformers, regression and statistical tests (Data Science Academy course)",
    "homepage": "https://gabrielricardo1.github.io/projetos/matematica-estatistica/",
    "criado": "2026-03-08T22:15:29Z",
-   "atualizado": "2026-12-25T05:02:05Z",
+   "atualizado": "2026-12-25T14:50:51Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -214,12 +214,12 @@
     "Jupyter Notebook": 5001567,
     "Python": 85512
    },
-   "commits": 35,
+   "commits": 36,
    "ultimo_commit": {
-    "mensagem": "Use the main variant's 69.4% and say the first component ranks the cancer types",
-    "data": "2026-12-25T05:02:01Z",
-    "sha": "3bf6700",
-    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/3bf670019ce9bd5657fb14248497dd86867a21a9"
+    "mensagem": "Current Actions versions, read-only permissions, Dependabot and pinned versions for the notebooks",
+    "data": "2026-12-25T14:48:03Z",
+    "sha": "ad4d66d",
+    "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/ad4d66d800e8c65546a0c382d38e96f1cdfc24e0"
    }
   },
   "analise-multivariada": {
@@ -227,7 +227,7 @@
    "descricao": "Multivariate data analysis in Python: MANOVA, Hotelling, LDA, PCA, factor analysis, clustering and multi-target regression on real market, Central Bank and factory data (Data Science Academy course)",
    "homepage": "https://gabrielricardo1.github.io/projetos/analise-multivariada/",
    "criado": "2026-12-20T19:16:01Z",
-   "atualizado": "2026-12-23T22:33:46Z",
+   "atualizado": "2026-12-25T14:51:46Z",
    "estrelas": 0,
    "topicos": [
     "data-science",
@@ -243,12 +243,12 @@
     "Jupyter Notebook": 6678932,
     "Python": 89349
    },
-   "commits": 21,
+   "commits": 22,
    "ultimo_commit": {
-    "mensagem": "Translate code, tests, READMEs and CI to English",
-    "data": "2026-12-23T22:33:31Z",
-    "sha": "4d086cd",
-    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/4d086cd0da6bc42fb060bb22d7659c99b564196e"
+    "mensagem": "Current Actions versions, read-only permissions, Dependabot and pinned versions for the notebooks",
+    "data": "2026-12-25T14:48:08Z",
+    "sha": "fd03c8f",
+    "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/fd03c8f4124ce98b8953732016d0729f5ec6abef"
    }
   },
   "truck-tire-control-c": {
@@ -383,7 +383,7 @@
    "descricao": "Cloud data science with Amazon SageMaker and Microsoft Fabric, rebuilt to run and be tested without a cloud account: architecture budget, XGBoost tuning, feature store and a medallion pipeline",
    "homepage": "https://gabrielricardo1.github.io/projetos/cloud-sagemaker-fabric/",
    "criado": "2026-12-23T15:57:04Z",
-   "atualizado": "2026-12-25T05:02:17Z",
+   "atualizado": "2026-12-25T14:56:11Z",
    "estrelas": 0,
    "topicos": [
     "apache-iceberg",
@@ -398,7 +398,7 @@
    ],
    "licenca": "MIT",
    "linguagens": {
-    "Jupyter Notebook": 1626623,
+    "Jupyter Notebook": 1626456,
     "Python": 206573,
     "HTML": 118094,
     "JavaScript": 52418,
@@ -406,12 +406,12 @@
     "DAX": 1297,
     "Dockerfile": 912
    },
-   "commits": 17,
+   "commits": 19,
    "ultimo_commit": {
-    "mensagem": "Attribute MSE 0.456 to the course jobs, note project 7 and rerun two notebooks with the current file names",
-    "data": "2026-12-25T05:02:13Z",
-    "sha": "843da1f",
-    "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/843da1fc1b01ccfda51e09185298e49d33990d61"
+    "mensagem": "Give the dashboards the portfolio identity, a way back and accessible tables",
+    "data": "2026-12-25T14:55:58Z",
+    "sha": "731c006",
+    "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/731c006ac9105203cfa377768c6f1bd3591234d9"
    }
   },
   "business-analytics-ml": {
@@ -419,7 +419,7 @@
    "descricao": "Business analytics and machine learning in Python: PostgreSQL warehouse, RFM backtest, DuckDB geospatial, geo A/B test, seasonal demand with SQL, a support chatbot and BERT sentiment (Data Science Academy course)",
    "homepage": "https://gabrielricardo1.github.io/projetos/business-analytics-ml/",
    "criado": "2026-12-24T14:45:33Z",
-   "atualizado": "2026-12-25T05:02:11Z",
+   "atualizado": "2026-12-25T15:01:00Z",
    "estrelas": 0,
    "topicos": [
     "ab-testing",
@@ -440,12 +440,12 @@
     "HTML": 23009,
     "PLpgSQL": 9534
    },
-   "commits": 7,
+   "commits": 9,
    "ultimo_commit": {
-    "mensagem": "Separate validation and test AUC in the EEG project and fix the dashboard test command",
-    "data": "2026-12-25T05:02:08Z",
-    "sha": "136bc23",
-    "url": "https://github.com/GabrielRicardo1/business-analytics-ml/commit/136bc2366379084a6c954d923a8869fba6e22b2a"
+    "mensagem": "Give the dashboards the portfolio identity, a way back and accessible tables",
+    "data": "2026-12-25T14:55:31Z",
+    "sha": "d1cdcbc",
+    "url": "https://github.com/GabrielRicardo1/business-analytics-ml/commit/d1cdcbc11a473e0b886c389f5a9d9e7a6392229f"
    }
   },
   "series-temporais-spark": {
@@ -453,7 +453,7 @@
    "descricao": "Time series and real-time analytics with Spark: course projects from the Data Science Academy's Data Scientist 4.0 program",
    "homepage": "https://gabrielricardo1.github.io/projetos/series-temporais-spark/",
    "criado": "2026-12-24T17:40:38Z",
-   "atualizado": "2026-12-25T04:50:02Z",
+   "atualizado": "2026-12-25T14:48:57Z",
    "estrelas": 0,
    "topicos": [
     "apache-spark",
@@ -474,63 +474,63 @@
     "Dockerfile": 1079,
     "Shell": 338
    },
-   "commits": 13,
+   "commits": 14,
    "ultimo_commit": {
-    "mensagem": "Fix the data sources and case study caveats in the READMEs",
-    "data": "2026-12-25T04:49:55Z",
-    "sha": "8fae322",
-    "url": "https://github.com/GabrielRicardo1/series-temporais-spark/commit/8fae3229e24125a6e2115ff9ca4a06f3831af2b7"
+    "mensagem": "Current Actions versions, read-only permissions and Dependabot",
+    "data": "2026-12-25T14:48:54Z",
+    "sha": "8399992",
+    "url": "https://github.com/GabrielRicardo1/series-temporais-spark/commit/83999926101e51e41cd7e99b1c562ff620f09fa1"
    }
   }
  },
  "atividade": [
   {
    "repo": "GabrielRicardo1.github.io",
-   "push": "2026-12-25T05:09:49Z",
-   "mensagem": "Align headline, numbers and course texts across the hub",
-   "data": "2026-12-25T05:09:46Z",
-   "sha": "7343e96",
-   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/7343e96914205a82c8309b841a7d930566ea394b"
+   "push": "2026-12-25T15:07:56Z",
+   "mensagem": "Olist delays by calendar date: 54% of late orders get a 1-star review",
+   "data": "2026-12-25T15:07:53Z",
+   "sha": "0b5b3bd",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/0b5b3bd64c55285e075cdf65d752b9f349fa6d15"
   },
   {
-   "repo": "cloud-sagemaker-fabric",
-   "push": "2026-12-25T05:02:17Z",
-   "mensagem": "Attribute MSE 0.456 to the course jobs, note project 7 and rerun two notebooks with the current file names",
-   "data": "2026-12-25T05:02:13Z",
-   "sha": "843da1f",
-   "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/843da1fc1b01ccfda51e09185298e49d33990d61"
+   "repo": "olist-storytelling",
+   "push": "2026-12-25T15:06:01Z",
+   "mensagem": "Point the CI site check at the test file",
+   "data": "2026-12-24T00:14:19Z",
+   "sha": "853a03b",
+   "url": "https://github.com/GabrielRicardo1/olist-storytelling/commit/853a03b8f382e886203311619e1991bcc6c4d45d"
+  },
+  {
+   "repo": "trava",
+   "push": "2026-12-25T15:01:08Z",
+   "mensagem": "Add English version of the site with a PT-BR | EN toggle",
+   "data": "2026-12-23T22:23:32Z",
+   "sha": "5f56b61",
+   "url": "https://github.com/GabrielRicardo1/trava/commit/5f56b61e7bfa73be8f5c0288726adca626dfbb6d"
   },
   {
    "repo": "business-analytics-ml",
-   "push": "2026-12-25T05:02:11Z",
-   "mensagem": "Separate validation and test AUC in the EEG project and fix the dashboard test command",
-   "data": "2026-12-25T05:02:08Z",
-   "sha": "136bc23",
-   "url": "https://github.com/GabrielRicardo1/business-analytics-ml/commit/136bc2366379084a6c954d923a8869fba6e22b2a"
+   "push": "2026-12-25T15:01:00Z",
+   "mensagem": "Give the dashboards the portfolio identity, a way back and accessible tables",
+   "data": "2026-12-25T14:55:31Z",
+   "sha": "d1cdcbc",
+   "url": "https://github.com/GabrielRicardo1/business-analytics-ml/commit/d1cdcbc11a473e0b886c389f5a9d9e7a6392229f"
   },
   {
-   "repo": "applied-math-statistics",
-   "push": "2026-12-25T05:02:05Z",
-   "mensagem": "Use the main variant's 69.4% and say the first component ranks the cancer types",
-   "data": "2026-12-25T05:02:01Z",
-   "sha": "3bf6700",
-   "url": "https://github.com/GabrielRicardo1/applied-math-statistics/commit/3bf670019ce9bd5657fb14248497dd86867a21a9"
+   "repo": "cloud-sagemaker-fabric",
+   "push": "2026-12-25T14:56:11Z",
+   "mensagem": "Give the dashboards the portfolio identity, a way back and accessible tables",
+   "data": "2026-12-25T14:55:58Z",
+   "sha": "731c006",
+   "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/731c006ac9105203cfa377768c6f1bd3591234d9"
   },
   {
-   "repo": "series-temporais-spark",
-   "push": "2026-12-25T04:50:02Z",
-   "mensagem": "Fix the data sources and case study caveats in the READMEs",
-   "data": "2026-12-25T04:49:55Z",
-   "sha": "8fae322",
-   "url": "https://github.com/GabrielRicardo1/series-temporais-spark/commit/8fae3229e24125a6e2115ff9ca4a06f3831af2b7"
-  },
-  {
-   "repo": "lastro",
-   "push": "2026-12-24T14:55:51Z",
-   "mensagem": "Rename Python and TypeScript modules to English",
-   "data": "2026-12-24T00:36:28Z",
-   "sha": "6baaaec",
-   "url": "https://github.com/GabrielRicardo1/lastro/commit/6baaaeccd9b670b1123dfb0e7500e656922b8648"
+   "repo": "analise-multivariada",
+   "push": "2026-12-25T14:51:46Z",
+   "mensagem": "Rename folders and files to English",
+   "data": "2026-12-23T22:32:56Z",
+   "sha": "b817345",
+   "url": "https://github.com/GabrielRicardo1/analise-multivariada/commit/b8173454640eec2cef574c12c425be2af5b87d46"
   }
  ]
 }

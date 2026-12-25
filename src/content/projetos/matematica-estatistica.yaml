@@ -122,20 +122,20 @@ aprendizados:
   texto: |
     Rodar o código da aula não basta. Os maiores ganhos vieram de conferir o que cada linha de fato faz com os dados, não de trocar de técnica.
   desafios:
-    - titulo: Rótulo não é posição
+    - titulo: Índice do pandas usado como posição
       texto: 'Depois de remover linhas, o índice do pandas deixa de ser a posição na matriz. O código do curso não reclamava; só recomendava errado.'
     - titulo: O dataset não era o que dizia
       texto: 'Descrito como respostas de alunos a um quiz, o dataset do PCA tem nomes de linhagens de câncer de pulmão, e o primeiro componente ordena os dois tipos sem erro.'
     - titulo: Artefato também aparece no PCA
       texto: 'O terceiro componente da curva de juros não é a curvatura dos livros, e sim a emenda entre títulos sem cupom e com cupom.'
-    - titulo: Mais parâmetros não é mais acerto
+    - titulo: Modelos grandes empatando com o último valor
       texto: 'Na série do curso, uma regressão de 51 coeficientes chega ao piso do ruído, e o Transformer de 275 mil parâmetros empata com repetir o último valor.'
     - titulo: O horário da variável importa
       texto: 'Com dados diários, a exposição ao dólar sai menor em três de cada quatro ações, porque a PTAX é fixada quatro horas antes do fechamento da bolsa.'
     - titulo: Teste certo, dados na ordem errada
       texto: 'Rainbow, Durbin-Watson e Goldfeld-Quandt dependem da ordem das linhas. Rodados depois do train_test_split embaralhar tudo, não tinham como achar problema.'
-    - titulo: p-valor não é probabilidade da hipótese
-      texto: 'No teste A/B, um p-valor de 0,2 foi lido como "a página nova tem pouca chance de ser melhor". O intervalo e o poder mostram que faltava precisão, não efeito.'
+    - titulo: Um p-valor de 0,2 lido como resposta
+      texto: 'No teste A/B, um p-valor de 0,2 foi lido como "a página nova tem pouca chance de ser melhor". O intervalo e o poder mostram que o teste não tinha precisão para concluir nada.'
 
 avisos:
   - 'Projetos de estudo. Nada aqui é recomendação de investimento ou modelo de crédito para uso real.'
@@ -257,20 +257,20 @@ en:
     texto: |
       Running the class code is not enough. The biggest gains came from checking what each line actually does to the data, not from switching techniques.
     desafios:
-      - titulo: A label is not a position
+      - titulo: The pandas index used as a position
         texto: 'After rows are removed, the pandas index stops being the position in the matrix. The course code did not complain; it just gave the wrong recommendations.'
       - titulo: The dataset was not what it claimed
         texto: 'Described as student answers to a quiz, the PCA dataset has the names of lung cancer cell lines, and the first component ranks the two types without a mistake.'
       - titulo: Artifacts show up in PCA too
         texto: 'The third component of the yield curve is the seam between zero-coupon and coupon-bearing bonds, rather than the textbook curvature.'
-      - titulo: More parameters is not more accuracy
+      - titulo: Large models tying with the last value
         texto: 'On the course series, a 51-coefficient regression reaches the noise floor, and the 275,000-parameter Transformer ties with repeating the last value.'
       - titulo: The timing of the variable matters
         texto: 'With daily data, the dollar exposure comes out smaller in three out of four stocks, because PTAX is set four hours before the stock exchange closes.'
       - titulo: Right test, data in the wrong order
         texto: 'Rainbow, Durbin-Watson and Goldfeld-Quandt depend on the order of the rows. Run after train_test_split had shuffled everything, they had no way of finding a problem.'
-      - titulo: A p-value is not the probability of the hypothesis
-        texto: 'In the A/B test, a p-value of 0.2 was read as "the new page has little chance of being better". The interval and the power show that what was missing was precision, not effect.'
+      - titulo: A p-value of 0.2 read as an answer
+        texto: 'In the A/B test, a p-value of 0.2 was read as "the new page has little chance of being better". The interval and the power show that the test lacked the precision to conclude anything.'
 
   avisos:
     - 'Study projects. Nothing here is investment advice or a credit model for real use.'

@@ -61,7 +61,7 @@ export const en: Dicionario = {
     mercado: 'Financial markets',
     curriculo: 'Resume',
     provas: [
-      'automated tests checking Lastro’s market data before it reaches the screen',
+      'automated tests checking Lastro’s data before it reaches the screen',
       'structured trade setups tested on 79 B3 stocks, since 2015',
       'less manual work per month with RPA automation of financial processes at MBRF',
     ],
@@ -88,7 +88,7 @@ export const en: Dicionario = {
     metodo: {
       titulo: 'A model with 96% accuracy, <em>rebuilt with B3 stocks.</em>',
       p1: 'A popular Kaggle notebook reports more than 90% accuracy in predicting buy and sell signals. I reproduced the model with B3 stocks and evaluated the metric that matters for an investment decision: the direction of the price.',
-      p2: 'For the direction over 20 trading sessions, accuracy drops to 50%, below the 54% obtained by always betting on a rise. The original number came from the target, which is almost a function of the same-day inputs; that is why it holds up under walk-forward validation too. This check is part of every result I publish.',
+      p2: 'For the direction over 20 trading sessions, accuracy drops to 50%, below the 54% obtained by always betting on a rise. The original number came from the target, which is almost a function of the same-day inputs; that is why it holds up under walk-forward validation too. Since then, I compare the results of my projects with a simple baseline.',
       link: 'See the Lastro lab',
       passos: [
         { t: 'Go to the source', p: 'I take the data from where it originates, with no copied spreadsheet along the way.', ex: 'B3 quotes, CVM financial statements, Central Bank interest rates.' },
@@ -440,7 +440,7 @@ export const en: Dicionario = {
       { area: 'Data', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, DuckDB, Delta and Iceberg, data modeling' },
       { area: 'BI and analysis', itens: 'Power BI, executive KPIs, exploratory analysis, data visualization' },
       { area: 'Automation', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
-      { area: 'Development', itens: 'Django, FastAPI, React, TypeScript, REST APIs, Docker, GitHub Actions' },
+      { area: 'Development', itens: 'Django, FastAPI, React, TypeScript, REST APIs, AWS, Docker, GitHub Actions' },
       { area: 'ML and finance', itens: 'scikit-learn, XGBoost, SHAP, backtesting, VaR, fixed income and equities, options' },
     ],
     rodape: 'Projects told in detail, with live demos, at',

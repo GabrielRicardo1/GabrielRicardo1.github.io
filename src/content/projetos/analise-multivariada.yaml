@@ -118,11 +118,11 @@ aprendizados:
   texto: |
     Em análise multivariada, o resultado mais importante costuma vir antes do modelo: entender de onde vem a correlação e o que cada coluna carrega.
   desafios:
-    - titulo: Correlação de grupo não é redundância
+    - titulo: Correlação que vinha da diferença entre grupos
       texto: 'Na segmentação e na análise fatorial, a correlação alta entre as variáveis vinha só da diferença entre grupos. Dentro deles, ela some.'
     - titulo: A coleta vaza para o modelo
-      texto: 'Na fraude em Ethereum, o jeito de gravar "sem tokens" mudava com a classe. O modelo aprendeu a coleta, não a fraude.'
-    - titulo: Sortear linhas não é testar o futuro
+      texto: 'Na fraude em Ethereum, o jeito de gravar "sem tokens" mudava com a classe. O modelo aprendeu a forma de coleta e acusava contas legítimas.'
+    - titulo: Validação aleatória com o mesmo país no treino e no teste
       texto: 'Com o mesmo país no treino e no teste, ou o mesmo período de fábrica, a validação aleatória promete um erro que não se repete.'
     - titulo: Prever junto só ajuda em um caso
       texto: 'Modelar vários alvos juntos só ganha quando os erros são correlacionados e parte dos alvos já é conhecida. Com os mesmos atributos para todos, a regressão conjunta é a separada.'
@@ -245,11 +245,11 @@ en:
     texto: |
       In multivariate analysis, the most important result usually comes before the model: understanding where the correlation comes from and what each column carries.
     desafios:
-      - titulo: Group correlation is not redundancy
+      - titulo: Correlation that came from differences between groups
         texto: 'In segmentation and factor analysis, the high correlation between the variables came only from the difference between groups. Within them, it disappears.'
       - titulo: Data collection leaks into the model
-        texto: 'In Ethereum fraud, the way "no tokens" was recorded changed with the class. The model learned the collection, not the fraud.'
-      - titulo: A random row split does not test the future
+        texto: 'In Ethereum fraud, the way "no tokens" was recorded changed with the class. The model learned how the data was collected and flagged legitimate accounts.'
+      - titulo: Random validation with the same country in training and test
         texto: 'With the same country in training and test, or the same factory period, random validation promises an error that does not repeat.'
       - titulo: Predicting jointly helps in only one case
         texto: 'Modeling several targets together only wins when the errors are correlated and some of the targets are already known. With the same features for all of them, joint regression is the same as separate regression.'

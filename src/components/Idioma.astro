@@ -7,9 +7,9 @@ const t = textos('idioma');
 ---
 
 <div class="idioma" role="group" {...atributos({ 'aria-label': t.grupo })}>
-  <button type="button" lang="pt-BR" data-idioma="pt-BR" aria-pressed="true" aria-label="Português (Brasil)">PT-BR</button>
+  <button type="button" lang="pt-BR" data-idioma="pt-BR" aria-pressed="true" aria-label="PT-BR, português (Brasil)">PT-BR</button>
   <span class="idioma__sep" aria-hidden="true">|</span>
-  <button type="button" lang="en" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+  <button type="button" lang="en" data-idioma="en" aria-pressed="false" aria-label="EN, English">EN</button>
 </div>
 
 <style>
@@ -24,6 +24,7 @@ const t = textos('idioma');
 
   .idioma button {
     position: relative;
+    min-width: 28px;
     min-height: 38px;
     padding: 0 6px;
     border: 0;

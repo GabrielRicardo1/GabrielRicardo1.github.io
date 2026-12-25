@@ -63,7 +63,7 @@ export const ptBR = {
     mercado: 'Mercado financeiro',
     curriculo: 'Currículo',
     provas: [
-      'testes automáticos conferindo os dados de mercado do Lastro antes de chegarem à tela',
+      'testes automáticos conferindo os dados do Lastro antes de chegarem à tela',
       'montagens de operações estruturadas testadas em 79 ações da B3, desde 2015',
       'de trabalho manual a menos por mês com automação RPA de processos financeiros na MBRF',
     ],
@@ -90,7 +90,7 @@ export const ptBR = {
     metodo: {
       titulo: 'Um modelo com 96% de acerto, <em>refeito com ações da B3.</em>',
       p1: 'Um notebook popular no Kaggle reporta mais de 90% de acurácia na previsão de sinais de compra e venda. Reproduzi o modelo com ações da B3 e avaliei a métrica que importa para uma decisão de investimento: a direção do preço.',
-      p2: 'Na direção de 20 pregões, a acurácia cai para 50%, abaixo dos 54% obtidos apostando sempre na alta. O número original vinha do alvo, que é quase uma função das variáveis de entrada do mesmo dia; por isso ele se repete com validação walk-forward. Essa verificação faz parte de todo resultado que publico.',
+      p2: 'Na direção de 20 pregões, a acurácia cai para 50%, abaixo dos 54% obtidos apostando sempre na alta. O número original vinha do alvo, que é quase uma função das variáveis de entrada do mesmo dia; por isso ele se repete com validação walk-forward. Desde então, comparo os resultados dos meus projetos com uma referência simples.',
       link: 'Ver o laboratório do Lastro',
       passos: [
         { t: 'Buscar na fonte', p: 'Pego o dado de onde ele nasce, sem planilha copiada no caminho.', ex: 'Cotações da B3, balanços da CVM, juros do Banco Central.' },
@@ -444,7 +444,7 @@ export const ptBR = {
       { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, DuckDB, Delta e Iceberg, modelagem de dados' },
       { area: 'BI e análise', itens: 'Power BI, KPIs executivos, análise exploratória, visualização de dados' },
       { area: 'Automação', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
-      { area: 'Desenvolvimento', itens: 'Django, FastAPI, React, TypeScript, APIs REST, Docker, GitHub Actions' },
+      { area: 'Desenvolvimento', itens: 'Django, FastAPI, React, TypeScript, APIs REST, AWS, Docker, GitHub Actions' },
       { area: 'ML e finanças', itens: 'scikit-learn, XGBoost, SHAP, backtest, VaR, renda fixa e variável, opções' },
     ],
     rodape: 'Projetos contados em detalhe, com demonstrações ao vivo, em',

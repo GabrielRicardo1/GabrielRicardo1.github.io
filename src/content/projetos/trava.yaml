@@ -24,7 +24,7 @@ stack:
 cartao:
   problema: Operação estruturada costuma ser apresentada pelo melhor cenário, e o investidor descobre o pior quando ele acontece.
   objetivo: Partir do perfil e do objetivo de um investidor e mostrar a perda máxima em reais, o histórico e as alternativas na mesma tela.
-  valor: Sete estruturas em 81 ativos, 9.863 montagens de 3 meses testadas e dez casos sobre adequação.
+  valor: Sete estruturas para os 81 ativos da bancada, 9.863 montagens de 3 meses testadas em 79 ações e dez casos sobre adequação.
 
 destaques:
   - { valor: '7', rotulo: 'estruturas, da venda coberta ao capital protegido' }
@@ -151,7 +151,7 @@ en:
   cartao:
     problema: Structured trades are usually presented through their best-case scenario, and the investor finds out about the worst case when it happens.
     objetivo: Start from an investor's profile and goal and show the maximum loss in reais, the track record and the alternatives on the same screen.
-    valor: Seven structures across 81 assets, 9,863 tested 3-month setups and ten suitability cases.
+    valor: Seven structures for the workbench's 81 assets, 9,863 3-month setups tested on 79 stocks and ten suitability cases.
 
   destaques:
     - { valor: '7', rotulo: 'structures, from the covered call to capital protection' }

@@ -83,7 +83,7 @@ async function json<T>(caminho: string): Promise<T> {
 }
 
 type RepoApi = { name: string; private: boolean; fork: boolean; archived: boolean; pushed_at: string; description: string | null };
-const MANUTENCAO = /^(translate|ci\b|ci:|bump|merge|chore|build\(deps|update dependabot)/i;
+const MANUTENCAO = /^(translate|ci\b|ci:|bump|merge|chore|build\(deps)|dependabot|actions versions|permissions/i;
 type CommitApi = { sha: string; html_url: string; commit: { message: string; author?: { date: string }; committer?: { date: string } } };
 
 async function buscar(base: Base, anterior: Estado | null): Promise<Estado> {

@@ -72,7 +72,8 @@ const pessoa = {
         try {
           // ?lang=en ou ?lang=pt num link compartilhado vale como escolha
           var q = new URLSearchParams(location.search).get('lang');
-          if (q === 'en' || q === 'pt') localStorage.setItem('lang', q === 'en' ? 'en' : 'pt-BR');
+          if (q) q = q.toLowerCase();
+          if (q === 'en' || q === 'pt' || q === 'pt-br') localStorage.setItem('lang', q === 'en' ? 'en' : 'pt-BR');
           if (localStorage.getItem('lang') === 'en') l = 'en';
         } catch (e) {}
         h.lang = l;
