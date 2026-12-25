@@ -129,13 +129,13 @@ export const FORMACAO_LIVRE: Curso = {
   titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
   periodo: 'em andamento',
-  detalhe: 'Seis cursos e 560 horas. Cinco estão concluídos, com os certificados abaixo; os projetos do sexto, de séries temporais com Spark e Databricks, já estão publicados.',
+  detalhe: 'Seis cursos e 560 horas. Os seis estão concluídos, com os certificados abaixo.',
   andamento: true,
   en: {
     titulo: 'Data Scientist 4.0 program',
     periodo: 'in progress',
     detalhe:
-      'Six courses and 560 hours. Five are complete, with the certificates below; the projects from the sixth, on time series with Spark and Databricks, are already published.',
+      'Six courses and 560 hours. All six are complete, with the certificates below.',
   },
 };
 
@@ -175,6 +175,15 @@ export const CURSOS: Curso[] = [
     detalhe: '84 horas, com 92% de aproveitamento.',
     en: { titulo: 'Applied Mathematics and Statistics for Data Science, Machine Learning and AI', curto: 'Mathematics and Statistics', periodo: 'Dec 2026', detalhe: '84 hours, with a 92% score.' },
     verificar: 'https://mycourse.app/nULUv3lT40igA4roZ',
+  },
+  {
+    titulo: 'Modelagem de Séries Temporais e Real-Time Analytics com Apache Spark e Databricks',
+    curto: 'Séries Temporais',
+    lugar: 'Data Science Academy',
+    periodo: 'dez/2026',
+    detalhe: '96 horas, com 91% de aproveitamento.',
+    en: { titulo: 'Time Series Modeling and Real-Time Analytics with Apache Spark and Databricks', curto: 'Time Series', periodo: 'Dec 2026', detalhe: '96 hours, with a 91% score.' },
+    verificar: 'https://mycourse.app/OmPQ7DbRg8RaKBpUC',
   },
   {
     titulo: 'Storytelling, Dashboards e Técnicas de Apresentação para Cientistas de Dados',
