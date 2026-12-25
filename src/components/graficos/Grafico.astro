@@ -33,6 +33,7 @@ const COR: Record<string, { cor: string; espessura?: number; tracejado?: boolean
   meta_h10_p055: { cor: '#b08433', espessura: 2.6 },
   cruzamento_10_60: { cor: '#2e6e6a', espessura: 1.8 },
   ibovespa: { cor: '#12161e', espessura: 1.6 },
+  ibovespa_cdi_mesma_vol: { cor: '#9a5b45', espessura: 1.6 },
   cdi: { cor: '#8f897b', espessura: 1.4, tracejado: true },
 };
 
@@ -50,11 +51,14 @@ const nomes: Record<string, { pt: string; en: string }> = {
   meta_h10_p055: g.backtest.meta,
   cruzamento_10_60: g.backtest.regra,
   ibovespa: comoPar('Ibovespa'),
+  ibovespa_cdi_mesma_vol: g.backtest.mistura,
   cdi: comoPar('CDI'),
 };
 const seriesBacktest = backtest.series.map((s) => ({ id: s.id, nome: nomes[s.id] ?? comoPar(s.nome), ...COR[s.id], valores: s.valores }));
 const ddIbov = backtest.series.find((s) => s.id === 'ibovespa')?.drawdown ?? 0;
 const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ?? 0;
+const ddMistura = backtest.series.find((s) => s.id === 'ibovespa_cdi_mesma_vol')?.drawdown ?? 0;
+const ddRegra = backtest.series.find((s) => s.id === 'cruzamento_10_60')?.drawdown ?? 0;
 ---
 
 {
@@ -92,7 +96,7 @@ const ddMeta = backtest.series.find((s) => s.id.startsWith('meta'))?.drawdown ??
           series: seriesBacktest.filter((s) => s.id !== 'cdi').map((s) => ({ ...s, valores: drawdown(s.valores) })),
         },
       ]}
-      fonte={preencher(g.backtest.fonte, { meta: pct(ddMeta), ibov: pct(ddIbov) })}
+      fonte={preencher(g.backtest.fonte, { meta: pct(ddMeta), ibov: pct(ddIbov), mistura: pct(ddMistura), regra: pct(ddRegra) })}
     />
   )
 }

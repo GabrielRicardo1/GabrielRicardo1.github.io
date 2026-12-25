@@ -171,7 +171,7 @@ resultados:
   tecnico: |
     **Meta-rotulagem.** A regra do notebook vira o modelo primário e um random forest decide se vale seguir cada sinal (eventos por CUSUM, rótulo por barreira tripla, pesos por unicidade). A AUC cai de 0,560 no k-fold embaralhado para 0,529 no purgado e 0,523 no walk-forward: sobra um sinal pequeno, de 2 a 3 pontos de precisão acima da taxa base.
 
-    **Backtest.** Retreino a cada janeiro desde 2018, só com rótulos já encerrados, até 20 posições, caixa a CDI e 0,10% de custo por lado. A configuração principal (horizonte 20, probabilidade mínima 0,50) foi fixada antes de ver o resultado. Nenhuma variante passa de 95% no Deflated Sharpe.
+    **Backtest.** Retreino a cada janeiro desde 2018, só com rótulos já encerrados, até 20 posições, caixa a CDI e 0,10% de custo por lado. A configuração principal (horizonte 20, probabilidade mínima 0,50) melhora o primário que filtra, mas não a regra simples do notebook, e rende 10,9% ao ano contra 10,5% de uma mistura de Ibovespa e CDI com a mesma volatilidade. Nenhuma variante passa de 95% no Deflated Sharpe, e o universo de hoje carrega viés de sobrevivência.
 
     **Risco.** VaR de 1 dia com dados até a véspera, por simulação histórica, EWMA (λ = 0,94) e FHS. O histórico demora a mudar de regime e o EWMA subestima a cauda; a FHS resolve as duas coisas.
 
@@ -360,7 +360,7 @@ en:
     tecnico: |
       **Meta-labeling.** The notebook's rule becomes the primary model, and a random forest decides whether each signal is worth following (CUSUM events, triple-barrier labels, uniqueness weights). AUC falls from 0.560 in shuffled k-fold to 0.529 in purged k-fold and 0.523 in walk-forward: a small signal remains, 2 to 3 points of precision above the base rate.
 
-      **Backtest.** Retraining every January since 2018, using only labels already closed, up to 20 positions, cash at CDI and a cost of 0.10% per side. The main configuration (horizon 20, minimum probability 0.50) was fixed before seeing the result. No variant exceeds 95% on the Deflated Sharpe.
+      **Backtest.** Retraining every January since 2018, using only labels already closed, up to 20 positions, cash at CDI and a cost of 0.10% per side. The main configuration (horizon 20, minimum probability 0.50) improves on the primary model it filters, but not on the notebook's simple rule, and returns 10.9% a year against 10.5% for an Ibovespa and CDI mix with the same volatility. No variant exceeds 95% on the Deflated Sharpe, and today's universe carries survivorship bias.
 
       **Risk.** 1-day VaR with data up to the previous day, by historical simulation, EWMA (λ = 0.94) and FHS. The historical method is slow to change regime and EWMA underestimates the tail; FHS solves both.
 

@@ -276,14 +276,15 @@ export const en: Dicionario = {
       fonte: 'Lastro, quant lab (experiment A). The original target is almost a function of the same-day variables, hence the high number.',
     },
     backtest: {
-      titulo: 'A smaller drawdown than the Ibovespa, but no proof it was not luck',
+      titulo: 'A smaller drawdown than the Ibovespa, but no better than the notebook\'s simple rule',
       subtitulo: 'Out-of-sample backtest since 2018, yearly retraining, up to 20 positions, cash at CDI and 0.10% cost per side',
       crescimento: 'R$ 1 invested',
       queda: 'Drawdown from the peak',
       meta: 'Meta-model',
       regra: 'Notebook rule',
+      mistura: 'Ibovespa + CDI, same vol',
       fonte:
-        'Weekly curves from the Lastro lab. Meta-model in the main configuration (horizon 20, minimum probability 0.50), fixed before seeing the result. Maximum drawdown: {meta} versus {ibov} for the Ibovespa, on daily data.',
+        'Weekly curves from the Lastro lab. Meta-model in the main configuration (horizon 20, minimum probability 0.50). Maximum drawdown: {meta}, against {regra} for the notebook rule, {mistura} for a 76% Ibovespa and 24% CDI mix with the same volatility and {ibov} for the Ibovespa, on daily data. The universe is today\'s and carries survivorship bias.',
     },
     mensal: {
       titulo: 'Orders grew up to the November 2017 peak and stayed between 6 and 7 thousand a month in 2018',

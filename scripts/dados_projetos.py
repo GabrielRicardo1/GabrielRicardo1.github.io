@@ -38,6 +38,7 @@ def lastro(raiz):
         'meta_h10_p055': 'Meta-modelo (melhor variante)',
         'cruzamento_10_60': 'Regra do notebook (10/60)',
         'ibovespa': 'Ibovespa',
+        'ibovespa_cdi_mesma_vol': 'Ibovespa + CDI com a mesma vol',
         'cdi': 'CDI',
     }
     e = ler(dados / 'quant' / 'estrategias.json')

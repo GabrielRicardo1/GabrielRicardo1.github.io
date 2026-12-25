@@ -278,14 +278,15 @@ export const ptBR = {
       fonte: 'Lastro, laboratório quant (experimento A). O alvo original é quase uma função das variáveis do mesmo dia, por isso o número alto.',
     },
     backtest: {
-      titulo: 'Menos queda que o Ibovespa, mas sem provar que não foi sorte',
+      titulo: 'Menos queda que o Ibovespa, mas não melhor que a regra simples do notebook',
       subtitulo: 'Backtest fora da amostra desde 2018, retreino anual, até 20 posições, caixa a CDI e 0,10% de custo por lado',
       crescimento: 'R$ 1 investido',
       queda: 'Queda desde o pico',
       meta: 'Meta-modelo',
       regra: 'Regra do notebook',
+      mistura: 'Ibovespa + CDI, mesma vol',
       fonte:
-        'Curvas semanais do laboratório do Lastro. Meta-modelo na configuração principal (horizonte 20, probabilidade mínima 0,50), fixada antes de ver o resultado. Pior queda: {meta} contra {ibov} do Ibovespa, em dados diários.',
+        'Curvas semanais do laboratório do Lastro. Meta-modelo na configuração principal (horizonte 20, probabilidade mínima 0,50). Pior queda: {meta}, contra {regra} da regra do notebook, {mistura} de uma mistura de 76% Ibovespa e 24% CDI com a mesma volatilidade e {ibov} do Ibovespa, em dados diários. O universo é o de hoje e carrega viés de sobrevivência.',
     },
     mensal: {
       titulo: 'Os pedidos cresceram até o pico de novembro de 2017 e ficaram entre 6 e 7 mil por mês em 2018',
