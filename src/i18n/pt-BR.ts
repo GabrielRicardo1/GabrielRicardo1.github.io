@@ -297,7 +297,7 @@ export const ptBR = {
         'Base pública da Olist, jan/2017 a ago/2018, sem pedidos cancelados ou indisponíveis. Receita somada sem repetir pagamentos do mesmo pedido.',
     },
     atraso: {
-      titulo: 'Com atraso, a nota 1 passa de {antes} para {depois} dos pedidos',
+      titulo: 'No prazo, a nota média passa de 4; com 8 dias ou mais de atraso, cai para {pior}',
       subtitulo: 'Nota média (de 1 a 5) pela situação da entrega em relação ao prazo prometido',
       participacao: '{pct} dos pedidos',
       // faixas como vêm de src/data/series/olist-atraso.json

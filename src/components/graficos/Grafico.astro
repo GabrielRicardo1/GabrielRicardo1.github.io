@@ -122,7 +122,7 @@ const ddRegra = backtest.series.find((s) => s.id === 'cruzamento_10_60')?.drawdo
   id === 'olist-atraso' && (
     <Barras
       escuro={escuro}
-      titulo={preencher(g.atraso.titulo, { antes: pct(atraso.nota1_no_prazo), depois: pct(atraso.nota1_atrasado) })}
+      titulo={preencher(g.atraso.titulo, { pior: atraso.faixas[atraso.faixas.length - 1].nota })}
       subtitulo={g.atraso.subtitulo}
       max={5}
       itens={atraso.faixas.map((f) => ({

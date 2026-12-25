@@ -113,9 +113,10 @@ def olist(raiz):
         'receita': [round(float(x), 2) for x in mensal['receita']],
     })
 
-    # mesma definição da cena 4: folga em dias fracionários entre o prazo prometido e a entrega
+    # mesma definição da cena 4 (prep.py): folga em dias de calendário entre o prazo prometido e a entrega;
+    # quem recebe à tarde no dia prometido está no prazo
     dia = pd.Timedelta(days=1)
-    folga = (ped['order_estimated_delivery_date'] - ped['order_delivered_customer_date']) / dia
+    folga = (ped['order_estimated_delivery_date'].dt.normalize() - ped['order_delivered_customer_date'].dt.normalize()) / dia
     faixas = pd.cut(-folga, [-float('inf'), -7, 0, 3, 7, float('inf')],
                     labels=['7+ dias antes', 'Até 7 dias antes', '1 a 3 dias de atraso',
                             '4 a 7 dias de atraso', '8+ dias de atraso'])

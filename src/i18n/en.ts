@@ -295,7 +295,7 @@ export const en: Dicionario = {
         'Olist public dataset, Jan 2017 to Aug 2018, excluding canceled or unavailable orders. Revenue summed without repeating payments from the same order.',
     },
     atraso: {
-      titulo: 'With a late delivery, the 1-star review goes from {antes} to {depois} of orders',
+      titulo: 'On time, the average score is above 4; 8 or more days late, it falls to {pior}',
       subtitulo: 'Average review score (1 to 5) by delivery status relative to the promised deadline',
       participacao: '{pct} of orders',
       faixas: {

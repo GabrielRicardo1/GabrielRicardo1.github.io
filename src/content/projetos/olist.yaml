@@ -34,7 +34,7 @@ cartao:
 destaques:
   - { valor: '97 mil', rotulo: 'pedidos analisados, de janeiro de 2017 a agosto de 2018' }
   - { valor: '2,4x', rotulo: 'mais pedidos em 2018 que no mesmo período de 2017' }
-  - { valor: '47%', rotulo: 'dos pedidos atrasados recebem nota 1, contra 8% dos entregues no prazo' }
+  - { valor: '54%', rotulo: 'dos pedidos atrasados recebem nota 1, contra 8% dos entregues no prazo' }
   - { valor: '24', rotulo: 'slides gerados direto dos dados, sem montar nada à mão' }
 
 executivo:
@@ -47,7 +47,7 @@ executivo:
     apresentação de 24 slides.
   valor: >-
     O crescimento veio de clientes novos, e só 3% compram de novo. A maior alavanca de satisfação é
-    cumprir o prazo: com atraso, a nota mínima passa de 8% para 47% dos pedidos.
+    cumprir o prazo: com atraso, a nota mínima passa de 8% para 54% dos pedidos.
 
 contexto:
   texto: |
@@ -156,13 +156,13 @@ resultados:
   metricas:
     - { valor: 'R$ 161', rotulo: 'de ticket médio, parado: o crescimento veio de clientes novos', nota: 'Só 3% compraram mais de uma vez' }
     - { valor: '2,3x', rotulo: 'é a razão entre o prazo prometido na compra e o tempo real de entrega' }
-    - { valor: '77,5%', rotulo: 'de clientes satisfeitos, acima da meta de 70%', nota: 'Com algum atraso, só 34% ficam satisfeitos' }
+    - { valor: '77,5%', rotulo: 'de clientes satisfeitos, acima da meta de 70%', nota: 'Com algum atraso, só 27% ficam satisfeitos' }
     - { valor: '-35%', rotulo: 'de pior queda da carteira de mínima variância, contra -47% do BOVA11', nota: 'Fora da amostra, rebalanceada todo mês, com custos' }
   graficos: [olist-atraso]
   tecnico: |
     **Cena 7.** Com indicadores técnicos, o XGBoost chega a 88% de acerto e GBM, CatBoost e random forest ficam perto de 86%. Usar só as 12 variáveis mais importantes mantém o acerto; comprimir tudo em 5 componentes (PCA, ICA ou SVD) custa de 5 a 10 pontos. Para a direção do preço em 5 pregões, o melhor modelo acerta 56%, contra 54% de um chute fixo, dentro da margem de erro.
 
-    **Cena 8.** De 2014 a 2026, o BOVA11 rendeu 11,0% ao ano, menos de um ponto acima do CDI (10,1%), com 24% de volatilidade. O Ibovespa teve 16 dias além de 4 desvios padrão, quando uma normal preveria 0,2. O terço de ações com beta mais baixo teve Sharpe mediano de 0,20, contra 0,10 do terço mais alto. No backtest do VaR de 99%, só o método histórico passou no teste de Kupiec.
+    **Cena 8.** De 2014 a 2026, o BOVA11 rendeu 11,0% ao ano, menos de um ponto acima do CDI (10,1%), com 24% de volatilidade. O Ibovespa teve 16 dias além de 4 desvios padrão, quando uma normal preveria 0,2. O terço de ações com beta mais baixo teve Sharpe mediano de 0,20, contra 0,10 do terço mais alto. No backtest do VaR de 99% do Ibovespa, com janela de 500 pregões, só o método histórico passou no teste de Kupiec; no Lastro, ação a ação e com janela de 250 pregões, ele é reprovado em cerca de 70% dos ativos.
 
 aprendizados:
   texto: |
@@ -173,7 +173,7 @@ aprendizados:
     - titulo: Correlação que engana
       texto: 'A receita da Olist tem correlação de até 0,89 com a ação da Magazine Luiza nos níveis, porque tudo subiu junto. Nas variações mensais a relação some.'
     - titulo: Doze anos mudam a história
-      texto: 'No período da Olist, o e-commerce listado foi bem. De 2012 a 2026, Amazon subiu 8592% em reais e Casas Bahia e Americanas perderam 99%.'
+      texto: 'No período da Olist, o e-commerce listado foi bem. De 2012 a 2026, Amazon subiu 8.592% em reais e Casas Bahia e Americanas perderam 99%.'
 
 avisos:
   - 'Base pública da Olist, licença CC BY-NC-SA 4.0. Nada aqui é recomendação de investimento.'
@@ -206,7 +206,7 @@ en:
   destaques:
     - { valor: '97 thousand', rotulo: 'orders analyzed, from January 2017 to August 2018' }
     - { valor: '2.4x', rotulo: 'more orders in 2018 than in the same period of 2017' }
-    - { valor: '47%', rotulo: 'of late orders get a review score of 1, versus 8% of those delivered on time' }
+    - { valor: '54%', rotulo: 'of late orders get a review score of 1, versus 8% of those delivered on time' }
     - { valor: '24', rotulo: 'slides generated straight from the data, with nothing assembled by hand' }
 
   executivo:
@@ -219,7 +219,7 @@ en:
       site with the charts and a 24-slide presentation.
     valor: >-
       The growth came from new customers, and only 3% buy again. The biggest satisfaction lever is
-      delivering on time: with a late delivery, the lowest score goes from 8% to 47% of orders.
+      delivering on time: with a late delivery, the lowest score goes from 8% to 54% of orders.
 
   contexto:
     texto: |
@@ -326,12 +326,12 @@ en:
     metricas:
       - { valor: 'R$ 161', rotulo: 'average ticket, flat: the growth came from new customers', nota: 'Only 3% bought more than once' }
       - { valor: '2.3x', rotulo: 'is the ratio between the delivery deadline promised at checkout and the actual delivery time' }
-      - { valor: '77.5%', rotulo: 'of customers satisfied, above the 70% target', nota: 'With any delay, only 34% are satisfied' }
+      - { valor: '77.5%', rotulo: 'of customers satisfied, above the 70% target', nota: 'With any delay, only 27% are satisfied' }
       - { valor: '-35%', rotulo: 'maximum drawdown of the minimum variance portfolio, versus -47% for BOVA11', nota: 'Out of sample, rebalanced every month, with costs' }
     tecnico: |
       **Scene 7.** With technical indicators, XGBoost reaches 88% accuracy and GBM, CatBoost and random forest stay close to 86%. Using only the 12 most important variables keeps the accuracy; compressing everything into 5 components (PCA, ICA or SVD) costs 5 to 10 points. For the price direction over 5 trading sessions, the best model gets 56% right, versus 54% for a fixed guess, within the margin of error.
 
-      **Scene 8.** From 2014 to 2026, BOVA11 returned 11.0% per year, less than one point above CDI (10.1%), with 24% volatility. The Ibovespa had 16 days beyond 4 standard deviations, when a normal distribution would predict 0.2. The third of stocks with the lowest beta had a median Sharpe of 0.20, versus 0.10 for the highest third. In the 99% VaR backtest, only the historical method passed the Kupiec test.
+      **Scene 8.** From 2014 to 2026, BOVA11 returned 11.0% per year, less than one point above CDI (10.1%), with 24% volatility. The Ibovespa had 16 days beyond 4 standard deviations, when a normal distribution would predict 0.2. The third of stocks with the lowest beta had a median Sharpe of 0.20, versus 0.10 for the highest third. In the 99% VaR backtest on the Ibovespa, with a 500-session window, only the historical method passed the Kupiec test; in Lastro, stock by stock with a 250-session window, it fails in about 70% of assets.
 
   aprendizados:
     texto: |
