@@ -57,8 +57,8 @@ export const ptBR = {
   inicio: {
     descricao:
       'Portfólio de Gabriel Couto Ricardo: projetos de dados, automação e mercado financeiro contados do problema ao resultado, com demonstrações ao vivo e código aberto.',
-    titulo: 'Engenharia de dados e analytics <em>para decisões estratégicas.</em>',
-    lead: 'Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos, onde desenvolvo a plataforma interna de indicadores da área. Estudo Sistemas de Informação e tenho a CPA da ANBIMA. Construo pipelines, modelos de dados testados e análises que chegam prontas para quem decide.',
+    titulo: 'Engenharia de dados, automação <em>e mercado financeiro.</em>',
+    lead: 'Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos. Lá desenvolvo os pipelines em Python e SQL e a plataforma interna de indicadores, que tira cerca de 15 horas de trabalho manual por mês de cada líder das 5 áreas atendidas. Nos projetos pessoais levo o mesmo método a dados públicos da B3, da CVM e do Banco Central, com modelos testados e cada resultado comparado com uma referência simples. Tenho a CPA da ANBIMA e curso Sistemas de Informação.',
     verProjetos: 'Ver os projetos',
     mercado: 'Mercado financeiro',
     curriculo: 'Currículo',
@@ -70,12 +70,10 @@ export const ptBR = {
     provaMontagens: '9.863',
     provaHoras: '+55 h',
     destaques: {
-      rotulo: 'Projetos em destaque',
-      titulo: 'Três produtos completos, <em>do dado bruto à tela</em>',
+      titulo: 'Três projetos completos, <em>do dado bruto à tela</em>',
       todos: 'Todos os projetos',
     },
     trabalho: {
-      rotulo: 'No trabalho',
       titulo: 'Hoje, na EQI Investimentos: <em>os indicadores de uma área inteira numa só plataforma</em>',
       link: 'A experiência completa',
       itens: [
@@ -90,10 +88,9 @@ export const ptBR = {
       nota: 'Projeto interno: o código e os dados não são públicos.',
     },
     metodo: {
-      rotulo: 'Validação antes da conclusão',
-      titulo: 'Um modelo com 96% de acerto. <em>Eu não acreditei.</em>',
+      titulo: 'Um modelo com 96% de acerto, <em>refeito com ações da B3.</em>',
       p1: 'Um notebook popular no Kaggle reporta mais de 90% de acurácia na previsão de sinais de compra e venda. Reproduzi o modelo com ações da B3 e avaliei a métrica que importa para uma decisão de investimento: a direção do preço.',
-      p2: 'Na direção de 20 pregões, a acurácia cai para 50%, abaixo dos 54% obtidos apostando sempre na alta. O resultado original vinha de um alvo derivado das próprias variáveis de entrada, um caso de vazamento de informação. Essa verificação faz parte de todo resultado que publico.',
+      p2: 'Na direção de 20 pregões, a acurácia cai para 50%, abaixo dos 54% obtidos apostando sempre na alta. O número original vinha do alvo, que é quase uma função das variáveis de entrada do mesmo dia; por isso ele se repete com validação walk-forward. Essa verificação faz parte de todo resultado que publico.',
       link: 'Ver o laboratório do Lastro',
       passos: [
         { t: 'Buscar na fonte', p: 'Pego o dado de onde ele nasce, sem planilha copiada no caminho.', ex: 'Cotações da B3, balanços da CVM, juros do Banco Central.' },
@@ -103,7 +100,6 @@ export const ptBR = {
       ],
     },
     outros: {
-      rotulo: 'Mais trabalhos',
       titulo: 'Estudos, ensino e <em>a base técnica</em>',
       link: 'Abrir o hub de projetos',
       abreGithub: 'Abre o GitHub',
@@ -111,13 +107,11 @@ export const ptBR = {
       arquivo: 'Mais {n} trabalhos de faculdade no arquivo',
     },
     agora: {
-      rotulo: 'Em andamento',
       titulo: 'O que mudou nos repositórios',
       texto: 'Os últimos commits, lidos da API do GitHub quando você abre a página.',
     },
     trajetoria: {
-      rotulo: 'Trajetória',
-      titulo: 'Da operação à automação, <em>e da automação aos dados</em>',
+      titulo: 'Do comércio exterior <em>aos dados de uma empresa de investimentos</em>',
       texto: 'Comecei acompanhando operações de comércio exterior, passei a automatizar processos financeiros na MBRF e hoje, como analista na EQI Investimentos, construo a plataforma que reúne os indicadores de Customer Experience.',
       link: 'A trajetória completa',
     },
@@ -168,8 +162,8 @@ export const ptBR = {
   hub: {
     titulo: 'Projetos',
     descricao:
-      'Project hub de Gabriel Couto Ricardo: projetos de engenharia de dados, análise, machine learning e mercado financeiro, com filtros por área, demonstrações ao vivo e links para o código.',
-    rotulo: 'Project hub',
+      'Projetos de Gabriel Couto Ricardo em engenharia de dados, análise, machine learning e mercado financeiro, com filtros por área, demonstrações ao vivo e links para o código.',
+    rotulo: 'Portfólio',
     lead: 'Cada projeto contado do problema ao resultado. Os principais têm página própria, com uma leitura para quem decide e outra para quem avalia o código.',
     aqui: '{n} projetos aqui',
     publicos: 'repositórios públicos no',
@@ -177,7 +171,7 @@ export const ptBR = {
     todos: 'Todos',
     soNoAr: 'Só os que estão no ar',
     grupos: {
-      principais: { titulo: 'Projetos principais', sub: 'Produtos completos, com página de história, demonstração ao vivo e camada técnica.' },
+      principais: { titulo: 'Projetos principais', sub: 'Projetos completos, com página de história, demonstração ao vivo e camada técnica.' },
       estudos: { titulo: 'Estudos', sub: 'Projetos de curso refeitos além do roteiro, com testes e dados reais.' },
       ensino: { titulo: 'Ensino', sub: 'Material que construí para ensinar programação.' },
       arquivo: { titulo: 'Arquivo', sub: 'Exercícios e trabalhos de faculdade e cursos. Mostram de onde veio a base; os links abrem o GitHub.' },
@@ -294,7 +288,7 @@ export const ptBR = {
         'Curvas semanais do laboratório do Lastro. Meta-modelo na configuração principal (horizonte 20, probabilidade mínima 0,50), fixada antes de ver o resultado. Pior queda: {meta} contra {ibov} do Ibovespa, em dados diários.',
     },
     mensal: {
-      titulo: 'Depois da Black Friday de 2017, as vendas não voltaram ao patamar anterior',
+      titulo: 'Os pedidos cresceram até o pico de novembro de 2017 e ficaram entre 6 e 7 mil por mês em 2018',
       subtitulo: 'Pedidos e receita por mês. Passe o mouse para comparar com o mesmo mês do ano anterior',
       pedidos: 'Pedidos',
       receita: 'Receita',
@@ -317,7 +311,7 @@ export const ptBR = {
     },
     expectativa: {
       titulo: 'Para um país que o modelo nunca viu, o erro cai de 5,07 para 2,91 anos',
-      subtitulo: 'Erro da expectativa de vida (RMSE, em anos) em 37 países fora do treino',
+      subtitulo: 'Erro da expectativa de vida (RMSE, em anos). A primeira barra é o teste do próprio curso; as outras, 37 países fora do treino',
       itens: [
         { rotulo: 'Curso, como publicado', detalhe: 'linhas sorteadas, sem outliers' },
         { rotulo: 'Curso, em países novos', detalhe: 'todas as linhas, validação por país' },
@@ -328,7 +322,7 @@ export const ptBR = {
       fonte: 'Base da OMS do curso, 193 países de 2000 a 2015. Sortear linhas põe o mesmo país no treino e no teste.',
     },
     bcb: {
-      titulo: 'Um mês à frente, só a inflação fica abaixo da média histórica',
+      titulo: 'Um mês à frente, só a inflação fica abaixo da média histórica com significância',
       subtitulo: 'Erro do VAR com mês do ano em relação à média histórica, 178 meses de 2012 a 2026',
       referencia: '1,00: o erro de prever a média histórica',
       itens: [
@@ -383,7 +377,7 @@ export const ptBR = {
     ],
     usar: 'O que já dá para abrir e usar',
     temas: [
-      { t: 'Ações', p: 'Balanços trimestrais, múltiplos históricos, proventos e filtros sobre 81 empresas' },
+      { t: 'Ações', p: 'Balanços trimestrais, múltiplos históricos, proventos e filtros sobre 81 ações' },
       { t: 'Juros e inflação', p: 'Curva nominal e real, inflação implícita, Focus e juro real' },
       { t: 'Risco', p: 'VaR histórico, EWMA e FHS com teste de Kupiec, drawdown, beta e correlação' },
       { t: 'Opções', p: 'Preço, gregas e teste histórico de sete estruturas com ações' },
@@ -402,7 +396,7 @@ export const ptBR = {
       'A base veio do técnico em informática no Instituto Federal Catarinense, de 2022 a 2024. Nesse período montei um carrinho de LEGO programado em Python para oficinas com crianças e escrevi tutoriais para alunos do técnico colocarem a primeira aplicação web no ar.',
       'Em 2025 fui trabalhar como assistente operacional na Navcom Logistics, acompanhando importação e exportação. Foi ali que começou o interesse por automação e dados, e em agosto comecei Sistemas de Informação na Uniavan.',
       'Na MBRF, como estagiário de desenvolvimento RPA, automatizei processos financeiros com C#, SQL Server e SAP, tirando mais de 55 horas de trabalho manual por mês. Em maio de 2026 entrei na EQI Investimentos como estagiário de dados e automação e, em agosto, fui efetivado como analista de Customer Experience. Hoje desenvolvo a plataforma interna que reúne os indicadores da área.',
-      'Nos projetos pessoais levo isso para o mercado financeiro, com dados públicos e o mesmo cuidado que um profissional de investimentos exigiria. Em dezembro de 2026 tirei a certificação CPA da ANBIMA, e sigo estudando machine learning aplicado ao mercado.',
+      'Nos projetos pessoais levo isso para o mercado financeiro, com dados públicos da B3, da CVM, do Banco Central e do Tesouro. O Lastro reúne essas fontes numa base testada, com telas para assessoria, análise de ações e gestão de patrimônio, e o Trava testa operações estruturadas com opções em 9.863 montagens desde 2015. Em dezembro de 2026 tirei a certificação CPA da ANBIMA.',
     ],
     expRotulo: 'Experiência',
     expTitulo: 'Experiência profissional',

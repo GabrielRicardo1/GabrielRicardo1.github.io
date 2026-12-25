@@ -164,8 +164,8 @@ resultados:
     O ponto de partida foi um notebook público do Kaggle que prevê se a média de preço de 10 dias vai ficar acima da de 60, com mais de 90% de acerto. Apliquei nas ações da B3. O modelo acerta **96,4%** do alvo, mas acerta a direção do preço nos 20 pregões seguintes só **50,0%** das vezes. Apostar sempre na alta acerta 54,1%. O alvo era quase uma cópia das informações que o modelo já recebia.
   metricas:
     - { valor: '50,0%', rotulo: 'de acerto na direção do preço do modelo que parecia acertar 96,4%', nota: 'Apostar sempre na alta: 54,1%' }
-    - { valor: '-10%', rotulo: 'de pior queda na melhor variante da estratégia, de 2018 em diante', nota: 'Ibovespa no mesmo período: -47%' }
-    - { valor: '60%', rotulo: 'de Deflated Sharpe na melhor variante: o resultado é compatível com sorte', nota: 'Para descartar sorte, precisaria passar de 95%' }
+    - { valor: '-33%', rotulo: 'de pior queda na configuração principal da estratégia, de 2018 em diante', nota: 'Ibovespa: -47%. Regra simples do notebook: -25%' }
+    - { valor: '46%', rotulo: 'de Deflated Sharpe na configuração principal: o resultado é compatível com sorte', nota: 'A melhor de seis variantes, escolhida depois, chega a 60%. Para descartar sorte, precisaria passar de 95%' }
     - { valor: '1%', rotulo: 'dos ativos rejeitam o VaR de 99% por simulação histórica filtrada no teste de Kupiec', nota: 'Histórico e EWMA: cerca de 70%' }
   graficos: [lastro-acerto, lastro-backtest]
   tecnico: |
@@ -354,8 +354,8 @@ en:
       The starting point was a public Kaggle notebook that predicts whether the 10-day average price will stay above the 60-day one, with over 90% accuracy. I applied it to B3 stocks. The model gets **96.4%** of the target right, but it gets the price direction over the next 20 trading sessions right only **50.0%** of the time. Always betting on a rise is right 54.1% of the time. The target was almost a copy of information the model was already receiving.
     metricas:
       - { valor: '50.0%', rotulo: 'accuracy on price direction for the model that seemed to be 96.4% accurate', nota: 'Always betting on a rise: 54.1%' }
-      - { valor: '-10%', rotulo: 'maximum drawdown in the best variant of the strategy, from 2018 onward', nota: 'Ibovespa over the same period: -47%' }
-      - { valor: '60%', rotulo: 'Deflated Sharpe in the best variant: the result is consistent with luck', nota: 'To rule out luck, it would need to exceed 95%' }
+      - { valor: '-33%', rotulo: 'maximum drawdown in the main configuration of the strategy, from 2018 onward', nota: 'Ibovespa: -47%. The notebook''s simple rule: -25%' }
+      - { valor: '46%', rotulo: 'Deflated Sharpe in the main configuration: the result is consistent with luck', nota: 'The best of six variants, picked afterwards, reaches 60%. To rule out luck, it would need to exceed 95%' }
       - { valor: '1%', rotulo: 'of assets reject the 99% VaR from filtered historical simulation in the Kupiec test', nota: 'Historical and EWMA: about 70%' }
     tecnico: |
       **Meta-labeling.** The notebook's rule becomes the primary model, and a random forest decides whether each signal is worth following (CUSUM events, triple-barrier labels, uniqueness weights). AUC falls from 0.560 in shuffled k-fold to 0.529 in purged k-fold and 0.523 in walk-forward: a small signal remains, 2 to 3 points of precision above the base rate.

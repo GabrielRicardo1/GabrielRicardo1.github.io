@@ -61,7 +61,7 @@ function paginaInicial() {
   </style>
   <div class="tudo">
     <p class="rotulo mono">Portfólio · Python · SQL · dbt</p>
-    <h1>Engenharia de dados e analytics <em>para o mercado financeiro.</em></h1>
+    <h1>Engenharia de dados, automação <em>e mercado financeiro.</em></h1>
   </div>
   <div class="rodape">${assinatura}<span class="mono">gabrielricardo1.github.io</span></div>`;
 }

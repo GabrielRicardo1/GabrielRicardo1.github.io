@@ -51,7 +51,7 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
   <section class="hero">
     <div class="largura hero__grade">
       <div class="hero__texto">
-        <p class="rotulo">Python · SQL · dbt · Power BI</p>
+        <p class="rotulo">Python · SQL · dbt · AWS</p>
         <h1>
           <T t={t.titulo} html />
         </h1>
@@ -65,6 +65,7 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
         <p class="hero__redes">
           <a href={PERFIL.github} target="_blank" rel="noopener"><Icone nome="github" /> GitHub</a>
           <a href={PERFIL.linkedin} target="_blank" rel="noopener"><Icone nome="linkedin" /> LinkedIn</a>
+          <a href={`mailto:${PERFIL.email}`}><Icone nome="email" /> {PERFIL.email}</a>
           <a href="/curriculo/"><Icone nome="baixar" /> <T t={t.curriculo} /></a>
           <span>{PERFIL.local}</span>
         </p>
@@ -77,15 +78,15 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     <div class="largura">
       <ul class="provas">
         <li class="revelar">
-          <strong class="numero">{linhagem.testes}</strong>
+          <strong class="provas__n">{linhagem.testes}</strong>
           <span><T t={t.provas[0]} /></span>
         </li>
         <li class="revelar" style="--atraso:80ms">
-          <strong class="numero"><T t={t.provaMontagens} /></strong>
+          <strong class="provas__n"><T t={t.provaMontagens} /></strong>
           <span><T t={t.provas[1]} /></span>
         </li>
         <li class="revelar" style="--atraso:160ms">
-          <strong class="numero"><T t={t.provaHoras} /></strong>
+          <strong class="provas__n"><T t={t.provaHoras} /></strong>
           <span><T t={t.provas[2]} /></span>
         </li>
       </ul>
@@ -97,13 +98,12 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo"><T t={t.destaques.rotulo} /></p>
           <h2><T t={t.destaques.titulo} html /></h2>
         </div>
         <a class="link-seta" href="/projetos/"><T t={t.destaques.todos} /> <Icone nome="seta" /></a>
       </header>
       <div class="destaques">
-        {principais.map((p, i) => <ProjetoDestaque projeto={p} indice={i + 1} invertido={i % 2 === 1} />)}
+        {principais.map((p, i) => <ProjetoDestaque projeto={p} invertido={i % 2 === 1} />)}
       </div>
     </div>
   </section>
@@ -113,7 +113,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo"><T t={t.trabalho.rotulo} /></p>
           <h2 id="trabalho-titulo"><T t={t.trabalho.titulo} html /></h2>
         </div>
         <a class="link-seta" href="/sobre/#eqi"><T t={t.trabalho.link} /> <Icone nome="seta" /></a>
@@ -143,7 +142,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     <div class="largura">
       <div class="pensar">
         <div class="pensar__texto revelar">
-          <p class="rotulo"><T t={t.metodo.rotulo} /></p>
           <h2><T t={t.metodo.titulo} html /></h2>
           <p>
             <T t={t.metodo.p1} />
@@ -162,7 +160,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
         {
           passos.map((s, i) => (
             <li class="revelar" style={`--atraso:${i * 90}ms`}>
-              <span class="passos__n mono">{String(i + 1).padStart(2, '0')}</span>
               <h3><T t={s.t} /></h3>
               <p><T t={s.p} /></p>
               <p class="passos__ex"><T t={s.ex} /></p>
@@ -178,7 +175,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo"><T t={t.outros.rotulo} /></p>
           <h2><T t={t.outros.titulo} html /></h2>
         </div>
         <a class="link-seta" href="/projetos/"><T t={t.outros.link} /> <Icone nome="seta" /></a>
@@ -217,7 +213,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
 
       <div class="agora">
         <div class="agora__texto revelar">
-          <p class="rotulo"><T t={t.agora.rotulo} /></p>
           <h3><T t={t.agora.titulo} /></h3>
           <p><T t={t.agora.texto} /></p>
         </div>
@@ -233,7 +228,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     <div class="largura">
       <header class="cabeca cabeca--lado">
         <div>
-          <p class="rotulo"><T t={t.trajetoria.rotulo} /></p>
           <h2><T t={t.trajetoria.titulo} html /></h2>
           <p><T t={t.trajetoria.texto} /></p>
         </div>
@@ -395,6 +389,15 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     border-left: 1px solid var(--linha);
   }
 
+  .provas__n {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 420;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--tinta);
+  }
+
   .provas span {
     font-size: var(--t-peq);
     line-height: 1.45;
@@ -481,12 +484,6 @@ const passos = t.metodo.passos.map((s, i) => (i === 1 ? { ...s, ex: preencher(s.
     border-left: 1px solid var(--noite-linha);
   }
 
-  .passos__n {
-    display: block;
-    margin-bottom: 26px;
-    font-size: var(--t-micro);
-    color: var(--latao-claro);
-  }
 
   .passos h3 {
     margin-bottom: 10px;

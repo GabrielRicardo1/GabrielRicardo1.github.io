@@ -477,8 +477,8 @@ const jsonld = {
                   <a class="acesso__item" href={`https://github.com/GabrielRicardo1/${r}`} target="_blank" rel="noopener">
                     <span class="acesso__tipo mono"><T t={t.repositorio} /></span>
                     <span class="acesso__nome">{r}</span>
-                    {/* a descrição vem do GitHub, só em português: na leitura em inglês fica de fora */}
-                    {info?.descricao && <span class="acesso__desc" data-l="pt" data-gh-descricao={r}>{info.descricao}</span>}
+                    {/* a descrição vem do GitHub, em inglês: na leitura em português fica de fora */}
+                    {info?.descricao && <span class="acesso__desc" data-l="en" data-gh-descricao={r}>{info.descricao}</span>}
                     <Linguagens repos={[r]} />
                     {info && (
                       <span class="acesso__meta mono">

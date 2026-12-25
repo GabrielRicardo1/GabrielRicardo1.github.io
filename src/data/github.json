@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-25T04:23:38.073Z",
+ "gerado_em": "2026-12-25T04:35:14.040Z",
  "usuario": {
   "login": "GabrielRicardo1",
   "url": "https://github.com/GabrielRicardo1",
@@ -404,6 +404,30 @@
     "url": "https://github.com/GabrielRicardo1/cloud-sagemaker-fabric/commit/7a9ccd4a143c3a5506192036ffb85f957058f1df"
    }
   },
+  "business-analytics-ml": {
+   "url": "https://github.com/GabrielRicardo1/business-analytics-ml",
+   "descricao": "Business analytics and machine learning projects: RFM, ML process, geospatial DuckDB, A/B testing and a PostgreSQL warehouse",
+   "homepage": null,
+   "criado": "2026-12-24T14:45:33Z",
+   "atualizado": "2026-12-24T17:24:46Z",
+   "estrelas": 0,
+   "topicos": [],
+   "licenca": "MIT",
+   "linguagens": {
+    "Jupyter Notebook": 2488164,
+    "Python": 161774,
+    "JavaScript": 28331,
+    "HTML": 23009,
+    "PLpgSQL": 9534
+   },
+   "commits": 6,
+   "ultimo_commit": {
+    "mensagem": "Projeto 12: sentimento de notícias sobre cripto",
+    "data": "2026-12-24T17:24:43Z",
+    "sha": "6c9c0b9",
+    "url": "https://github.com/GabrielRicardo1/business-analytics-ml/commit/6c9c0b989dd58d83e4997d28620adaa96890d108"
+   }
+  },
   "series-temporais-spark": {
    "url": "https://github.com/GabrielRicardo1/series-temporais-spark",
    "descricao": "Time series and real-time analytics with Spark: course projects from the Data Science Academy's Data Scientist 4.0 program",
@@ -437,20 +461,20 @@
  },
  "atividade": [
   {
+   "repo": "GabrielRicardo1.github.io",
+   "push": "2026-12-25T04:29:54Z",
+   "mensagem": "Name the HC3 errors on the time series course page",
+   "data": "2026-12-25T04:29:45Z",
+   "sha": "cde40c1",
+   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/cde40c1169a3ceb6e395676a45dfd900437a0ccb"
+  },
+  {
    "repo": "series-temporais-spark",
    "push": "2026-12-25T04:16:03Z",
    "mensagem": "Close the course: note the projects left out",
    "data": "2026-12-25T04:16:01Z",
    "sha": "b5a142b",
    "url": "https://github.com/GabrielRicardo1/series-temporais-spark/commit/b5a142b63da9b1ef7335d88ef0320c6d707cacbc"
-  },
-  {
-   "repo": "GabrielRicardo1.github.io",
-   "push": "2026-12-24T17:26:07Z",
-   "mensagem": "Add project 12 to the business analytics course page",
-   "data": "2026-12-24T17:26:02Z",
-   "sha": "2545baf",
-   "url": "https://github.com/GabrielRicardo1/GabrielRicardo1.github.io/commit/2545baff6ee629069d6c9adee24f69103fd71ec3"
   },
   {
    "repo": "business-analytics-ml",

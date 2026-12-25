@@ -1,5 +1,5 @@
 titulo: Análise multivariada de dados
-subtitulo: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering, regressão multi-target e uma rede neural servida por API, com cada resultado do curso conferido e refeito em dados reais de mercado, do Banco Central e de fábrica.
+subtitulo: MANOVA, Hotelling, LDA, PCA, análise fatorial, clustering, regressão multi-target e uma rede neural servida por API, com parte dos estudos levada a dados de mercado, do Banco Central e de fábrica.
 resumo: >-
   Anotações e dez projetos do curso de análise multivariada da Data Science Academy. Os testes foram escritos
   com NumPy e conferidos contra o statsmodels e o scikit-learn. Em quase todo projeto, o material tinha um erro
@@ -136,7 +136,7 @@ avisos:
 # versão em inglês: os mesmos campos de texto, na mesma ordem (o resto vem do português)
 en:
   titulo: Multivariate data analysis
-  subtitulo: MANOVA, Hotelling, LDA, PCA, factor analysis, clustering, multi-target regression and a neural network served through an API, with every course result checked and redone on real market, Central Bank and factory data.
+  subtitulo: MANOVA, Hotelling, LDA, PCA, factor analysis, clustering, multi-target regression and a neural network served through an API, with several of the studies taken to market, Central Bank and factory data.
   resumo: >-
     Notes and ten projects from the Data Science Academy course on multivariate analysis. The tests were written
     in NumPy and checked against statsmodels and scikit-learn. In almost every project, the material had an error

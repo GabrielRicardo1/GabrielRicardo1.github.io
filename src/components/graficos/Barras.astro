@@ -31,7 +31,7 @@ const pct = (v: number) => `${Math.max(0, Math.min(1, v / max)) * 100}%`;
   <div class="barras__corpo" style={referencia ? `--ref:${pct(referencia.valor)}` : undefined}>
     {
       itens.map((it, i) => (
-        <div class={`barra barra--${it.tipo ?? 'neutro'}`} style={`--v:${pct(it.valor)};--i:${i}`}>
+        <div class:list={['barra', `barra--${it.tipo ?? 'neutro'}`, { 'barra--corte': it.valor > max }]} style={`--v:${pct(it.valor)};--i:${i}`}>
           <span class="barra__rotulo">
             <T t={it.rotulo} />
             {it.detalhe && <small><T t={it.detalhe} /></small>}
@@ -137,6 +137,18 @@ const pct = (v: number) => `${Math.max(0, Math.min(1, v / max)) * 100}%`;
 
   .barra--alerta .barra__valor {
     background: var(--ferrugem);
+  }
+
+  /* valor fora da escala: a barra termina com um corte diagonal à vista */
+  .barra--corte .barra__valor::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: 6px;
+    bottom: -2px;
+    width: 6px;
+    background: var(--papel);
+    transform: skewX(-24deg);
   }
 
   .barra--bom .barra__valor {

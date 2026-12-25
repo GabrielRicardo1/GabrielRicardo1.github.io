@@ -24,7 +24,7 @@ stack:
   - { nome: MLflow, uso: 'experimentos e modelos registrados como no Fabric, com o tracking local' }
   - { nome: Power Query M e DAX, uso: 'a consulta do Dataflow Gen2 e as medidas do modelo escritas, com a mesma transformação rodando em pandas' }
   - { nome: Docker, uso: 'ambiente de trabalho com AWS CLI e o script de limpeza rodando com as pastas do SageMaker' }
-  - { nome: GitHub Actions, uso: 'testes a cada push e um job que constrói a imagem e roda a limpeza em Python 3.9 e pandas 1.1.3, as versões da imagem da AWS' }
+  - { nome: GitHub Actions, uso: 'testes a cada push, um job que constrói e roda o contêiner de limpeza e um passo que roda o script em Python 3.9 com pandas 1.1.3, as versões da imagem da AWS' }
 
 cartao:
   problema: O curso treina, ajusta e limpa dados no SageMaker, e sem conta na AWS nada disso dá para conferir.
@@ -69,7 +69,7 @@ solucao:
 
     **MLflow no Fabric.** O curso compara uma regressão linear e uma árvore de profundidade 5 na base de diabetes do scikit-learn, registrando os dois no MLflow do Fabric. Em 500 divisões 70/30, a árvore não ganha da linear no teste nenhuma vez. A divisão da aula (`random_state=0`) está entre as 5% piores para a linear: R² de teste de 0,39, contra 0,48 na média. A árvore sem `random_state` muda de resultado a cada execução, de 0,08 a 0,14 de R².
   tecnico: |
-    - preços por SKU e data de publicação, com faixas de preço e Savings Plans do SageMaker; a mesma conta em Python e JavaScript a partir de um `cenarios.json`
+    - preços por SKU e data de publicação, com faixas de preço e Savings Plans do SageMaker; a mesma conta em Python e JavaScript a partir de um `scenarios.json`
     - análise de sensibilidade por premissa e ponto de equilíbrio entre endpoint próprio e cobrança por token
     - validação cruzada aninhada (5 dobras x 2) com a busca refeita dentro de cada dobra, na base sem repetidas
     - o modelo que veio no material do projeto 2 lido sem `pickle.load`: opcodes com `pickletools` e conversão num ambiente separado com XGBoost 1.7
@@ -127,7 +127,7 @@ aprendizados:
     - titulo: Testar código de nuvem sem nuvem
       texto: 'O moto e o Stubber conferem a forma dos pedidos e o comportamento de S3 e IAM, mas não sobem container nem avaliam permissão. O que eles não cobrem ficou listado nos limites de cada projeto.'
     - titulo: SDK que muda de versão
-      texto: 'A versão 3 do SDK do SageMaker trocou a API que o curso usa. No projeto 3, a chamada direta ao boto3 tirou essa dependência; nos outros, o código segue o SDK 2.'
+      texto: 'A versão 3 do SDK do SageMaker trocou a API que o curso usa. Nos projetos 3, 4 e 6, a chamada direta ao boto3 tirou essa dependência; os projetos 2 e 5 seguem o SDK 2.'
     - titulo: Olhar o dado antes do modelo
       texto: 'Cópias entre treino e teste nos vinhos, um rótulo sem sinal na feature store, churn sintético no lugar da base citada, imagens de dígitos no lugar de retornos, vendas sorteadas por trás de um ranking, uma divisão de teste azarada: em seis projetos, a conclusão mudou antes de qualquer hiperparâmetro.'
 
@@ -154,7 +154,7 @@ en:
     - { nome: MLflow, uso: 'experiments and models registered as in Fabric, with local tracking' }
     - { nome: Power Query M and DAX, uso: 'the Dataflow Gen2 query and the model measures written out, with the same transformation running in pandas' }
     - { nome: Docker, uso: 'work environment with the AWS CLI and the cleaning script running with the SageMaker folders' }
-    - { nome: GitHub Actions, uso: 'tests on every push and a job that builds the image and runs the cleaning in Python 3.9 and pandas 1.1.3, the versions in the AWS image' }
+    - { nome: GitHub Actions, uso: 'tests on every push, a job that builds and runs the cleaning container, and a step that runs the script in Python 3.9 with pandas 1.1.3, the versions in the AWS image' }
 
   cartao:
     problema: The course trains, tunes and cleans data in SageMaker, and without an AWS account none of it can be checked.
@@ -199,7 +199,7 @@ en:
 
       **MLflow in Fabric.** The course compares a linear regression and a depth-5 tree on scikit-learn's diabetes dataset, logging both to Fabric's MLflow. Across 500 70/30 splits, the tree never beats the linear model on the test set. The lesson's split (`random_state=0`) is among the worst 5% for the linear model: a test R² of 0.39, versus 0.48 on average. The tree without `random_state` gives a different result on each run, from 0.08 to 0.14 R².
     tecnico: |
-      - prices by SKU and publication date, with price tiers and SageMaker Savings Plans; the same calculation in Python and JavaScript from a `cenarios.json`
+      - prices by SKU and publication date, with price tiers and SageMaker Savings Plans; the same calculation in Python and JavaScript from a `scenarios.json`
       - sensitivity analysis by assumption and break-even point between a self-hosted endpoint and per-token pricing
       - nested cross-validation (5 folds x 2) with the search redone inside each fold, on the dataset without duplicates
       - the model that came with the project 2 material read without `pickle.load`: opcodes with `pickletools` and conversion in a separate environment with XGBoost 1.7
@@ -257,7 +257,7 @@ en:
       - titulo: Testing cloud code without the cloud
         texto: 'moto and the Stubber check the shape of the requests and the behavior of S3 and IAM, but they do not start containers or evaluate permissions. What they do not cover is listed in the limits of each project.'
       - titulo: An SDK that changes versions
-        texto: 'Version 3 of the SageMaker SDK replaced the API the course uses. In project 3, calling boto3 directly removed that dependency; in the others, the code follows SDK 2.'
+        texto: 'Version 3 of the SageMaker SDK replaced the API the course uses. In projects 3, 4 and 6, calling boto3 directly removed that dependency; projects 2 and 5 follow SDK 2.'
       - titulo: Looking at the data before the model
         texto: 'Copies between training and test in the wines, a label with no signal in the feature store, synthetic churn in place of the cited dataset, digit images in place of returns, random sales behind a ranking, an unlucky test split: in six projects, the conclusion changed before any hyperparameter did.'
 

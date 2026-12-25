@@ -35,7 +35,7 @@ executivo:
   solucao: >-
     Refiz cada projeto seguindo as aulas e avaliei com janela expansiva, contra a ingênua e a ingênua sazonal, com
     MASE. Quando a base do curso era ruído ou uma série conhecida com outras datas, repeti a pergunta em dados
-    públicos: ONS, EPE, IBGE, B3 pelo Yahoo, Wikimedia, NAB e NASA POWER. Os jobs de Spark rodam também num cluster
+    públicos: EPE, IBGE, ações dos EUA pelo Yahoo, Wikimedia, NAB, NASA POWER e Open-Meteo. Os jobs de Spark rodam também num cluster
     multinó em Docker, no CI.
   valor: >-
     Testado no futuro, o R² do modelo de vendas do curso cai de 0,84 para 0,18. A causalidade de Granger entre
@@ -57,7 +57,7 @@ solucao:
 
     **Demanda de energia na indústria de alimentos.** Os arquivos do curso são ruído branco, sem autocorrelação, sazonalidade, tendência nem efeito da temperatura. Com o consumo faturado da indústria de alimentos por estado, da EPE, o SARIMA(0,1,1)(0,1,1) lido na ACF erra 4,3% ao mês em São Paulo contra 5,4% da ingênua sazonal, e o auto_arima refeito a cada origem erra 4,8%. A temperatura não ajuda nem quando o valor futuro é conhecido. Nos 22 estados, distribuídos no Spark com `applyInPandas`, o erro pesado pelo consumo fica em 4,2% contra 5,4%.
 
-    **Preço de imóveis em datas irregulares.** O último ano do arquivo do curso é cópia do anterior: 2.859 de 2.863 vendas repetem o mesmo dia um ano antes. Com as vendas reais, de 2013 a 2022 as casas subiram 40% e os apartamentos 13%, e a média do curso esconde 7 pontos da alta porque a fatia de apartamentos dobrou. Venda a venda, a regressão do curso erra 19,4% na mediana, contra 14,2% da mediana recente do mesmo tipo e número de quartos.
+    **Preço de imóveis em datas irregulares.** O último ano do arquivo do curso é cópia do anterior: 2.859 de 2.863 vendas repetem o mesmo dia um ano antes. Com as vendas reais, de 2013 a 2022 as casas subiram 40% e os apartamentos 13%, e, como a fatia de apartamentos dobrou, a média do curso sobe 28% onde uma cesta fixa sobe 36%. Venda a venda, a regressão do curso erra 19,4% na mediana, contra 14,2% da mediana recente do mesmo tipo e número de quartos.
 
     **Anomalias em sensores IoT em tempo real.** Os dados do curso são 100 sorteios normais escritos em 2 ms, e com sequências de um passo o erro do autoencoder LSTM só mede a distância ao centro do treino. Na temperatura de uma máquina do NAB, com 4 falhas rotuladas e treino na primeira semana, o pipeline do curso pega 2; a rede com janelas de 3 horas pega as 4 com 30 a 44 alarmes falsos em dez semanas; um limite inferior tirado da mesma semana pega as 4 com 5. O streaming lê de um socket e decide a cada lote com `foreachBatch`.
 
@@ -153,7 +153,7 @@ en:
     solucao: >-
       I redid each project following the classes and evaluated with an expanding window, against the naive and seasonal
       naive forecasts, with MASE. When the course data was noise or a well-known series with new dates, I repeated the
-      question on public data: ONS, EPE, IBGE, B3 through Yahoo, Wikimedia, NAB and NASA POWER. The Spark jobs also run on
+      question on public data: EPE, IBGE, US stocks through Yahoo, Wikimedia, NAB, NASA POWER and Open-Meteo. The Spark jobs also run on
       a multi-node Docker cluster in CI.
     valor: >-
       Tested on the future, the R² of the course sales model drops from 0.84 to 0.18. The Granger causality from
@@ -175,7 +175,7 @@ en:
 
       **Electricity demand in the food industry.** The course files are white noise, with no autocorrelation, season, trend or temperature effect. On EPE's billed consumption of the food industry by state, SARIMA(0,1,1)(0,1,1) read off the ACF errs 4.3% a month in São Paulo against 5.4% for the seasonal naive, and auto_arima re-run at each origin errs 4.8%. Temperature does not help even when its future value is known. Across 22 states, spread over Spark with `applyInPandas`, the consumption-weighted error is 4.2% against 5.4%.
 
-      **House prices at irregular dates.** The last year of the course file is a copy of the year before: 2,859 of 2,863 sales repeat the same day one year earlier. With the real sales, from 2013 to 2022 houses rose 40% and apartments 13%, and the course average hides 7 points of the rise because the apartment share doubled. Sale by sale, the course regression has a 19.4% median error, against 14.2% for the recent median of the same type and bedroom count.
+      **House prices at irregular dates.** The last year of the course file is a copy of the year before: 2,859 of 2,863 sales repeat the same day one year earlier. With the real sales, from 2013 to 2022 houses rose 40% and apartments 13%, and because the apartment share doubled, the course average rises 28% where a fixed basket rises 36%. Sale by sale, the course regression has a 19.4% median error, against 14.2% for the recent median of the same type and bedroom count.
 
       **IoT sensor anomalies in real time.** The course data is 100 normal draws written within 2 ms, and with one-step sequences the LSTM autoencoder error only measures distance from the training center. On an NAB machine temperature series, with 4 labeled failures and training on the first week, the course pipeline catches 2; the network fed 3-hour windows catches all 4 with 30 to 44 false alarms in ten weeks; a lower limit taken from the same week catches all 4 with 5. The stream reads from a socket and decides on each batch with `foreachBatch`.
 

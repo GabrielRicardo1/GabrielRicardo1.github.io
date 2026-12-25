@@ -55,8 +55,8 @@ export const en: Dicionario = {
   inicio: {
     descricao:
       'Portfolio of Gabriel Couto Ricardo: data, automation and financial market projects told from the problem to the result, with live demos and open source code.',
-    titulo: 'Data engineering and analytics <em>for strategic decisions.</em>',
-    lead: 'I am Gabriel Couto Ricardo, a Customer Experience analyst at EQI Investimentos, where I build the team’s internal metrics platform. I study Information Systems and hold the ANBIMA CPA certification. I build pipelines, tested data models and analyses that arrive ready for decision makers.',
+    titulo: 'Data engineering, automation <em>and financial markets.</em>',
+    lead: 'I am Gabriel Couto Ricardo, a Customer Experience analyst at EQI Investimentos, where I build the Python and SQL pipelines and the internal metrics platform that save each leader of the 5 teams served about 15 hours of manual work a month. In my own projects I apply the same method to public data from B3, CVM and the Central Bank, with tested models and every result checked against a simple baseline. I hold the ANBIMA CPA certification and study Information Systems.',
     verProjetos: 'See the projects',
     mercado: 'Financial markets',
     curriculo: 'Resume',
@@ -68,12 +68,10 @@ export const en: Dicionario = {
     provaMontagens: '9,863',
     provaHoras: '+55 h',
     destaques: {
-      rotulo: 'Featured projects',
-      titulo: 'Three complete products, <em>from raw data to the screen</em>',
+      titulo: 'Three complete projects, <em>from raw data to the screen</em>',
       todos: 'All projects',
     },
     trabalho: {
-      rotulo: 'At work',
       titulo: 'Today, at EQI Investimentos: <em>the metrics of an entire department on one platform</em>',
       link: 'The full experience',
       itens: [
@@ -88,10 +86,9 @@ export const en: Dicionario = {
       nota: 'Internal project: the code and the data are not public.',
     },
     metodo: {
-      rotulo: 'Validation before conclusions',
-      titulo: 'A model with 96% accuracy. <em>I did not believe it.</em>',
+      titulo: 'A model with 96% accuracy, <em>rebuilt with B3 stocks.</em>',
       p1: 'A popular Kaggle notebook reports more than 90% accuracy in predicting buy and sell signals. I reproduced the model with B3 stocks and evaluated the metric that matters for an investment decision: the direction of the price.',
-      p2: 'For the direction over 20 trading sessions, accuracy drops to 50%, below the 54% obtained by always betting on a rise. The original result came from a target derived from the input variables themselves, a case of information leakage. This check is part of every result I publish.',
+      p2: 'For the direction over 20 trading sessions, accuracy drops to 50%, below the 54% obtained by always betting on a rise. The original number came from the target, which is almost a function of the same-day inputs; that is why it holds up under walk-forward validation too. This check is part of every result I publish.',
       link: 'See the Lastro lab',
       passos: [
         { t: 'Go to the source', p: 'I take the data from where it originates, with no copied spreadsheet along the way.', ex: 'B3 quotes, CVM financial statements, Central Bank interest rates.' },
@@ -101,7 +98,6 @@ export const en: Dicionario = {
       ],
     },
     outros: {
-      rotulo: 'More work',
       titulo: 'Studies, teaching and <em>the technical foundation</em>',
       link: 'Open the project hub',
       abreGithub: 'Opens GitHub',
@@ -109,13 +105,11 @@ export const en: Dicionario = {
       arquivo: '{n} more college assignments in the archive',
     },
     agora: {
-      rotulo: 'In progress',
       titulo: 'What changed in the repositories',
       texto: 'The latest commits, read from the GitHub API when you open the page.',
     },
     trajetoria: {
-      rotulo: 'Career',
-      titulo: 'From operations to automation, <em>and from automation to data</em>',
+      titulo: 'From foreign trade <em>to the data of an investment firm</em>',
       texto: 'I started out tracking foreign trade operations, moved on to automating financial processes at MBRF and today, as an analyst at EQI Investimentos, I build the platform that brings together the Customer Experience metrics.',
       link: 'The full career path',
     },
@@ -166,8 +160,8 @@ export const en: Dicionario = {
   hub: {
     titulo: 'Projects',
     descricao:
-      'Project hub of Gabriel Couto Ricardo: data engineering, analysis, machine learning and financial market projects, with filters by area, live demos and links to the code.',
-    rotulo: 'Project hub',
+      'Projects by Gabriel Couto Ricardo in data engineering, analysis, machine learning and financial markets, with filters by area, live demos and links to the code.',
+    rotulo: 'Portfolio',
     lead: 'Each project told from the problem to the result. The main ones have their own page, with one reading for decision makers and another for whoever reviews the code.',
     aqui: '{n} projects here',
     publicos: 'public repositories on',
@@ -175,7 +169,7 @@ export const en: Dicionario = {
     todos: 'All',
     soNoAr: 'Only the ones that are live',
     grupos: {
-      principais: { titulo: 'Main projects', sub: 'Complete products, with a story page, a live demo and a technical layer.' },
+      principais: { titulo: 'Main projects', sub: 'Complete projects, with a story page, a live demo and a technical layer.' },
       estudos: { titulo: 'Studies', sub: 'Course projects taken beyond the syllabus, with tests and real data.' },
       ensino: { titulo: 'Teaching', sub: 'Material I built to teach programming.' },
       arquivo: { titulo: 'Archive', sub: 'Exercises and assignments from college and courses. They show where the foundation came from; the links open GitHub.' },
@@ -292,7 +286,7 @@ export const en: Dicionario = {
         'Weekly curves from the Lastro lab. Meta-model in the main configuration (horizon 20, minimum probability 0.50), fixed before seeing the result. Maximum drawdown: {meta} versus {ibov} for the Ibovespa, on daily data.',
     },
     mensal: {
-      titulo: 'After the 2017 Black Friday, sales did not return to their previous level',
+      titulo: 'Orders grew up to the November 2017 peak and stayed between 6 and 7 thousand a month in 2018',
       subtitulo: 'Orders and revenue per month. Hover to compare with the same month of the previous year',
       pedidos: 'Orders',
       receita: 'Revenue',
@@ -314,7 +308,7 @@ export const en: Dicionario = {
     },
     expectativa: {
       titulo: 'For a country the model has never seen, the error falls from 5.07 to 2.91 years',
-      subtitulo: 'Life expectancy error (RMSE, in years) on 37 countries outside training',
+      subtitulo: 'Life expectancy error (RMSE, in years). The first bar is the course\'s own test; the others, 37 countries left out of training',
       itens: [
         { rotulo: 'Course, as published', detalhe: 'randomly drawn rows, no outliers' },
         { rotulo: 'Course, on new countries', detalhe: 'all rows, validation by country' },
@@ -325,7 +319,7 @@ export const en: Dicionario = {
       fonte: 'The course’s WHO dataset, 193 countries from 2000 to 2015. Drawing rows at random puts the same country in training and in testing.',
     },
     bcb: {
-      titulo: 'One month ahead, only inflation beats the historical mean',
+      titulo: 'One month ahead, only inflation beats the historical mean with significance',
       subtitulo: 'Error of the VAR with month of year relative to the historical mean, 178 months from 2012 to 2026',
       referencia: '1.00: the error of predicting the historical mean',
       itens: [
@@ -379,7 +373,7 @@ export const en: Dicionario = {
     ],
     usar: 'What you can already open and use',
     temas: [
-      { t: 'Stocks', p: 'Quarterly financial statements, historical multiples, payouts and screens over 81 companies' },
+      { t: 'Stocks', p: 'Quarterly financial statements, historical multiples, payouts and screens over 81 stocks' },
       { t: 'Rates and inflation', p: 'Nominal and real curves, breakeven inflation, Focus and the real rate' },
       { t: 'Risk', p: 'Historical VaR, EWMA and FHS with the Kupiec test, drawdown, beta and correlation' },
       { t: 'Options', p: 'Pricing, Greeks and historical testing of seven stock structures' },
@@ -398,7 +392,7 @@ export const en: Dicionario = {
       'The foundation came from the IT technical program at Instituto Federal Catarinense, from 2022 to 2024. During that time I built a LEGO car programmed in Python for workshops with children and wrote tutorials so the program’s students could put their first web application online.',
       'In 2025 I went to work as an operations assistant at Navcom Logistics, tracking imports and exports. That is where my interest in automation and data began, and in August I started Information Systems at Uniavan.',
       'At MBRF, as an RPA development intern, I automated financial processes with C#, SQL Server and SAP, removing more than 55 hours of manual work per month. In May 2026 I joined EQI Investimentos as a data and automation intern and, in August, was hired full time as a Customer Experience analyst. Today I build the internal platform that brings together the team’s metrics.',
-      'In my personal projects I take this to financial markets, with public data and the same care an investment professional would demand. In December 2026 I earned the ANBIMA CPA certification, and I keep studying machine learning applied to markets.',
+      'In my personal projects I take this to financial markets, with public data from B3, CVM, the Central Bank and the National Treasury. Lastro brings these sources into a tested database, with screens for advisory, equity analysis and wealth management, and Trava tests structured option trades across 9,863 setups since 2015. In December 2026 I earned the ANBIMA CPA certification.',
     ],
     expRotulo: 'Experience',
     expTitulo: 'Work experience',

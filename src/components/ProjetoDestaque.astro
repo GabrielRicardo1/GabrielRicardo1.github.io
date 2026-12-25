@@ -7,10 +7,9 @@ import { textos, juntar, campo } from '../i18n';
 
 interface Props {
   projeto: Projeto;
-  indice: number;
   invertido?: boolean;
 }
-const { projeto, indice, invertido = false } = Astro.props;
+const { projeto, invertido = false } = Astro.props;
 const d = projeto.data;
 const capa = d.capa ? imagem(d.capa) : null;
 const url = `/projetos/${projeto.id}/`;
@@ -37,7 +36,6 @@ const t = textos('cartao');
 
   <div class="destaque__texto revelar" style="--atraso:120ms">
     <div class="destaque__meta">
-      <span class="destaque__num mono">{String(indice).padStart(2, '0')}</span>
       <span class:list={['etiqueta', { 'etiqueta--viva': d.status === 'no-ar' }]}><T t={{ pt: STATUS[d.status], en: STATUS_EN[d.status] }} /></span>
     </div>
     <h3 style={`view-transition-name:vt-titulo-${projeto.id}`}><a href={url}><T t={{ pt: d.titulo, en: e.titulo }} /></a></h3>
@@ -122,10 +120,6 @@ const t = textos('cartao');
     margin-bottom: 18px;
   }
 
-  .destaque__num {
-    font-size: var(--t-micro);
-    color: var(--latao-texto);
-  }
 
   .destaque h3 {
     font-size: clamp(2rem, 1.5rem + 2vw, 3rem);

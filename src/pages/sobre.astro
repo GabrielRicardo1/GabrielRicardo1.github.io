@@ -197,7 +197,6 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
         {
           AREAS.map((a, i) => (
             <article class="area revelar" id={`area-${a.id}`} style={`--atraso:${(i % 2) * 80}ms`}>
-              <p class="area__num mono">{String(i + 1).padStart(2, '0')}</p>
               <h3><T t={c(a, 'nome')} /></h3>
               <p class="area__frase"><T t={c(a, 'frase')} /></p>
               <dl>
@@ -581,11 +580,6 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
     border-color: var(--latao-claro);
   }
 
-  .area__num {
-    margin: 0 0 18px;
-    font-size: var(--t-micro);
-    color: var(--latao-claro);
-  }
 
   .area h3 {
     font-size: 1.75rem;

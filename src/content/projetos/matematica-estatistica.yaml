@@ -73,7 +73,7 @@ solucao:
   tecnico: |
     - cosseno: com as linhas em norma 1, a matriz de similaridades inteira sai de um produto `X @ X.T` sobre a matriz esparsa de termos
     - neurônio: forward `X @ w + b`, backward `X.T @ (p - y) / n`, conferido por derivada numérica
-    - PCA: `eigh` na covariância, sinal dos autovetores fixado, equivalência com SVD testada
+    - PCA: `eigh` na covariância, sinal dos autovetores fixado, equivalência com SVD conferida no notebook
     - Transformer: a camada do encoder dá o mesmo resultado da `nn.TransformerEncoderLayer` com os mesmos pesos
     - volatilidade: estimador de Parkinson, alvo em log, perdas RMSE e QLIKE, Diebold-Mariano com Newey-West
     - câmbio: retornos semanais, porque a PTAX é fixada às 13h e a bolsa fecha às 17h
@@ -116,7 +116,7 @@ resultados:
     - { valor: '0,89', rotulo: 'de AUC tirada de uma coluna de puro sorteio, por vazamento no target encoding', nota: 'Sem vazamento: 0,77' }
     - { valor: '-30%', rotulo: 'de custo no crédito trocando o limiar de 0,5 pelo de 1/6' }
     - { valor: '96%', rotulo: 'da variação diária da curva de juros explicada por dois componentes' }
-    - { valor: '27%', rotulo: 'de falso positivo num teste A/B quando o resultado é olhado todo dia', nota: 'Olhando só no fim: 5%' }
+    - { valor: '27%', rotulo: 'de falso positivo num teste A/B quando o resultado é olhado todo dia', nota: 'Olhando só no fim: 5,5%' }
 
 aprendizados:
   texto: |
@@ -125,7 +125,7 @@ aprendizados:
     - titulo: Rótulo não é posição
       texto: 'Depois de remover linhas, o índice do pandas deixa de ser a posição na matriz. O código do curso não reclamava; só recomendava errado.'
     - titulo: O dataset não era o que dizia
-      texto: 'Descrito como respostas de alunos a um quiz, o dataset do PCA tem nomes de linhagens de câncer de pulmão, e o PCA separa os dois tipos.'
+      texto: 'Descrito como respostas de alunos a um quiz, o dataset do PCA tem nomes de linhagens de câncer de pulmão, e o primeiro componente ordena os dois tipos sem erro.'
     - titulo: Artefato também aparece no PCA
       texto: 'O terceiro componente da curva de juros não é a curvatura dos livros, e sim a emenda entre títulos sem cupom e com cupom.'
     - titulo: Mais parâmetros não é mais acerto
@@ -208,7 +208,7 @@ en:
     tecnico: |
       - cosine: with rows at norm 1, the entire similarity matrix comes from one product `X @ X.T` over the sparse term matrix
       - neuron: forward `X @ w + b`, backward `X.T @ (p - y) / n`, checked against a numerical derivative
-      - PCA: `eigh` on the covariance, eigenvector signs fixed, equivalence with SVD tested
+      - PCA: `eigh` on the covariance, eigenvector signs fixed, equivalence with SVD checked in the notebook
       - Transformer: the encoder layer gives the same result as `nn.TransformerEncoderLayer` with the same weights
       - volatility: Parkinson estimator, log target, RMSE and QLIKE losses, Diebold-Mariano with Newey-West
       - FX: weekly returns, because PTAX is set at 1 p.m. and the stock exchange closes at 5 p.m.
@@ -251,7 +251,7 @@ en:
       - { valor: '0.89', rotulo: 'AUC from a purely random column, due to leakage in target encoding', nota: 'Without leakage: 0.77' }
       - { valor: '-30%', rotulo: 'in credit cost by switching the threshold from 0.5 to 1/6' }
       - { valor: '96%', rotulo: 'of the daily variation in the yield curve explained by two components' }
-      - { valor: '27%', rotulo: 'false positive rate in an A/B test when the result is checked every day', nota: 'Checking only at the end: 5%' }
+      - { valor: '27%', rotulo: 'false positive rate in an A/B test when the result is checked every day', nota: 'Checking only at the end: 5.5%' }
 
   aprendizados:
     texto: |
@@ -260,7 +260,7 @@ en:
       - titulo: A label is not a position
         texto: 'After rows are removed, the pandas index stops being the position in the matrix. The course code did not complain; it just gave the wrong recommendations.'
       - titulo: The dataset was not what it claimed
-        texto: 'Described as student answers to a quiz, the PCA dataset has the names of lung cancer cell lines, and PCA separates the two types.'
+        texto: 'Described as student answers to a quiz, the PCA dataset has the names of lung cancer cell lines, and the first component ranks the two types without a mistake.'
       - titulo: Artifacts show up in PCA too
         texto: 'The third component of the yield curve is the seam between zero-coupon and coupon-bearing bonds, rather than the textbook curvature.'
       - titulo: More parameters is not more accuracy

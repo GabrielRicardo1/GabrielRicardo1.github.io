@@ -65,7 +65,7 @@ problema:
 
     Depois vinha a pergunta de negócio: a empresa cresceu muito, mas não estava claro se por ticket, por recompra ou por cliente novo, nem o que fazia um cliente dar nota baixa.
   tecnico: |
-    Regras aplicadas em `notebooks/preparo.py`:
+    Regras aplicadas em `notebooks/prep.py`:
 
     - pedidos contados por `order_id` único
     - receita somada depois de tirar repetições de `order_id` + `payment_sequential`
@@ -92,11 +92,11 @@ solucao:
     - { titulo: Trading com machine learning, texto: 'Um notebook famoso do Kaggle reproduzido com Magazine Luiza no lugar do bitcoin.' }
     - { titulo: Renda variável na B3, texto: 'Risco, beta, correlação, fatores, carteiras fora da amostra e VaR em 64 ações.' }
   tecnico: |
-    `reproduzir.py` roda as oito cenas em ordem e monta a apresentação. As cenas de mercado (6 a 8) rodam sozinhas, sem o dataset da Olist:
+    `reproduce.py` roda as oito cenas em ordem e monta a apresentação. As cenas de mercado (6 a 8) rodam sozinhas, sem o dataset da Olist:
 
     ```
-    python reproduzir.py          # tudo
-    python reproduzir.py 6 7 8    # só mercado
+    python reproduce.py          # tudo
+    python reproduce.py 6 7 8    # só mercado
     ```
 
 visual:
@@ -121,9 +121,9 @@ engenharia:
     Os notebooks não repetem código: a leitura dos dados, as regras de contagem e o estilo dos gráficos ficam em módulos Python compartilhados. Um script roda tudo em ordem, e a apresentação é montada por código a partir dos mesmos números.
   fluxo:
     - { etapa: Dados, itens: [base da Olist, B3 COTAHIST, Yahoo Finance, Banco Central] }
-    - { etapa: Preparo, itens: ['preparo.py', 'mercado.py com cache'] }
+    - { etapa: Preparo, itens: ['prep.py', 'market.py com cache'] }
     - { etapa: Análise, itens: [8 notebooks, conclusões por cena] }
-    - { etapa: Gráficos, itens: ['estilo.py', 'estilo_mercado.py'] }
+    - { etapa: Gráficos, itens: ['style.py', 'market_style.py'] }
     - { etapa: Entrega, itens: [site estático, 24 slides em PPTX e PDF] }
   decisoes:
     - titulo: Contar certo antes de contar bonito
@@ -137,15 +137,15 @@ engenharia:
   tecnico: |
     ```
     notebooks/
-      cena-1 ... cena-5     parte 1: operação da Olist
-      cena-6 ... cena-8     parte 2: mercado financeiro
-      preparo.py            leitura e tabelas sem repetição
-      mercado.py            coleta da B3, Yahoo e Banco Central, métricas de carteira
-      estilo.py             cores e funções de gráfico da parte 1
-      estilo_mercado.py     tema escuro da parte 2
-    apresentacao/
-      gerar_slides.py       monta o .pptx a partir dos dados
-    reproduzir.py           roda tudo em ordem
+      scene-1 ... scene-5   parte 1: operação da Olist
+      scene-6 ... scene-8   parte 2: mercado financeiro
+      prep.py               leitura e tabelas sem repetição
+      market.py             coleta da B3, Yahoo e Banco Central, métricas de carteira
+      style.py              cores e funções de gráfico da parte 1
+      market_style.py       tema escuro da parte 2
+    presentation/
+      build_slides.py       monta o .pptx a partir dos dados
+    reproduce.py            roda tudo em ordem
     ```
 
 resultados:
@@ -237,7 +237,7 @@ en:
 
       Then came the business question: the company had grown a lot, but it was not clear whether through ticket size, repeat purchases or new customers, nor what made a customer give a low score.
     tecnico: |
-      Rules applied in `notebooks/preparo.py`:
+      Rules applied in `notebooks/prep.py`:
 
       - orders counted by unique `order_id`
       - revenue summed after removing repeated `order_id` + `payment_sequential`
@@ -264,11 +264,11 @@ en:
       - { titulo: Trading with machine learning, texto: 'A well-known Kaggle notebook reproduced with Magazine Luiza in place of bitcoin.' }
       - { titulo: Equities on B3, texto: 'Risk, beta, correlation, factors, out-of-sample portfolios and VaR across 64 stocks.' }
     tecnico: |
-      `reproduzir.py` runs the eight scenes in order and builds the presentation. The market scenes (6 to 8) run on their own, without the Olist dataset:
+      `reproduce.py` runs the eight scenes in order and builds the presentation. The market scenes (6 to 8) run on their own, without the Olist dataset:
 
       ```
-      python reproduzir.py          # everything
-      python reproduzir.py 6 7 8    # market only
+      python reproduce.py          # everything
+      python reproduce.py 6 7 8    # market only
       ```
 
   visual:
@@ -291,9 +291,9 @@ en:
       The notebooks do not repeat code: data loading, counting rules and chart style live in shared Python modules. One script runs everything in order, and the presentation is built in code from the same numbers.
     fluxo:
       - { etapa: Data, itens: [Olist dataset, B3 COTAHIST, Yahoo Finance, Central Bank] }
-      - { etapa: Preparation, itens: ['preparo.py', 'mercado.py with cache'] }
+      - { etapa: Preparation, itens: ['prep.py', 'market.py with cache'] }
       - { etapa: Analysis, itens: [8 notebooks, conclusions per scene] }
-      - { etapa: Charts, itens: ['estilo.py', 'estilo_mercado.py'] }
+      - { etapa: Charts, itens: ['style.py', 'market_style.py'] }
       - { etapa: Delivery, itens: [static site, 24 slides in PPTX and PDF] }
     decisoes:
       - titulo: Count it right before making it pretty
@@ -307,15 +307,15 @@ en:
     tecnico: |
       ```
       notebooks/
-        cena-1 ... cena-5     part 1: Olist operations
-        cena-6 ... cena-8     part 2: financial market
-        preparo.py            loading and tables without repetition
-        mercado.py            B3, Yahoo and Central Bank collection, portfolio metrics
-        estilo.py             colors and chart functions for part 1
-        estilo_mercado.py     dark theme for part 2
-      apresentacao/
-        gerar_slides.py       builds the .pptx from the data
-      reproduzir.py           runs everything in order
+        scene-1 ... scene-5   part 1: Olist operations
+        scene-6 ... scene-8   part 2: financial market
+        prep.py               loading and tables without repetition
+        market.py             B3, Yahoo and Central Bank collection, portfolio metrics
+        style.py              colors and chart functions for part 1
+        market_style.py       dark theme for part 2
+      presentation/
+        build_slides.py       builds the .pptx from the data
+      reproduce.py            runs everything in order
       ```
 
   resultados:
