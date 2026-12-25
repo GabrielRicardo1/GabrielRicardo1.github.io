@@ -13,6 +13,7 @@ Como mexer no site sem quebrar nada. Tudo que é texto e dado fica em `src/conte
 4. `categorias` usa as chaves de `src/data/categorias.ts`. Para criar uma área nova, adicione lá.
 5. Em `repos`, ponha o nome exato do repositório e acrescente o mesmo nome em `src/data/repos.json`, depois rode `npm run github`.
 6. `npm run check` aponta campo faltando ou valor errado antes do build.
+7. `npm run i18n` confere o bloco `en:` do projeto (veja [Português e inglês](#português-e-inglês)). O deploy também roda essa conferência e para se ela falhar.
 
 Regras do conteúdo:
 
@@ -37,7 +38,7 @@ python scripts/imagens.py --lastro ../lastro --olist ../olist-storytelling --ext
 - Os três argumentos são opcionais: só as imagens das fontes passadas são refeitas, as outras ficam como estão.
 - No YAML a imagem é referenciada como `<projeto>/<nome>`, sem extensão.
 
-Precisa de Python com Pillow.
+Precisa de Python com Pillow (`pip install -r scripts/requirements.txt`).
 
 ## Gráficos
 
@@ -47,7 +48,7 @@ As séries dos gráficos são extraídas dos repositórios dos projetos e salvas
 python scripts/dados_projetos.py --lastro ../lastro --olist ../olist-storytelling
 ```
 
-Precisa de Python com pandas. O script lê os mesmos arquivos que os notebooks e o laboratório do Lastro usam, então os números batem com o que está nos projetos. Depois de rodar, confira no `git diff` se algo mudou de verdade.
+Precisa de Python com pandas (`pip install -r scripts/requirements.txt`). O script lê os mesmos arquivos que os notebooks e o laboratório do Lastro usam, então os números batem com o que está nos projetos. Depois de rodar, confira no `git diff` se algo mudou de verdade.
 
 Para colocar um gráfico numa página, use o id em `visual.graficos` ou `resultados.graficos` do YAML. Os ids disponíveis estão em `src/components/graficos/Grafico.astro`.
 
@@ -113,11 +114,42 @@ O site abre em português e tem um seletor `PT-BR | EN` no cabeçalho. A troca �
 npm run i18n
 ```
 
-Confere as chaves dos dois dicionários, os blocos `en` dos projetos, travessão e palavras proibidas no inglês, e texto em português escrito direto num componente. Também avisa quando os números de um texto não batem entre as duas línguas, para revisar à mão. O deploy roda essa conferência antes do build.
+Confere as chaves dos dois dicionários, os blocos `en` dos projetos, travessão e palavras proibidas no inglês, e texto em português escrito direto num componente. Também avisa quando os números de um texto não batem entre as duas línguas, para revisar à mão. O deploy roda essa conferência antes do build: foi ela que segurou o deploy do commit `4bc6cc5`, por um "robust" no inglês do curso de séries temporais. Rode sempre antes de subir texto novo.
+
+Sobre os avisos:
+
+- Números: datas (`12/03/2020` e `March 12, 2020`), horas (`13h` e `1 p.m.`) e parâmetros como `SARIMA(0,1,1)` já são comparados pelo valor, então um aviso de número quer dizer que algum número mudou ou sumiu numa das línguas. Uma glosa em inglês que repete um número do original (uma manchete citada em português com a tradução entre parênteses) também aparece, e aí não há o que corrigir.
+- Acentos: nomes próprios que ficam com acento no inglês (São Paulo, Paraná, o nome da Formação da DSA) estão em `NOMES_PROPRIOS`, no topo de `scripts/checar-i18n.mjs`. Acrescente um nome lá só depois de conferir que é nome próprio; palavra comum em português no inglês é tradução que faltou.
+
+### Sites dos projetos
+
+Os sites estáticos publicados pelos repositórios no mesmo domínio (Trava, Olist, o painel RFM, a calculadora e o painel do curso de cloud) seguem o mesmo contrato do hub, para a escolha de idioma valer em todos:
+
+- `localStorage`, chave `lang`, com `pt-BR` ou `en`. Sem valor salvo, a página abre em português. Como todos ficam em `gabrielricardo1.github.io`, a escolha feita no hub já vale lá.
+- Um script inline no `<head>` lê a chave antes da primeira pintura, põe `<html lang>` e acrescenta a classe `i18n-pending`, que o CSS usa para esconder o texto até a tradução entrar (`.i18n-pending body { visibility: hidden }`). O script de idioma tira a classe depois de aplicar os textos, e um `setTimeout` de 3 s tira de qualquer jeito, para a página não ficar em branco se o JS falhar.
+- No HTML, o texto em português fica escrito (é o que aparece sem JS e o que os buscadores leem) e cada elemento aponta para a chave do dicionário:
+  - `data-i18n="chave"`: troca o `textContent`;
+  - `data-i18n-html="chave"`: troca o `innerHTML`, para texto com link ou ênfase;
+  - `data-i18n-attr="aria-label:chave; title:outra"`: troca atributos, um par `atributo:chave` por item, separados por `;`.
+- Os dicionários ficam em `i18n/pt-BR.js` e `i18n/en.js`, com as mesmas chaves; chave sem tradução cai no português.
+- O seletor são dois botões com `data-lang="pt-BR"` e `data-lang="en"` e `aria-pressed` no ativo, com o mesmo texto `PT-BR | EN` do hub.
+- Números e datas passam por `Intl` com `pt-BR` ou `en-US`; valor em reais continua `R$`.
+- `?lang=en` ou `?lang=pt` no endereço vale como escolha e é salvo (hub, Lastro e Olist já fazem).
+
+O Lastro é uma aplicação React e guarda a mesma chave `lang` pelo próprio código (`web/src/i18n/state.ts`). O Trava usa a classe `i18n-pendente` em vez de `i18n-pending` e não lê `?lang=` no endereço; vale alinhar na próxima mudança dele.
 
 ## Publicar
 
-Todo push na `main` publica sozinho pelo GitHub Actions (`.github/workflows/deploy.yml`): instala, busca os dados do GitHub, gera o site, confere os links e publica. Se um link interno estiver quebrado, o deploy para antes de publicar.
+Todo push na `main` publica sozinho pelo GitHub Actions (`.github/workflows/deploy.yml`): instala, busca os dados do GitHub, roda `npm run check` e `npm run i18n`, gera o site, confere os links e publica. Se qualquer passo falhar, o deploy para antes de publicar e o site fica na versão anterior. Por isso, antes de subir:
+
+```bash
+npm run check
+npm run i18n
+npm run build
+npm run links
+```
+
+O job que gera o site só tem permissão de leitura; a permissão de escrever no Pages (`pages: write` e `id-token: write`) fica só no job de publicação. O Node do deploy é o 24, o mesmo do campo `engines` do `package.json`. O Dependabot (`.github/dependabot.yml`) abre todo mês um pedido agrupado para os pacotes npm (só versões minor e patch; major fica para atualizar à mão) e outro para as actions.
 
 Para conferir links externos também (demora mais):
 

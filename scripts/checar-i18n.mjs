@@ -7,7 +7,7 @@
 // texto vazio, campo do projeto sem a versão em inglês, travessão ou palavra proibida
 // no inglês, texto em português escrito direto nos componentes.
 // Avisos (não falham): números diferentes entre o português e o inglês de um mesmo
-// texto, letras acentuadas no inglês. Servem para revisar à mão.
+// texto, letras acentuadas no inglês fora de NOMES_PROPRIOS. Servem para revisar à mão.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
@@ -27,13 +27,53 @@ const avisos = [];
 const MULT_PT = { mil: 1e3, mi: 1e6, milhão: 1e6, milhões: 1e6, bi: 1e9, bilhão: 1e9, bilhões: 1e9 };
 const MULT_EN = { thousand: 1e3, k: 1e3, million: 1e6, m: 1e6, mn: 1e6, billion: 1e9, bn: 1e9 };
 
-function numeros(texto, idioma) {
+const MESES_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ABREV_PT = MESES_PT.map((m) => m.slice(0, 3));
+const ABREV_EN = MESES_EN.map((m) => m.slice(0, 3));
+const dois = (n) => String(n).padStart(2, '0');
+
+// Formatos que mudam de uma língua para a outra sem mudar o valor:
+// - parâmetros colados num nome, como SARIMA(0,1,1) ou NUMERIC(10,2), são iguais nas duas
+//   línguas e viram um marcador (sem isso, "0,1" vira 0.1 no português);
+// - horas: 13h no português, 1 p.m. ou 13:00 no inglês viram o mesmo marcador 13:00;
+// - nome de mês vira o número do mês, para "12/03/2020" bater com "March 12, 2020",
+//   "1 a 7 de novembro de 2026" com "November 1 to 7, 2026" e "mai a ago/2026" com
+//   "May to Aug 2026". No inglês só com maiúscula, para "may" de verbo não contar; no
+//   português a abreviação só antes de "/ano" (ou de "a mês/ano"), porque "dez" e "mar"
+//   também são palavras.
+function marcadores(texto, idioma) {
+  const saida = [];
+  const tirar = (re, fn) => {
+    texto = texto.replace(re, (...m) => {
+      saida.push(fn(...m));
+      return ' ';
+    });
+  };
+  tirar(/(?<=[\p{L}\d_)])\((\d+(?:,\d+)+)\)/gu, (_, p) => `(${p})`);
+  if (idioma === 'pt') {
+    tirar(/\b(\d{1,2})h(\d{2})?\b/g, (_, h, min) => `${dois(h)}:${min ?? '00'}`);
+    texto = texto.replace(new RegExp(`(?<!\\p{L})(${MESES_PT.join('|')})(?!\\p{L})`, 'gu'), (m) => ` ${MESES_PT.indexOf(m) + 1} `);
+    const abrev = ABREV_PT.join('|');
+    texto = texto.replace(new RegExp(`\\b(${abrev})(?=\\/\\d|\\s+a\\s+(?:${abrev})\\/\\d)`, 'g'), (m) => ` ${ABREV_PT.indexOf(m) + 1} `);
+  } else {
+    tirar(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.m\.(?!\w)/gi, (_, h, min, ap) => {
+      const h24 = (Number(h) % 12) + (ap.toLowerCase() === 'p' ? 12 : 0);
+      return `${dois(h24)}:${min ?? '00'}`;
+    });
+    texto = texto.replace(new RegExp(`\\b(${MESES_EN.join('|')}|${ABREV_EN.join('|')})\\b`, 'g'), (m) => ` ${ABREV_EN.indexOf(m.slice(0, 3)) + 1} `);
+  }
+  tirar(/\b(\d{1,2}):(\d{2})\b/g, (_, h, min) => `${dois(h)}:${min}`);
+  return { texto, saida };
+}
+
+function numeros(original, idioma) {
+  const { texto, saida } = marcadores(original, idioma);
   const re =
     idioma === 'pt'
       ? // milhar com ponto, depois versão (4.0, 1.2.3), depois decimal com vírgula
         /(\d{1,3}(?:\.\d{3})+(?![.\d])(?:,\d+)?|\d+(?:\.\d+)+|\d+(?:,\d+)?)(\s*(?:mil|mi|milhão|milhões|bi|bilhão|bilhões)\b)?/giu
       : /(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)+|\d+)(\s*(?:thousand|million|billion|mn|bn)\b|(?:k|M)\b)?/gu;
-  const saida = [];
   for (const m of texto.matchAll(re)) {
     const pontoDeMilhar = /^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(m[1]);
     const versao = /^\d+(?:\.\d+){2,}$/.test(m[1]);
@@ -53,13 +93,25 @@ function numeros(texto, idioma) {
 const PROIBIDAS = /\b(seamless(ly)?|robust|leverag(e|es|ed|ing)|unlock(s|ed|ing)?|delve|cutting-edge)\b/i;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
+// Nomes próprios que ficam com acento no inglês. A lista é curta de propósito: um nome
+// novo entra aqui só depois de conferido, para o aviso de acento continuar apontando
+// palavra em português que escapou da tradução.
+const NOMES_PROPRIOS = [
+  'São Paulo',
+  'Paraná',
+  'Vigenère',
+  'Formação Cientista de Dados', // programa da Data Science Academy
+  'Data Science para Análise Multivariada de Dados', // nome do curso
+];
+
 function estilo(en, onde) {
   if (/[\u2013\u2014]/.test(en)) erros.push(`${onde}: travessão no inglês`);
   if (EMOJI.test(en)) erros.push(`${onde}: emoji no inglês`);
   const p = en.match(PROIBIDAS);
   if (p) erros.push(`${onde}: palavra proibida "${p[0]}"`);
   if (/\bnot\s+(just|only)\s+\w+[^.]*,\s+(but|it'?s)\b/i.test(en)) avisos.push(`${onde}: construção "not X, but Y"`);
-  const acento = en.match(/[^\x00-\x7F\u0370-\u03FF\u2070-\u209F¹“”‘’…·−→×≈≤≥²³√∑σμβαΔ]/gu);
+  const semNomes = NOMES_PROPRIOS.reduce((t, nome) => t.replaceAll(nome, ' '), en);
+  const acento = semNomes.match(/[^\x00-\x7F\u0370-\u03FF\u2070-\u209F¹“”‘’…·−→×≈≤≥²³√∑σμβαΔ]/gu);
   if (acento) avisos.push(`${onde}: caracteres acentuados no inglês (${[...new Set(acento)].join('')})`);
 }
 

@@ -4,6 +4,7 @@
 import T from '../T.astro';
 import SvgTexto from '../SvgTexto.astro';
 import { marcas, formatarPar, espalhar, type Formato } from '../../lib/escala';
+import { jsonSeguro } from '../../lib/json';
 import { textos, atributos, comoPar, juntar, preencher, type Texto } from '../../i18n';
 
 interface Serie {
@@ -163,7 +164,7 @@ const leitura = {
     <T t={juntar(modos[0].series.map((s) => preencher(tg.fimDoPeriodo, { nome: comoPar(s.nome), valor: formatarPar(s.valores[s.valores.length - 1], modos[0].formato) })), ' ')} />
   </p>
   {fonte && <p class="linhas__fonte"><T t={fonte} /></p>}
-  <script type="application/json" set:html={JSON.stringify(leitura)} />
+  <script type="application/json" set:html={jsonSeguro(leitura)} />
 </figure>
 
 <style>

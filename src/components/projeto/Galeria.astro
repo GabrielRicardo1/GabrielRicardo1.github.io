@@ -3,6 +3,7 @@
 import Icone from '../Icone.astro';
 import T from '../T.astro';
 import { imagem } from '../../lib/dados';
+import { jsonSeguro } from '../../lib/json';
 import { textos, atributos, preencher, type Par } from '../../i18n';
 
 interface Item {
@@ -75,7 +76,7 @@ const [primeira, ...resto] = imgs;
     </div>
     <p class="caixa__legenda"></p>
   </dialog>
-  <script type="application/json" set:html={JSON.stringify(imgs.map((i) => ({ src: i.img.src, titulo: i.tit, legenda: i.leg, simulado: i.simulado })))} />
+  <script type="application/json" set:html={jsonSeguro(imgs.map((i) => ({ src: i.img.src, titulo: i.tit, legenda: i.leg, simulado: i.simulado })))} />
 </div>
 
 <style>

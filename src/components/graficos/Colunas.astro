@@ -3,6 +3,7 @@
 import T from '../T.astro';
 import SvgTexto from '../SvgTexto.astro';
 import { marcas, formatarPar, MESES, MESES_EN, type Formato } from '../../lib/escala';
+import { jsonSeguro } from '../../lib/json';
 import { textos, atributos, type Texto } from '../../i18n';
 
 interface Modo {
@@ -136,7 +137,7 @@ const leitura = { meses, modos: modos.map((m) => ({ id: m.id, formato: m.formato
     <div class="dica" aria-hidden="true"></div>
   </div>
   {fonte && <p class="colunas__fonte"><T t={fonte} /></p>}
-  <script type="application/json" set:html={JSON.stringify(leitura)} />
+  <script type="application/json" set:html={jsonSeguro(leitura)} />
 </figure>
 
 <style>

@@ -1,0 +1,5 @@
+# Scripts em Python do site (fora do build: rodam à mão, veja o MANUTENCAO.md).
+#   dados_projetos.py  séries dos gráficos, a partir dos repositórios dos projetos
+#   imagens.py         imagens dos projetos em WebP, 800 e 1600 px
+pandas>=2.2
+Pillow>=10.0

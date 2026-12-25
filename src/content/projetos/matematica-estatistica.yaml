@@ -76,7 +76,7 @@ solucao:
     - PCA: `eigh` na covariância, sinal dos autovetores fixado, equivalência com SVD conferida no notebook
     - Transformer: a camada do encoder dá o mesmo resultado da `nn.TransformerEncoderLayer` com os mesmos pesos
     - volatilidade: estimador de Parkinson, alvo em log, perdas RMSE e QLIKE, Diebold-Mariano com Newey-West
-    - câmbio: retornos semanais, porque a PTAX é fixada às 13h e a bolsa fecha às 17h
+    - câmbio: retornos semanais, porque a PTAX sai por volta das 13h e a bolsa fecha horas depois
     - testes de ordem: rainbow pela distância ao centro, Durbin-Watson e Goldfeld-Quandt na ordem que tem significado, não no treino embaralhado
     - LOWESS: pesos tricúbicos e iterações robustas com bisquare, igual ao statsmodels até a 13ª casa
     - normalidade com parâmetros estimados: Lilliefors no lugar do KS
@@ -211,7 +211,7 @@ en:
       - PCA: `eigh` on the covariance, eigenvector signs fixed, equivalence with SVD checked in the notebook
       - Transformer: the encoder layer gives the same result as `nn.TransformerEncoderLayer` with the same weights
       - volatility: Parkinson estimator, log target, RMSE and QLIKE losses, Diebold-Mariano with Newey-West
-      - FX: weekly returns, because PTAX is set at 1 p.m. and the stock exchange closes at 5 p.m.
+      - FX: weekly returns, because PTAX is set around 1 p.m. and the stock exchange closes hours later
       - order tests: rainbow by distance to the center, Durbin-Watson and Goldfeld-Quandt in the order that carries meaning, not on the shuffled training set
       - LOWESS: tricube weights and bisquare robustness iterations, matching statsmodels to the 13th decimal place
       - normality with estimated parameters: Lilliefors instead of KS
