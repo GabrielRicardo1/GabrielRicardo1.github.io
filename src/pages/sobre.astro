@@ -518,6 +518,13 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
     text-decoration: none;
   }
 
+  /* alvo de toque de pelo menos 24px nos links do cabeçalho */
+  .matriz thead a {
+    display: inline-block;
+    min-height: 24px;
+    padding: 5px 4px;
+  }
+
   .matriz a:hover {
     color: var(--latao-claro);
   }

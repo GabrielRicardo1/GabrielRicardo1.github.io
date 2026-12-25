@@ -37,6 +37,9 @@ const grade = [1 / 3, 2 / 3].flatMap((k) => [
   [lerp(C, A, k), lerp(B, A, k)],
 ]);
 
+// no celular os subtítulos dos vértices de baixo quebram na vírgula, para não se encostarem
+const partes = (x: Par, i: number): Par => mapa(x, (s) => s.split(', ')[i] + (i === 0 ? ',' : '')) as Par;
+
 const marcados = pontos.map((p, i) => {
   const { x, y } = posicao(p);
   const esquerda = x > 420;
@@ -66,11 +69,19 @@ const marcados = pontos.map((p, i) => {
       </g>
       <g class="vertice" transform={`translate(${A.x - 6} ${A.y + 34})`}>
         <SvgTexto t={t.tecnologia} class="vertice__nome" text-anchor="start" />
-        <SvgTexto t={t.tecnologiaSub} class="vertice__sub" text-anchor="start" y="17" />
+        <SvgTexto t={t.tecnologiaSub} class="vertice__sub vertice__sub--linha" text-anchor="start" y="17" />
+        <g class="vertice__quebra">
+          <SvgTexto t={partes(t.tecnologiaSub, 0)} class="vertice__sub" text-anchor="start" y="17" />
+          <SvgTexto t={partes(t.tecnologiaSub, 1)} class="vertice__sub" text-anchor="start" y="39" />
+        </g>
       </g>
       <g class="vertice" transform={`translate(${C.x + 6} ${C.y + 34})`}>
         <SvgTexto t={t.mercado} class="vertice__nome" text-anchor="end" />
-        <SvgTexto t={t.mercadoSub} class="vertice__sub" text-anchor="end" y="17" />
+        <SvgTexto t={t.mercadoSub} class="vertice__sub vertice__sub--linha" text-anchor="end" y="17" />
+        <g class="vertice__quebra">
+          <SvgTexto t={partes(t.mercadoSub, 0)} class="vertice__sub" text-anchor="end" y="17" />
+          <SvgTexto t={partes(t.mercadoSub, 1)} class="vertice__sub" text-anchor="end" y="39" />
+        </g>
       </g>
       <circle cx={A.x} cy={A.y} r="3.5" class="vertice__ponto"></circle>
       <circle cx={B.x} cy={B.y} r="3.5" class="vertice__ponto"></circle>
@@ -153,9 +164,13 @@ const marcados = pontos.map((p, i) => {
     fill: var(--tinta);
   }
 
+  .vertice__quebra {
+    display: none;
+  }
+
   .vertice__sub {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 13px;
     letter-spacing: 0.04em;
     fill: var(--tinta-3);
   }
@@ -244,6 +259,27 @@ const marcados = pontos.map((p, i) => {
     font-family: var(--mono);
     font-size: 10.5px;
     fill: #b9bec8;
+  }
+
+  /* no celular o desenho encolhe para pouco mais da metade: o texto cresce na mesma proporção para não ficar abaixo de 11px */
+  @media (max-width: 560px) {
+    .vertice__nome {
+      font-size: 30px;
+    }
+    .vertice__sub {
+      font-size: 19px;
+      transform: translateY(10px);
+    }
+    .vertice__sub--linha {
+      display: none;
+    }
+    .vertice__quebra {
+      display: inline;
+    }
+    .mapa svg {
+      overflow: visible;
+      margin-bottom: 14px;
+    }
   }
 
   .ponto:hover .ponto__halo,
