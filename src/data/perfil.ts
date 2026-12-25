@@ -120,20 +120,21 @@ export const CERTIFICACOES = [
   { titulo: 'Power Automate for Desktop', lugar: 'Microsoft', periodo: 'nov/2025', detalhe: 'Automação de sistema e serviços, banco de dados e fluxos desktop e na nuvem.', en: { periodo: 'Nov 2025', detalhe: 'System and service automation, databases, and desktop and cloud flows.' } },
 ];
 
-// títulos de cursos são nomes próprios e ficam em português
-export type Curso = { titulo: string; curto?: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; andamento?: boolean; en: { periodo?: string; detalhe?: string } };
+// o título em português é o do certificado; o inglês é tradução para a leitura em EN
+export type Curso = { titulo: string; curto?: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; andamento?: boolean; en: { titulo?: string; curto?: string; periodo?: string; detalhe?: string } };
 
 // formação longa em andamento (lista de cursos no repositório de estudos)
 export const FORMACAO_LIVRE: Curso = {
   titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
   periodo: 'em andamento',
-  detalhe: 'Seis cursos e 560 horas: matemática e estatística, análise multivariada, storytelling, business analytics e machine learning, séries temporais com Spark e Databricks e nuvem com SageMaker e Fabric. Cinco deles estão concluídos, com os certificados abaixo, e os projetos do sexto, de séries temporais, já estão publicados.',
+  detalhe: 'Seis cursos e 560 horas. Cinco estão concluídos, com os certificados abaixo; os projetos do sexto, de séries temporais com Spark e Databricks, já estão publicados.',
   andamento: true,
   en: {
+    titulo: 'Data Scientist 4.0 program',
     periodo: 'in progress',
     detalhe:
-      'Six courses and 560 hours: mathematics and statistics, multivariate analysis, storytelling, business analytics and machine learning, time series with Spark and Databricks, and cloud with SageMaker and Fabric. Five of them are complete, with the certificates below, and the projects from the sixth, on time series, are already published.',
+      'Six courses and 560 hours. Five are complete, with the certificates below; the projects from the sixth, on time series with Spark and Databricks, are already published.',
   },
 };
 
@@ -144,7 +145,7 @@ export const CURSOS: Curso[] = [
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '144 horas, com 94% de aproveitamento.',
-    en: { periodo: 'Dec 2026', detalhe: '144 hours, with a 94% score.' },
+    en: { titulo: 'Business Analytics and Machine Learning for Data Science Projects', curto: 'Business Analytics and ML', periodo: 'Dec 2026', detalhe: '144 hours, with a 94% score.' },
     verificar: 'https://mycourse.app/OlGbGnyVZU5hIBFUx',
   },
   {
@@ -153,7 +154,7 @@ export const CURSOS: Curso[] = [
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '84 horas, com 92% de aproveitamento.',
-    en: { periodo: 'Dec 2026', detalhe: '84 hours, with a 92% score.' },
+    en: { titulo: 'Cloud Computing for Data Science with Amazon SageMaker and Microsoft Fabric', curto: 'SageMaker and Fabric', periodo: 'Dec 2026', detalhe: '84 hours, with a 92% score.' },
     verificar: 'https://mycourse.app/wt2veeQUgnErI2dDp',
   },
   {
@@ -162,7 +163,7 @@ export const CURSOS: Curso[] = [
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '80 horas, com 94% de aproveitamento.',
-    en: { periodo: 'Dec 2026', detalhe: '80 hours, with a 94% score.' },
+    en: { titulo: 'Data Science for Multivariate Data Analysis', curto: 'Multivariate Analysis', periodo: 'Dec 2026', detalhe: '80 hours, with a 94% score.' },
     verificar: 'https://mycourse.app/Sgett3cG5loSC0igC',
   },
   {
@@ -171,7 +172,7 @@ export const CURSOS: Curso[] = [
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '84 horas, com 92% de aproveitamento.',
-    en: { periodo: 'Dec 2026', detalhe: '84 hours, with a 92% score.' },
+    en: { titulo: 'Applied Mathematics and Statistics for Data Science, Machine Learning and AI', curto: 'Mathematics and Statistics', periodo: 'Dec 2026', detalhe: '84 hours, with a 92% score.' },
     verificar: 'https://mycourse.app/nULUv3lT40igA4roZ',
   },
   {
@@ -180,7 +181,7 @@ export const CURSOS: Curso[] = [
     lugar: 'Data Science Academy',
     periodo: 'dez/2026',
     detalhe: '72 horas, com 98% de aproveitamento.',
-    en: { periodo: 'Dec 2026', detalhe: '72 hours, with a 98% score.' },
+    en: { titulo: 'Storytelling, Dashboards and Presentation Techniques for Data Scientists', curto: 'Storytelling', periodo: 'Dec 2026', detalhe: '72 hours, with a 98% score.' },
     verificar: 'https://mycourse.app/1yQXWLuMUHNfLz6V7',
   },
 ];

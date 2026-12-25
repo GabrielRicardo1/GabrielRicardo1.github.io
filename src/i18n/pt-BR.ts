@@ -151,7 +151,7 @@ export const ptBR = {
     formacao: 'Formação',
     experiencia: 'Experiência',
     projetos: 'Projetos',
-    marcos: ['Tutoriais para alunos', 'sciencecar', 'Matemática para dados', 'Lastro, Trava e Olist', 'Análise multivariada'],
+    marcos: ['Tutoriais para alunos', 'sciencecar', 'Matemática para dados', 'Lastro, Trava e Olist', 'Estudos dos cursos'],
   },
 
   atividade: {
@@ -429,7 +429,7 @@ export const ptBR = {
     imprimir: 'Imprimir',
     folha: 'Currículo de {nome}',
     resumo:
-      'Trabalho com engenharia e análise de dados: pipelines ETL, integração de sistemas, modelagem de indicadores e aplicações web que entregam o dado pronto para quem decide. Hoje sou analista de Customer Experience na EQI Investimentos; antes, automatizei processos financeiros na MBRF com RPA. Nos projetos pessoais aplico isso ao mercado financeiro, com dbt, testes de dados e machine learning, e tenho a certificação CPA da ANBIMA.',
+      'Trabalho com engenharia de dados e automação: pipelines em Python e SQL, integração de sistemas, modelagem de indicadores e aplicações web que entregam o dado pronto para quem decide. Sou analista de Customer Experience na EQI Investimentos e antes automatizei processos financeiros na MBRF com RPA. Nos projetos pessoais levo o método ao mercado financeiro, com dados da B3, da CVM e do Banco Central, dbt, testes e machine learning. Tenho a CPA da ANBIMA.',
     experiencia: 'Experiência',
     apos: ', após ',
     projetos: 'Projetos',
@@ -440,7 +440,7 @@ export const ptBR = {
     certificacao: 'Certificação {titulo}',
     competencias: 'Competências',
     itens: [
-      { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, ETL, modelagem de dados' },
+      { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, DuckDB, Delta e Iceberg, modelagem de dados' },
       { area: 'BI e análise', itens: 'Power BI, KPIs executivos, análise exploratória, visualização de dados' },
       { area: 'Automação', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
       { area: 'Desenvolvimento', itens: 'Django, FastAPI, React, TypeScript, APIs REST, Docker, GitHub Actions' },

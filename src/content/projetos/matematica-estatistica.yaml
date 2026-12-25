@@ -113,10 +113,10 @@ resultados:
     - Teste A/B: intervalo de -0,09 a +0,38 ponto percentual; o teste só detectava com 80% de chance efeitos a partir de 0,34 p.p.
   metricas:
     - { valor: '45%', rotulo: 'dos filmes recebiam as recomendações de outro filme no código original' }
-    - { valor: '0,89', rotulo: 'de AUC tirada de uma coluna de puro sorteio, por vazamento no target encoding', nota: 'Sem vazamento: 0,77' }
+    - { valor: '0,89', rotulo: 'de AUC quando uma coluna de puro sorteio entra no modelo com target encoding vazado', nota: 'Com cross-fitting, o modelo ignora a coluna: 0,77' }
     - { valor: '-30%', rotulo: 'de custo no crédito trocando o limiar de 0,5 pelo de 1/6' }
     - { valor: '96%', rotulo: 'da variação diária da curva de juros explicada por dois componentes' }
-    - { valor: '27%', rotulo: 'de falso positivo num teste A/B quando o resultado é olhado todo dia', nota: 'Olhando só no fim: 5,5%' }
+    - { valor: '27%', rotulo: 'de falso positivo num teste A/B de 23 dias quando o resultado é olhado todo dia', nota: 'Olhando só no fim: 5,5%' }
 
 aprendizados:
   texto: |
@@ -182,7 +182,7 @@ en:
 
   contexto:
     texto: |
-      The Applied Mathematics and Statistics for Data Science, Machine Learning and AI course, one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program, has 10 projects. The repository brings together all of them, the exercises and the lab notes.
+      The Applied Mathematics and Statistics for Data Science, Machine Learning and AI course, one of the six in the Data Science Academy's Data Scientist 4.0 program, has 10 projects. The repository brings together all of them, the exercises and the lab notes.
 
   solucao:
     texto: |
@@ -248,10 +248,10 @@ en:
       - A/B test: an interval from -0.09 to +0.38 percentage points; the test only had an 80% chance of detecting effects of 0.34 pp and up.
     metricas:
       - { valor: '45%', rotulo: 'of the movies were getting another movie''s recommendations in the original code' }
-      - { valor: '0.89', rotulo: 'AUC from a purely random column, due to leakage in target encoding', nota: 'Without leakage: 0.77' }
+      - { valor: '0.89', rotulo: 'AUC once a purely random column enters the model through leaky target encoding', nota: 'With cross-fitting, the model ignores the column: 0.77' }
       - { valor: '-30%', rotulo: 'in credit cost by switching the threshold from 0.5 to 1/6' }
       - { valor: '96%', rotulo: 'of the daily variation in the yield curve explained by two components' }
-      - { valor: '27%', rotulo: 'false positive rate in an A/B test when the result is checked every day', nota: 'Checking only at the end: 5.5%' }
+      - { valor: '27%', rotulo: 'false positive rate in a 23-day A/B test when the result is checked every day', nota: 'Checking only at the end: 5.5%' }
 
   aprendizados:
     texto: |

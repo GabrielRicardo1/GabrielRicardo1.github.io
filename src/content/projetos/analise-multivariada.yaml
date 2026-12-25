@@ -176,7 +176,7 @@ en:
 
   contexto:
     texto: |
-      The course Data Science para Análise Multivariada de Dados, one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program, has three fundamentals parts (sampling, multivariate hypothesis tests, visualization) and a sequence of projects. The repository gathers the class notes and the projects, each with a module, tests, an executed notebook and a README.
+      The course Data Science for Multivariate Data Analysis, one of the six in the Data Science Academy's Data Scientist 4.0 program, has three fundamentals parts (sampling, multivariate hypothesis tests, visualization) and a sequence of projects. The repository gathers the class notes and the projects, each with a module, tests, an executed notebook and a README.
 
   solucao:
     texto: |

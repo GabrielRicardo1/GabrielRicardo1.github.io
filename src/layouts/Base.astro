@@ -49,7 +49,7 @@ const pessoa = {
     { '@type': 'CollegeOrUniversity', name: 'Instituto Federal Catarinense' },
     { '@type': 'CollegeOrUniversity', name: 'Uniavan' },
   ],
-  knowsAbout: ['Engenharia de dados', 'Análise de dados', 'Automação de processos', 'Mercado financeiro', 'Renda variável', 'Opções', 'Python', 'SQL', 'dbt', 'Power BI'],
+  knowsAbout: ['Engenharia de dados', 'Análise de dados', 'Automação de processos', 'Mercado financeiro', 'Opções', 'Python', 'SQL', 'dbt', 'Apache Spark', 'Power BI'],
   sameAs: [PERFIL.github, PERFIL.linkedin],
 };
 ---
@@ -70,6 +70,9 @@ const pessoa = {
         var l = 'pt-BR';
         h.classList.remove('sem-js');
         try {
+          // ?lang=en ou ?lang=pt num link compartilhado vale como escolha
+          var q = new URLSearchParams(location.search).get('lang');
+          if (q === 'en' || q === 'pt') localStorage.setItem('lang', q === 'en' ? 'en' : 'pt-BR');
           if (localStorage.getItem('lang') === 'en') l = 'en';
         } catch (e) {}
         h.lang = l;
@@ -101,10 +104,12 @@ const pessoa = {
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={tituloCompleto.pt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={tituloCompleto.pt} />
     <meta name="twitter:description" content={descricao.pt} />
     <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={tituloCompleto.pt} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

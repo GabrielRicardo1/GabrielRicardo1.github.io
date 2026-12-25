@@ -31,7 +31,9 @@ const semProtocolo = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/,
 const cursosDaFormacao = CURSOS.filter((c) => c.lugar === FORMACAO_LIVRE.lugar);
 const outrosCursos = CURSOS.filter((c) => c.lugar !== FORMACAO_LIVRE.lugar);
 const horas = (c: (typeof CURSOS)[number]) => c.detalhe?.match(/^(\d+) horas/)?.[1];
-const concluidos = cursosDaFormacao.map((c) => `${c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)}\u00a0h)` : ''}`).join('; ');
+const listaCursos = (l: 'pt' | 'en') =>
+  cursosDaFormacao.map((c) => `${(l === 'en' ? c.en.curto : undefined) ?? c.curto ?? c.titulo}${horas(c) ? ` (${horas(c)}\u00a0h)` : ''}`).join('; ');
+const concluidos = { pt: listaCursos('pt'), en: listaCursos('en') };
 
 // as competências ficam no dicionário (curriculo.itens)
 const COMPETENCIAS = t.itens;
@@ -130,13 +132,6 @@ const COMPETENCIAS = t.itens;
               </div>
             ))
           }
-          <div class="cv-mini">
-            <strong>{FORMACAO_LIVRE.titulo}</strong>
-            <span>{FORMACAO_LIVRE.lugar} · <T t={t.andamento} /></span>
-            {cursosDaFormacao.length > 0 && (
-              <span><T t={preencher(t.concluidos, { lista: concluidos })} /></span>
-            )}
-          </div>
           {
             CERTIFICACOES.map((x) => (
               <div class="cv-mini">
@@ -147,10 +142,17 @@ const COMPETENCIAS = t.itens;
               </div>
             ))
           }
+          <div class="cv-mini">
+            <strong><T t={c(FORMACAO_LIVRE, 'titulo')} /></strong>
+            <span>{FORMACAO_LIVRE.lugar} · <T t={t.andamento} /></span>
+            {cursosDaFormacao.length > 0 && (
+              <span><T t={preencher(t.concluidos, { lista: concluidos })} /></span>
+            )}
+          </div>
           {
             outrosCursos.map((x) => (
               <div class="cv-mini">
-                <strong>{x.titulo}</strong>
+                <strong><T t={c(x, 'titulo')} /></strong>
                 <span>
                   {x.lugar}
                   {x.periodo && <T t={juntar([' · ', c(x, 'periodo')])} />}

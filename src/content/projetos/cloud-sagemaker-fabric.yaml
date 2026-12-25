@@ -177,7 +177,7 @@ en:
 
   contexto:
     texto: |
-      The Cloud Computing Data Science course, with Amazon SageMaker and Microsoft Fabric, is one of the six in Data Science Academy's Formação Cientista de Dados 4.0 program. Nine of the course's ten projects are here. I decided not to open an AWS account or use a Fabric tenant for the course, so each project states what ran locally and what is cloud code only.
+      The Cloud Computing Data Science course, with Amazon SageMaker and Microsoft Fabric, is one of the six in the Data Science Academy's Data Scientist 4.0 program. Nine of the course's ten projects are here. I decided not to open an AWS account or use a Fabric tenant for the course, so each project states what ran locally and what is cloud code only.
 
   solucao:
     texto: |

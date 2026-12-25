@@ -44,6 +44,13 @@ function resumoCommit(c) {
 
 const ATIVIDADE = 6;
 
+// no feed de atividade, commits de manutenção (tradução, CI, dependências) dão lugar ao último commit de conteúdo
+const MANUTENCAO = /^(translate|ci\b|ci:|bump|merge|chore|build\(deps|update dependabot)/i;
+async function commitDeConteudo(repo) {
+  const lista = await (await api(`repos/${USUARIO}/${repo}/commits?per_page=15`)).json();
+  return resumoCommit(lista.find((c) => !MANUTENCAO.test(c.commit.message)) ?? lista[0]);
+}
+
 async function main() {
   const nomes = JSON.parse(await readFile(new URL('src/data/repos.json', RAIZ), 'utf8'));
   const usuario = await (await api(`users/${USUARIO}`)).json();
@@ -81,7 +88,7 @@ async function main() {
   for (const r of publicos) {
     if (atividade.length >= ATIVIDADE) break;
     if (r.private || r.fork || r.archived || r.name === USUARIO) continue;
-    const ultimo = repos[r.name]?.ultimo_commit ?? (await commits(r.name)).ultimo;
+    const ultimo = await commitDeConteudo(r.name);
     if (ultimo) atividade.push({ repo: r.name, push: r.pushed_at, ...ultimo });
   }
 

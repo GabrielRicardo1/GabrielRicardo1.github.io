@@ -83,6 +83,7 @@ async function json<T>(caminho: string): Promise<T> {
 }
 
 type RepoApi = { name: string; private: boolean; fork: boolean; archived: boolean; pushed_at: string; description: string | null };
+const MANUTENCAO = /^(translate|ci\b|ci:|bump|merge|chore|build\(deps|update dependabot)/i;
 type CommitApi = { sha: string; html_url: string; commit: { message: string; author?: { date: string }; committer?: { date: string } } };
 
 async function buscar(base: Base, anterior: Estado | null): Promise<Estado> {
@@ -100,7 +101,9 @@ async function buscar(base: Base, anterior: Estado | null): Promise<Estado> {
       const k = conhecidos.get(r.name);
       if (k && k.push === r.pushed_at) return k;
       try {
-        const [c] = await json<CommitApi[]>(`repos/${USUARIO}/${r.name}/commits?per_page=1`);
+        // commits de manutenção (tradução, CI, dependências) dão lugar ao último commit de conteúdo
+        const lista = await json<CommitApi[]>(`repos/${USUARIO}/${r.name}/commits?per_page=15`);
+        const c = lista.find((x) => !MANUTENCAO.test(x.commit.message)) ?? lista[0];
         return {
           repo: r.name,
           push: r.pushed_at,

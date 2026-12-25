@@ -106,15 +106,6 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
               </li>
             ))
           }
-          <li class="revelar">
-            <span class="form__periodo mono"><T t={t.formacaoLivre} /></span>
-            <strong>{FORMACAO_LIVRE.titulo}</strong>
-            <span>
-              {FORMACAO_LIVRE.lugar}
-              <em class="etiqueta etiqueta--viva"><T t={t.emAndamento} /></em>
-            </span>
-            <p class="form__detalhe"><T t={c(FORMACAO_LIVRE, 'detalhe')} /></p>
-          </li>
           {
             CERTIFICACOES.map((x) => (
               <li class="revelar">
@@ -125,11 +116,20 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
               </li>
             ))
           }
+          <li class="revelar">
+            <span class="form__periodo mono"><T t={t.formacaoLivre} /></span>
+            <strong><T t={c(FORMACAO_LIVRE, 'titulo')} /></strong>
+            <span>
+              {FORMACAO_LIVRE.lugar}
+              <em class="etiqueta etiqueta--viva"><T t={t.emAndamento} /></em>
+            </span>
+            <p class="form__detalhe"><T t={c(FORMACAO_LIVRE, 'detalhe')} /></p>
+          </li>
           {
             CURSOS.map((x) => (
               <li class="revelar">
                 <span class="form__periodo mono"><T t={x.periodo ? juntar([t.curso, c(x, 'periodo')], ' · ') : t.curso} /></span>
-                <strong>{x.titulo}</strong>
+                <strong><T t={c(x, 'titulo')} /></strong>
                 <span class="form__lugar">{x.lugar}</span>
                 {x.detalhe && (
                   <p class="form__detalhe">

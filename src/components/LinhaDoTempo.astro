@@ -60,7 +60,7 @@ const marcos = [
   { rotulo: t.marcos[1], repo: 'sciencecar', href: '/projetos/sciencecar/', baixo: true },
   { rotulo: t.marcos[2], repo: 'applied-math-statistics', href: '/projetos/matematica-estatistica/', baixo: false },
   { rotulo: t.marcos[3], repo: 'lastro', href: '/projetos/', baixo: true },
-  { rotulo: t.marcos[4], repo: 'analise-multivariada', href: '/projetos/analise-multivariada/', baixo: false },
+  { rotulo: t.marcos[4], repo: 'analise-multivariada', href: '/projetos/#estudos', baixo: false },
 ].map((m) => {
   const criado = repo(m.repo)?.criado ?? '2026-12-01';
   return { ...m, x: pos(criado), data: criado, desvio: 0 };

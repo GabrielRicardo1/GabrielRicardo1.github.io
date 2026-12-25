@@ -65,7 +65,7 @@ const og = d.nivel === 'estrategico' ? `/og/${projeto.id}.png` : '/og.png';
 
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'CreativeWork',
+  '@type': 'SoftwareSourceCode',
   name: d.titulo,
   headline: d.subtitulo,
   description: d.resumo,
@@ -73,7 +73,7 @@ const jsonld = {
   author: { '@type': 'Person', name: PERFIL.nome, url: PERFIL.site },
   dateCreated: String(d.ano),
   keywords: d.stack.map((s) => s.nome).join(', '),
-  ...(d.demo ? { workExample: d.demo } : {}),
+  ...(d.demo ? { workExample: { '@type': 'WebApplication', name: d.titulo, url: d.demo } } : {}),
   codeRepository: repoPrincipal,
 };
 ---
