@@ -437,7 +437,7 @@ export const en: Dicionario = {
     certificacao: '{titulo} certification',
     competencias: 'Skills',
     itens: [
-      { area: 'Data', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, DuckDB, Delta and Iceberg, data modeling' },
+      { area: 'Data', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, Databricks, DuckDB, Delta and Iceberg, data modeling' },
       { area: 'BI and analysis', itens: 'Power BI, executive KPIs, exploratory analysis, data visualization' },
       { area: 'Automation', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
       { area: 'Development', itens: 'Django, FastAPI, React, TypeScript, REST APIs, AWS, Docker, GitHub Actions' },

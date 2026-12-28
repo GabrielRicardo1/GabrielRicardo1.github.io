@@ -441,7 +441,7 @@ export const ptBR = {
     certificacao: 'Certificação {titulo}',
     competencias: 'Competências',
     itens: [
-      { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, DuckDB, Delta e Iceberg, modelagem de dados' },
+      { area: 'Dados', itens: 'Python, SQL, PostgreSQL, SQL Server, dbt, pandas, PySpark, Databricks, DuckDB, Delta e Iceberg, modelagem de dados' },
       { area: 'BI e análise', itens: 'Power BI, KPIs executivos, análise exploratória, visualização de dados' },
       { area: 'Automação', itens: 'RPA, C#, Playwright, SAP ECC/GRC, VBScript, Power Automate, BPMN' },
       { area: 'Desenvolvimento', itens: 'Django, FastAPI, React, TypeScript, APIs REST, AWS, Docker, GitHub Actions' },
