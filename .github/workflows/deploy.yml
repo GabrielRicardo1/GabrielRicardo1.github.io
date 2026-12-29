@@ -3,6 +3,8 @@ name: Publicar site
 on:
   push:
     branches: [main]
+  # nos pull requests roda só o build com as checagens, sem publicar
+  pull_request:
   # todo dia, para o HTML sair com os dados do GitHub do dia (o navegador ainda busca a versão atual)
   schedule:
     - cron: '0 9 * * *'
@@ -13,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -48,10 +50,12 @@ jobs:
         run: npm run links
 
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
