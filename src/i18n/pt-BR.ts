@@ -58,7 +58,7 @@ export const ptBR = {
     descricao:
       'Portfólio de Gabriel Couto Ricardo: projetos de dados, automação e mercado financeiro contados do problema ao resultado, com demonstrações ao vivo e código aberto.',
     titulo: 'Engenharia de dados, automação <em>e mercado financeiro.</em>',
-    lead: 'Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos. Lá desenvolvo os pipelines em Python e SQL e a plataforma interna de indicadores, que tira cerca de 15 horas de trabalho manual por mês de cada líder das 5 áreas atendidas. Nos projetos pessoais levo o mesmo método a dados públicos da B3, da CVM e do Banco Central, com modelos testados e cada resultado comparado com uma referência simples. Tenho a CPA da ANBIMA e curso Sistemas de Informação.',
+    lead: 'Sou Gabriel Couto Ricardo, analista de Customer Experience na EQI Investimentos. Lá desenvolvo os pipelines em Python e SQL e a plataforma interna de indicadores, que tira mais de 50 horas de trabalho manual por mês dos líderes das 5 áreas atendidas. Nos projetos pessoais levo o mesmo método a dados públicos da B3, da CVM e do Banco Central, com modelos testados e cada resultado comparado com uma referência simples. Tenho a CPA da ANBIMA e curso Sistemas de Informação.',
     verProjetos: 'Ver os projetos',
     mercado: 'Mercado financeiro',
     curriculo: 'Currículo',
@@ -82,7 +82,7 @@ export const ptBR = {
         {
           n: 'Produto',
           t: 'Uma visão executiva',
-          p: 'Uma aplicação em Django na AWS, com login corporativo e acesso por perfil, que reúne os indicadores para quem decide. As apresentações mensais saem dela prontas. Tira cerca de 15 horas por mês de trabalho manual de cada líder das 5 áreas atendidas.',
+          p: 'Uma aplicação em Django na AWS, com login corporativo e acesso por perfil, que reúne os indicadores para quem decide. As apresentações mensais saem dela prontas. Tira mais de 50 horas de trabalho manual por mês dos líderes das 5 áreas atendidas.',
         },
       ],
       nota: 'Projeto interno: o código e os dados não são públicos.',

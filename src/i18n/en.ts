@@ -56,7 +56,7 @@ export const en: Dicionario = {
     descricao:
       'Portfolio of Gabriel Couto Ricardo: data, automation and financial market projects told from the problem to the result, with live demos and open source code.',
     titulo: 'Data engineering, automation <em>and financial markets.</em>',
-    lead: 'I am Gabriel Couto Ricardo, a Customer Experience analyst at EQI Investimentos, where I build the Python and SQL pipelines and the internal metrics platform that save each leader of the 5 teams served about 15 hours of manual work a month. In my own projects I apply the same method to public data from B3, CVM and the Central Bank, with tested models and every result checked against a simple baseline. I hold the ANBIMA CPA certification and study Information Systems.',
+    lead: 'I am Gabriel Couto Ricardo, a Customer Experience analyst at EQI Investimentos, where I build the Python and SQL pipelines and the internal metrics platform that save the leaders of the 5 teams served more than 50 hours of manual work a month. In my own projects I apply the same method to public data from B3, CVM and the Central Bank, with tested models and every result checked against a simple baseline. I hold the ANBIMA CPA certification and study Information Systems.',
     verProjetos: 'See the projects',
     mercado: 'Financial markets',
     curriculo: 'Resume',
@@ -80,7 +80,7 @@ export const en: Dicionario = {
         {
           n: 'Product',
           t: 'An executive view',
-          p: 'A Django application on AWS, with corporate login and role-based access, that brings the metrics together for decision makers. The monthly presentations come out of it ready. It saves each leader of the 5 teams served about 15 hours of manual work per month.',
+          p: 'A Django application on AWS, with corporate login and role-based access, that brings the metrics together for decision makers. The monthly presentations come out of it ready. It saves the leaders of the 5 teams served more than 50 hours of manual work per month.',
         },
       ],
       nota: 'Internal project: the code and the data are not public.',

@@ -41,14 +41,14 @@ export const EXPERIENCIAS: Experiencia[] = [
     periodo: 'ago/2026 até hoje',
     texto:
       'Desenvolvo o CX Analytics, plataforma web interna que reúne os indicadores de Customer Experience numa única visão executiva. Construo os pipelines em Python e SQL, com carga diária, que trazem os dados do Jira, do Salesforce, do Marketing Cloud e dos bancos corporativos, e modelo os dados por trás dos KPIs para que cada número seja consistente e rastreável até a fonte. A aplicação, em Django e PostgreSQL, roda na AWS com deploy por Docker e GitHub Actions, login corporativo pelo Microsoft Entra ID e acesso por perfil. As apresentações executivas mensais saem dos dados automaticamente, com python-pptx.',
-    resultado: 'Perto de 75 horas de trabalho manual a menos por mês, cerca de 15 para cada líder das 5 áreas atendidas.',
+    resultado: 'Mais de 50 horas de trabalho manual a menos por mês para os líderes das 5 áreas atendidas.',
     ferramentas: ['Python', 'SQL', 'Django', 'PostgreSQL', 'AWS', 'Docker', 'GitHub Actions', 'APIs REST', 'python-pptx', 'Power BI'],
     en: {
       cargo: 'Customer Experience Analyst',
       periodo: 'Aug 2026 to present',
       texto:
         'I develop CX Analytics, an internal web platform that brings the Customer Experience metrics into one executive view. I build its daily Python and SQL pipelines from Jira, Salesforce, Marketing Cloud and the corporate databases, and model the data behind the KPIs so every number is consistent and traceable to its source. The app, in Django and PostgreSQL, runs on AWS with Docker and GitHub Actions deploys, Microsoft Entra ID login and role-based access. The monthly executive presentations are generated from the data with python-pptx.',
-      resultado: 'Close to 75 fewer hours of manual work per month, about 15 for each leader of the 5 teams served.',
+      resultado: 'More than 50 fewer hours of manual work per month for the leaders of the 5 teams served.',
     },
     etapas: [
       {
