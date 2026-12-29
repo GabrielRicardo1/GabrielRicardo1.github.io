@@ -117,13 +117,14 @@ const c = <I extends object>(item: I, k: keyof I & string): Texto => {
             ))
           }
           <li class="revelar">
-            <span class="form__periodo mono"><T t={t.formacaoLivre} /></span>
+            <span class="form__periodo mono"><T t={juntar([t.formacaoLivre, c(FORMACAO_LIVRE, 'periodo')], ' · ')} /></span>
             <strong><T t={c(FORMACAO_LIVRE, 'titulo')} /></strong>
-            <span>
-              {FORMACAO_LIVRE.lugar}
-              <em class="etiqueta etiqueta--viva"><T t={t.emAndamento} /></em>
-            </span>
-            <p class="form__detalhe"><T t={c(FORMACAO_LIVRE, 'detalhe')} /></p>
+            <span class="form__lugar">{FORMACAO_LIVRE.lugar}</span>
+            <p class="form__detalhe">
+              <T t={c(FORMACAO_LIVRE, 'detalhe')} />{' '}
+              <a href={FORMACAO_LIVRE.pdf} target="_blank" rel="noopener" data-l="pt" lang="pt-BR">Ver certificado (PDF)</a>
+              <a href={FORMACAO_LIVRE.en.pdf} target="_blank" rel="noopener" data-l="en" lang="en">See certificate (PDF)</a>
+            </p>
           </li>
           {
             CURSOS.map((x) => (

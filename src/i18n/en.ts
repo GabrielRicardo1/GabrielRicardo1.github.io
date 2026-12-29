@@ -432,7 +432,6 @@ export const en: Dicionario = {
     projetos: 'Projects',
     formacao: 'Education',
     emAndamento: ' (in progress)',
-    andamento: 'in progress',
     concluidos: 'Completed ({horas} h): {lista}',
     certificacao: '{titulo} certification',
     competencias: 'Skills',

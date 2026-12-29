@@ -122,20 +122,20 @@ export const CERTIFICACOES = [
 ];
 
 // o título em português é o do certificado; o inglês é tradução para a leitura em EN
-export type Curso = { titulo: string; curto?: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; andamento?: boolean; en: { titulo?: string; curto?: string; periodo?: string; detalhe?: string } };
+export type Curso = { titulo: string; curto?: string; lugar: string; periodo?: string; detalhe?: string; verificar?: string; en: { titulo?: string; curto?: string; periodo?: string; detalhe?: string } };
 
-// formação longa em andamento (lista de cursos no repositório de estudos)
-export const FORMACAO_LIVRE: Curso = {
+// formação que reúne os cursos abaixo; `pdf` e `en.pdf` são o certificado final, em public/certificados/
+export const FORMACAO_LIVRE: Curso & { pdf: string; en: { pdf: string } } = {
   titulo: 'Formação Cientista de Dados 4.0',
   lugar: 'Data Science Academy',
-  periodo: 'em andamento',
-  detalhe: 'Seis cursos e 560 horas. Os seis estão concluídos, com os certificados abaixo.',
-  andamento: true,
+  periodo: 'dez/2026',
+  detalhe: 'Concluída em 25/12/2026: seis cursos e 560 horas.',
+  pdf: '/certificados/formacao-cientista-de-dados-dsa.pdf',
   en: {
     titulo: 'Data Scientist 4.0 program',
-    periodo: 'in progress',
-    detalhe:
-      'Six courses and 560 hours. All six are complete, with the certificates below.',
+    periodo: 'Dec 2026',
+    detalhe: 'Completed on 12/25/2026: six courses and 560 hours.',
+    pdf: '/certificados/data-scientist-program-dsa.pdf',
   },
 };
 

@@ -96,6 +96,7 @@ A página `/curriculo/` é montada com os mesmos dados de `src/data/perfil.ts` e
 ## Perfil, experiência e competências
 
 - `src/data/perfil.ts`: contato, experiências (com os cargos dentro da mesma empresa em `etapas`), formação, certificações e cursos. É a fonte do site e do currículo.
+- `public/certificados/`: o certificado final da Formação Cientista de Dados, em português e em inglês, ligado pelos campos `pdf` e `en.pdf` de `FORMACAO_LIVRE`.
 - `src/data/competencias.ts`: as áreas da página de trajetória, cada uma com as ferramentas, onde foram usadas e os links para conferir.
 - O texto corrido da trajetória fica no dicionário, em `sobre.texto` de `src/i18n/pt-BR.ts` (e a versão em inglês em `src/i18n/en.ts`).
 - Cada item tem um campo `en` com os textos em inglês. Nomes próprios (empresa, escola, título de curso) ficam só no original.

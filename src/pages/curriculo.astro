@@ -147,7 +147,7 @@ const COMPETENCIAS = t.itens;
           }
           <div class="cv-mini">
             <strong><T t={c(FORMACAO_LIVRE, 'titulo')} /></strong>
-            <span>{FORMACAO_LIVRE.lugar} · <T t={t.andamento} /></span>
+            <span>{FORMACAO_LIVRE.lugar} · <T t={c(FORMACAO_LIVRE, 'periodo')} /></span>
             {cursosDaFormacao.length > 0 && (
               <span><T t={preencher(t.concluidos, { lista: concluidos, horas: horasTotais })} /></span>
             )}

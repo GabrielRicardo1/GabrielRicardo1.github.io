@@ -436,7 +436,6 @@ export const ptBR = {
     projetos: 'Projetos',
     formacao: 'Formação',
     emAndamento: ' (em andamento)',
-    andamento: 'em andamento',
     concluidos: 'Concluídos ({horas} h): {lista}',
     certificacao: 'Certificação {titulo}',
     competencias: 'Competências',
